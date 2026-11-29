@@ -1,0 +1,26 @@
+{
+  "numero": 77,
+  "titre": "Le shell efficace",
+  "questions": [
+    {
+      "question": "Quelle différence y a-t-il entre `commande > f.txt 2>&1` et `commande 2>&1 > f.txt` ?",
+      "reponse": "Les redirections s'appliquent de gauche à droite. Dans la première, la sortie standard est d'abord dirigée vers le fichier, puis la sortie d'erreur est branchée au même endroit : les deux flux vont dans le fichier. Dans la seconde, la sortie d'erreur est branchée sur la destination actuelle de la sortie standard, le terminal, puis seule la sortie standard est redirigée vers le fichier : les erreurs restent à l'écran."
+    },
+    {
+      "question": "Pourquoi la commande `curl $URL | jq .` peut-elle passer pour un succès alors que la requête a échoué, et comment l'éviter ?",
+      "reponse": "Le code de retour d'un tube est par défaut celui de sa dernière commande. Si curl échoue mais que jq se termine normalement, la chaîne renvoie 0. L'option pipefail (dans set -euo pipefail) fait échouer le tube si l'une de ses étapes échoue ; on peut aussi utiliser curl avec l'option qui renvoie une erreur sur les statuts HTTP en échec."
+    },
+    {
+      "question": "Comment obtenir les dix adresses IP les plus fréquentes d'un journal d'accès, et pourquoi faut-il trier avant uniq ?",
+      "reponse": "On extrait la colonne (cut ou awk), puis sort, uniq -c pour compter, sort -rn pour classer par nombre décroissant et head pour garder les dix premières. uniq ne fusionne que les lignes identiques consécutives : sans tri préalable, une même adresse dispersée dans le fichier serait comptée en plusieurs morceaux."
+    },
+    {
+      "question": "Pourquoi faut-il entourer les variables de guillemets doubles dans un script, et à quoi servent les guillemets simples ?",
+      "reponse": "Sans guillemets, la valeur d'une variable ou d'une substitution de commande est découpée sur les espaces et les caractères génériques sont développés : un nom de fichier contenant une espace devient deux arguments, et une variable vide disparaît. Les guillemets doubles gardent la valeur en un seul argument tout en effectuant le remplacement. Les guillemets simples empêchent tout remplacement, ce qui convient aux motifs grep, aux programmes awk et aux filtres jq dont les $ ne doivent pas être interprétés par le shell."
+    },
+    {
+      "question": "Que fait l'en-tête `set -euo pipefail` et quel accident évite-t-il ?",
+      "reponse": "-e arrête le script à la première commande en échec, -u fait échouer l'usage d'une variable non définie au lieu de la remplacer par une chaîne vide, pipefail fait échouer un tube dont une étape échoue. Il évite notamment qu'un script poursuive après une erreur, ou qu'une commande comme rm -rf \"$DOSSIER/\" s'exécute sur la racine parce que la variable n'était pas définie."
+    }
+  ]
+}

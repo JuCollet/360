@@ -1,0 +1,26 @@
+{
+  "numero": 52,
+  "titre": "Architecture événementielle et event sourcing",
+  "questions": [
+    {
+      "question": "Quelle différence y a-t-il entre la notification d'événement et le transfert d'état porté par l'événement ?",
+      "reponse": "La notification publie un événement mince qui signale un fait, et les consommateurs rappellent l'émetteur pour obtenir les détails, ce qui garde un couplage temporel. Le transfert d'état met dans l'événement toutes les données utiles, si bien que chaque consommateur tient sa propre copie et devient autonome, au prix de données dupliquées en cohérence à terme."
+    },
+    {
+      "question": "Comparer chorégraphie et orchestration pour un processus qui traverse plusieurs services.",
+      "reponse": "En chorégraphie, chaque service réagit aux événements des autres sans coordinateur ; c'est très découplé mais le processus n'existe nulle part et il est difficile à suivre et à déboguer. En orchestration, un composant pilote les étapes par des commandes et gère les compensations ; le flux est explicite et observable, au prix d'un composant qui connaît tous les participants. On choisit plutôt l'orchestration pour les processus métier à plusieurs étapes."
+    },
+    {
+      "question": "Quelles conventions appliquer à un événement publié vers d'autres contextes ?",
+      "reponse": "Le nommer au passé dans le langage métier, avec un sens précis, et l'envelopper avec un identifiant unique (pour l'idempotence), un type, une version de schéma, une date, l'identifiant de l'objet et un identifiant de corrélation. Le traiter comme un contrat public : évolutions compatibles, versions explicites, registre de schémas, et clé de partition par objet pour garantir l'ordre de ses événements."
+    },
+    {
+      "question": "Comment fonctionne l'event sourcing, et à quoi servent les projections et les instantanés ?",
+      "reponse": "On n'enregistre que les événements, en ajout seul, et l'état courant est reconstruit en les appliquant dans l'ordre ; une méthode métier vérifie les règles, produit des événements, puis l'état évolue en les appliquant, avec un contrôle de version optimiste à l'écriture. Les projections sont des modèles de lecture alimentés par les événements et reconstructibles ; les instantanés enregistrent périodiquement l'état pour éviter de rejouer tout l'historique."
+    },
+    {
+      "question": "Quels sont les principaux coûts de l'event sourcing, et dans quels cas se justifie-t-il ?",
+      "reponse": "Les événements sont immuables et doivent être compris indéfiniment (versions, mise à niveau à la lecture), l'effacement des données personnelles est difficile (d'où l'effacement cryptographique), les projections sont en cohérence à terme et longues à reconstruire, et le modèle mental est inhabituel. Il se justifie pour des agrégats dont l'historique a une valeur métier (comptes, contrats, domaines réglementés), pas pour une application CRUD entière."
+    }
+  ]
+}

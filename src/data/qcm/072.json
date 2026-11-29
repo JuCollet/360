@@ -1,0 +1,50 @@
+{
+  "numero": 72,
+  "questions": [
+    {
+      "question": "Pourquoi la validation à deux phases est-elle rarement utilisée entre microservices ?",
+      "bonne": "Elle est bloquante si le coordinateur tombe, garde des verrous pendant plusieurs allers-retours et exige que tous les participants la prennent en charge.",
+      "distracteurs": [
+        "Elle n'existe que dans les bases NoSQL distribuées, qui sont rarement utilisées par les microservices écrits en Java ou en TypeScript dans les entreprises.",
+        "Elle impose que tous les services partagent une même base, ce qui contredit le principe d'une base par service.",
+        "Elle valide les transactions en deux fois plus de temps qu'une transaction locale, sans autre inconvénient."
+      ]
+    },
+    {
+      "question": "En quoi une compensation diffère-t-elle d'un retour arrière de transaction ?",
+      "bonne": "Un retour arrière efface des modifications jamais visibles ; une compensation est une nouvelle action métier qui neutralise une étape déjà visible.",
+      "distracteurs": [
+        "Une compensation est un retour arrière différé, exécuté par la base à la fin de la saga sur toutes les tables modifiées.",
+        "Un retour arrière peut échouer définitivement, alors qu'une compensation est garantie par le protocole de messagerie.",
+        "Les deux sont identiques : la compensation est simplement le nom donné au retour arrière de la base dans une architecture distribuée en microservices."
+      ]
+    },
+    {
+      "question": "Qu'est-ce que l'étape pivot d'une saga, et comment ordonner les étapes autour d'elle ?",
+      "bonne": "L'étape après laquelle on ne revient plus en arrière (le débit) ; avant elle, les étapes compensables et risquées ; après elle, seulement des étapes réessayables.",
+      "distracteurs": [
+        "La première étape de la saga, qui réserve d'un coup toutes les ressources nécessaires ; les étapes suivantes peuvent alors s'exécuter dans n'importe quel ordre.",
+        "L'étape la plus lente, placée en dernier pour ne pas retarder les autres ; son échec n'entraîne aucune compensation.",
+        "L'étape exécutée par l'orchestrateur lui-même ; toutes les autres sont déléguées aux services dans l'ordre alphabétique."
+      ]
+    },
+    {
+      "question": "Pourquoi dit-on qu'une saga n'a pas d'isolation, et comment limiter les anomalies ?",
+      "bonne": "Les effets locaux sont visibles avant la fin ; on limite les anomalies par des verrous sémantiques, des réservations expirables et des contrôles de version.",
+      "distracteurs": [
+        "Les sagas s'exécutent sans aucune transaction locale ; on ajoute donc un niveau d'isolation Serializable à chaque base de service participant à la saga.",
+        "Les sagas partagent un cache commun ; on vide ce cache après chaque étape pour éviter les lectures périmées.",
+        "Les sagas utilisent la même table pour toutes les étapes ; on crée une table par étape pour isoler leurs écritures."
+      ]
+    },
+    {
+      "question": "L'orchestrateur n'a pas reçu de réponse du service de paiement après le délai prévu. Que doit-il faire ?",
+      "bonne": "Ne pas conclure à l'échec : réinterroger ou renvoyer la commande, idempotente, et ne compenser qu'une fois l'échec établi.",
+      "distracteurs": [
+        "Considérer le paiement comme échoué et lancer aussitôt les compensations, ce qui libère rapidement le stock réservé.",
+        "Considérer le paiement comme réussi et poursuivre la saga, le service de paiement corrigeant lui-même les erreurs plus tard.",
+        "Relancer toute la saga depuis le début avec un nouvel identifiant, ce qui garantit un état propre pour la nouvelle tentative."
+      ]
+    }
+  ]
+}

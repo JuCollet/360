@@ -1,0 +1,26 @@
+{
+  "numero": 37,
+  "titre": "REST bien fait",
+  "questions": [
+    {
+      "question": "Quelle est la différence entre une méthode sûre et une méthode idempotente ? Donnez un exemple de chaque.",
+      "reponse": "Une méthode sûre ne modifie rien côté serveur, comme `GET` ou `HEAD` : on peut l'appeler, la précharger ou la mettre en cache sans conséquence. Une méthode idempotente peut modifier l'état, mais l'appeler plusieurs fois laisse le même état final qu'un seul appel, comme `PUT` ou `DELETE`. Toute méthode sûre est idempotente, mais l'inverse est faux. `POST` n'est ni sûre ni idempotente."
+    },
+    {
+      "question": "Pourquoi est-il dangereux qu'une requête `GET` modifie des données ?",
+      "reponse": "`GET` est censée être sûre, donc les navigateurs, les outils de prévisualisation de liens, les robots d'indexation, les préchargements et les caches se permettent de l'appeler ou de la rejouer librement. Une suppression ou une modification déclenchée par un `GET` peut ainsi se produire sans action de l'utilisateur, ou ne pas se produire parce qu'un cache a répondu à la place du serveur."
+    },
+    {
+      "question": "Quand utiliser `PUT` plutôt que `PATCH` ?",
+      "reponse": "`PUT` remplace la ressource entière par la représentation envoyée : les champs absents sont effacés ou remis à leur valeur par défaut, et l'opération est idempotente. On l'utilise quand le client envoie l'objet complet. `PATCH` applique une modification partielle, seuls les champs présents changent ; on l'utilise pour modifier un ou quelques champs sans connaître ni renvoyer le reste."
+    },
+    {
+      "question": "Quelle est la différence entre les codes `401` et `403`, et pourquoi la distinction entre 4xx et 5xx compte-t-elle pour le client ?",
+      "reponse": "`401` signifie que l'authentification manque ou a échoué : le client doit s'identifier. `403` signifie que le client est authentifié mais n'a pas le droit d'effectuer l'action. Un 4xx indique une erreur du client, inutile de renvoyer la même requête ; un 5xx indique une erreur du serveur, qu'un nouvel essai peut résoudre. Les mécanismes de nouvel essai s'appuient sur cette distinction."
+    },
+    {
+      "question": "Comment un `ETag` permet-il d'éviter une mise à jour perdue ?",
+      "reponse": "Le client lit la ressource et reçoit son `ETag`, qui identifie sa version. Lors de la modification, il renvoie cet `ETag` dans l'en-tête `If-Match`. Si quelqu'un a modifié la ressource entre-temps, l'`ETag` ne correspond plus et le serveur répond `412 Precondition Failed` au lieu d'écraser les changements de l'autre personne. C'est un verrouillage optimiste au niveau HTTP."
+    }
+  ]
+}

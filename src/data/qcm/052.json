@@ -1,0 +1,50 @@
+{
+  "numero": 52,
+  "questions": [
+    {
+      "question": "Quelle différence y a-t-il entre la notification d'événement et le transfert d'état porté par l'événement ?",
+      "bonne": "La notification signale un fait et l'on rappelle l'émetteur ; le transfert d'état met toutes les données dedans.",
+      "distracteurs": [
+        "La notification est envoyée à un seul consommateur désigné, le transfert d'état à tous les abonnés ; le second impose donc un registre central des abonnés.",
+        "La notification est synchrone et le transfert d'état asynchrone ; le second évite ainsi tout couplage temporel avec l'émetteur.",
+        "La notification contient l'état complet, le transfert d'état seulement l'identifiant ; le second oblige à rappeler l'émetteur."
+      ]
+    },
+    {
+      "question": "Comparer chorégraphie et orchestration pour un processus qui traverse plusieurs services.",
+      "bonne": "Chorégraphie : chaque service réagit aux autres, découplé mais difficile à suivre ; orchestration : un composant pilote les étapes, explicite mais centralisé.",
+      "distracteurs": [
+        "Chorégraphie : un composant central pilote toutes les étapes, simple à suivre ; orchestration : chaque service décide seul de ses réactions, plus découplé mais plus opaque.",
+        "Chorégraphie : les services s'appellent en HTTP synchrone ; orchestration : ils échangent des fichiers déposés dans un stockage partagé.",
+        "Les deux sont identiques ; l'orchestration est simplement le nom donné à la chorégraphie quand elle utilise Kafka."
+      ]
+    },
+    {
+      "question": "Quelles conventions appliquer à un événement publié vers d'autres contextes ?",
+      "bonne": "Nom au passé en langage métier, enveloppe (identifiant, type, version, date, corrélation), évolutions compatibles.",
+      "distracteurs": [
+        "Nom à l'impératif pour indiquer l'action attendue, sans version pour rester simple, et modification libre du format à chaque déploiement.",
+        "Nom technique reprenant la table modifiée, avec le contenu complet de la ligne et une suppression des anciens événements chaque nuit.",
+        "Nom libre choisi par l'émetteur, avec un format binaire non documenté, et une partition aléatoire pour mieux répartir la charge."
+      ]
+    },
+    {
+      "question": "Comment fonctionne l'event sourcing, et à quoi servent les projections et les instantanés ?",
+      "bonne": "On n'enregistre que des événements et l'on reconstruit l'état en les rejouant ; les projections servent la lecture, les instantanés évitent de tout rejouer.",
+      "distracteurs": [
+        "On enregistre l'état courant et un événement par modification ; les projections servent aux sauvegardes nocturnes, les instantanés à la réplication entre régions.",
+        "On enregistre les requêtes HTTP reçues ; les projections servent à les rejouer en test, les instantanés à les compresser.",
+        "On enregistre l'état complet à chaque modification ; les projections calculent les différences, les instantanés suppriment l'historique."
+      ]
+    },
+    {
+      "question": "Quels sont les principaux coûts de l'event sourcing, et dans quels cas se justifie-t-il ?",
+      "bonne": "Événements immuables à comprendre indéfiniment, effacement difficile, projections en cohérence à terme ; justifié quand l'historique a une valeur métier.",
+      "distracteurs": [
+        "Écritures très lentes et lectures impossibles sans projection ; justifié pour toute application CRUD qui veut un journal d'audit.",
+        "Volume de stockage multiplié par dix et licence de base spécialisée coûteuse ; justifié uniquement pour les applications de plus d'un million d'utilisateurs.",
+        "Aucun coût réel, mais une courbe d'apprentissage ; justifié pour toutes les nouvelles applications, quel que soit leur domaine."
+      ]
+    }
+  ]
+}

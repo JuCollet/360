@@ -1,0 +1,26 @@
+{
+  "numero": 111,
+  "titre": "Agents, outils et MCP",
+  "questions": [
+    {
+      "question": "Comment un LLM, qui ne produit que du texte, peut-il agir sur un système ? Qui exécute réellement l'action ?",
+      "reponse": "On fournit au modèle une liste d'outils décrits par un nom, une description et un schéma de paramètres. Le modèle, entraîné pour cela, peut répondre par un bloc structuré qui demande l'appel d'un outil avec des arguments. C'est l'application qui reçoit cette demande, valide les arguments, vérifie les droits, exécute l'action avec ses propres accès et renvoie le résultat au modèle, qui poursuit. Le modèle ne fait que demander."
+    },
+    {
+      "question": "Décrivez la boucle agentique et les garde-fous indispensables.",
+      "reponse": "L'application appelle le modèle avec l'historique et les outils ; s'il demande des appels d'outils, elle les exécute, ajoute les résultats à l'historique et rappelle le modèle, jusqu'à ce qu'il réponde sans appel. Les garde-fous sont une limite du nombre de tours et un budget de tokens, la validation des arguments, le contrôle des droits côté application, des délais sur les outils, la confirmation humaine des actions sensibles et la traçabilité de chaque appel."
+    },
+    {
+      "question": "Qu'est-ce qui distingue un bon outil d'un outil mal conçu pour un modèle ?",
+      "reponse": "Un bon outil a un nom et une description qui expliquent clairement ce qu'il fait et quand l'utiliser, des paramètres typés et explicites, avec des énumérations plutôt que du texte libre. Il est pensé par tâche plutôt que par route d'API, renvoie des résultats concis et paginés, et des erreurs lisibles qui permettent au modèle de corriger son appel. Il prend les identifiants sensibles de l'authentification et non des arguments, et reste idempotent quand c'est possible."
+    },
+    {
+      "question": "Quel problème MCP résout-il, et quels sont les rôles et les primitives du protocole ?",
+      "reponse": "Sans standard, M applications d'IA et N systèmes exigent M × N intégrations ; avec MCP, chaque système expose un serveur et chaque application implémente un client, soit M + N implémentations. L'hôte est l'application d'IA qui garde le contrôle et crée un client par serveur ; le serveur expose les capacités d'un système. Les primitives sont les outils, appelés à l'initiative du modèle, les ressources, des données lues pour le contexte, et les prompts, des modèles déclenchés par l'utilisateur. Les messages suivent JSON-RPC, avec une initialisation qui négocie les capacités, puis `tools/list` et `tools/call`."
+    },
+    {
+      "question": "Pourquoi un agent qui lit des courriels et peut envoyer des requêtes HTTP est-il risqué, et comment réduire ce risque ?",
+      "reponse": "Un courriel peut contenir des instructions cachées qui poussent l'agent à appeler ses outils à mauvais escient : c'est l'injection de prompt indirecte. Si l'agent a aussi accès à des données privées et un moyen de les envoyer à l'extérieur, un attaquant peut les lui faire exfiltrer. Aucun prompt ne suffit à l'empêcher : on casse l'une des trois conditions par l'architecture, on applique le moindre privilège, on impose une confirmation humaine pour les envois, et on n'installe que des serveurs MCP de confiance, aux versions épinglées."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+---
+import Base from "../../layouts/Base.astro";
+import { PARTIES, urlCours, estNouveau, type Partie } from "../../lib/livre";
+import { typo } from "../../lib/rehype-typo-francaise.mjs";
+
+export function getStaticPaths() {
+  return PARTIES.map((p) => ({ params: { partie: p.slug }, props: { partie: p } }));
+}
+const { partie } = Astro.props as { partie: Partie };
+---
+<Base titre={partie.nom} description={partie.presentation} fil={{ texte: "Tous les chapitres", href: "/" }}>
+  <header class="entete">
+    <div class="conteneur">
+      <p class="sur-titre">Chapitre {partie.numero} · {partie.cours.length} cours</p>
+      <h1 class="titre">{partie.nom}</h1>
+      <p class="presentation">{typo(partie.presentation)}</p>
+      <p class="compte" id="compte" hidden></p>
+    </div>
+  </header>
+
+  <main class="conteneur">
+    <ol class="liste">
+      {partie.cours.map((c) => (
+        <li>
+          <a class="cours" href={urlCours(c)} data-numero={c.numero}>
+            <span class="num">{c.numero}</span>
+            <span class="textes">
+              {estNouveau(c.publieLe) && <span class="badge">Nouveau cours</span>}
+              <span class="titre-cours">{typo(c.titre)}</span>
+              <span class="objectif">{typo(c.objectif)}</span>
+            </span>
+            <span class="coche" title="Cours validé">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5" /></svg>
+              <span class="visuellement-cache etat">Non validé</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </main>
+
+  <script>
+    import { lire, estValide, EVENEMENT_MAJ } from "../../scripts/progression";
+
+    function afficher() {
+      const p = lire();
+      const liens = [...document.querySelectorAll<HTMLAnchorElement>(".cours")];
+      let faits = 0;
+      for (const lien of liens) {
+        const ok = estValide(p, Number(lien.dataset.numero));
+        if (ok) faits++;
+        lien.querySelector(".coche")!.classList.toggle("faite", ok);
+        lien.querySelector(".etat")!.textContent = ok ? "Validé" : "Non validé";
+      }
+      const compte = document.getElementById("compte")!;
+      compte.textContent = `${faits}/${liens.length} cours validés`;
+      compte.hidden = faits === 0;
+    }
+
+    afficher();
+    window.addEventListener(EVENEMENT_MAJ, afficher);
+  </script>
+
+  <style>
+    .entete { padding: 32px 0 12px; }
+    .sur-titre { font: 600 0.78rem var(--sans); text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 8px; color: var(--texte-doux); }
+    .titre { font: 700 clamp(1.9rem, 8vw, 2.6rem)/1.15 var(--serif); margin: 0; }
+    .presentation { font: 1rem/1.55 var(--sans); color: var(--texte-doux); margin: 14px 0 0; }
+    .compte { font: 600 0.92rem var(--sans); margin: 14px 0 0; }
+    .compte[hidden] { display: none; }
+
+    .liste { list-style: none; margin: 8px 0 0; padding: 0; }
+    .cours {
+      display: flex; align-items: center; gap: 14px;
+      padding: 16px 0; border-bottom: 1px solid var(--trait);
+      text-decoration: none;
+    }
+    .num { font: 700 0.85rem var(--mono); color: var(--texte-doux); width: 2.4em; flex: none; }
+    .textes { display: grid; gap: 3px; flex: 1; min-width: 0; }
+    .badge {
+      justify-self: start; font: 700 0.62rem/1 var(--sans); text-transform: uppercase; letter-spacing: 0.06em;
+      padding: 4px 7px; border-radius: 99px; background: var(--jaune); color: var(--noir);
+    }
+    .titre-cours { font: 600 1.1rem/1.3 var(--serif); }
+    .objectif { font: 0.88rem/1.45 var(--sans); color: var(--texte-doux); }
+    @media (hover: hover) { .cours:hover .titre-cours { text-decoration: underline; } }
+  </style>
+</Base>

@@ -1,0 +1,50 @@
+{
+  "numero": 108,
+  "questions": [
+    {
+      "question": "Quelle est l'opération de base d'un LLM, et comment en découle une réponse de plusieurs paragraphes ?",
+      "bonne": "Il prédit une distribution sur le token suivant ; on en choisit un, on l'ajoute et on recommence, des centaines de fois, sans retour en arrière.",
+      "distracteurs": [
+        "Il recherche la réponse la plus proche dans une base de textes mémorisés pendant l'entraînement, puis la reformule en paragraphes avec ses propres mots.",
+        "Il génère d'abord un plan complet, puis rédige tous les paragraphes en parallèle avant de les assembler.",
+        "Il traduit la question en requête SQL sur ses connaissances, puis met en forme le résultat obtenu."
+      ]
+    },
+    {
+      "question": "Qu'est-ce qu'un token, et quelles conséquences pratiques le découpage en tokens a-t-il pour un développeur ?",
+      "bonne": "Un morceau de texte issu d'un découpage appris ; contexte, prix et vitesse s'expriment en tokens, le français en consomme plus, et le modèle ne voit pas les lettres.",
+      "distracteurs": [
+        "Un mot complet séparé par des espaces ; le prix dépend du nombre de mots, chaque langue coûte autant, et le modèle compte parfaitement les lettres de chaque mot.",
+        "Un caractère Unicode ; le prix dépend du nombre de caractères et toutes les langues coûtent exactement la même chose.",
+        "Une phrase entière ; les limites de contexte s'expriment en phrases et la ponctuation n'est pas facturée."
+      ]
+    },
+    {
+      "question": "Expliquez le rôle de l'attention et la raison pour laquelle un long contexte coûte cher.",
+      "bonne": "Chaque token va chercher l'information utile dans les précédents en comparant requêtes et clés ; comme chacun se compare à tous, le calcul croît au carré.",
+      "distracteurs": [
+        "L'attention sélectionne les mots importants et supprime définitivement les autres ; un long contexte coûte cher car il faut stocker tous les mots supprimés.",
+        "L'attention vérifie l'orthographe de chaque token ; un long contexte coûte cher car la vérification est séquentielle.",
+        "L'attention choisit la langue de la réponse ; un long contexte coûte cher car il contient souvent plusieurs langues."
+      ]
+    },
+    {
+      "question": "Quelle différence y a-t-il entre un modèle de base et un assistant, et comment passe-t-on de l'un à l'autre ?",
+      "bonne": "Le modèle de base complète du texte sans suivre d'instructions ; le post-entraînement (réglage par instructions, renforcement) en fait un assistant.",
+      "distracteurs": [
+        "Le modèle de base est plus petit et moins coûteux ; on obtient l'assistant en lui ajoutant des couches de paramètres entraînées sur des conversations.",
+        "Le modèle de base n'a pas d'accès Internet ; l'assistant est le même modèle connecté à un moteur de recherche.",
+        "Le modèle de base est réservé aux développeurs ; l'assistant est le même modèle avec une interface graphique."
+      ]
+    },
+    {
+      "question": "Pourquoi un LLM hallucine-t-il, et quelles parades une application peut-elle mettre en place ?",
+      "bonne": "Il produit la suite la plus plausible, qui peut avoir la forme d'une bonne réponse sans le contenu ; on fournit les faits (RAG, outils), on fait citer et on vérifie.",
+      "distracteurs": [
+        "Il recopie volontairement des erreurs vues sur Internet pendant l'entraînement ; on filtre donc les sources d'entraînement pour supprimer toutes les erreurs, ce qui règle définitivement le problème.",
+        "Il manque de mémoire vive pendant la génération ; on augmente la mémoire du serveur pour supprimer les hallucinations.",
+        "Il hallucine seulement à température élevée ; on fixe la température à zéro, ce qui garantit des réponses exactes."
+      ]
+    }
+  ]
+}

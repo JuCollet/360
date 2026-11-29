@@ -1,0 +1,50 @@
+{
+  "numero": 42,
+  "questions": [
+    {
+      "question": "Citez trois critères qui justifient de sortir un traitement de la requête HTTP.",
+      "bonne": "Une durée longue ou imprévisible, un résultat non attendu tout de suite, des réessais ou des pics à lisser.",
+      "distracteurs": [
+        "Un traitement qui lit beaucoup de données, une requête faite par un utilisateur anonyme, et un endpoint en méthode `GET`.",
+        "Un traitement écrit dans un autre langage que l'API, un appel interne entre deux services, et une réponse au format JSON.",
+        "Un traitement exécuté moins d'une fois par jour, une requête authentifiée, et une réponse qui dépasse un kilo-octet."
+      ]
+    },
+    {
+      "question": "Que renvoie une API qui accepte un traitement asynchrone, et comment le client connaît-il le résultat ?",
+      "bonne": "Un `202 Accepted` avec `Location` vers la tâche, que le client interroge, ou une notification, ou un webhook.",
+      "distracteurs": [
+        "Un `200 OK` avec un résultat provisoire ; le client recharge la page jusqu'à ce que le résultat définitif remplace le provisoire.",
+        "Un `201 Created` avec le résultat final ; le serveur attend la fin du traitement avant de répondre, en gardant la connexion ouverte.",
+        "Un `204 No Content` ; le client ne peut connaître le résultat qu'en consultant les journaux du serveur après le traitement."
+      ]
+    },
+    {
+      "question": "Pourquoi la garantie « au moins une fois » impose-t-elle des workers idempotents ?",
+      "bonne": "Le message n'est acquitté qu'après le traitement : un plantage avant l'acquittement le fait redistribuer et refaire le travail.",
+      "distracteurs": [
+        "La file duplique volontairement chaque message pour la redondance, et le worker doit choisir lequel des deux exemplaires traiter.",
+        "Les messages arrivent toujours dans le désordre, et le worker doit pouvoir les traiter dans n'importe quel ordre sans erreur.",
+        "Le worker reçoit le message avant son écriture en base, si bien qu'il doit pouvoir le relire plusieurs fois avant de le traiter."
+      ]
+    },
+    {
+      "question": "Quel problème le motif outbox résout-il, et comment ?",
+      "bonne": "La double écriture non atomique base-file : le message est inséré dans la même transaction, puis relayé.",
+      "distracteurs": [
+        "La perte de messages dans la file : on écrit chaque message dans deux files différentes en parallèle, et le consommateur ignore ensuite le doublon reçu.",
+        "La lenteur des transactions : on publie le message dans la file avant d'ouvrir la transaction, ce qui raccourcit sa durée.",
+        "Le traitement dans le désordre : on numérote les messages dans la file, et un relais les réordonne avant de les livrer."
+      ]
+    },
+    {
+      "question": "Quelle différence y a-t-il entre une commande et un événement, et pourquoi les événements doivent-ils être versionnés ?",
+      "bonne": "Une commande demande une action à un destinataire précis ; un événement annonce un fait à des abonnés inconnus, lus longtemps après : son format est un contrat.",
+      "distracteurs": [
+        "Une commande est asynchrone et un événement est synchrone ; les événements sont versionnés pour pouvoir annuler un événement déjà publié dans la file de messages.",
+        "Une commande est lue par tous les abonnés et un événement par un seul ; la version sert à choisir l'abonné qui traitera l'événement.",
+        "Une commande et un événement sont identiques ; la version sert seulement à trier les messages par date de publication dans la file."
+      ]
+    }
+  ]
+}

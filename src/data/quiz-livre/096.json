@@ -1,0 +1,26 @@
+{
+  "numero": 96,
+  "titre": "Logs, métriques et traces",
+  "questions": [
+    {
+      "question": "Quelle question chacun des trois signaux permet-il de résoudre, et dans quel ordre les utilise-t-on lors d'une enquête ?",
+      "reponse": "Les métriques répondent à « combien et quelle tendance » et déclenchent les alertes ; les traces répondent à « où le temps est passé, dans quel service et dans quel ordre » pour une requête ; les journaux répondent à « que s'est-il passé exactement » avec le détail d'un événement. On part d'une alerte sur une métrique, on situe le problème sur le tableau de bord, on ouvre une trace représentative pour trouver l'étape fautive, puis on lit les journaux de cette étape."
+    },
+    {
+      "question": "Pourquoi préférer des journaux structurés, et que ne faut-il jamais y écrire ?",
+      "reponse": "Des champs nommés, en JSON, se filtrent et s'agrègent sans expressions régulières fragiles, et permettent de retrouver tous les événements d'une requête par son identifiant de trace ou de corrélation. On n'y écrit jamais de mots de passe, de jetons, de clés, de numéros de carte ni de données personnelles superflues, car les journaux sont copiés, indexés, conservés et lus par beaucoup de monde."
+    },
+    {
+      "question": "Qu'est-ce que l'explosion de cardinalité et comment l'éviter ?",
+      "reponse": "Chaque combinaison de valeurs d'étiquettes crée une série temporelle distincte ; une étiquette à valeurs très nombreuses, comme un identifiant d'utilisateur ou le chemin réel d'une URL, multiplie le nombre de séries jusqu'à saturer le serveur de métriques ou la facture. On garde des étiquettes à valeurs bornées (route modèle, code, région, version) et l'on place les identifiants dans les journaux et les traces."
+    },
+    {
+      "question": "Pourquoi ne pas surveiller la latence moyenne, et comment calculer correctement un 99e centile sur plusieurs instances ?",
+      "reponse": "La moyenne masque les requêtes lentes, qui sont pourtant celles que subissent les utilisateurs mécontents ; on suit la médiane et les 95e et 99e centiles. Faire la moyenne des centiles de chaque instance n'a pas de sens ; on additionne d'abord les histogrammes de toutes les instances, intervalle par intervalle, puis on calcule le centile sur cette distribution agrégée."
+    },
+    {
+      "question": "Comment relier un pic de latence sur un tableau de bord aux journaux qui l'expliquent ?",
+      "reponse": "Grâce à un identifiant de trace commun. Les exemplaires attachent à l'histogramme l'identifiant d'une trace représentative du pic ; on ouvre cette trace, on repère le span lent, puis on affiche les journaux qui portent le même identifiant de trace. Des attributs communs comme le service, la version et la région permettent aussi de restreindre la recherche au bon périmètre."
+    }
+  ]
+}

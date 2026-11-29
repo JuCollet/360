@@ -1,0 +1,50 @@
+{
+  "numero": 117,
+  "questions": [
+    {
+      "question": "Décrire le cycle d'un appel d'outil entre l'application et le modèle, et le rôle de l'identifiant de l'appel.",
+      "bonne": "Le modèle répond par des appels identifiés ; l'application exécute et renvoie un résultat par appel, rattaché par l'identifiant, puis rappelle le modèle.",
+      "distracteurs": [
+        "Le modèle exécute lui-même les outils côté fournisseur et renvoie leurs résultats ; l'identifiant de l'appel sert uniquement à facturer chaque appel d'outil séparément.",
+        "L'application appelle tous les outils avant le modèle ; l'identifiant sert à trier les outils par ordre de priorité.",
+        "Le modèle appelle directement l'API de l'outil ; l'identifiant est la clé d'authentification transmise à cette API."
+      ]
+    },
+    {
+      "question": "Que doit faire la fonction qui exécute un outil avant et pendant l'exécution ?",
+      "bonne": "Refuser un nom inconnu, valider les arguments, appliquer les droits pris dans le contexte, imposer un délai, tronquer le résultat et convertir les exceptions.",
+      "distracteurs": [
+        "Faire confiance aux arguments du modèle, déjà validés par le fournisseur contre le schéma, et renvoyer la trace de pile complète au modèle en cas d'erreur.",
+        "Prendre l'identité de l'utilisateur dans les arguments de l'appel, plus fiables que le contexte de la session.",
+        "Exécuter l'outil sans délai maximal, pour laisser le temps aux opérations longues de se terminer."
+      ]
+    },
+    {
+      "question": "Comment traiter les erreurs dans une boucle agentique ?",
+      "bonne": "Erreurs d'outil renvoyées au modèle comme résultat lisible pour qu'il corrige ; erreurs d'infrastructure gérées dans le code par réessai ou arrêt.",
+      "distracteurs": [
+        "Toutes les erreurs arrêtent la boucle immédiatement, le modèle n'étant pas capable de corriger ses propres appels.",
+        "Toutes les erreurs sont masquées au modèle, qui reçoit un résultat vide pour ne pas être perturbé.",
+        "Toutes les erreurs sont renvoyées au modèle avec la trace de pile brute, la plus complète possible pour qu'il comprenne le problème et corrige le code de l'outil."
+      ]
+    },
+    {
+      "question": "Quels garde-fous faut-il ajouter à une boucle agentique ?",
+      "bonne": "Limite de tours, budget de tokens cumulé, délai global, détection des appels répétés, annulation propagée et parallélisme limité pour les écritures.",
+      "distracteurs": [
+        "Une température nulle et un modèle plus petit, qui empêchent naturellement les boucles infinies.",
+        "Un seul outil disponible par conversation, pour éviter que le modèle les combine de façon inattendue, et une température nulle pour supprimer les répétitions.",
+        "Une confirmation humaine pour chaque appel d'outil, y compris les lectures, sans autre limite."
+      ]
+    },
+    {
+      "question": "Comment intégrer une confirmation humaine dans la boucle ?",
+      "bonne": "On suspend la boucle en persistant son état côté serveur, on présente l'action, et l'on reprend à la réponse ; un refus est renvoyé au modèle.",
+      "distracteurs": [
+        "On demande la confirmation au modèle lui-même, qui décide seul si l'action est assez sensible pour être soumise à l'utilisateur ou exécutée.",
+        "On bloque le fil d'exécution jusqu'à la réponse de l'utilisateur, en gardant la connexion HTTP ouverte.",
+        "On exécute l'action puis on demande confirmation, en l'annulant si l'utilisateur refuse ensuite."
+      ]
+    }
+  ]
+}

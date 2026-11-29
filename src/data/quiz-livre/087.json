@@ -1,0 +1,26 @@
+{
+  "numero": 87,
+  "titre": "Stratégies de déploiement",
+  "questions": [
+    {
+      "question": "Quelle différence entre une mise à jour progressive et un déploiement bleu-vert ?",
+      "reponse": "La mise à jour progressive remplace les instances par petits groupes dans le même environnement : elle ne coûte presque rien, mais deux versions servent le trafic pendant la transition, et un retour en arrière est une nouvelle mise à jour progressive, aussi lente. Le bleu-vert déploie la nouvelle version sur un second environnement complet, la vérifie, puis bascule tout le trafic d'un coup : une seule version sert à un instant donné et le retour est instantané en rebasculant, au prix d'une double capacité."
+    },
+    {
+      "question": "Comment fonctionne un déploiement canari, et de quoi a-t-il besoin ?",
+      "reponse": "On envoie d'abord une petite fraction du trafic à la nouvelle version, on compare ses indicateurs (erreurs, latence, ressources, métriques métier) à ceux de l'ancienne, puis on augmente progressivement la part ou l'on annule à la moindre dérive. Il faut un routage capable de répartir le trafic par pourcentage, des métriques étiquetées par version avec des seuils définis, et idéalement un contrôleur qui automatise l'analyse et le retour en arrière. Une affectation stable par utilisateur évite qu'un même utilisateur alterne entre les versions."
+    },
+    {
+      "question": "Pourquoi une migration qui renomme une colonne est-elle dangereuse pendant un déploiement progressif, et comment la mener ?",
+      "reponse": "Pendant la transition, l'ancienne version tourne encore et lit l'ancienne colonne ; si elle disparaît, l'ancienne version échoue, et un retour en arrière devient impossible. On procède par expansion puis contraction : ajouter la nouvelle colonne, déployer un code qui écrit dans les deux et lit la nouvelle, migrer les données existantes, puis retirer l'ancienne colonne dans un déploiement ultérieur, une fois l'ancienne version définitivement abandonnée."
+    },
+    {
+      "question": "Qu'apportent les drapeaux de fonctionnalité, et quel est leur coût ?",
+      "reponse": "Ils séparent le déploiement du code de l'activation de la fonctionnalité : on déploie désactivé, puis on active progressivement par utilisateur, groupe ou pourcentage, sans redéployer, et l'on peut couper instantanément une fonctionnalité défaillante. Ils permettent aussi le développement sur tronc et les tests A/B. Leur coût est la multiplication des chemins dans le code et les tests, et la dette des drapeaux oubliés : chaque drapeau a besoin d'un propriétaire et d'une date de retrait."
+    },
+    {
+      "question": "Lors du déploiement d'une application monopage, pourquoi faut-il conserver un temps les anciens fichiers JavaScript ?",
+      "reponse": "Un utilisateur dont l'onglet est resté ouvert sur l'ancienne version a chargé l'ancien `index.html` et demandera encore, au fil de sa navigation, les fragments de cette version chargés à la demande. S'ils ont été supprimés, l'import dynamique échoue et la page se casse. On publie donc les nouveaux fichiers à empreinte avant le nouvel `index.html`, on garde les anciens quelque temps, et l'on peut proposer un rechargement quand un fragment est introuvable ou qu'une nouvelle version est détectée."
+    }
+  ]
+}

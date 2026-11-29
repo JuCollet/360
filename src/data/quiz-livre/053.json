@@ -1,0 +1,26 @@
+{
+  "numero": 53,
+  "titre": "CQRS",
+  "questions": [
+    {
+      "question": "Quelle différence y a-t-il entre le principe CQS et le motif CQRS ?",
+      "reponse": "CQS est un principe de programmation au niveau des méthodes : une méthode modifie l'état sans rien renvoyer ou renvoie une information sans rien modifier. CQRS l'applique au niveau d'un composant ou d'un contexte en séparant les modèles : un modèle d'écriture qui reçoit les commandes et applique les règles, et un modèle de lecture conçu pour répondre aux requêtes."
+    },
+    {
+      "question": "Pourquoi un modèle unique sert-il mal à la fois l'écriture et la lecture ?",
+      "reponse": "L'écriture vise la cohérence, en chargeant un agrégat et en protégeant ses invariants, tandis que la lecture vise l'affichage, avec des jointures, des agrégations, des filtres et des volumes bien plus élevés. Un modèle pensé pour l'écriture oblige à charger des objets complets et provoque des requêtes N+1 ; un modèle pensé pour l'affichage, aplati, ne protège pas les règles métier."
+    },
+    {
+      "question": "Décrire les trois niveaux d'application du CQRS et leurs compromis.",
+      "reponse": "Niveau 1, base unique et modèles séparés dans le code : écritures par le domaine, lectures directes en SQL vers des objets d'affichage ; cohérence immédiate, presque aucun coût. Niveau 2, modèles de lecture préparés dans la même base (vue matérialisée rafraîchie ou table dénormalisée mise à jour dans la transaction) : lectures rapides, au prix de la fraîcheur ou d'écritures plus coûteuses. Niveau 3, bases de lecture séparées alimentées par des événements : stockage optimal pour chaque lecture, mais cohérence à terme, projections à surveiller et à reconstruire."
+    },
+    {
+      "question": "Un utilisateur modifie son adresse, revient à la liste et voit l'ancienne. Comment l'éviter dans un CQRS asynchrone ?",
+      "reponse": "Il manque la garantie de lecture de ses propres écritures. On peut renvoyer les données modifiées dans la réponse de la commande et les afficher, renvoyer une version et attendre que la projection l'ait atteinte (ou lire le côté écriture), appliquer une mise à jour optimiste dans l'interface, ou afficher explicitement que la modification sera visible sous peu."
+    },
+    {
+      "question": "Dans quels cas faut-il éviter le CQRS complet ?",
+      "reponse": "Quand le domaine est essentiellement CRUD, avec des écrans qui affichent ce qu'ils saisissent, quand l'équipe ne peut pas exploiter des projections asynchrones, ou quand les utilisateurs doivent voir immédiatement partout l'effet de leurs actions. On le décide par contexte ou par écran, en commençant par la séparation dans le code, et on réserve les bases séparées aux lectures très volumineuses ou très différentes de l'écriture."
+    }
+  ]
+}

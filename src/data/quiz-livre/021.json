@@ -1,0 +1,26 @@
+{
+  "numero": 21,
+  "titre": "Les familles NoSQL",
+  "questions": [
+    {
+      "question": "Que signifie que le modèle relationnel est « neutre vis-à-vis des requêtes », et en quoi les bases à colonnes larges s'y opposent-elles ?",
+      "reponse": "En relationnel, on modélise les données d'après ce qu'elles sont, puis on les interroge librement par des jointures et des filtres. Dans une base à colonnes larges, on conçoit chaque table pour une requête précise ; une nouvelle question demande souvent une nouvelle table, alimentée en double par l'application."
+    },
+    {
+      "question": "Dans une base orientée document, quand faut-il incorporer une donnée dans un document plutôt que la référencer ?",
+      "reponse": "Quand elle est lue avec le parent, lui appartient et reste de taille bornée, comme les lignes d'une commande. On référence ce qui est partagé entre plusieurs documents, évolue indépendamment ou peut croître sans limite, comme le client ou les commentaires d'un article."
+    },
+    {
+      "question": "Pourquoi dit-on qu'une base « sans schéma » a quand même un schéma ?",
+      "reponse": "Parce que le code qui lit et écrit les documents suppose une structure : des champs, des types, des formes anciennes et nouvelles à gérer. Le schéma est appliqué à la lecture, dans le code, au lieu de l'être à l'écriture par la base, et on finit souvent par le rendre explicite avec une validation."
+    },
+    {
+      "question": "Pour quel type de question une base graphe est-elle nettement plus adaptée qu'une base relationnelle ?",
+      "reponse": "Pour les parcours de relations de profondeur variable ou inconnue : amis d'amis, chemins entre deux personnes, dépendances transitives, réseaux de comptes liés. Le parcours d'un lien y coûte le même prix quelle que soit la taille de la base, alors qu'en SQL il faut des requêtes récursives coûteuses."
+    },
+    {
+      "question": "Quels sont les avantages et le coût de la persistance polyglotte ?",
+      "reponse": "Chaque besoin est servi par l'outil le plus adapté : base relationnelle pour les données métier, cache clé-valeur, moteur de recherche. En contrepartie, chaque base est un système de plus à exploiter, sauvegarder, surveiller et sécuriser, et il faut garder les données synchronisées entre elles."
+    }
+  ]
+}

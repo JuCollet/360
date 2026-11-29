@@ -1,0 +1,50 @@
+{
+  "numero": 102,
+  "questions": [
+    {
+      "question": "Que signifie qu'un algorithme est en O(n²), et pourquoi ignore-t-on les constantes ?",
+      "bonne": "Le travail croît comme le carré de la taille ; le grand O décrit la forme de la croissance, pas le temps absolu, où les constantes dépendent de la machine.",
+      "distracteurs": [
+        "Le travail prend au plus n² millisecondes ; on ignore les constantes car les processeurs modernes les exécutent en parallèle sans coût.",
+        "L'algorithme utilise deux boucles imbriquées, ce qui est interdit en production ; les constantes sont ignorées parce que le compilateur les supprime à l'optimisation.",
+        "Doubler les données double le travail ; on ignore les constantes car elles ne concernent que la mémoire, jamais le temps d'exécution."
+      ]
+    },
+    {
+      "question": "Pourquoi `commandes.filter((c) => ids.includes(c.clientId))` est-il quadratique, et comment le corriger ?",
+      "bonne": "`includes` parcourt tous les identifiants pour chaque commande, soit O(n × m) ; on construit un `Set` une fois et on teste avec `has`, soit O(n + m).",
+      "distracteurs": [
+        "`filter` trie entièrement le tableau avant de le parcourir, soit O(n log n) à chaque appel ; on remplace donc `filter` par une boucle `for` classique.",
+        "La fonction fléchée est recréée pour chaque élément ; on la déclare en dehors de l'appel pour obtenir un temps linéaire.",
+        "`filter` copie le tableau à chaque itération ; on utilise `map` à la place, qui modifie le tableau en place sans copie."
+      ]
+    },
+    {
+      "question": "D'où vient la complexité logarithmique, et où la rencontre-t-on ?",
+      "bonne": "D'algorithmes qui éliminent une fraction fixe des candidats à chaque étape, comme la dichotomie : index en arbre B, `git bisect`, tri en O(n log n).",
+      "distracteurs": [
+        "D'algorithmes qui parcourent toutes les données exactement deux fois, comme le tri à bulles : on la rencontre surtout dans les tables de hachage et les listes chaînées.",
+        "D'algorithmes récursifs, quels qu'ils soient : on la rencontre dans toute fonction qui s'appelle elle-même au moins une fois.",
+        "D'algorithmes qui stockent leurs résultats en cache : on la rencontre dans la mémoïsation et les caches HTTP."
+      ]
+    },
+    {
+      "question": "Qu'est-ce qu'une complexité amortie ? Donner un exemple.",
+      "bonne": "Le coût moyen sur une longue suite d'opérations : l'ajout à un tableau dynamique est O(1) amorti malgré des réallocations rares en O(n).",
+      "distracteurs": [
+        "Le coût d'une opération mesuré après l'échauffement du compilateur, qui supprime les instructions inutiles du code.",
+        "Le coût maximal garanti pour chaque opération, quelle que soit l'entrée fournie, comme le temps constant d'un accès direct à une case de tableau.",
+        "Le coût d'une opération réparti entre plusieurs fils d'exécution, comme le tri parallèle sur plusieurs cœurs."
+      ]
+    },
+    {
+      "question": "Comment la complexité s'applique-t-elle à un système plutôt qu'à une fonction ?",
+      "bonne": "On compte les opérations coûteuses (allers-retours, lignes lues) : N+1 requêtes, parcours sans index, pagination par décalage, diffusion en O(n²).",
+      "distracteurs": [
+        "On mesure seulement la complexité de chaque fonction séparément, la complexité d'un système étant simplement la somme de celles de ses fonctions.",
+        "On ne parle pas de complexité pour un système, car le réseau rend les temps imprévisibles et la notation inutilisable.",
+        "On compte le nombre de serveurs nécessaires, un système en O(n) demandant un serveur par utilisateur connecté."
+      ]
+    }
+  ]
+}

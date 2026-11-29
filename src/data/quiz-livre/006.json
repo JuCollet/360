@@ -1,0 +1,26 @@
+{
+  "numero": 6,
+  "titre": "TLS et HTTPS",
+  "questions": [
+    {
+      "question": "Quelles sont les trois garanties apportées par TLS ? Donnez pour chacune un exemple d'attaque qu'elle empêche.",
+      "reponse": "La confidentialité (les données sont chiffrées : elle empêche l'écoute d'un mot de passe ou d'un cookie sur un Wi-Fi public), l'intégrité (toute modification est détectée : elle empêche l'injection de contenu par un intermédiaire), l'authentification (le certificat prouve l'identité du serveur : elle empêche un imposteur de se placer au milieu de la conversation)."
+    },
+    {
+      "question": "Pourquoi TLS combine-t-il cryptographie asymétrique et chiffrement symétrique, plutôt que d'utiliser l'une des deux seulement ?",
+      "reponse": "Le symétrique est très rapide mais suppose une clé partagée, qu'on ne peut pas transmettre en clair. L'asymétrique résout ce problème (prouver une identité, établir un secret commun) mais est trop lent pour chiffrer toutes les données. TLS utilise donc l'asymétrique au handshake puis le symétrique pour la conversation."
+    },
+    {
+      "question": "Décrivez le handshake TLS 1.3. Comment client et serveur obtiennent-ils la même clé secrète sans qu'elle circule sur le réseau ?",
+      "reponse": "Le client envoie un ClientHello (algorithmes, SNI, sa part d'échange de clés) ; le serveur répond avec ses choix, sa part d'échange, son certificat et une signature ; le client vérifie, puis termine, et la requête HTTP part aussitôt : un seul aller-retour. Grâce à Diffie-Hellman, chacun combine sa valeur secrète avec la valeur publique de l'autre et obtient le même résultat, qu'un observateur ne peut pas calculer."
+    },
+    {
+      "question": "Qu'est-ce que la chaîne de confiance d'un certificat ? Que vérifie le navigateur avant d'accepter une connexion ?",
+      "reponse": "Le certificat du site est signé par une autorité intermédiaire, elle-même signée par une autorité racine préinstallée dans le système ou le navigateur. Le navigateur remonte cette chaîne et vérifie chaque signature, que le nom demandé figure dans le certificat, que la date est dans la période de validité et que le certificat n'est pas révoqué. Il faut aussi que le serveur prouve, par sa signature, qu'il détient la clé privée."
+    },
+    {
+      "question": "Qu'est-ce que le certificate pinning, pourquoi a-t-il été abandonné sur le web, et quel risque fait-il courir à une application mobile ?",
+      "reponse": "C'est le fait de n'accepter qu'un certificat ou une clé précise au lieu de toute autorité reconnue, pour se protéger d'un faux certificat. Sur le web, une erreur de configuration pouvait rendre un site inaccessible pendant des mois sans recours. Dans une application mobile, si le certificat ou la clé change avant qu'une mise à jour de l'application ait été diffusée, toutes les versions anciennes cessent de fonctionner."
+    }
+  ]
+}

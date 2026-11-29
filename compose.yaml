@@ -1,0 +1,18 @@
+# Base PostgreSQL pour le développement local de l'API (port publié sur la boucle locale uniquement).
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: trois60
+      POSTGRES_USER: trois60
+      POSTGRES_PASSWORD: dev
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "trois60"]
+      interval: 2s
+      retries: 15
+volumes:
+  db:

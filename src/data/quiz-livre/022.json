@@ -1,0 +1,26 @@
+{
+  "numero": 22,
+  "titre": "Réplication",
+  "questions": [
+    {
+      "question": "Quelle est la différence entre réplication synchrone et asynchrone, et quel compromis représente chacune ?",
+      "reponse": "En synchrone, le primaire attend qu'une réplique ait reçu l'écriture avant de confirmer : aucune perte si le primaire tombe, mais chaque écriture est plus lente et bloquée si la réplique est indisponible. En asynchrone, le primaire confirme immédiatement : rapide, mais les dernières écritures non transmises peuvent être perdues et les répliques ont du retard."
+    },
+    {
+      "question": "Un utilisateur modifie son profil, puis voit l'ancienne valeur après la redirection. Expliquez la cause et deux façons de l'éviter.",
+      "reponse": "L'écriture est partie sur le primaire, mais la lecture suivante a été servie par une réplique en retard. On peut lire les données de l'utilisateur sur le primaire pendant quelques secondes après son écriture, ou attendre une réplique ayant atteint la position de journal de l'écriture ; côté client, mettre à jour le cache avec la réponse de la mutation plutôt que recharger."
+    },
+    {
+      "question": "Qu'est-ce que le split brain lors d'une bascule, et pourquoi est-il dangereux ?",
+      "reponse": "L'ancien primaire, isolé mais pas mort, continue d'accepter des écritures pendant qu'une réplique a été promue. Deux nœuds acceptent alors des écritures divergentes, impossibles à réconcilier proprement. On l'évite par un quorum et en isolant formellement l'ancien primaire (fencing)."
+    },
+    {
+      "question": "Dans un système sans primaire avec N = 3 copies, pourquoi choisir W = 2 et R = 2 ?",
+      "reponse": "Parce que W + R > N : tout ensemble de deux nœuds lus chevauche l'ensemble des deux nœuds écrits, donc au moins un nœud lu possède la dernière écriture. Le système tolère en plus la perte d'un nœud, en lecture comme en écriture."
+    },
+    {
+      "question": "Pourquoi la réplication ne remplace-t-elle pas les sauvegardes ?",
+      "reponse": "Parce qu'elle rejoue fidèlement toutes les modifications, y compris un `DELETE` erroné ou une corruption logique, sur toutes les copies en quelques millisecondes. Seules des sauvegardes indépendantes, avec archivage du journal pour restaurer à un instant précis, et dont la restauration a été testée, permettent de revenir en arrière."
+    }
+  ]
+}

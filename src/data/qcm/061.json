@@ -1,0 +1,50 @@
+{
+  "numero": 61,
+  "questions": [
+    {
+      "question": "Pourquoi le Decorator est-il préférable à l'héritage pour ajouter des comportements optionnels comme un cache ou une journalisation ?",
+      "bonne": "L'héritage exige une sous-classe par combinaison ; le Decorator combine librement des couches qui délèguent, même sur des classes non modifiables.",
+      "distracteurs": [
+        "L'héritage est interdit pour les classes de service dans la plupart des frameworks modernes, alors que le Decorator y est accepté partout sans restriction.",
+        "Le Decorator s'exécute plus vite que l'héritage, car il évite la recherche de méthode dans la hiérarchie des classes parentes.",
+        "L'héritage ne permet pas d'ajouter de comportement, seulement d'en retirer, alors que le Decorator permet les deux."
+      ]
+    },
+    {
+      "question": "Comment s'écrit un décorateur en JavaScript, et quels exemples en connaît-on ?",
+      "bonne": "Une fonction qui en enveloppe une autre de même signature : mémoïsation, `debounce`, réessais, chronométrage.",
+      "distracteurs": [
+        "Une classe annotée avec `@` qui est obligatoirement compilée par Babel ; on n'en trouve que dans Angular et NestJS, jamais dans du JavaScript classique.",
+        "Un commentaire spécial lu par le moteur JavaScript, qui modifie le comportement de la fonction suivante sans la toucher.",
+        "Une feuille de style qui décore un composant ; les exemples sont les thèmes sombres et les animations de transition."
+      ]
+    },
+    {
+      "question": "Qu'est-ce qu'un middleware, et en quoi relève-t-il de la chaîne de responsabilité ?",
+      "bonne": "Une fonction qui agit puis appelle `next()` ou répond elle-même : la requête traverse des gestionnaires jusqu'au bon.",
+      "distracteurs": [
+        "Un service intermédiaire déployé entre deux microservices ; il relève de la chaîne de responsabilité parce qu'il transmet chaque message tel quel.",
+        "Une base de données placée entre l'application et le cache ; elle relève de la chaîne de responsabilité car elle valide chaque écriture.",
+        "Un composant React placé entre deux pages ; il relève de la chaîne de responsabilité car il transmet ses props au composant suivant."
+      ]
+    },
+    {
+      "question": "Pourquoi l'ordre des middlewares ou des décorateurs est-il important ? Donnez des exemples.",
+      "bonne": "Chaque couche enveloppe les suivantes : erreurs à l'extérieur, CORS avant l'authentification, authentification avant autorisation, journal autour ou dans le cache.",
+      "distracteurs": [
+        "L'ordre n'a d'effet que sur les performances : les middlewares les plus rapides doivent passer en premier pour réduire la latence moyenne, la sécurité n'étant pas concernée.",
+        "L'ordre est imposé par ordre alphabétique des noms de fichiers, ce qui oblige à préfixer les middlewares par des numéros.",
+        "Chaque couche s'exécute en parallèle des autres, et l'ordre ne sert qu'à départager deux couches qui répondent en même temps."
+      ]
+    },
+    {
+      "question": "Qu'est-ce qu'un composant d'ordre supérieur en React, et pourquoi les hooks l'ont-ils largement remplacé ?",
+      "bonne": "Une fonction qui reçoit un composant et renvoie un composant enrichi ; leur empilement compliquait débogage et typage, d'où les hooks personnalisés.",
+      "distracteurs": [
+        "Un composant placé plus haut dans l'arbre qui fournit un contexte à ses enfants ; les hooks l'ont remplacé car le contexte a été retiré de React.",
+        "Un composant de classe hérité d'un autre composant ; les hooks l'ont remplacé car les classes ont été interdites dans React 18.",
+        "Un composant rendu côté serveur avant les autres ; les hooks l'ont remplacé car ils permettent le rendu en streaming."
+      ]
+    }
+  ]
+}

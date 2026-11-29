@@ -1,0 +1,26 @@
+{
+  "numero": 1,
+  "titre": "Le modèle en couches (OSI et TCP/IP)",
+  "questions": [
+    {
+      "question": "Quel est l'intérêt principal de découper la communication réseau en couches ? Donnez un exemple de couche qui a changé sans que les applications web aient à être modifiées.",
+      "reponse": "Chaque couche résout un seul problème et n'utilise que le service de la couche du dessous, sans en connaître les détails. On peut donc remplacer une couche sans toucher aux autres. Le passage du câble au Wi-Fi (couches 1 et 2), l'arrivée d'IPv6 (couche 3) ou le remplacement de TCP par QUIC avec HTTP/3 n'ont demandé aucune modification du code des applications."
+    },
+    {
+      "question": "Citez les quatre couches qu'un développeur rencontre le plus souvent, avec leur numéro et un protocole ou une notion associée à chacune.",
+      "reponse": "La couche 2, liaison (Ethernet, Wi-Fi, adresses MAC, réseau local) ; la couche 3, réseau (IP, routeurs, acheminement de bout en bout) ; la couche 4, transport (TCP, UDP, ports) ; la couche 7, application (HTTP, DNS, SMTP)."
+    },
+    {
+      "question": "Qu'est-ce que l'encapsulation ? Décrivez ce qui arrive à une requête HTTP entre le navigateur et la carte réseau.",
+      "reponse": "Chaque couche ajoute son en-tête autour des données de la couche du dessus. La requête HTTP est placée dans un segment TCP (ports, numéros de séquence), lui-même placé dans un paquet IP (adresses source et destination), lui-même placé dans une trame Ethernet ou Wi-Fi (adresse MAC du prochain appareil). Le destinataire fait l'inverse, de la couche 1 vers la couche 7."
+    },
+    {
+      "question": "Lors de la traversée d'un routeur, quelle enveloppe change et laquelle reste identique ? Pourquoi ?",
+      "reponse": "L'enveloppe de couche 2 est retirée et remplacée, car les adresses MAC ne valent que sur un réseau local : il faut désigner le prochain appareil du saut suivant, sur un réseau qui peut être d'une autre technologie. L'enveloppe IP reste la même, car ses adresses désignent la source et la destination finales de tout le trajet."
+    },
+    {
+      "question": "Une application affiche `ECONNREFUSED` en appelant une API. À quelle couche se situe le problème, et qu'est-ce que cela permet d'exclure ?",
+      "reponse": "En couche 4. La machine distante a reçu la demande de connexion et a répondu par un refus : aucun programme n'écoute sur ce port (ou un pare-feu local refuse activement). Cela exclut un problème de DNS (le nom a été résolu) et de route (la machine est joignable) ; le problème n'est pas non plus dans le code applicatif, qui n'a jamais été atteint."
+    }
+  ]
+}

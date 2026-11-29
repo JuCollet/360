@@ -1,0 +1,50 @@
+{
+  "numero": 73,
+  "questions": [
+    {
+      "question": "Pourquoi un service lent est-il plus dangereux qu'un service arrêté ?",
+      "bonne": "Il retient fils, connexions et mémoire de ses appelants, qui s'épuisent et tombent à leur tour en cascade.",
+      "distracteurs": [
+        "Un service lent corrompt les données de ses appelants, car leurs transactions expirent pendant qu'ils écrivent dans leur base.",
+        "Un service lent est invisible pour la supervision, qui ne mesure que les erreurs, alors qu'un service arrêté déclenche une alerte.",
+        "Un service lent consomme davantage de bande passante, ce qui sature le réseau de tout le centre de données."
+      ]
+    },
+    {
+      "question": "Pourquoi faut-il éviter que chaque étage d'une chaîne d'appels réessaie ?",
+      "bonne": "Les essais se multiplient d'un étage à l'autre (jusqu'à 27 pour 3×3) ; on réessaie à un seul niveau, avec attente exponentielle, gigue et budget.",
+      "distracteurs": [
+        "Chaque étage qui réessaie ajoute une transaction distribuée supplémentaire, ce qui bloque les bases de données de tous les services concernés en même temps.",
+        "Les nouveaux essais sont interdits par HTTP/2 au-delà d'un étage, et le serveur rejette la requête avec une erreur `429`.",
+        "Les nouveaux essais faussent la journalisation, ce qui rend impossible le calcul des SLO pour les services intermédiaires."
+      ]
+    },
+    {
+      "question": "Décrivez les trois états d'un disjoncteur et les transitions entre eux.",
+      "bonne": "Fermé, il laisse passer et compte les échecs ; ouvert, il échoue immédiatement ; semi-ouvert, il laisse passer quelques essais avant de se refermer ou de se rouvrir.",
+      "distracteurs": [
+        "Fermé, il bloque tous les appels vers la dépendance ; ouvert, il laisse tout passer sans mesure ; semi-ouvert, il laisse passer un appel sur deux en permanence, quel que soit le résultat.",
+        "Actif, inactif et maintenance, l'opérateur choisissant manuellement l'état selon la santé de la dépendance observée.",
+        "Lent, rapide et arrêté, selon la latence mesurée, le disjoncteur ralentissant volontairement les appels dans l'état lent."
+      ]
+    },
+    {
+      "question": "Qu'est-ce que le motif des cloisons, et quel problème résout-il que le disjoncteur ne résout pas seul ?",
+      "bonne": "Il réserve à chaque dépendance une part de ressources séparée, si bien qu'une dépendance lente n'épuise pas tout avant l'ouverture du disjoncteur.",
+      "distracteurs": [
+        "Il répartit les appels d'une dépendance entre plusieurs régions cloud, ce qui évite qu'une panne régionale l'atteigne.",
+        "Il chiffre séparément les données de chaque dépendance, ce qui empêche une dépendance compromise de lire les autres.",
+        "Il remplace le disjoncteur en coupant les dépendances lentes au bout d'un nombre fixe d'appels, sans fenêtre de mesure ni état semi-ouvert pour les réessayer."
+      ]
+    },
+    {
+      "question": "Qu'est-ce que le délestage, et pourquoi faut-il borner les files d'attente ?",
+      "bonne": "Refuser vite une partie des requêtes quand la demande dépasse la capacité ; une file non bornée ne fait que différer l'échec et épuise la mémoire.",
+      "distracteurs": [
+        "Réduire la qualité des réponses en supprimant des champs pendant la surcharge, la file non bornée étant nécessaire pour ne perdre aucune requête.",
+        "Rediriger toutes les requêtes vers un serveur de secours, la file étant bornée pour limiter le coût de ce serveur.",
+        "Mettre toutes les requêtes en attente jusqu'à ce que la charge baisse, la file étant bornée pour respecter le RGPD."
+      ]
+    }
+  ]
+}

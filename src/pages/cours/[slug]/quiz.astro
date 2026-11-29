@@ -1,0 +1,218 @@
+---
+import { marked } from "marked";
+import Base from "../../../layouts/Base.astro";
+import { TOUS_LES_COURS, INDEX_COURS, urlCours, partieDe, urlPartie } from "../../../lib/livre";
+import { typo, typoHtml } from "../../../lib/rehype-typo-francaise.mjs";
+
+type QuestionLivre = { question: string; reponse: string };
+type Qcm = { numero: number; questions: { question: string; bonne: string; distracteurs: string[] }[] };
+
+const livres = import.meta.glob<{ default: { questions: QuestionLivre[] } }>("../../../data/quiz-livre/*.json", { eager: true });
+const qcms = import.meta.glob<{ default: Qcm }>("../../../data/qcm/*.json", { eager: true });
+const cle = (n: number) => String(n).padStart(3, "0");
+
+export function getStaticPaths() {
+  return TOUS_LES_COURS.map((c) => ({ params: { slug: c.slug }, props: { cours: c } }));
+}
+const { cours } = Astro.props;
+const livre = livres[`../../../data/quiz-livre/${cle(cours.numero)}.json`]?.default;
+const qcm = qcms[`../../../data/qcm/${cle(cours.numero)}.json`]?.default;
+const enLigne = (s: string) => typoHtml(marked.parseInline(s) as string);
+
+// Format envoyé au navigateur : réponses en HTML, la bonne réponse en premier (mélangée côté client)
+const donnees = qcm?.questions.map((q, i) => ({
+  question: enLigne(q.question),
+  choix: [q.bonne, ...q.distracteurs].map(enLigne),
+  explication: enLigne(livre.questions[i].reponse),
+}));
+const partie = partieDe(cours.numero);
+---
+<Base titre={`Quiz · ${cours.titre}`} fil={{ texte: `${cours.numero}. ${cours.titre}`, href: urlCours(cours) }}>
+  <main class="conteneur quiz" data-numero={cours.numero}>
+    <header class="entete">
+      <p class="sur-titre">Quiz · cours {cours.numero}</p>
+      <h1 class="titre">{typo(cours.titre)}</h1>
+    </header>
+
+    {donnees ? (
+      <>
+        <div class="avancement" aria-hidden="true">
+          {donnees.map((_, i) => <span class="pastille" data-i={i} />)}
+        </div>
+        <section id="question" aria-live="polite"></section>
+        <section id="resultat" hidden></section>
+        <script is:inline type="application/json" id="donnees-quiz" set:html={JSON.stringify(donnees)} />
+        <script is:inline type="application/json" id="index-cours" set:html={JSON.stringify(INDEX_COURS)} />
+      </>
+    ) : (
+      <p>Le quiz de ce cours n'est pas encore disponible.</p>
+    )}
+    <p class="retour"><a href={urlCours(cours)}>← Revenir au cours</a> · <a href={urlPartie(partie)}>{partie.nom}</a></p>
+  </main>
+
+  <script>
+    import { enregistrerQuiz, lire, prochainCours, type CoursIndex } from "../../../scripts/progression";
+
+    type Donnee = { question: string; choix: string[]; explication: string };
+    const brut = document.getElementById("donnees-quiz");
+    if (brut) {
+      const SEUIL = 4;
+      const numero = Number(document.querySelector<HTMLElement>(".quiz")!.dataset.numero);
+      const donnees: Donnee[] = JSON.parse(brut.textContent!);
+      const zone = document.getElementById("question")!;
+      const resultat = document.getElementById("resultat")!;
+      const pastilles = [...document.querySelectorAll<HTMLElement>(".pastille")];
+      let indice = 0;
+      let score = 0;
+
+      const melanger = <T,>(t: T[]) => {
+        const r = [...t];
+        for (let i = r.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [r[i], r[j]] = [r[j], r[i]];
+        }
+        return r;
+      };
+
+      function afficherQuestion() {
+        const d = donnees[indice];
+        const ordre = melanger(d.choix.map((html, i) => ({ html, bonne: i === 0 })));
+        pastilles.forEach((p, i) => p.classList.toggle("courante", i === indice));
+        zone.innerHTML = `
+          <p class="numero-question">Question ${indice + 1} sur ${donnees.length}</p>
+          <h2 class="enonce">${d.question}</h2>
+          <fieldset class="choix">
+            <legend class="visuellement-cache">Choisis une réponse</legend>
+            ${ordre.map((c, i) => `
+              <label class="choix-item" data-bonne="${c.bonne}">
+                <input type="radio" name="choix" value="${i}" />
+                <span class="lettre">${"ABCD"[i]}</span>
+                <span class="choix-texte">${c.html}</span>
+              </label>`).join("")}
+          </fieldset>
+          <div class="explication" hidden></div>
+          <button class="bouton plein" id="valider" type="button" disabled>Valider ma réponse</button>`;
+        const bouton = zone.querySelector<HTMLButtonElement>("#valider")!;
+        zone.querySelectorAll("input").forEach((input) =>
+          input.addEventListener("change", () => (bouton.disabled = false)));
+        bouton.addEventListener("click", () => corriger(bouton));
+        zone.scrollIntoView({ block: "start", behavior: "smooth" });
+      }
+
+      function corriger(bouton: HTMLButtonElement) {
+        const labels = [...zone.querySelectorAll<HTMLLabelElement>(".choix-item")];
+        const coche = labels.find((l) => l.querySelector("input")!.checked)!;
+        const juste = coche.dataset.bonne === "true";
+        if (juste) score++;
+        labels.forEach((l) => {
+          l.querySelector("input")!.disabled = true;
+          if (l.dataset.bonne === "true") l.classList.add("bonne");
+          else if (l === coche) l.classList.add("fausse");
+        });
+        pastilles[indice].classList.add(juste ? "ok" : "ko");
+        const explication = zone.querySelector<HTMLElement>(".explication")!;
+        explication.innerHTML = `<p class="verdict ${juste ? "ok" : "ko"}">${juste ? "Bonne réponse" : "Mauvaise réponse"}</p>
+          <p class="reponse-livre"><span>La réponse du livre</span>${donnees[indice].explication}</p>`;
+        explication.hidden = false;
+        const dernier = indice === donnees.length - 1;
+        const suite = bouton.cloneNode() as HTMLButtonElement;
+        suite.textContent = dernier ? "Voir mon résultat" : "Question suivante";
+        suite.disabled = false;
+        suite.addEventListener("click", () => {
+          if (dernier) terminer();
+          else { indice++; afficherQuestion(); }
+        });
+        bouton.replaceWith(suite);
+        suite.focus({ preventScroll: true });
+      }
+
+      function terminer() {
+        const valide = score >= SEUIL;
+        enregistrerQuiz(numero, score, valide);
+        const index: CoursIndex[] = JSON.parse(document.getElementById("index-cours")!.textContent!);
+        const suivant = prochainCours(lire(), index);
+        zone.hidden = true;
+        resultat.hidden = false;
+        resultat.innerHTML = `
+          <div class="bilan ${valide ? "reussi" : "rate"}">
+            <p class="score">${score}/${donnees.length}</p>
+            <p class="message">${valide
+              ? "Cours validé. Bien joué."
+              : `Il faut ${SEUIL} bonnes réponses pour valider. Relis les sections concernées, puis réessaie.`}</p>
+          </div>
+          <div class="actions">
+            ${valide && suivant ? `<a class="bouton plein" href="${suivant.u}">Cours suivant · ${suivant.n}. ${suivant.t}</a>` : ""}
+            ${valide && !suivant ? `<a class="bouton plein" href="/">Tous les cours sont validés !</a>` : ""}
+            <button class="bouton plein ${valide ? "secondaire" : ""}" type="button" id="recommencer">Refaire le quiz</button>
+            <a class="bouton plein secondaire" href="${document.querySelector<HTMLAnchorElement>(".retour a")!.href}">Relire le cours</a>
+          </div>`;
+        resultat.querySelector("#recommencer")!.addEventListener("click", () => {
+          indice = 0; score = 0;
+          pastilles.forEach((p) => p.classList.remove("ok", "ko"));
+          resultat.hidden = true; zone.hidden = false;
+          afficherQuestion();
+        });
+        resultat.scrollIntoView({ block: "start", behavior: "smooth" });
+      }
+
+      afficherQuestion();
+    }
+  </script>
+
+  <style>
+    .entete { padding: 28px 0 4px; }
+    .sur-titre { font: 600 0.78rem var(--sans); text-transform: uppercase; letter-spacing: 0.08em; color: var(--texte-doux); margin: 0 0 8px; }
+    .titre { font: 700 clamp(1.5rem, 6.5vw, 2rem)/1.2 var(--serif); margin: 0; }
+    .avancement { display: flex; gap: 6px; margin: 20px 0 8px; }
+    .pastille { flex: 1; height: 6px; border-radius: 9px; background: var(--trait); }
+    .pastille.courante { background: var(--texte-doux); }
+    .pastille.ok { background: var(--ok); }
+    .pastille.ko { background: var(--ko); }
+    #question, #resultat { scroll-margin-top: 72px; }
+    #resultat[hidden], #question[hidden] { display: none; }
+    .retour { margin-top: 32px; font-size: 0.9rem; }
+
+    .quiz :global(.numero-question) { font-size: 0.85rem; color: var(--texte-doux); margin: 16px 0 6px; }
+    .quiz :global(.enonce) { font: 700 1.25rem/1.4 var(--serif); margin: 0 0 18px; }
+    .quiz :global(.choix) { border: 0; margin: 0 0 16px; padding: 0; display: grid; gap: 10px; }
+    .quiz :global(.choix-item) {
+      display: flex; gap: 12px; align-items: flex-start; cursor: pointer;
+      padding: 14px; border: 1px solid var(--trait); background: var(--fond); border-radius: 14px;
+      font: 0.98rem/1.45 var(--sans); transition: border-color 0.1s, background 0.1s;
+    }
+    .quiz :global(.choix-item input) { position: absolute; opacity: 0; pointer-events: none; }
+    .quiz :global(.lettre) {
+      flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+      border: 2px solid var(--trait); font: 700 0.8rem var(--mono);
+    }
+    .quiz :global(.choix-item:has(input:checked)) { border-color: var(--texte); }
+    .quiz :global(.choix-item:has(input:checked) .lettre) { background: var(--texte); color: var(--fond); border-color: var(--texte); }
+    .quiz :global(.choix-item:has(input:focus-visible)) { outline: 3px solid var(--jaune); outline-offset: 2px; }
+    .quiz :global(.choix-item:has(input:disabled)) { cursor: default; }
+    .quiz :global(.choix-item.bonne) { border-color: var(--ok); background: var(--ok-fond); }
+    .quiz :global(.choix-item.bonne .lettre) { background: var(--ok); border-color: var(--ok); color: var(--fond); }
+    .quiz :global(.choix-item.fausse) { border-color: var(--ko); background: var(--ko-fond); }
+    .quiz :global(.choix-item.fausse .lettre) { background: var(--ko); border-color: var(--ko); color: var(--fond); }
+    .quiz :global(code) { font-family: var(--code); font-size: 0.85em; background: var(--code-fond); padding: 0.05em 0.3em; border-radius: 4px; }
+
+    .quiz :global(.explication) { margin: 0 0 16px; }
+    .quiz :global(.verdict) { font-weight: 600; margin: 0 0 10px; }
+    .quiz :global(.verdict.ok) { color: var(--ok); }
+    .quiz :global(.verdict.ko) { color: var(--ko); }
+    .quiz :global(.reponse-livre) {
+      margin: 0; padding: 14px 16px; border-radius: 12px; background: var(--fond); border: 1px solid var(--trait);
+      font: 0.98rem/1.6 var(--serif);
+    }
+    .quiz :global(.reponse-livre span) {
+      display: block; font: 700 0.75rem var(--sans); text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--texte-doux); margin-bottom: 6px;
+    }
+
+    .quiz :global(.bilan) { margin: 20px 0; padding: 24px; border-radius: 16px; text-align: center; }
+    .quiz :global(.bilan.reussi) { background: var(--ok-fond); color: var(--texte); }
+    .quiz :global(.bilan.rate) { background: var(--fond); border: 1px solid var(--trait); }
+    .quiz :global(.score) { font: 700 3.2rem/1 var(--mono); margin: 0 0 10px; }
+    .quiz :global(.message) { margin: 0; font: 1rem/1.5 var(--sans); }
+    .quiz :global(.actions) { display: grid; gap: 10px; }
+  </style>
+</Base>

@@ -1,0 +1,26 @@
+{
+  "numero": 89,
+  "titre": "Git en profondeur",
+  "questions": [
+    {
+      "question": "Pourquoi dit-on qu'un commit est un instantané et non une différence, et pourquoi cela ne coûte-t-il pas d'espace ?",
+      "reponse": "Un commit pointe vers l'arbre racine complet du projet, qui référence tous les fichiers par l'empreinte de leur contenu ; les différences affichées sont calculées à la demande. Comme les fichiers et répertoires inchangés gardent la même empreinte, le nouvel instantané réutilise les objets existants et seuls les objets modifiés sont nouveaux : c'est un partage structurel, comme avec des données immuables."
+    },
+    {
+      "question": "Que fait réellement un rebase, et pourquoi ne faut-il pas rebaser des commits déjà partagés ?",
+      "reponse": "Il rejoue les commits de la branche, un par un, au-dessus d'une nouvelle base, ce qui crée de nouveaux commits avec les mêmes modifications mais d'autres empreintes, puisque l'empreinte dépend du parent. Ceux qui avaient récupéré les anciens commits les ont toujours : leur prochaine fusion mélangera anciens et nouveaux commits, avec doublons et conflits. Sur sa propre branche, on peut rebaser puis pousser avec `--force-with-lease`."
+    },
+    {
+      "question": "Quelle différence entre une fusion en avance rapide et une fusion à trois voies ?",
+      "reponse": "L'avance rapide se produit quand la branche cible n'a pas avancé depuis la création de l'autre branche : Git déplace simplement la référence, sans nouveau commit. Sinon, Git cherche l'ancêtre commun, combine les modifications des deux côtés par rapport à lui et crée un commit de fusion à deux parents ; si les deux côtés ont modifié les mêmes lignes, il signale un conflit à résoudre à la main."
+    },
+    {
+      "question": "Après un `git reset --hard` malheureux, comment retrouver ses commits, et qu'est-ce qui est vraiment perdu ?",
+      "reponse": "Le reflog enregistre chaque position successive de HEAD et des branches ; il suffit d'y retrouver l'empreinte de l'état antérieur et de créer une branche dessus ou d'y revenir par un reset. Les commits restent dans le magasin d'objets pendant plusieurs semaines. Ce qui est réellement perdu, ce sont les modifications non commitées du répertoire de travail et de l'index, que `--hard` écrase."
+    },
+    {
+      "question": "Pourquoi utilise-t-on `git revert` plutôt que `git reset` pour annuler un commit déjà poussé sur la branche principale ?",
+      "reponse": "`reset` réécrit l'historique en déplaçant la branche en arrière, ce qui obligerait à forcer le push et désynchroniserait tous ceux qui ont déjà récupéré ces commits. `revert` crée un nouveau commit qui applique l'inverse du commit fautif : l'historique reste vrai et partagé, personne n'a à réécrire sa copie, et l'annulation elle-même est tracée et peut être annulée à son tour."
+    }
+  ]
+}

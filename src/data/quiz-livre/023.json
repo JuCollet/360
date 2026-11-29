@@ -1,0 +1,26 @@
+{
+  "numero": 23,
+  "titre": "Partitionnement et sharding",
+  "questions": [
+    {
+      "question": "Quelle est la différence entre réplication et sharding ?",
+      "reponse": "La réplication copie les mêmes données sur plusieurs machines, pour la disponibilité et la capacité de lecture. Le sharding découpe les données pour que chaque machine n'en détienne qu'une partie, pour dépasser les limites de volume et d'écriture d'une machine. On combine en général les deux : chaque shard est répliqué."
+    },
+    {
+      "question": "Quels sont les avantages du partitionnement par date d'une table d'événements dans une seule base ?",
+      "reponse": "Les requêtes filtrées par période ne lisent que les partitions concernées (élagage), chaque partition a des index plus petits, et la purge des données anciennes se fait en supprimant ou détachant une partition, instantanément, au lieu d'un énorme `DELETE`."
+    },
+    {
+      "question": "Pourquoi la formule `hash(clé) % nombre_de_shards` pose-t-elle problème, et quelles techniques l'évitent ?",
+      "reponse": "Changer le nombre de shards modifie le résultat pour presque toutes les clés, ce qui impose de déplacer presque toutes les données. On l'évite en découpant d'emblée en nombreuses partitions logiques réparties sur les serveurs, ou par hachage cohérent, où l'ajout d'un serveur ne déplace qu'une petite portion des clés."
+    },
+    {
+      "question": "Une application SaaS partitionne par identifiant d'entreprise cliente. Quelles requêtes deviennent coûteuses, et quel risque faut-il surveiller ?",
+      "reponse": "Les requêtes qui ne portent pas sur un tenant donné : recherche globale par numéro, statistiques sur tous les clients, opérations entre tenants. Elles doivent interroger tous les shards. Le risque est un tenant beaucoup plus gros que les autres, qui crée un point chaud ; on peut l'isoler sur un shard dédié."
+    },
+    {
+      "question": "Citez trois choses qu'une base unique fait simplement et que le sharding complique.",
+      "reponse": "Par exemple les jointures entre données de shards différents, les transactions touchant plusieurs shards, les contraintes d'unicité globales, les requêtes sans clé de partitionnement, les agrégations globales, ou encore le rééquilibrage et l'exploitation (sauvegardes, migrations) multipliés par le nombre de shards."
+    }
+  ]
+}

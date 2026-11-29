@@ -1,0 +1,50 @@
+{
+  "numero": 69,
+  "questions": [
+    {
+      "question": "Quelle différence y a-t-il entre l'horloge murale et l'horloge monotone, et quand utiliser chacune ?",
+      "bonne": "La murale donne la date et peut reculer ou sauter, pour dater ; la monotone ne recule jamais, pour mesurer des durées locales.",
+      "distracteurs": [
+        "La murale ne recule jamais et sert aux durées ; la monotone suit le calendrier et sert à dater les événements échangés entre machines.",
+        "La murale est propre à chaque processus, la monotone est partagée par toutes les machines grâce à NTP ; on utilise la seconde pour ordonner.",
+        "Les deux sont identiques sur un serveur Linux ; la distinction n'existe que dans les navigateurs, pour des raisons de sécurité."
+      ]
+    },
+    {
+      "question": "Pourquoi la règle « la dernière écriture gagne » peut-elle perdre des données ?",
+      "bonne": "Elle compare des horloges jamais parfaitement synchrones et élimine en silence une écriture concurrente.",
+      "distracteurs": [
+        "Elle impose d'attendre que toutes les répliques aient confirmé, ce qui bloque les écritures pendant toute la durée d'une partition.",
+        "Elle conserve toutes les versions d'une donnée, ce qui fait exploser le stockage jusqu'à saturer les disques des répliques.",
+        "Elle exige une horloge atomique sur chaque serveur, sans laquelle les écritures sont rejetées par le système de stockage."
+      ]
+    },
+    {
+      "question": "Que garantit une horloge de Lamport, et que ne garantit-elle pas ?",
+      "bonne": "Si A précède causalement B, l'horloge de A est plus petite ; l'inverse n'est pas garanti.",
+      "distracteurs": [
+        "Elle donne l'heure exacte de chaque événement, mais seulement si toutes les machines sont synchronisées par NTP.",
+        "Si l'horloge de A est inférieure, A a forcément précédé B ; mais deux événements causaux peuvent avoir la même valeur.",
+        "Elle détecte les événements concurrents, mais ne permet pas d'obtenir un ordre total commun à toutes les machines."
+      ]
+    },
+    {
+      "question": "Qu'apportent les horloges vectorielles par rapport aux horloges de Lamport ?",
+      "bonne": "Un compteur par participant permet de savoir si A précède B, l'inverse, ou s'ils sont concurrents, pour conserver les deux versions en conflit.",
+      "distracteurs": [
+        "Elles donnent l'heure exacte de chaque machine au lieu d'un simple compteur, ce qui permet de dater chaque événement au calendrier et de les trier.",
+        "Elles prennent moins de place qu'un compteur unique, ce qui allège les messages échangés entre les machines.",
+        "Elles suppriment tout conflit d'écriture en imposant un ordre total fondé sur la vitesse de chaque processeur."
+      ]
+    },
+    {
+      "question": "Un processus détient un verrou à durée limitée, subit une longue pause et reprend son travail. Comment éviter qu'il corrompe la ressource ?",
+      "bonne": "Un jeton de clôture croissant joint aux écritures : la ressource refuse tout numéro inférieur au plus grand vu.",
+      "distracteurs": [
+        "En augmentant la durée du verrou à plusieurs heures, ce qui laisse au processus le temps de reprendre avant l'expiration.",
+        "En demandant au processus de vérifier l'heure à son réveil, pour qu'il sache s'il détient toujours le verrou.",
+        "En plaçant le verrou dans la mémoire du processus, ce qui évite qu'un autre processus puisse l'acquérir pendant la pause."
+      ]
+    }
+  ]
+}

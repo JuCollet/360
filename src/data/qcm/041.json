@@ -1,0 +1,50 @@
+{
+  "numero": 41,
+  "questions": [
+    {
+      "question": "Quels sont les deux principaux défauts de la pagination par décalage sur une grande collection qui évolue ?",
+      "bonne": "Le coût d'`OFFSET`, qui lit puis jette les lignes, et l'instabilité : une insertion crée doublons ou oublis.",
+      "distracteurs": [
+        "La taille des réponses, qui grandit avec le numéro de page, et le cache, qui ne peut pas stocker les pages au-delà de la première.",
+        "L'impossibilité de trier les résultats, et l'obligation de connaître à l'avance le nombre total de pages avant la première requête.",
+        "La sécurité, car le décalage révèle le nombre d'éléments, et la compatibilité, car les navigateurs limitent la valeur du décalage."
+      ]
+    },
+    {
+      "question": "Comment fonctionne une pagination par curseur, et pourquoi faut-il un critère unique dans le tri ?",
+      "bonne": "On filtre après la position du dernier élément, via un index ; sans critère unique, les égalités sont sautées ou répétées.",
+      "distracteurs": [
+        "Le serveur garde en mémoire un curseur ouvert sur la base pour chaque client ; le critère unique sert à retrouver ce curseur entre deux requêtes successives.",
+        "Le client télécharge tous les identifiants puis demande les pages par lots ; le critère unique sert à compresser la liste des identifiants.",
+        "Le curseur est le numéro de page chiffré ; le critère unique sert de clé de chiffrement pour empêcher le client de deviner la page suivante."
+      ]
+    },
+    {
+      "question": "Pourquoi le curseur doit-il être opaque pour le client ?",
+      "bonne": "Pour qu'il soit renvoyé tel quel : le serveur peut changer l'implémentation, y mettre les filtres et le signer.",
+      "distracteurs": [
+        "Pour réduire sa taille, car un curseur lisible dépasserait la longueur maximale autorisée pour une URL dans les navigateurs courants.",
+        "Pour respecter le RGPD, car un curseur lisible révélerait l'identité des autres utilisateurs présents dans la collection.",
+        "Pour permettre au CDN de le mettre en cache, les curseurs lisibles étant considérés comme des données personnelles non cachables."
+      ]
+    },
+    {
+      "question": "Expliquez le seau à jetons et ce qu'il apporte par rapport à une fenêtre fixe.",
+      "bonne": "Un seau se remplit à rythme constant, chaque requête y prend un jeton : rafales courtes tolérées, sans effet de frontière.",
+      "distracteurs": [
+        "Un seau compte les requêtes refusées et bloque le client quand il est plein : il remplace la fenêtre fixe sans autoriser aucune rafale.",
+        "Chaque client reçoit un nombre fixe de jetons par jour, à consommer quand il veut : c'est plus simple qu'une fenêtre fixe, mais cela autorise de grosses rafales.",
+        "Le seau met les requêtes en file et les traite à débit constant : il ralentit le client au lieu de refuser, comme une fenêtre fixe."
+      ]
+    },
+    {
+      "question": "Que doit renvoyer une API qui refuse une requête pour excès de débit, et comment le client doit-il réagir ?",
+      "bonne": "Un `429` avec `Retry-After` ; le client attend, réessaie avec un délai croissant et aléatoire, et ralentit.",
+      "distracteurs": [
+        "Un `503` avec `Retry-After` ; le client réessaie immédiatement en boucle jusqu'à obtenir une réponse positive du serveur.",
+        "Un `403` sans en-tête particulier ; le client considère que son compte est bloqué et redemande une authentification complète.",
+        "Un `200` avec un corps vide ; le client attend une seconde fixe puis renvoie exactement la même requête au serveur."
+      ]
+    }
+  ]
+}

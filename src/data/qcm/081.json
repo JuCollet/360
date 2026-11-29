@@ -1,0 +1,50 @@
+{
+  "numero": 81,
+  "questions": [
+    {
+      "question": "Un serveur de développement tourne dans un conteneur avec le port publié, mais il est injoignable depuis l'hôte. Quelle est la cause la plus probable et comment la confirmer ?",
+      "bonne": "Le serveur écoute sur 127.0.0.1 dans le conteneur, pas sur l'interface du trafic publié ; `ss -tlnp` le montre.",
+      "distracteurs": [
+        "Le port publié est réservé à l'hôte et le conteneur n'y a pas accès ; `docker ps` confirme que le port est occupé par l'hôte.",
+        "Le pare-feu du conteneur bloque toutes les connexions entrantes par défaut ; `iptables -L` dans le conteneur le confirme.",
+        "Le conteneur n'a pas de carte réseau tant qu'on ne lui en attribue pas une ; `ip link` le confirme en n'affichant que lo."
+      ]
+    },
+    {
+      "question": "Quelle différence de diagnostic entre « Connection refused » et « Connection timed out » ?",
+      "bonne": "Un refus est immédiat : machine joignable, rien n'écoute ou rejet actif ; une expiration vient de paquets perdus, souvent ignorés par un pare-feu.",
+      "distracteurs": [
+        "Un refus signale une machine éteinte ou débranchée ; une expiration signale un service qui répond trop lentement à cause d'une surcharge passagère.",
+        "Un refus vient toujours du DNS qui ne trouve pas le nom ; une expiration vient d'un certificat TLS expiré sur le serveur.",
+        "Les deux messages sont équivalents et dépendent seulement du système d'exploitation du client qui tente la connexion."
+      ]
+    },
+    {
+      "question": "Que signifient des milliers de connexions en TIME-WAIT, et des dizaines en CLOSE-WAIT qui ne disparaissent pas ?",
+      "bonne": "TIME-WAIT : un client qui ouvre une connexion par requête (keep-alive à prévoir) ; CLOSE-WAIT : l'application ne ferme pas son socket, c'est un bogue.",
+      "distracteurs": [
+        "TIME-WAIT : une attaque par déni de service en cours ; CLOSE-WAIT : un pare-feu qui bloque les paquets de fermeture.",
+        "TIME-WAIT : des connexions saines en attente de nouvelles requêtes ; CLOSE-WAIT : des connexions chiffrées dont la négociation TLS est encore en cours.",
+        "Les deux sont normaux et disparaissent au bout de quelques heures ; aucun ne signale de problème de l'application."
+      ]
+    },
+    {
+      "question": "Pourquoi dig peut-il donner une réponse correcte alors que l'application résout le nom vers une autre adresse ?",
+      "bonne": "dig interroge directement le DNS, alors que l'application passe par la bibliothèque système (`/etc/hosts`, domaines de recherche, cache) ; `getent hosts` le reproduit.",
+      "distracteurs": [
+        "dig utilise IPv6 et l'application IPv4, ce qui donne systématiquement deux adresses différentes pour un même nom.",
+        "dig contourne le cache du résolveur et obtient toujours une réponse plus récente, alors que l'application reçoit éternellement la première réponse obtenue au démarrage.",
+        "dig affiche l'adresse du serveur DNS lui-même, pas celle du nom demandé, ce qui explique la différence observée."
+      ]
+    },
+    {
+      "question": "Pourquoi un port publié par Docker peut-il rester accessible depuis Internet alors qu'ufw refuse tout en entrée, et comment l'éviter ?",
+      "bonne": "Docker insère ses règles de NAT avant celles d'ufw, et le trafic les contourne ; on publie sur 127.0.0.1 quand c'est possible et on filtre en amont.",
+      "distracteurs": [
+        "ufw ne filtre que le trafic IPv6, alors que Docker publie en IPv4 ; il faut activer ufw pour IPv4 dans sa configuration.",
+        "Docker désactive ufw au démarrage pour éviter les conflits ; il faut relancer ufw après chaque démarrage de Docker.",
+        "Les conteneurs ont chacun une adresse IP publique propre, que le pare-feu de l'hôte ne voit pas ; il faut donc installer un pare-feu dans chaque conteneur."
+      ]
+    }
+  ]
+}

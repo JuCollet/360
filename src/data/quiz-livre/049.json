@@ -1,0 +1,26 @@
+{
+  "numero": 49,
+  "titre": "Inversion de dépendances et ports & adapters",
+  "questions": [
+    {
+      "question": "Pourquoi les dépendances qui suivent le flux d'exécution posent-elles problème pour le code métier ?",
+      "reponse": "Le service métier importe alors directement les modules techniques qu'il appelle (ORM, client d'un prestataire, client HTTP). Il dépend de leur vocabulaire et de leurs types, change quand ils changent, et ne peut pas être testé sans eux. Le module le plus stable et le plus important dépend de modules instables."
+    },
+    {
+      "question": "Pourquoi l'interface doit-elle appartenir au consommateur, et à quoi reconnaît-on une interface qui n'inverse rien ?",
+      "reponse": "Pour que le métier ne dépende que de ses propres concepts, l'interface doit être définie dans le module métier, nommée et typée dans son vocabulaire, et limitée à son besoin. Une interface définie côté infrastructure, qui reproduit les méthodes et types du fournisseur, laisse le métier dépendant de ce fournisseur : c'est une interface miroir, qu'on ne pourrait pas implémenter avec un autre fournisseur."
+    },
+    {
+      "question": "Quelle différence y a-t-il entre ports primaires et ports secondaires, avec un exemple d'adaptateur pour chacun ?",
+      "reponse": "Un port primaire décrit ce que l'application offre (un cas d'utilisation comme passer une commande) ; il est appelé par un adaptateur primaire, par exemple un contrôleur REST ou un consommateur de messages. Un port secondaire décrit ce dont l'application a besoin (enregistrer, débiter, notifier) ; il est implémenté par un adaptateur secondaire, par exemple un dépôt JPA ou un client de paiement."
+    },
+    {
+      "question": "Qu'est-ce que la racine de composition, et quel rôle joue Spring à cet égard ?",
+      "reponse": "C'est l'endroit unique, au démarrage, où l'on choisit les implémentations concrètes et où l'on assemble les objets ; c'est le seul point qui connaît à la fois le métier et l'infrastructure. Dans une application Spring, le conteneur d'injection joue ce rôle en passant aux services les adaptateurs qui implémentent leurs ports, éventuellement selon le profil actif."
+    },
+    {
+      "question": "Comment teste-t-on une application organisée en ports et adaptateurs ?",
+      "reponse": "Le métier se teste avec des faux, implémentations en mémoire des ports secondaires, sans base ni réseau, ce qui rend les tests rapides et déterministes. Les adaptateurs se testent séparément contre la vraie technologie (base en conteneur, environnement de test du prestataire). Une même suite de tests de contrat, exécutée contre le faux et contre l'adaptateur réel, garantit que le faux reflète la réalité."
+    }
+  ]
+}

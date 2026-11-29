@@ -1,0 +1,26 @@
+{
+  "numero": 35,
+  "titre": "Sécurité de la supply chain",
+  "questions": [
+    {
+      "question": "Pourquoi les scripts d'installation npm sont-ils particulièrement dangereux ?",
+      "reponse": "Les scripts `preinstall` et `postinstall` s'exécutent automatiquement dès le `npm install`, avant même que le paquet soit importé, avec les droits de l'utilisateur. Ils ont accès aux fichiers, aux variables d'environnement et aux identifiants du poste ou du pipeline : clés SSH, jetons npm, identifiants cloud. Un paquet malveillant, même transitif, peut ainsi voler des secrets à la simple installation."
+    },
+    {
+      "question": "Qu'est-ce qu'une attaque par confusion de dépendances ?",
+      "reponse": "Un attaquant publie sur le registre public un paquet portant le nom d'un paquet interne d'une entreprise, avec un numéro de version plus élevé. Si l'outil d'installation consulte le registre public et choisit la version la plus récente, il installe le paquet de l'attaquant à la place du paquet interne. On s'en protège avec des portées privées réservées et un registre interne unique."
+    },
+    {
+      "question": "Quelle est la différence entre `npm install` et `npm ci` du point de vue de la sécurité ?",
+      "reponse": "`npm install` peut résoudre de nouvelles versions dans les plages autorisées par le `package.json` et réécrire le fichier de verrouillage, donc installer une version publiée récemment. `npm ci` installe exactement les versions et les empreintes du fichier de verrouillage, vérifie l'intégrité de chaque paquet et échoue en cas d'incohérence : l'installation est reproductible et contrôlée."
+    },
+    {
+      "question": "Pourquoi attendre quelques jours avant d'adopter une nouvelle version d'un paquet réduit-il le risque ?",
+      "reponse": "Les versions malveillantes publiées après la compromission d'un compte sont généralement détectées par la communauté et les outils d'analyse, puis retirées, en quelques heures ou quelques jours. En imposant un âge minimal aux versions installées, on laisse passer cette fenêtre et l'on évite la plupart de ces attaques, au prix d'un léger retard sur les correctifs."
+    },
+    {
+      "question": "À quoi sert un SBOM ?",
+      "reponse": "C'est l'inventaire complet des composants d'un logiciel et de leurs versions, dans un format standard comme CycloneDX ou SPDX, généré à chaque build. Quand une vulnérabilité est annoncée, il permet de savoir en quelques minutes quelles applications contiennent le composant touché, au lieu de fouiller chaque projet. Il répond aussi à des obligations réglementaires comme le Cyber Resilience Act."
+    }
+  ]
+}

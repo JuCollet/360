@@ -1,0 +1,26 @@
+{
+  "numero": 2,
+  "titre": "IP, sous-réseaux et NAT",
+  "questions": [
+    {
+      "question": "Que signifie la notation `192.168.1.0/24`, et combien de machines ce réseau peut-il accueillir ?",
+      "reponse": "Les 24 premiers bits désignent le réseau (`192.168.1`), les 8 derniers les machines. Cela fait 256 adresses, moins l'adresse du réseau et l'adresse de diffusion, soit 254 machines. C'est l'équivalent du masque `255.255.255.0`."
+    },
+    {
+      "question": "Une machine veut envoyer un paquet. Comment décide-t-elle de l'envoyer directement ou à sa passerelle ? Et dans le premier cas, à quoi sert ARP ?",
+      "reponse": "Elle compare la partie réseau de l'adresse de destination à la sienne grâce à son masque. Si elles sont égales, la destination est locale et elle lui envoie directement une trame ; sinon, elle envoie le paquet à sa passerelle par défaut. Comme une trame s'adresse à une MAC, ARP sert à trouver la MAC correspondant à l'IP visée, par une question diffusée à tout le réseau dont la réponse est mise en cache."
+    },
+    {
+      "question": "Deux routes correspondent à une destination dans la table d'un routeur : `10.0.0.0/8` et `10.1.2.0/24`. Laquelle est choisie, et pourquoi ?",
+      "reponse": "La route `10.1.2.0/24`, car le routeur choisit la correspondance au préfixe le plus long. Elle est plus précise et décrit le chemin d'un ensemble plus restreint d'adresses ; la route en `/8` sert pour le reste de la plage."
+    },
+    {
+      "question": "Expliquez comment le NAT d'une box permet à plusieurs appareils de partager une seule adresse publique. Pourquoi un serveur hébergé derrière cette box n'est-il pas joignable depuis Internet par défaut ?",
+      "reponse": "Pour chaque connexion sortante, la box remplace l'adresse et le port source privés par son adresse publique et un port libre, et note la correspondance dans une table. Les réponses sont renvoyées à la bonne machine grâce à cette table. Un paquet entrant qui ne correspond à aucune entrée est jeté, donc personne ne peut initier une connexion vers l'intérieur. Il faut une redirection de port ou un tunnel sortant."
+    },
+    {
+      "question": "Un serveur de développement écoute sur `0.0.0.0:5173`. Quelle adresse faut-il saisir sur un téléphone connecté au même Wi-Fi pour y accéder, et pourquoi pas `0.0.0.0` ?",
+      "reponse": "L'adresse IP locale de l'ordinateur sur le réseau, par exemple `http://192.168.1.42:5173`. `0.0.0.0` est une consigne d'écoute qui signifie « toutes les interfaces de cette machine », ce n'est pas une destination joignable ; quant à `localhost`, sur le téléphone, il désignerait le téléphone lui-même."
+    }
+  ]
+}

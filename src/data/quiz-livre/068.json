@@ -1,0 +1,26 @@
+{
+  "numero": 68,
+  "titre": "Cohérence forte et cohérence à terme",
+  "questions": [
+    {
+      "question": "Quelle différence y a-t-il entre linéarisabilité et sérialisabilité ?",
+      "reponse": "La linéarisabilité porte sur des opérations isolées : chacune semble s'exécuter instantanément, et une lecture commencée après la confirmation d'une écriture voit cette écriture, conformément au temps réel. La sérialisabilité porte sur des transactions : leur résultat équivaut à une exécution l'une après l'autre dans un certain ordre, qui n'a pas besoin de respecter le temps réel. La combinaison des deux s'appelle la sérialisabilité stricte."
+    },
+    {
+      "question": "Quelle anomalie la cohérence causale empêche-t-elle, et laquelle tolère-t-elle ?",
+      "reponse": "Elle empêche de voir un effet sans sa cause, par exemple une réponse dans un fil de commentaires sans la question qu'elle cite : une écriture faite après avoir lu une autre est toujours visible après celle-ci. Elle tolère que des écritures sans lien entre elles apparaissent dans des ordres différents selon les répliques ou les lecteurs."
+    },
+    {
+      "question": "Citez les quatre garanties propres à un client et donnez un exemple pour l'une d'elles.",
+      "reponse": "Lire ses propres écritures, lectures monotones, écritures monotones, écritures qui suivent les lectures. Exemple : avec les lectures monotones, un message déjà affiché ne disparaît pas au rafraîchissement suivant parce que la requête a été servie par une réplique plus en retard. Avec la lecture de ses propres écritures, un profil modifié apparaît modifié au rechargement."
+    },
+    {
+      "question": "Comment garantir qu'un utilisateur lit ses propres écritures quand les lectures passent par des répliques asynchrones ?",
+      "reponse": "En transmettant au client la position de sa dernière écriture (version ou position dans le journal de réplication), qu'il renvoie à chaque lecture : la réplique ne répond que si elle a appliqué au moins cette position, sinon elle attend un court instant ou la lecture est redirigée vers le leader. Variante plus simple : lire sur la base principale pendant quelques secondes après une écriture, ou mettre à jour l'affichage avec la réponse de l'écriture."
+    },
+    {
+      "question": "Pourquoi est-il dangereux de vérifier un invariant métier sur une lecture cohérente à terme ?",
+      "reponse": "La valeur lue peut être périmée : vérifier qu'il reste une place sur une réplique en retard, puis réserver, peut conduire à vendre la même place deux fois. Les décisions qui protègent une ressource unique (stock, unicité, solde) doivent s'appuyer sur une lecture linéarisable ou se faire dans une transaction sur la source de vérité, par exemple avec une mise à jour conditionnelle."
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "numero": 20,
+  "questions": [
+    {
+      "question": "Qu'est-ce que le problème N+1, et pourquoi passe-t-il souvent inaperçu en développement ?",
+      "bonne": "Une relation paresseuse lue dans une boucle déclenche une requête par élément ; peu de données en local le masquent.",
+      "distracteurs": [
+        "Une requête est répétée N+1 fois à cause d'un réessai automatique du pilote ; en développement, les erreurs réseau sont trop rares pour le déclencher.",
+        "L'ORM charge N+1 colonnes au lieu de N ; en développement, la colonne supplémentaire est trop petite pour être remarquée.",
+        "La base crée un index supplémentaire par requête ; en développement, la création d'index est quasi instantanée sur de petites tables."
+      ]
+    },
+    {
+      "question": "Quelles sont deux façons de corriger un N+1 avec un ORM ?",
+      "bonne": "La jointure de chargement (`JOIN FETCH`, `include`) ou le chargement par lots avec `WHERE ... IN (...)`.",
+      "distracteurs": [
+        "Augmenter la taille du pool de connexions ou activer la mise en cache des requêtes au niveau du pilote de base de données.",
+        "Passer toutes les relations en chargement paresseux ou désactiver le journal SQL qui ralentit chaque requête de l'ORM.",
+        "Remplacer la boucle par des appels parallèles ou ajouter un index sur la clé primaire de la table principale."
+      ]
+    },
+    {
+      "question": "Pourquoi une jointure de chargement sur deux collections à la fois peut-elle poser problème ?",
+      "bonne": "Elle produit le produit cartésien des collections : le volume explose et la pagination en base devient impossible.",
+      "distracteurs": [
+        "L'ORM ne sait charger qu'une collection à la fois et ignore silencieusement la seconde, qui reste vide dans les entités.",
+        "La base refuse les jointures sur plus de deux tables quand elles sont toutes deux déclarées comme collections dans l'ORM.",
+        "Les deux collections sont chargées dans des transactions séparées, ce qui donne des données incohérentes entre elles."
+      ]
+    },
+    {
+      "question": "Quel est l'équivalent frontend du problème N+1, et quel outil répond à ce problème dans une API GraphQL ?",
+      "bonne": "Une liste où chaque élément lance sa requête de détails ; en GraphQL, DataLoader les regroupe par lot.",
+      "distracteurs": [
+        "Un composant qui se rend N+1 fois à chaque saisie ; en GraphQL, la pagination par curseur limite le nombre de rendus inutiles.",
+        "Un bundle JavaScript découpé en N+1 morceaux ; en GraphQL, les requêtes persistées réduisent le nombre de fichiers téléchargés.",
+        "Une page qui recharge toutes les images à chaque navigation ; en GraphQL, les fragments mettent les images en cache côté client."
+      ]
+    },
+    {
+      "question": "Comment détecter des N+1 dans une application existante ?",
+      "bonne": "Journal SQL de l'ORM, requêtes comptées par appel dans les traces, statistiques de la base et tests dédiés.",
+      "distracteurs": [
+        "En mesurant la mémoire consommée par l'ORM, en désactivant le cache de la base et en comparant les temps de démarrage.",
+        "En lisant attentivement le code des contrôleurs, car les N+1 se voient toujours dans une boucle `for` qui appelle directement la base de données.",
+        "En activant le mode strict de la base, qui refuse d'exécuter deux fois de suite la même requête dans une transaction."
+      ]
+    }
+  ]
+}

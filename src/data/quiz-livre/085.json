@@ -1,0 +1,26 @@
+{
+  "numero": 85,
+  "titre": "Kubernetes : les concepts essentiels",
+  "questions": [
+    {
+      "question": "Quelle différence entre un pod, un Deployment et un Service ?",
+      "reponse": "Le pod est l'unité d'exécution, un ou plusieurs conteneurs qui partagent le réseau, éphémère et dont l'adresse change à chaque recréation. Le Deployment décrit l'état souhaité d'une application sans état (image, nombre d'exemplaires) et, via un ReplicaSet, recrée les pods manquants et mène les mises à jour progressives. Le Service fournit un nom DNS et une adresse stables devant les pods qui portent une étiquette donnée, et répartit le trafic entre ceux qui sont prêts."
+    },
+    {
+      "question": "Que se passe-t-il quand un pod plante, et quand on le supprime à la main ?",
+      "reponse": "Quand le conteneur plante, le kubelet le redémarre dans le même pod, avec une attente croissante en cas d'échecs répétés (état CrashLoopBackOff). Quand on supprime le pod, le ReplicaSet constate qu'il manque un exemplaire par rapport à l'état souhaité et en crée un nouveau, avec une nouvelle adresse. Pour arrêter réellement l'application, il faut modifier l'état souhaité, par exemple en ramenant le nombre d'exemplaires à zéro."
+    },
+    {
+      "question": "Pourquoi un Secret Kubernetes n'est-il pas sécurisé par défaut, et comment le protéger ?",
+      "reponse": "Ses valeurs sont seulement encodées en base64, ce qui n'est pas un chiffrement : toute personne autorisée à lire les Secrets les décode immédiatement, et ils sont stockés en clair dans etcd sans chiffrement au repos. On les protège par un RBAC strict, l'activation du chiffrement d'etcd et souvent un gestionnaire de secrets externe synchronisé dans le cluster ; on ne les versionne jamais en clair dans Git."
+    },
+    {
+      "question": "Quelle différence entre la sonde de disponibilité et la sonde de vitalité, et pourquoi ne pas tester la base de données dans la seconde ?",
+      "reponse": "Quand la sonde de disponibilité échoue, le pod est retiré des Services mais pas redémarré ; elle protège le démarrage et les surcharges passagères. Quand la sonde de vitalité échoue plusieurs fois, le conteneur est redémarré ; elle sert à sortir d'un état irrécupérable. Si la vitalité testait la base, une panne de la base ferait redémarrer en boucle tous les pods, ce qui ne répare rien et transforme une panne de dépendance en panne en cascade."
+    },
+    {
+      "question": "À quoi servent les requêtes et les limites de ressources, et que se passe-t-il quand un conteneur dépasse sa limite ?",
+      "reponse": "La requête est la quantité garantie, utilisée par l'ordonnanceur pour placer le pod sur un nœud qui a la place ; la limite est le plafond, appliqué par les cgroups. Au-delà de sa limite de processeur, le conteneur est bridé et ralentit ; au-delà de sa limite de mémoire, il est tué par l'OOM killer (OOMKilled, code 137) puis redémarré. Un pod sans requête est aussi le premier évincé quand un nœud manque de mémoire."
+    }
+  ]
+}

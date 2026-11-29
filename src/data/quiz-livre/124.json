@@ -1,0 +1,26 @@
+{
+  "numero": 124,
+  "titre": "Observabilité des apps LLM",
+  "questions": [
+    {
+      "question": "Pourquoi les métriques classiques de disponibilité et de latence ne suffisent-elles pas pour une application à base de LLM ?",
+      "reponse": "Parce qu'elle échoue souvent en silence : le modèle répond dans les temps avec un code 200 mais une réponse fausse, une citation inventée, un passage ignoré ou une boucle d'outils coûteuse. Les causes sont dans le contenu, comme un passage mal récupéré, un prompt mal assemblé ou une injection indirecte. Il faut donc conserver le contenu des échanges, le prompt rendu et la sortie, et mesurer la qualité par des retours, des signaux implicites et des évaluations, en plus des métriques techniques."
+    },
+    {
+      "question": "Que doit contenir la trace d'un appel de modèle, et pourquoi le prompt rendu est-il essentiel ?",
+      "reponse": "Le modèle et sa version exacte, la version du prompt, les paramètres d'échantillonnage, le contexte complet envoyé, la sortie, la raison d'arrêt, l'usage en tokens détaillé par catégorie, les durées dont le temps jusqu'au premier token, et le coût calculé. Le prompt rendu est le texte réellement reçu par le modèle après assemblage : passages, historique, mémoire et outils. Le modèle ne voit que lui, et beaucoup de bugs, comme un passage dupliqué, une variable vide ou un document malveillant, ne se voient qu'à ce niveau. Il permet aussi de rejouer l'appel avec un autre prompt ou modèle."
+    },
+    {
+      "question": "À quoi sert le taux de lecture en cache et que signale sa chute ?",
+      "reponse": "C'est le rapport entre les tokens d'entrée lus depuis le cache de prompt et le total des tokens d'entrée. Il mesure l'efficacité de la mise en cache, qui réduit coût et temps de préremplissage. Une chute brutale après un déploiement signale presque toujours qu'un élément variable, comme un horodatage, un identifiant ou un ordre d'outils instable, s'est glissé au début du prompt et casse le préfixe commun. Il se suit par version de prompt, à partir du champ d'usage qui distingue lecture, écriture, entrée ordinaire et sortie."
+    },
+    {
+      "question": "Comment mesurer la qualité d'une application à base de LLM en production ?",
+      "reponse": "En combinant plusieurs sources : les retours explicites des utilisateurs, enregistrés avec l'identifiant de trace pour ouvrir le contexte exact ; les signaux implicites comme les reformulations, les copies, les abandons ou les clics sur les sources ; des évaluations sur un échantillon de traces par un LLM juge selon des critères précis ; et une annotation humaine qui calibre le juge. Les traces en échec deviennent de nouveaux cas du jeu d'évaluation hors ligne, pour que chaque erreur corrigée reste couverte."
+    },
+    {
+      "question": "Comment détecter une régression après un changement de prompt ou de modèle, et comment protéger les données dans les traces ?",
+      "reponse": "On exécute d'abord le jeu d'évaluation dans le pipeline, puis on déploie progressivement en enregistrant dans chaque trace la version du prompt, du modèle et de la configuration, pour comparer par version la qualité mesurée, les signaux implicites, le nombre de tours, le coût et la latence, et revenir en arrière si besoin. On surveille aussi la dérive des entrées. Pour les données, on masque ou pseudonymise avant stockage, on limite la rétention du contenu, on restreint et journalise l'accès, on échantillonne le contenu complet, et l'on applique l'effacement aux traces comme à la mémoire."
+    }
+  ]
+}

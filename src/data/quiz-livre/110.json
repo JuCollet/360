@@ -1,0 +1,26 @@
+{
+  "numero": 110,
+  "titre": "RAG",
+  "questions": [
+    {
+      "question": "Décrivez les trois étapes d'un système RAG et ce que chacune apporte.",
+      "reponse": "La récupération cherche dans un index préparé à l'avance les morceaux de documents les plus pertinents pour la question, par recherche hybride et reclassement. L'augmentation insère ces morceaux dans le prompt avec des consignes. La génération demande au modèle de répondre à partir des extraits, en les citant et en disant quand l'information manque. Le modèle n'a pas besoin de connaître la réponse : il doit la retrouver et la reformuler fidèlement."
+    },
+    {
+      "question": "Pourquoi le RAG est-il souvent préféré au fine-tuning et au long contexte pour répondre à partir de documents ?",
+      "reponse": "Le fine-tuning apprend mal des faits précis, ne cite pas de sources et doit être refait à chaque mise à jour. Le long contexte devient coûteux, lent et moins précis quand le corpus grandit, et ne passe pas à l'échelle d'une base documentaire. Le RAG répercute une mise à jour dès la réindexation, permet de citer et vérifier les sources, applique les droits d'accès à la recherche et réutilise un modèle généraliste."
+    },
+    {
+      "question": "Quelles décisions de découpage influencent la qualité d'un RAG, et pourquoi ?",
+      "reponse": "La taille des morceaux est un compromis : trop petits, ils perdent leur contexte ; trop grands, leur vecteur dilue le sens et gaspille le contexte. On découpe de préférence selon la structure, aux titres et aux paragraphes, avec un chevauchement entre morceaux voisins. On préfixe chaque morceau par le titre du document et le chemin de titres, ou par une phrase de contexte, et l'on peut rechercher sur de petits morceaux tout en fournissant la section qui les entoure."
+    },
+    {
+      "question": "Comment distinguer un échec de récupération d'un échec de génération, et pourquoi cette distinction est-elle utile ?",
+      "reponse": "On regarde si le bon passage figurait dans les extraits fournis. S'il était absent, c'est un échec de récupération, dû à l'extraction, au découpage, à la recherche ou aux filtres ; on le mesure par le rappel à k. S'il était présent mais que la réponse est fausse ou inventée, c'est un échec de génération, mesuré par la fidélité. La distinction oriente la correction : inutile de changer de modèle génératif si le passage n'arrive jamais dans le contexte."
+    },
+    {
+      "question": "Quels risques de sécurité propres au RAG faut-il traiter ?",
+      "reponse": "Les documents indexés peuvent contenir des instructions malveillantes qui détournent la réponse, c'est l'injection de prompt indirecte, surtout avec des contenus d'origine externe ; on délimite les extraits et on les présente comme des données. Les droits d'accès doivent filtrer la recherche elle-même, car un document présent dans le contexte peut toujours ressortir. Il faut aussi retirer de l'index les documents supprimés et maîtriser ce que conservent les journaux."
+    }
+  ]
+}

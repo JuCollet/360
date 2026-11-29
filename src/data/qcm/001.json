@@ -1,0 +1,50 @@
+{
+  "numero": 1,
+  "questions": [
+    {
+      "question": "Quel est l'intérêt principal de découper la communication réseau en couches ? Donnez un exemple de couche qui a changé sans que les applications web aient à être modifiées.",
+      "bonne": "Chaque couche résout un seul problème en s'appuyant sur celle du dessous, ce qui permet d'en remplacer une sans toucher aux autres, comme le passage à QUIC avec HTTP/3.",
+      "distracteurs": [
+        "Chaque couche chiffre les données de la précédente, ce qui renforce la sécurité ; le passage à IPv6 a ainsi imposé de réécrire les clients HTTP.",
+        "Les couches permettent d'exécuter les protocoles en parallèle sur plusieurs cœurs du processeur ; le Wi-Fi a d'ailleurs remplacé le câble en modifiant la couche application.",
+        "Le découpage sert surtout à normaliser les messages d'erreur ; le passage de HTTP/1.1 à HTTP/2 a ainsi imposé de modifier TCP."
+      ]
+    },
+    {
+      "question": "Citez les quatre couches qu'un développeur rencontre le plus souvent, avec leur numéro et un protocole ou une notion associée à chacune.",
+      "bonne": "Liaison 2 (Ethernet, MAC), réseau 3 (IP, routeurs), transport 4 (TCP, UDP, ports), application 7 (HTTP, DNS).",
+      "distracteurs": [
+        "Couche 1 physique (IP, routeurs), couche 2 liaison (TCP, ports), couche 4 transport (HTTP), couche 7 application (DNS, MAC).",
+        "Couche 2 liaison (IP, adresses), couche 3 réseau (Ethernet, MAC), couche 4 transport (HTTP, ports), couche 7 application (TCP).",
+        "Couche 3 réseau (DNS, noms), couche 4 transport (Wi-Fi, Ethernet), couche 5 session (TCP, UDP), couche 7 application (IP, routeurs)."
+      ]
+    },
+    {
+      "question": "Qu'est-ce que l'encapsulation ? Décrivez ce qui arrive à une requête HTTP entre le navigateur et la carte réseau.",
+      "bonne": "Chaque couche enveloppe les données du dessus de son en-tête : HTTP dans TCP, dans IP, dans une trame Ethernet ou Wi-Fi.",
+      "distracteurs": [
+        "Chaque couche chiffre les données du dessus : HTTP est chiffré par TCP, puis par IP, puis par la carte réseau avant l'envoi.",
+        "Chaque couche découpe les données en morceaux de taille fixe : la requête HTTP est découpée par IP, puis réassemblée par Ethernet.",
+        "Les couches remplacent successivement l'en-tête précédent : l'en-tête TCP remplace celui de HTTP, puis l'en-tête IP remplace celui de TCP."
+      ]
+    },
+    {
+      "question": "Lors de la traversée d'un routeur, quelle enveloppe change et laquelle reste identique ? Pourquoi ?",
+      "bonne": "La trame de couche 2 est remplacée, car les adresses MAC ne valent que sur un réseau local ; le paquet IP reste, car il désigne la source et la destination finales.",
+      "distracteurs": [
+        "Le paquet IP est réécrit à chaque routeur pour désigner le saut suivant, tandis que la trame Ethernet reste identique de bout en bout, de la source à la destination.",
+        "Le segment TCP est remplacé à chaque routeur pour recalculer les ports, tandis que les trames et les paquets restent identiques.",
+        "Rien ne change : un routeur se contente de lire les adresses et transmet la trame telle quelle, sinon l'intégrité serait rompue."
+      ]
+    },
+    {
+      "question": "Une application affiche `ECONNREFUSED` en appelant une API. À quelle couche se situe le problème, et qu'est-ce que cela permet d'exclure ?",
+      "bonne": "En couche 4 : rien n'écoute sur ce port ; DNS, route et code applicatif sont donc hors de cause.",
+      "distracteurs": [
+        "En couche 3 : la machine est injoignable, ce qui exclut un problème de pare-feu mais pas un problème de DNS ou de port.",
+        "En couche 7 : l'API a renvoyé une erreur applicative explicite, ce qui exclut tout problème réseau mais pas un bogue dans le code du serveur.",
+        "En couche 2 : l'adresse MAC du serveur est inconnue, ce qui exclut un problème de port mais pas un problème de résolution DNS."
+      ]
+    }
+  ]
+}

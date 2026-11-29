@@ -1,0 +1,50 @@
+{
+  "numero": 16,
+  "questions": [
+    {
+      "question": "Que garantit l'atomicité, et sur quel mécanisme repose-t-elle ?",
+      "bonne": "Tout ou rien, même après un plantage ; elle repose sur le journal et les versions de lignes.",
+      "distracteurs": [
+        "Chaque requête s'exécute sur un seul cœur sans interruption ; elle repose sur un ordonnanceur dédié à la base de données.",
+        "Les transactions concurrentes ne voient pas les modifications des autres ; elle repose sur les instantanés du MVCC et les verrous.",
+        "Une donnée validée survit à une coupure de courant ; elle repose sur l'écriture synchrone des pages de données à chaque commit."
+      ]
+    },
+    {
+      "question": "Pourquoi dit-on que le C d'ACID dépend surtout de l'application ?",
+      "bonne": "La base ne vérifie que les règles déclarées (clés, UNIQUE, CHECK) ; les autres règles métier sont à la charge du code.",
+      "distracteurs": [
+        "La cohérence est assurée par la base à chaque commit grâce au journal, et l'application n'intervient qu'en cas de plantage du serveur.",
+        "Le C désigne la cohérence entre répliques, qui dépend de la configuration réseau choisie par l'application et non de la base.",
+        "La base vérifie toutes les règles métier écrites dans le code grâce aux triggers générés automatiquement à partir des modèles de l'ORM."
+      ]
+    },
+    {
+      "question": "Un service envoie un e-mail de confirmation à l'intérieur d'une transaction, puis celle-ci échoue et est annulée. Que se passe-t-il, et comment éviter le problème ?",
+      "bonne": "L'e-mail est parti alors que la commande n'existe pas ; on enregistre le message dans une table outbox, envoyé après le commit.",
+      "distracteurs": [
+        "Le ROLLBACK annule aussi l'envoi, car le serveur de messagerie participe à la transaction ; il n'y a donc aucun problème à corriger.",
+        "L'e-mail est bloqué jusqu'au commit par le pilote de base de données ; il suffit d'augmenter le délai de la transaction pour qu'il parte.",
+        "L'e-mail part deux fois à cause du réessai automatique ; on corrige en envoyant l'e-mail avant d'ouvrir la transaction, sans condition."
+      ]
+    },
+    {
+      "question": "Pourquoi faut-il garder les transactions courtes ?",
+      "bonne": "Elle retient verrous et connexion et bloque le nettoyage des anciennes versions : toute la base en pâtit.",
+      "distracteurs": [
+        "Les transactions longues sont automatiquement annulées au bout de trente secondes, ce qui ferait perdre les données saisies par l'utilisateur.",
+        "Une transaction longue consomme du processeur en continu sur le serveur, même lorsqu'elle attend sans exécuter aucune requête.",
+        "Le journal n'accepte qu'un nombre fixe d'opérations par transaction, au-delà duquel il refuse les écritures supplémentaires."
+      ]
+    },
+    {
+      "question": "Que garantit la durabilité, et contre quoi ne protège-t-elle pas ?",
+      "bonne": "Une donnée validée survit à un plantage ; mais pas à la perte du disque ni à une suppression accidentelle.",
+      "distracteurs": [
+        "Les données sont copiées sur une réplique à chaque commit ; elle protège donc de la perte du disque mais pas d'une coupure de courant.",
+        "Les données sont sauvegardées chaque nuit ; elle protège de toute perte, mais seulement jusqu'à la dernière sauvegarde réalisée.",
+        "Les données restent valides tant que le schéma ne change pas ; elle ne protège pas des migrations ni des renommages de colonnes."
+      ]
+    }
+  ]
+}

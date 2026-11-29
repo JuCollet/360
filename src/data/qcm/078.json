@@ -1,0 +1,50 @@
+{
+  "numero": 78,
+  "questions": [
+    {
+      "question": "Pourquoi `valeur++` exécuté par plusieurs fils peut-il perdre des incrémentations, et comment l'éviter en Java ?",
+      "bonne": "L'incrémentation lit, calcule puis écrit : deux fils lisent la même valeur et une écriture s'efface ; verrou ou `AtomicLong`.",
+      "distracteurs": [
+        "Le compilateur Java réordonne les instructions et supprime certaines incrémentations jugées inutiles ; on désactive l'optimisation avec `volatile`.",
+        "Le ramasse-miettes déplace la variable pendant l'incrémentation, ce qui perd la valeur ; on la déclare `static` pour qu'elle ne bouge plus.",
+        "Les fils Java ont chacun une copie de la variable qui n'est jamais fusionnée ; on appelle `Thread.join()` après chaque incrémentation."
+      ]
+    },
+    {
+      "question": "Qu'est-ce qu'un interblocage et comment le prévenir ?",
+      "bonne": "Deux fils attendent chacun le verrou de l'autre ; on verrouille dans un ordre global, peu et avec des délais.",
+      "distracteurs": [
+        "Un fil qui ne libère jamais le processeur pour les autres ; on le prévient en ajoutant des `Thread.sleep()` réguliers dans toutes les boucles longues.",
+        "Un fil qui attend une réponse réseau ; on le prévient en augmentant le nombre de fils dans le pool du serveur d'applications.",
+        "Deux fils qui écrivent dans le même fichier ; on le prévient en ouvrant le fichier en mode ajout plutôt qu'en mode écriture."
+      ]
+    },
+    {
+      "question": "Comment un serveur Node peut-il gérer des milliers de connexions avec un seul fil, et quelle est la contrepartie ?",
+      "bonne": "Le fil ne bloque jamais, les entrées-sorties étant déléguées ; mais un calcul long bloque toutes les requêtes.",
+      "distracteurs": [
+        "Node crée un fil caché par connexion, invisible pour le développeur ; la contrepartie est une consommation mémoire élevée.",
+        "Node répartit les connexions entre plusieurs processus automatiquement ; la contrepartie est l'impossibilité de partager un cache en mémoire.",
+        "Node limite chaque connexion à une requête par seconde ; la contrepartie est une latence plus élevée pour les clients pressés."
+      ]
+    },
+    {
+      "question": "Pourquoi un code JavaScript monofil peut-il quand même vendre deux fois la dernière unité d'un stock ?",
+      "bonne": "Chaque `await` laisse s'exécuter d'autres rappels : deux requêtes lisent 1, attendent, puis écrivent ; on rend l'opération atomique en base.",
+      "distracteurs": [
+        "Node exécute secrètement les promesses sur plusieurs fils du système, si bien que deux requêtes modifient réellement la même variable au même instant.",
+        "Le ramasse-miettes de V8 peut annuler une écriture en cours, ce qui fait réapparaître l'unité vendue dans le stock.",
+        "Le cache HTTP renvoie l'ancienne valeur du stock à la seconde requête, ce qui ne concerne que les requêtes `GET`."
+      ]
+    },
+    {
+      "question": "Qu'apportent les fils virtuels de Java par rapport au modèle à fils classique et à la programmation réactive ?",
+      "bonne": "Du code bloquant séquentiel et lisible, avec la capacité d'une boucle d'événements ; mais ni les conditions de course ni les limites réelles ne disparaissent.",
+      "distracteurs": [
+        "Une exécution parallèle garantie sur tous les cœurs, sans aucune condition de course possible, grâce à l'isolation complète de la mémoire des fils virtuels.",
+        "Un remplacement complet de la base de données par une mémoire partagée entre fils, plus rapide que les connexions réseau.",
+        "Une programmation réactive automatique, la JVM transformant le code bloquant en chaînes d'opérateurs à la compilation."
+      ]
+    }
+  ]
+}

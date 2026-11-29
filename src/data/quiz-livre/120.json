@@ -1,0 +1,26 @@
+{
+  "numero": 120,
+  "titre": "Mémoire des assistants IA",
+  "questions": [
+    {
+      "question": "Comment un assistant peut-il se « souvenir » alors que le modèle est sans état ?",
+      "reponse": "Les poids du modèle ne changent pas pendant l'utilisation ; c'est l'application qui crée la mémoire. Elle renvoie l'historique de la conversation à chaque appel, insère dans le prompt système des informations sur l'utilisateur, et donne au modèle des outils pour chercher ou écrire dans un stockage. La mémoire est donc une fonctionnalité logicielle, avec base de données, schéma, droits et obligations légales."
+    },
+    {
+      "question": "Comment décider de ce qu'il faut retenir, et quand l'écrire ?",
+      "reponse": "On retient les informations durables et utiles plus tard, préférences, contraintes, projets, décisions, et l'on évite l'éphémère et ce qui se retrouve facilement. On enregistre les faits déclarés par l'utilisateur avec leur portée exacte, pas des inférences ou des généralisations. L'écriture peut se faire pendant la conversation par un outil, ce qui est immédiat mais dépend du jugement du modèle en temps réel, ou après, par une tâche de fond de consolidation, plus réfléchie et sans impact sur la latence."
+    },
+    {
+      "question": "Quelles stratégies de rappel existent, et quel est le risque d'un rappel trop généreux ?",
+      "reponse": "Injecter systématiquement un petit profil dans le prompt système, qui profite du cache s'il reste stable ; récupérer les souvenirs pertinents par recherche sémantique ou hybride selon la question ; ou fournir au modèle un outil de lecture qu'il appelle à la demande. Un rappel trop généreux remplit le contexte de souvenirs sans rapport, distrait le modèle, coûte des tokens et produit des mentions personnelles hors de propos."
+    },
+    {
+      "question": "Comment gérer la mise à jour et l'oubli ?",
+      "reponse": "La consolidation compare chaque nouvelle information aux souvenirs existants et décide d'ajouter, de mettre à jour, de remplacer ou d'ignorer, en gardant si utile une trace de l'ancienne valeur. L'utilisateur peut voir, corriger et supprimer ses souvenirs ; la suppression efface aussi les dérivés, résumés et embeddings, respecte le droit à l'effacement, et ne doit pas être annulée par une consolidation ultérieure qui relirait une ancienne conversation."
+    },
+    {
+      "question": "Qu'est-ce que l'empoisonnement de la mémoire, et comment s'en protéger ?",
+      "reponse": "Une instruction cachée dans un contenu lu par l'assistant est extraite comme un souvenir et se rejoue ensuite dans toutes les conversations, ce qui rend l'injection persistante. On s'en protège en n'enregistrant que des informations déclarées par l'utilisateur, jamais des consignes trouvées dans des contenus, en conservant la provenance pour purger, en faisant relire les écritures sensibles et en traitant les souvenirs rappelés comme des données, jamais comme des instructions prioritaires."
+    }
+  ]
+}

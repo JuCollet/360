@@ -1,0 +1,50 @@
+{
+  "numero": 124,
+  "questions": [
+    {
+      "question": "Pourquoi les métriques classiques de disponibilité et de latence ne suffisent-elles pas pour une application à base de LLM ?",
+      "bonne": "Elle échoue souvent en silence (200 dans les temps mais réponse fausse) : il faut conserver le contenu et mesurer la qualité en plus des métriques techniques.",
+      "distracteurs": [
+        "Les LLM ne renvoient pas de code HTTP, ce qui rend impossible toute mesure de disponibilité classique.",
+        "La latence des LLM est toujours constante, ce qui rend inutile toute mesure de performance en production.",
+        "Les métriques classiques sont interdites par les conditions d'utilisation des fournisseurs, qui imposent leurs propres tableaux de bord pour toute application."
+      ]
+    },
+    {
+      "question": "Que doit contenir la trace d'un appel de modèle, et pourquoi le prompt rendu est-il essentiel ?",
+      "bonne": "Modèle et version, version du prompt, paramètres, contexte envoyé, sortie, raison d'arrêt, usage, durées et coût ; le prompt rendu est ce que le modèle voit vraiment.",
+      "distracteurs": [
+        "Seulement la question de l'utilisateur et la réponse finale ; le prompt, les paramètres et le contexte se recalculent à partir du code source au moment de l'enquête.",
+        "Uniquement la durée et le code de statut, le contenu étant trop volumineux pour être conservé.",
+        "Le nom de l'utilisateur et son adresse IP, pour pouvoir le contacter en cas de réponse incorrecte."
+      ]
+    },
+    {
+      "question": "À quoi sert le taux de lecture en cache et que signale sa chute ?",
+      "bonne": "La part des tokens d'entrée lus en cache ; une chute révèle un élément variable placé en début de prompt.",
+      "distracteurs": [
+        "La part des réponses servies par un cache sémantique ; une chute signale que les utilisateurs posent des questions nouvelles.",
+        "La part de la mémoire du serveur utilisée par le cache ; une chute signale une fuite mémoire dans l'application.",
+        "La part des requêtes servies par le CDN ; une chute signale une panne du fournisseur de CDN."
+      ]
+    },
+    {
+      "question": "Comment mesurer la qualité d'une application à base de LLM en production ?",
+      "bonne": "Retours explicites liés à la trace, signaux implicites, évaluations d'un juge sur un échantillon calibré par des humains, et échecs reversés dans le jeu d'évaluation.",
+      "distracteurs": [
+        "Uniquement par le nombre de requêtes quotidiennes et la durée moyenne des sessions, une hausse de ces deux chiffres indiquant mécaniquement une meilleure qualité des réponses.",
+        "En demandant au modèle de noter lui-même chacune de ses réponses de 1 à 10.",
+        "Par le taux d'erreurs HTTP, la qualité étant bonne tant que le modèle ne renvoie pas d'erreur."
+      ]
+    },
+    {
+      "question": "Comment détecter une régression après un changement de prompt ou de modèle, et comment protéger les données dans les traces ?",
+      "bonne": "Jeu d'évaluation dans le pipeline, déploiement progressif comparé par version, surveillance de la dérive ; masquage, rétention limitée, accès restreint et effacement des traces.",
+      "distracteurs": [
+        "Comparer le nombre de tokens avant et après le changement ; chiffrer les traces avec la clé du fournisseur.",
+        "Attendre les plaintes des utilisateurs avant de comparer quoi que ce soit ; côté données, supprimer toutes les traces au bout d'une heure, ce qui suffit à protéger le contenu.",
+        "Relancer le même prompt cent fois en production ; publier les traces anonymisées pour la transparence."
+      ]
+    }
+  ]
+}

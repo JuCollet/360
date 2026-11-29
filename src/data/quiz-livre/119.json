@@ -1,0 +1,26 @@
+{
+  "numero": 119,
+  "titre": "Architectures d'agents",
+  "questions": [
+    {
+      "question": "Quelle est la différence entre un workflow et un agent, et qu'est-ce que chacun apporte et coûte ?",
+      "reponse": "Dans un workflow, le code fixe l'ordre des étapes et chaque appel au modèle a un rôle étroit ; c'est prévisible en coût et en latence, testable étape par étape, et l'on sait où il échoue. Dans un agent, le modèle choisit ses actions et le nombre d'étapes dans une boucle bornée ; c'est souple face aux tâches imprévues, mais le coût et la latence varient, les résultats sont moins reproductibles et les tests plus difficiles. On choisit le niveau d'autonomie le plus bas qui résout le problème."
+    },
+    {
+      "question": "Citer trois motifs de workflow et un cas d'usage pour chacun.",
+      "reponse": "L'enchaînement de prompts avec portes de contrôle, par exemple extraire puis vérifier puis rédiger une réponse à une réclamation ; le routage, qui classe une demande et l'envoie vers un traitement spécialisé ou un modèle adapté, par exemple un support client ; la parallélisation par sectionnement ou vote, par exemple analyser chaque clause d'un contrat séparément ; la boucle évaluateur et optimiseur, par exemple générer du code jusqu'à ce que les tests passent."
+    },
+    {
+      "question": "Pourquoi demander à un agent de planifier avant d'agir ?",
+      "reponse": "Le plan oblige le modèle à considérer la tâche entière avant de se lancer, sert de mémoire de travail qui survit à la compaction du contexte, et rend l'agent observable : l'utilisateur voit l'avancement et peut corriger le plan avant l'exécution. Figé avant la lecture de contenus non fiables, il protège aussi contre les injections qui voudraient changer le cours de la tâche."
+    },
+    {
+      "question": "Quels sont les avantages et les inconvénients d'un orchestrateur qui délègue à des sous-agents ?",
+      "reponse": "Chaque sous-agent a un contexte neuf limité à sa mission, ce qui garde le contexte de l'orchestrateur propre ; les sous-tâches indépendantes s'exécutent en parallèle, avec des outils et des modèles adaptés. En revanche, le coût en tokens est multiplié, l'information se perd dans les synthèses, et la qualité dépend de la précision des missions, qui doivent préciser objectif, format de retour, périmètre et critère d'arrêt. Le motif convient aux tâches larges et parallélisables, mal aux tâches très interdépendantes."
+    },
+    {
+      "question": "Dans quels cas un agent est-il une mauvaise idée ?",
+      "reponse": "Quand le chemin est connu et peut s'écrire comme un workflow ; quand les erreurs coûtent cher et ne se détectent pas ; quand la latence doit être faible et constante ; quand le volume est élevé et la marge faible ; quand il faut expliquer chaque décision ; et quand une règle, une requête ou du code classique suffit. L'accumulation des erreurs sur de longues chaînes, par exemple 95 % de réussite par étape sur vingt étapes donnant environ un tiers de réussite, renforce l'intérêt des étapes vérifiables."
+    }
+  ]
+}

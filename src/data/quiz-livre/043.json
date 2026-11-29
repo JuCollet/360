@@ -1,0 +1,26 @@
+{
+  "numero": 43,
+  "titre": "Idempotence et retries",
+  "questions": [
+    {
+      "question": "Pourquoi un délai d'expiration sur une requête de paiement pose-t-il un problème, et qu'apporte l'idempotence ?",
+      "reponse": "Le client ne peut pas savoir si la requête a été perdue avant d'arriver ou si le paiement a été effectué et seule la réponse s'est perdue. Sans idempotence, ne pas réessayer peut perdre le paiement et réessayer peut débiter deux fois. Si l'opération est idempotente, le client peut réessayer sans risque : un doublon ne produit aucun effet supplémentaire."
+    },
+    {
+      "question": "Classez `GET`, `POST`, `PUT` et `DELETE` selon les propriétés sûre et idempotente.",
+      "reponse": "`GET` est sûre et idempotente ; `PUT` et `DELETE` sont idempotentes mais pas sûres, puisqu'elles modifient l'état ; `POST` n'est ni sûre ni idempotente. Un `DELETE` répété peut renvoyer `404` la seconde fois sans cesser d'être idempotent, car l'idempotence porte sur l'état, pas sur la réponse."
+    },
+    {
+      "question": "Comment un serveur traite-t-il une requête munie d'une clé d'idempotence ?",
+      "reponse": "Si la clé est inconnue, il l'enregistre avec une empreinte de la requête, exécute l'opération et mémorise la réponse. Si la clé est connue et l'opération terminée, il renvoie la réponse mémorisée sans rien refaire. Si l'opération est encore en cours, il répond `409`, et si l'empreinte diffère, `422`. Les clés sont rangées par client et expirent après une durée bornée."
+    },
+    {
+      "question": "Quelles erreurs faut-il réessayer, et comment espacer les tentatives ?",
+      "reponse": "Les erreurs passagères : erreurs réseau, délais dépassés, `502`, `503`, `504` et `429` en respectant `Retry-After`, et seulement pour des opérations idempotentes ou protégées par une clé. Pas les erreurs du client comme `400`, `401`, `403`, `404` ou `422`. On espace les tentatives par une attente exponentielle plafonnée, avec une gigue aléatoire, un nombre maximal d'essais et une échéance globale."
+    },
+    {
+      "question": "Qu'est-ce que l'amplification des nouveaux essais, et comment l'éviter ?",
+      "reponse": "Quand plusieurs niveaux d'une chaîne réessaient chacun, le nombre de requêtes se multiplie : trois niveaux qui réessaient trois fois produisent jusqu'à vingt-sept appels vers un service déjà en difficulté. On ne réessaie qu'à un seul niveau, on limite les tentatives par un budget, on ajoute de la gigue et l'on coupe les appels vers un service en panne avec un disjoncteur."
+    }
+  ]
+}

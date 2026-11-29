@@ -1,0 +1,26 @@
+{
+  "numero": 83,
+  "titre": "Écrire un bon Dockerfile",
+  "questions": [
+    {
+      "question": "Comment fonctionne le cache de construction, et comment ordonner un Dockerfile pour en tirer parti ?",
+      "reponse": "Chaque instruction produit une couche réutilisée si l'instruction et ses entrées (contenu des fichiers copiés, couche précédente) n'ont pas changé ; dès qu'une couche est invalidée, toutes les suivantes le sont aussi. On ordonne donc du moins changeant au plus changeant : image de base, copie du seul fichier de dépendances (`pom.xml`, `package.json` et le verrou), installation des dépendances, puis copie du code et compilation. Une modification du code ne reconstruit que les dernières couches. Les montages de cache gardent en plus le dépôt local de dépendances entre deux constructions."
+    },
+    {
+      "question": "Qu'apporte une construction en plusieurs étapes ?",
+      "reponse": "Une première étape, basée sur une image riche (JDK, Maven, Node), compile l'application ; l'étape finale, basée sur une image minimale (JRE, distroless, serveur statique), ne reçoit que le résultat par COPY --from. Les outils de compilation, les sources et les caches n'apparaissent pas dans l'image publiée, qui est plus petite, plus rapide à télécharger et expose moins de surface d'attaque, tout en restant décrite dans un seul fichier."
+    },
+    {
+      "question": "Pourquoi la forme de ENTRYPOINT ou CMD compte-t-elle pour l'arrêt du conteneur ?",
+      "reponse": "La forme chaîne passe par /bin/sh -c : le shell devient le PID 1, ne relaie pas SIGTERM au programme, et le noyau n'applique pas d'action par défaut au PID 1 ; le conteneur ne s'arrête qu'au SIGKILL de fin de délai de grâce (code 137), sans arrêt propre. La forme tableau lance directement le programme, qui reçoit SIGTERM. Un script de démarrage doit finir par exec, et un processus d'initialisation (tini, --init) relaie les signaux et ramasse les zombies si l'application lance des fils."
+    },
+    {
+      "question": "Comment utiliser un jeton de registre privé pendant la construction sans qu'il se retrouve dans l'image ?",
+      "reponse": "Ni ARG, ni ENV, ni COPY suivi d'une suppression : ils laissent le secret dans les métadonnées ou dans une couche, lisibles avec docker history ou en extrayant les couches. On utilise un montage de secret de BuildKit (RUN --mount=type=secret), qui rend le fichier disponible pendant une seule instruction sans l'écrire dans une couche, le secret étant fourni au moment du build par --secret. Le `.dockerignore` évite aussi d'envoyer des fichiers sensibles dans le contexte."
+    },
+    {
+      "question": "Pourquoi éviter d'inscrire la configuration d'environnement dans l'image d'une application monopage, et que faire à la place ?",
+      "reponse": "Les variables lues par le bundler sont inscrites en dur dans les fichiers JavaScript à la construction, ce qui oblige à construire une image par environnement ; on perd alors le principe de promouvoir exactement la même image testée jusqu'en production. On charge plutôt la configuration à l'exécution : un fichier `config.json` généré au démarrage du conteneur à partir des variables d'environnement (ou monté par l'orchestrateur), lu par l'application avant son démarrage."
+    }
+  ]
+}

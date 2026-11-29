@@ -1,0 +1,50 @@
+{
+  "numero": 57,
+  "questions": [
+    {
+      "question": "Quels symptômes indiquent qu'une cascade de conditions gagnerait à être remplacée par le pattern Strategy ?",
+      "bonne": "La même condition sur le même critère se répète dans plusieurs méthodes, les branches grossissent et se testent mal ; deux branches stables ne le justifient pas.",
+      "distracteurs": [
+        "Toute condition `if` avec un `else`, car une Strategy est toujours plus lisible et plus rapide qu'une condition, quel que soit le nombre de branches ou leur stabilité.",
+        "Une condition qui dépend de l'heure ou de la date, car Strategy est le seul pattern qui permet de simuler le temps dans les tests.",
+        "Une condition qui lit la base de données, car Strategy permet de mettre en cache le résultat de chaque branche dans le contexte."
+      ]
+    },
+    {
+      "question": "Décrivez les trois éléments du pattern et le rôle du polymorphisme.",
+      "bonne": "Une interface pour l'opération variable, des stratégies concrètes, un contexte qui délègue, sans `switch`.",
+      "distracteurs": [
+        "Une classe abstraite fixe l'algorithme, des sous-classes fournissent les étapes, et un `switch` central choisit la sous-classe à instancier.",
+        "Un sujet notifie des observateurs, qui choisissent chacun une stratégie ; le polymorphisme sert à trier les observateurs par priorité.",
+        "Une fabrique crée les stratégies, un registre les met en cache, et le polymorphisme permet de les sérialiser pour les envoyer au client."
+      ]
+    },
+    {
+      "question": "Comment le pattern s'exprime-t-il en JavaScript, et comment passe-t-on des paramètres à une stratégie ?",
+      "bonne": "Une fonction typée, ou un objet si plusieurs opérations ; les paramètres sont capturés par une fermeture.",
+      "distracteurs": [
+        "Une classe obligatoirement, car JavaScript ne permet pas de passer une fonction en paramètre ; les paramètres passent par des variables globales.",
+        "Un module ES importé dynamiquement selon le cas ; les paramètres sont passés par l'URL du module, comme une chaîne de requête.",
+        "Un Web Worker par stratégie ; les paramètres sont envoyés par `postMessage` et le résultat revient de façon asynchrone."
+      ]
+    },
+    {
+      "question": "Où et comment choisir la stratégie à utiliser ?",
+      "bonne": "Une seule fois, à la frontière du système : registre clé-stratégie, configuration ou paramètre de l'appelant.",
+      "distracteurs": [
+        "Dans chaque méthode qui l'utilise, par une condition locale, pour que chaque méthode puisse choisir la stratégie la plus adaptée.",
+        "À l'intérieur de chaque stratégie, qui décide elle-même si elle s'applique ou si elle passe la main à la suivante de la liste.",
+        "Au hasard parmi les implémentations disponibles, pour répartir la charge, comme le ferait un répartiteur de charge."
+      ]
+    },
+    {
+      "question": "Qu'est-ce qui distingue Strategy de State et du patron de méthode ?",
+      "bonne": "Avec Strategy, l'extérieur choisit ; avec State, l'objet change lui-même de comportement ; le patron de méthode passe par l'héritage, Strategy par la composition.",
+      "distracteurs": [
+        "Avec Strategy, l'objet change lui-même de comportement ; avec State, c'est l'extérieur qui choisit ; le patron de méthode, lui, passe uniquement par la composition d'objets.",
+        "Strategy ne s'applique qu'aux algorithmes de tri, State aux interfaces graphiques, et le patron de méthode aux fichiers de configuration.",
+        "Les trois sont équivalents ; seul le nombre de classes concrètes change, le patron de méthode n'en ayant qu'une seule."
+      ]
+    }
+  ]
+}

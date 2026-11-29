@@ -1,0 +1,26 @@
+{
+  "numero": 10,
+  "titre": "Load balancers et reverse proxies",
+  "questions": [
+    {
+      "question": "Quelle est la différence entre un proxy classique et un reverse proxy ? Citez trois tâches qu'un reverse proxy peut prendre en charge.",
+      "reponse": "Un proxy classique agit pour le compte des clients, qui passent par lui pour sortir vers Internet ; un reverse proxy agit pour le compte des serveurs, devant lesquels il se place pour recevoir les requêtes entrantes. Un reverse proxy peut terminer TLS, router selon le chemin ou le domaine, compresser, mettre en cache, limiter le nombre de requêtes et répartir la charge."
+    },
+    {
+      "question": "Pourquoi la configuration nginx d'une application monopage renvoie-t-elle `index.html` pour toute URL inconnue ?",
+      "reponse": "Les routes de l'application, comme `/profil`, n'existent pas sous forme de fichiers sur le serveur : elles sont gérées par le routeur côté client. En renvoyant `index.html` quand aucun fichier ne correspond, l'application se charge et son routeur affiche la bonne page ; sinon, un rechargement ou un lien direct produirait une erreur 404."
+    },
+    {
+      "question": "Comparez un load balancer L4 et un load balancer L7 : ce que chacun voit, ce qu'il peut faire, et ce qu'il coûte.",
+      "reponse": "Le L4 ne voit que les connexions (adresses IP et ports) : il choisit un serveur à l'ouverture et transmet les octets sans les lire. Il est très rapide et fonctionne pour tout protocole, mais ne peut pas router selon le contenu. Le L7 termine TLS et lit chaque requête HTTP : il peut router selon l'URL, le domaine, un en-tête ou un cookie et réécrire les requêtes, au prix de plus de calcul et de la gestion des certificats."
+    },
+    {
+      "question": "À quoi servent les health checks ? Quelle différence y a-t-il entre un serveur vivant et un serveur prêt ?",
+      "reponse": "Ils permettent au load balancer de vérifier régulièrement chaque instance et de retirer de la rotation celles qui échouent, puis de les réintégrer quand elles répondent à nouveau. Un serveur vivant a un processus qui tourne ; un serveur prêt est en plus capable de traiter des requêtes (démarrage terminé, dépendances essentielles joignables). Seul un serveur prêt doit recevoir du trafic."
+    },
+    {
+      "question": "Qu'est-ce qu'une sticky session ? Pourquoi est-il préférable de rendre les serveurs sans état, et comment ?",
+      "reponse": "C'est le fait que le load balancer renvoie toujours un même client vers le même serveur, souvent grâce à un cookie, parce que ce serveur garde son état en mémoire. Cela répartit mal la charge et fait perdre les sessions quand le serveur tombe ou est redéployé. On rend les serveurs sans état en plaçant les sessions dans un stockage partagé comme Redis ou dans un jeton signé porté par le client, pour que n'importe quelle instance puisse répondre."
+    }
+  ]
+}

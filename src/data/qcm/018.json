@@ -1,0 +1,50 @@
+{
+  "numero": 18,
+  "questions": [
+    {
+      "question": "Pourquoi `UPDATE produits SET stock = stock - 1 WHERE id = 7 AND stock > 0` est-il plus sûr qu'un SELECT suivi d'un UPDATE avec la valeur calculée ?",
+      "bonne": "Lecture et écriture se font en une opération sur la valeur à jour, sous verrou ; `stock > 0` évite le négatif.",
+      "distracteurs": [
+        "L'UPDATE s'exécute hors transaction, ce qui évite de poser des verrous et laisse les ventes simultanées s'appliquer plus vite.",
+        "L'UPDATE est mis en cache par la base, ce qui garantit que deux ventes simultanées voient toujours la même valeur de stock.",
+        "L'UPDATE est rejoué automatiquement en cas de conflit, contrairement au SELECT qui échouerait avec une erreur de sérialisation."
+      ]
+    },
+    {
+      "question": "Que fait `SELECT ... FOR UPDATE`, et que se passe-t-il pour une autre transaction qui veut modifier la même ligne ?",
+      "bonne": "Un verrou exclusif jusqu'à la fin de la transaction ; une autre transaction attend puis lit la version à jour.",
+      "distracteurs": [
+        "Il copie la ligne dans une table temporaire ; une autre transaction peut alors la modifier librement, et la copie est fusionnée automatiquement au moment du commit.",
+        "Il bloque aussi toutes les lectures de la ligne ; une autre transaction échoue immédiatement avec une erreur de verrouillage.",
+        "Il réserve la ligne pour une durée fixe de quelques secondes ; une autre transaction écrase la valeur si le délai est dépassé."
+      ]
+    },
+    {
+      "question": "Qu'est-ce qu'un interblocage, et comment le prévenir ?",
+      "bonne": "Deux transactions s'attendent mutuellement pour un verrou ; on le prévient en verrouillant toujours dans le même ordre, avec des transactions courtes.",
+      "distracteurs": [
+        "Une transaction attend un verrou trop longtemps ; on le prévient en augmentant le nombre de connexions disponibles dans le pool.",
+        "Deux transactions modifient la même ligne au même instant ; on le prévient en désactivant le MVCC sur les tables les plus sollicitées de la base.",
+        "Une transaction se bloque elle-même en lisant ses propres écritures ; on le prévient en validant après chaque instruction."
+      ]
+    },
+    {
+      "question": "Comment fonctionne le verrouillage optimiste avec une colonne version, et comment l'application détecte-t-elle un conflit ?",
+      "bonne": "On écrit avec `WHERE id = ... AND version = <lue>` en incrémentant la version ; si aucune ligne n'est modifiée, il y a conflit.",
+      "distracteurs": [
+        "On pose un verrou partagé lors de la lecture, que la colonne version identifie ; un conflit est signalé par une erreur d'interblocage.",
+        "On compare la date de modification à l'heure du serveur ; un conflit est détecté si l'écart dépasse le délai de la transaction.",
+        "La base incrémente seule la version à chaque lecture ; un conflit est signalé lorsque la version lue dépasse celle qui est stockée."
+      ]
+    },
+    {
+      "question": "Deux utilisateurs éditent la même fiche client dans un formulaire pendant plusieurs minutes. Quelle approche choisir et comment la répercuter jusqu'à l'interface ?",
+      "bonne": "Le verrouillage optimiste : le formulaire garde la version lue, l'API répond 409 (ou 412 avec If-Match) si elle a changé, et l'interface propose de recharger ou comparer.",
+      "distracteurs": [
+        "Le verrouillage pessimiste : on garde la transaction ouverte pendant toute la saisie, et le second utilisateur voit le formulaire en lecture seule jusqu'à la fin.",
+        "Aucun verrou : la dernière sauvegarde gagne, car l'interface affiche toujours la valeur la plus récente à chaque nouvel enregistrement.",
+        "Un verrou par session : le premier qui ouvre la fiche la réserve jusqu'à sa déconnexion, l'API répondant 401 au second utilisateur."
+      ]
+    }
+  ]
+}

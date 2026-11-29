@@ -1,0 +1,135 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  titre: string;
+  description?: string;
+  fil?: { texte: string; href: string };
+  accueil?: boolean;
+}
+const { titre, description = "125 sessions pour faire le tour de l'IT, chacune validée par un quiz.", fil, accueil = false } = Astro.props;
+const titreComplet = accueil ? "360° · Faire le tour de l'IT" : `${titre} · 360°`;
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{titreComplet}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#fff603" />
+    <link rel="icon" href="/logo-360.svg" type="image/svg+xml" />
+  </head>
+  <body class:list={[{ accueil }]}>
+    {accueil ? (
+      <div class="compte-accueil"><div class="compte" data-compte></div></div>
+    ) : (
+      <header class="barre">
+        <div class="conteneur">
+          <a class="logo" href="/" aria-label="Accueil 360°"><img src="/logo-360.svg" alt="" /></a>
+          {fil && <a class="fil" href={fil.href}>{fil.texte}</a>}
+          <a class="droite" href="/glossaire/">Glossaire</a>
+          <div class="compte" data-compte></div>
+        </div>
+      </header>
+    )}
+    <slot />
+    <footer class="pied">
+      <div class="conteneur">
+        <p id="pied-statut">Ta progression est enregistrée dans ce navigateur.</p>
+        <button type="button" class="lien-reinit" id="reinitialiser">Réinitialiser ma progression</button>
+      </div>
+    </footer>
+    <style>
+      .pied p { margin: 0 0 6px; }
+      .lien-reinit {
+        background: none; border: 0; padding: 0;
+        color: inherit; text-decoration: underline; cursor: pointer; font-size: inherit;
+      }
+      .lien-reinit[hidden] { display: none; }
+      .compte-accueil { position: absolute; top: 12px; right: 16px; z-index: 5; }
+      .compte { position: relative; flex: none; }
+    </style>
+    <style is:global>
+      .compte .connexion {
+        display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 99px;
+        font: 600 0.82rem var(--sans); text-decoration: none; white-space: nowrap;
+        background: var(--fond); color: var(--texte); border: 1px solid var(--trait);
+      }
+      body.accueil .compte .connexion { background: var(--blanc); color: var(--noir); border-color: transparent; }
+      .compte .avatar {
+        width: 32px; height: 32px; border-radius: 50%; border: 0; padding: 0; cursor: pointer; overflow: hidden;
+        display: grid; place-items: center; background: var(--noir); color: var(--blanc); font: 600 0.85rem var(--sans);
+      }
+      .compte .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .compte .menu {
+        position: absolute; right: 0; top: calc(100% + 8px); min-width: 220px; max-width: calc(100vw - 32px);
+        background: var(--fond); color: var(--texte); border: 1px solid var(--trait); border-radius: 12px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); padding: 12px; font-size: 0.88rem;
+      }
+      .compte .menu[hidden] { display: none; }
+      .compte .menu p { margin: 0; overflow-wrap: anywhere; }
+      .compte .menu .email { color: var(--texte-doux); font-size: 0.8rem; margin: 2px 0 10px; }
+      .compte .menu button {
+        width: 100%; min-height: 40px; border-radius: 8px; border: 1px solid var(--trait);
+        background: var(--fond); color: var(--texte); font: 600 0.88rem var(--sans); cursor: pointer;
+      }
+    </style>
+    <script>
+      import {
+        compteActuel, deconnecter, initialiserCompte, reinitialiser, urlConnexion, EVENEMENT_COMPTE,
+      } from "../scripts/progression";
+
+      const echapper = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+      function afficherCompte() {
+        const c = compteActuel();
+        const reinit = document.getElementById("reinitialiser")!;
+        const statut = document.getElementById("pied-statut")!;
+        reinit.hidden = Boolean(c);
+        statut.textContent = c
+          ? `Ta progression est sauvegardée sur ton compte (${c.email}).`
+          : "Ta progression est enregistrée dans ce navigateur. Connecte-toi avec Google pour la retrouver sur tous tes appareils.";
+
+        for (const zone of document.querySelectorAll<HTMLElement>("[data-compte]")) {
+          if (!c) {
+            zone.innerHTML = `<a class="connexion" href="${urlConnexion()}">Se connecter</a>`;
+            continue;
+          }
+          const initiale = echapper((c.nom ?? c.email).trim().charAt(0).toUpperCase());
+          const visuel = c.photo ? `<img src="${echapper(c.photo)}" alt="" referrerpolicy="no-referrer" />` : initiale;
+          zone.innerHTML = `
+            <button class="avatar" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Mon compte">${visuel}</button>
+            <div class="menu" hidden>
+              <p><strong>${echapper(c.nom ?? "Mon compte")}</strong></p>
+              <p class="email">${echapper(c.email)}</p>
+              <button type="button" data-deconnexion>Se déconnecter</button>
+            </div>`;
+          const bouton = zone.querySelector<HTMLButtonElement>(".avatar")!;
+          const menu = zone.querySelector<HTMLElement>(".menu")!;
+          bouton.addEventListener("click", (e) => {
+            e.stopPropagation();
+            menu.hidden = !menu.hidden;
+            bouton.setAttribute("aria-expanded", String(!menu.hidden));
+          });
+          document.addEventListener("click", (e) => {
+            if (!zone.contains(e.target as Node)) menu.hidden = true;
+          });
+          zone.querySelector("[data-deconnexion]")!.addEventListener("click", () => deconnecter());
+        }
+      }
+
+      window.addEventListener(EVENEMENT_COMPTE, afficherCompte);
+      afficherCompte();
+      initialiserCompte();
+
+      document.getElementById("reinitialiser")?.addEventListener("click", () => {
+        if (confirm("Effacer toute ta progression (cours validés et historique) ?")) {
+          reinitialiser();
+          location.reload();
+        }
+      });
+    </script>
+  </body>
+</html>

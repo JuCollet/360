@@ -1,0 +1,50 @@
+{
+  "numero": 86,
+  "questions": [
+    {
+      "question": "Quelle différence entre intégration continue, livraison continue et déploiement continu ?",
+      "bonne": "L'intégration fusionne souvent avec vérification automatique ; la livraison rend chaque version prête, déployée par un geste humain ; le déploiement continu supprime ce geste.",
+      "distracteurs": [
+        "L'intégration continue déploie en production à chaque commit ; la livraison continue envoie les artefacts aux clients ; le déploiement continu planifie les mises en production à l'avance.",
+        "Ce sont trois noms du même pipeline, utilisés selon que l'on parle de GitHub Actions, de GitLab CI ou de Jenkins.",
+        "L'intégration concerne le frontend, la livraison le backend, et le déploiement continu l'infrastructure de l'application."
+      ]
+    },
+    {
+      "question": "Pourquoi faut-il construire l'artefact une seule fois plutôt que pour chaque environnement ?",
+      "bonne": "Reconstruire peut changer l'artefact : on construit une fois, on l'identifie de façon immuable et on le promeut.",
+      "distracteurs": [
+        "Construire pour chaque environnement est interdit par les registres d'images, qui refusent deux images avec la même étiquette.",
+        "Construire une seule fois économise surtout de l'espace disque, l'artefact produit étant toujours identique d'une fois sur l'autre.",
+        "Construire pour chaque environnement empêche les tests automatisés, qui ne savent pas choisir l'artefact à tester."
+      ]
+    },
+    {
+      "question": "Pourquoi un test instable est-il dangereux, et que faire ?",
+      "bonne": "Il habitue l'équipe à relancer sans lire l'erreur, si bien qu'un vrai échec passe inaperçu ; on le met en quarantaine et on le corrige vite.",
+      "distracteurs": [
+        "Il consomme trop de temps machine, ce qui augmente la facture de la CI ; on le supprime pour réduire les coûts.",
+        "Il bloque définitivement la branche principale, car Git refuse les fusions tant qu'un test a échoué une fois.",
+        "Il révèle une faille de sécurité dans le pipeline d'intégration ; on le relance en boucle jusqu'à ce qu'il passe, ce qui suffit à fermer la faille."
+      ]
+    },
+    {
+      "question": "Comment un pipeline peut-il accéder à un compte cloud sans stocker de clé permanente ?",
+      "bonne": "Par la fédération OIDC : la CI délivre un jeton court signé, que le cloud échange contre des droits temporaires limités au contexte.",
+      "distracteurs": [
+        "En stockant la clé dans le code source chiffrée, que le pipeline déchiffre au démarrage avec une clé publique.",
+        "En utilisant le compte personnel de l'administrateur du compte cloud, dont les identifiants sont renouvelés automatiquement chaque mois par le fournisseur.",
+        "En ouvrant le compte cloud à toutes les adresses IP de la CI, ce qui rend toute authentification inutile."
+      ]
+    },
+    {
+      "question": "Qu'apporte le développement sur tronc par rapport à des branches de fonctionnalité qui vivent plusieurs semaines ?",
+      "bonne": "Des branches courtes restent proches de la principale : conflits petits et régressions faciles à attribuer, l'inachevé étant caché derrière un drapeau.",
+      "distracteurs": [
+        "Il supprime toute revue de code, ce qui accélère les fusions et réduit le nombre de conflits entre développeurs.",
+        "Il impose un seul développeur par fonctionnalité, ce qui évite que plusieurs personnes modifient les mêmes fichiers et supprime ainsi les conflits.",
+        "Il remplace les tests automatisés par des tests manuels sur la branche principale, plus fiables et plus rapides."
+      ]
+    }
+  ]
+}

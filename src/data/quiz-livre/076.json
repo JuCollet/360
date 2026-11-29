@@ -1,0 +1,26 @@
+{
+  "numero": 76,
+  "titre": "Fichiers, permissions et utilisateurs",
+  "questions": [
+    {
+      "question": "Que signifient les permissions rwx sur un répertoire, et pourquoi peut-on ne pas pouvoir lire un fichier qui est pourtant en 644 ?",
+      "reponse": "Sur un répertoire, r permet de lister les noms, w de créer, renommer ou supprimer des entrées, x de le traverser pour accéder à son contenu. Pour lire un fichier, il faut le droit x sur chaque répertoire du chemin, puis r sur le fichier. Un fichier en 644 reste inaccessible si un répertoire parent n'est pas traversable par le compte qui tente de le lire."
+    },
+    {
+      "question": "Pourquoi chmod 777 n'est-il pas une solution à une erreur « Permission denied », et quelle démarche adopter ?",
+      "reponse": "777 donne lecture, écriture et exécution à tous les comptes : n'importe quel service compromis peut lire ou modifier le fichier, et si c'est un script exécuté par un compte plus privilégié, le modifier revient à exécuter du code avec ses droits ; sur un répertoire, chacun peut supprimer les fichiers des autres. Il faut identifier sous quel compte tourne le processus et de quel accès il a besoin, puis corriger le propriétaire, le groupe, l'appartenance au groupe ou un droit précis, sans oublier les répertoires du chemin."
+    },
+    {
+      "question": "Que représentent 640 et 750 en notation octale, et pour quels usages ?",
+      "reponse": "R vaut 4, w vaut 2, x vaut 1. 640 donne rw au propriétaire, r au groupe et rien aux autres : adapté à un fichier de configuration ou de secrets lu par un groupe de service. 750 donne rwx au propriétaire, rx au groupe et rien aux autres : adapté à un répertoire ou un programme réservé à une équipe ou à un service."
+    },
+    {
+      "question": "À quoi servent le bit setgid sur un répertoire et le sticky bit ?",
+      "reponse": "Le setgid sur un répertoire fait hériter aux fichiers créés à l'intérieur le groupe du répertoire, ce qui facilite les répertoires partagés par plusieurs comptes d'un même groupe. Le sticky bit ne permet de supprimer un fichier qu'à son propriétaire, même si le répertoire est accessible en écriture par tous : c'est ce qui protège les fichiers de chacun dans /tmp."
+    },
+    {
+      "question": "Un conteneur qui tourne sous l'UID 998 reçoit « Permission denied » sur un volume monté depuis l'hôte, dont les fichiers appartiennent à l'UID 1000. Pourquoi, et comment corriger ?",
+      "reponse": "Le conteneur partage le noyau de l'hôte, qui ne connaît que les UID numériques ; les noms d'utilisateurs n'ont pas de sens entre les deux. Les fichiers appartenant à 1000, le processus d'UID 998 n'a que les droits des « autres ». On corrige en alignant l'UID du conteneur sur celui des fichiers, ou en donnant au volume le bon propriétaire ou groupe, et non en ouvrant le volume à tous."
+    }
+  ]
+}

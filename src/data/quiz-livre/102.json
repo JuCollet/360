@@ -1,0 +1,26 @@
+{
+  "numero": 102,
+  "titre": "Complexité algorithmique en pratique",
+  "questions": [
+    {
+      "question": "Que signifie qu'un algorithme est en O(n²), et pourquoi ignore-t-on les constantes ?",
+      "reponse": "Le travail croît au plus comme le carré de la taille de l'entrée : doubler les données multiplie le travail par quatre, les multiplier par dix le multiplie par cent. On ignore les constantes et les termes secondaires parce que le grand O décrit la forme de la croissance pour de grandes tailles, où le terme dominant écrase le reste ; il ne donne pas le temps absolu, qui dépend des constantes, de la machine et du langage."
+    },
+    {
+      "question": "Pourquoi `commandes.filter((c) => ids.includes(c.clientId))` est-il quadratique, et comment le corriger ?",
+      "reponse": "`includes` parcourt toute la liste d'identifiants pour chaque commande : n commandes et m identifiants donnent O(n × m) comparaisons, quadratique si les deux tailles sont du même ordre. On construit une fois un `Set` des identifiants, en O(m), puis on teste l'appartenance avec `has` en temps constant, ce qui donne O(n + m). La même correction s'applique à `contains` sur une liste Java."
+    },
+    {
+      "question": "D'où vient la complexité logarithmique, et où la rencontre-t-on ?",
+      "reponse": "Elle vient des algorithmes qui éliminent une fraction fixe des candidats à chaque étape, comme la recherche dichotomique qui divise par deux l'espace de recherche : vingt étapes pour un million d'éléments. On la retrouve dans les index en arbre B des bases de données, dans `git bisect`, et comme facteur du tri efficace en O(n log n), obtenu en divisant pour régner."
+    },
+    {
+      "question": "Qu'est-ce qu'une complexité amortie ? Donner un exemple.",
+      "reponse": "C'est le coût moyen d'une opération sur une longue suite d'opérations, quand la plupart sont rapides et quelques-unes coûteuses. L'ajout à la fin d'un tableau dynamique est en temps constant tant qu'il reste de la place, puis le tableau est réalloué au double et tout est copié en O(n) ; cette copie étant rare, n ajouts coûtent O(n) au total, soit O(1) amorti. La latence d'une opération isolée peut néanmoins être élevée, d'où la préallocation quand la taille est connue."
+    },
+    {
+      "question": "Comment la complexité s'applique-t-elle à un système plutôt qu'à une fonction ?",
+      "reponse": "On compte les opérations coûteuses comme les allers-retours réseau ou les lignes lues. Le problème des N+1 requêtes fait O(n) allers-retours au lieu d'un seul ; une requête sans index fait un parcours complet en O(n) au lieu d'une recherche en O(log n) ; la pagination par décalage lit toutes les lignes précédentes ; une diffusion où chaque nœud parle à tous échange O(n²) messages. On se demande quel travail grandit avec le nombre de lignes, d'utilisateurs ou de nœuds, et à quelle vitesse."
+    }
+  ]
+}

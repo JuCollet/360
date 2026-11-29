@@ -1,0 +1,50 @@
+{
+  "numero": 10,
+  "questions": [
+    {
+      "question": "Quelle est la différence entre un proxy classique et un reverse proxy ? Citez trois tâches qu'un reverse proxy peut prendre en charge.",
+      "bonne": "Le proxy classique agit pour les clients qui sortent, le reverse proxy pour les serveurs derrière lui ; il peut terminer TLS, router, compresser, cacher et répartir.",
+      "distracteurs": [
+        "Le reverse proxy agit pour les clients qui sortent vers Internet ; il peut filtrer les sites visités, masquer l'adresse du client et bloquer les publicités de chaque page.",
+        "Le proxy classique est logiciel et le reverse proxy matériel ; ce dernier peut seulement répartir la charge entre plusieurs serveurs.",
+        "Le reverse proxy agit au niveau IP et le proxy classique au niveau HTTP ; il peut seulement traduire les adresses (NAT)."
+      ]
+    },
+    {
+      "question": "Pourquoi la configuration nginx d'une application monopage renvoie-t-elle `index.html` pour toute URL inconnue ?",
+      "bonne": "Les routes comme `/profil` ne sont pas des fichiers : renvoyer `index.html` laisse le routeur côté client afficher la bonne page au lieu d'une 404.",
+      "distracteurs": [
+        "Pour que les moteurs de recherche indexent toutes les pages, qui doivent avoir le même contenu HTML.",
+        "Pour forcer le navigateur à revalider le cache, car `index.html` est servi avec `no-store`.",
+        "Pour éviter les attaques par traversée de répertoire, en masquant la structure réelle des fichiers du serveur derrière une page unique pour toutes les URL."
+      ]
+    },
+    {
+      "question": "Comparez un load balancer L4 et un load balancer L7 : ce que chacun voit, ce qu'il peut faire, et ce qu'il coûte.",
+      "bonne": "Le L4 voit les connexions (IP, ports) et transmet les octets, rapide et universel ; le L7 lit les requêtes HTTP et route selon le contenu, au prix de calcul et de certificats.",
+      "distracteurs": [
+        "Le L4 lit les requêtes HTTP et peut router selon l'URL ; le L7 ne voit que les adresses, ce qui le rend plus rapide mais moins précis.",
+        "Le L4 répartit les paquets un par un entre les serveurs, sans notion de connexion ; le L7 répartit les sessions, mais seulement pour les protocoles qui ne sont pas chiffrés.",
+        "Les deux voient la même chose ; le L7 ajoute seulement la compression, ce qui le rend légèrement plus lent."
+      ]
+    },
+    {
+      "question": "À quoi servent les health checks ? Quelle différence y a-t-il entre un serveur vivant et un serveur prêt ?",
+      "bonne": "Ils retirent de la rotation les instances qui échouent ; un serveur vivant a un processus qui tourne, un serveur prêt peut en plus traiter des requêtes.",
+      "distracteurs": [
+        "Ils redémarrent automatiquement les serveurs en panne ; un serveur vivant répond au ping, un serveur prêt a vidé ses caches.",
+        "Ils mesurent la latence pour la facturation ; un serveur vivant reçoit du trafic, un serveur prêt attend en réserve.",
+        "Ils vérifient la validité des certificats TLS des instances ; un serveur vivant a un certificat valide, un serveur prêt possède en plus sa clé privée."
+      ]
+    },
+    {
+      "question": "Qu'est-ce qu'une sticky session ? Pourquoi est-il préférable de rendre les serveurs sans état, et comment ?",
+      "bonne": "Le même client renvoyé vers le même serveur qui garde son état ; mieux vaut placer les sessions dans un stockage partagé ou un jeton signé, pour que toute instance réponde.",
+      "distracteurs": [
+        "Une session qui survit au redémarrage du serveur grâce au disque local ; mieux vaut la garder en mémoire vive, ce qui est plus rapide et rend le serveur sans état.",
+        "Une session partagée entre plusieurs utilisateurs ; mieux vaut un cookie par utilisateur, stocké sur le load balancer.",
+        "Une connexion TCP gardée ouverte pour un client ; mieux vaut la fermer après chaque requête pour libérer le serveur."
+      ]
+    }
+  ]
+}

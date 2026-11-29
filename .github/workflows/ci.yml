@@ -1,0 +1,116 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  site:
+    name: Site (Astro) et QCM
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .tool-versions
+          cache: npm
+      - run: npm ci
+      - run: npm run qcm:controle
+      - run: npm run build
+
+  api:
+    name: API (Node)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: api
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .tool-versions
+          cache: npm
+          cache-dependency-path: api/package-lock.json
+      - run: npm ci
+      - run: npm test
+
+  # Images publiées sur GHCR, étiquetées par le SHA du commit, seulement sur main et après les tests.
+  images:
+    name: Image ${{ matrix.name }}
+    if: github.event_name == 'push'
+    needs: [site, api]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      matrix:
+        include:
+          - name: 360-web
+            context: .
+          - name: 360-api
+            context: api
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: ${{ matrix.context }}
+          push: true
+          tags: ghcr.io/jucollet/${{ matrix.name }}:${{ github.sha }}
+          labels: org.opencontainers.image.source=https://github.com/JuCollet/360-web
+          cache-from: type=gha,scope=${{ matrix.name }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.name }}
+
+  # Promotion : on pointe les manifests du dépôt homelab-deploy sur les nouvelles images (ArgoCD déploie).
+  deploy:
+    name: Promotion sur le homelab
+    if: github.event_name == 'push'
+    needs: [images]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    concurrency:
+      group: deploy-homelab
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: JuCollet/homelab-deploy
+          ref: main
+          ssh-key: ${{ secrets.HOMELAB_DEPLOY_KEY }}
+      - name: Pointer les manifests sur les nouvelles images
+        env:
+          SHA: ${{ github.sha }}
+        run: |
+          sed -i -E "s|(ghcr.io/jucollet/360-web:)[0-9a-f]{40}|\1${SHA}|" prod/360/web.yaml
+          sed -i -E "s|(ghcr.io/jucollet/360-api:)[0-9a-f]{40}|\1${SHA}|" prod/360/api.yaml
+          grep -q "360-web:${SHA}" prod/360/web.yaml
+          grep -q "360-api:${SHA}" prod/360/api.yaml
+          if git diff --quiet; then
+            echo "Manifests déjà à jour."
+            exit 0
+          fi
+          git config user.name "360-ci"
+          git config user.email "360-ci@users.noreply.github.com"
+          git commit -am "Deploy 360 ${SHA:0:7}"
+          git push origin HEAD:main

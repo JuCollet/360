@@ -1,0 +1,50 @@
+{
+  "numero": 70,
+  "questions": [
+    {
+      "question": "Qu'est-ce qu'une machine à états répliquée, et quel rôle y joue le consensus ?",
+      "bonne": "Des machines appliquent les mêmes opérations dans le même ordre ; le consensus les accorde sur ce journal.",
+      "distracteurs": [
+        "Une seule machine exécute les opérations et copie régulièrement son état complet sur les autres ; le consensus sert à choisir quand faire cette copie.",
+        "Chaque machine applique les opérations dans l'ordre de réception ; le consensus corrige ensuite les états divergents par un vote.",
+        "Les machines partagent un même disque ; le consensus décide laquelle a le droit d'écrire sur ce disque à chaque instant."
+      ]
+    },
+    {
+      "question": "Pourquoi un groupe de consensus compte-t-il le plus souvent trois ou cinq machines ?",
+      "bonne": "Une décision exige une majorité et deux majorités se chevauchent ; 2f + 1 machines tolèrent f pannes, et un nombre pair n'apporte rien.",
+      "distracteurs": [
+        "Les protocoles de consensus imposent un nombre impair de machines pour pouvoir tirer au sort un leader en cas d'égalité parfaite des votes.",
+        "Au-delà de cinq machines, le réseau ne peut plus transporter les messages de vote dans le délai d'élection prévu.",
+        "Trois ou cinq machines permettent de répartir les données en shards égaux, ce qui équilibre la charge d'écriture."
+      ]
+    },
+    {
+      "question": "Comment Raft évite-t-il d'avoir deux leaders, ou un leader qui aurait perdu des entrées validées ?",
+      "bonne": "Un vote par mandat et une majorité requise ; on refuse son vote à un candidat au journal moins à jour.",
+      "distracteurs": [
+        "Le leader est toujours la machine de plus petit identifiant, et il copie son journal sur les autres à chaque démarrage.",
+        "Les machines tirent un leader au sort à chaque écriture, et les entrées validées sont conservées par un serveur externe.",
+        "Le leader est désigné manuellement par l'administrateur, qui vérifie lui-même que son journal est complet."
+      ]
+    },
+    {
+      "question": "Pendant une partition, que se passe-t-il pour un ancien leader isolé dans la minorité ?",
+      "bonne": "Il ne réunit plus de majorité, donc rien n'est validé ; au retour du réseau, il voit le mandat supérieur, redevient suiveur et perd ses entrées non validées.",
+      "distracteurs": [
+        "Il continue de valider les écritures de ses clients pendant la coupure, et la majorité fusionne ensuite ces écritures avec les siennes à la fin de la partition.",
+        "Il s'arrête définitivement et doit être réinstallé, car son journal est considéré comme corrompu par le reste du groupe.",
+        "Il devient leader de la minorité et le groupe fonctionne en deux moitiés indépendantes jusqu'à l'intervention d'un opérateur."
+      ]
+    },
+    {
+      "question": "Pourquoi lire sur le leader ne suffit-il pas toujours pour obtenir une lecture linéarisable ?",
+      "bonne": "Un ancien leader isolé peut renvoyer une valeur périmée ; il doit d'abord confirmer son rôle auprès d'une majorité.",
+      "distracteurs": [
+        "Le leader ne garde pas les données en mémoire et doit relire tout son journal depuis le disque pour chaque lecture demandée.",
+        "Les lectures sur le leader sont interdites par Raft, qui impose de lire sur un suiveur pour répartir la charge.",
+        "Le leader répond toujours avec un léger retard volontaire, ce qui rend ses lectures incohérentes par construction."
+      ]
+    }
+  ]
+}

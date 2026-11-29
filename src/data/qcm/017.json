@@ -1,0 +1,50 @@
+{
+  "numero": 17,
+  "questions": [
+    {
+      "question": "Qu'apporte le MVCC par rapport à un système où l'on verrouille chaque ligne lue ?",
+      "bonne": "Chaque transaction lit un instantané : lectures et écritures ne se bloquent plus, au prix d'un nettoyage.",
+      "distracteurs": [
+        "Chaque ligne est copiée dans un cache par transaction, ce qui supprime aussi les conflits entre deux écritures sur la même ligne.",
+        "Les écritures sont mises en file et appliquées une à une, ce qui rend toutes les transactions sérialisables sans aucun verrou.",
+        "Les lectures se font directement sur le journal, ce qui évite de toucher aux tables, mais impose de rejouer tout le journal à chaque requête."
+      ]
+    },
+    {
+      "question": "Décrivez une mise à jour perdue et la façon la plus simple de l'éviter pour un compteur de stock.",
+      "bonne": "Deux transactions lisent puis écrivent leur calcul, la seconde écrase la première ; on écrit `stock = stock - 1`.",
+      "distracteurs": [
+        "Une transaction annulée efface le stock d'une autre ; on évite cela en passant le niveau d'isolation à Read Uncommitted, pour que chacune voie tout.",
+        "Une vente est enregistrée deux fois à cause d'un réessai ; on ajoute un index unique sur le stock pour empêcher la seconde écriture.",
+        "Le stock devient négatif quand le cache n'est pas vidé ; on relit le stock deux fois de suite avant chaque écriture pour s'en assurer."
+      ]
+    },
+    {
+      "question": "Qu'est-ce que le write skew, et pourquoi le snapshot isolation ne l'empêche-t-il pas ?",
+      "bonne": "Deux transactions vérifient la même règle puis modifient des lignes différentes ; le snapshot ne détecte que les conflits sur une même ligne.",
+      "distracteurs": [
+        "Deux transactions écrivent la même ligne avec des valeurs différentes ; le snapshot isolation garde la dernière valeur sans le signaler.",
+        "Une transaction lit une donnée non validée qui est ensuite annulée ; le snapshot isolation ne voit pas les annulations des autres transactions.",
+        "Une lecture répétée renvoie des lignes nouvelles ; le snapshot isolation n'empêche pas l'apparition de lignes fantômes dans un même instantané."
+      ]
+    },
+    {
+      "question": "Quelle conséquence le niveau Serializable a-t-il sur le code de l'application ?",
+      "bonne": "La base peut annuler une transaction pour erreur de sérialisation ; il faut la rejouer, sans effet de bord externe.",
+      "distracteurs": [
+        "Les transactions s'exécutent strictement l'une après l'autre ; l'application doit donc ouvrir une connexion dédiée par utilisateur.",
+        "Toutes les lectures posent des verrous exclusifs ; l'application doit relâcher manuellement chaque verrou avant le commit final.",
+        "Aucune : le niveau est transparent pour le code, qui n'a jamais besoin de gérer d'erreur spécifique ni de rejouer quoi que ce soit."
+      ]
+    },
+    {
+      "question": "Comment rendre impossible la double réservation d'une salle sur un même créneau, indépendamment du niveau d'isolation ?",
+      "bonne": "Par une contrainte en base : index unique sur `(salle, créneau)` ou contrainte d'exclusion interdisant les chevauchements.",
+      "distracteurs": [
+        "Par une vérification dans le code avant l'insertion, qui lit les réservations existantes et refuse la seconde si le créneau est déjà pris.",
+        "Par un verrou applicatif en mémoire autour de la réservation, partagé entre tous les threads du serveur qui traite la requête.",
+        "Par un délai aléatoire avant l'insertion, qui réduit fortement la probabilité que deux réservations arrivent exactement en même temps."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "numero": 30,
+  "titre": "Cookies, jetons et JWT",
+  "questions": [
+    {
+      "question": "Pourquoi la révocation est-elle simple avec un état de connexion côté serveur et difficile avec un JWT ?",
+      "reponse": "Avec un état côté serveur, chaque requête relit l'enregistrement associé à l'identifiant : le supprimer suffit pour que la requête suivante soit refusée. Un JWT est vérifié localement grâce à sa signature, sans rien consulter, donc le serveur ne peut pas savoir qu'il a été retiré : il reste valide jusqu'à son expiration, sauf à réintroduire une liste de refus ou une autre consultation."
+    },
+    {
+      "question": "Peut-on mettre une information confidentielle dans un JWT ? Pourquoi ?",
+      "reponse": "Non. Un JWT est signé, pas chiffré : ses parties sont simplement encodées en Base64URL, et n'importe qui peut lire la charge. La signature garantit seulement que le contenu n'a pas été modifié. Pour du contenu confidentiel, il faudrait un format chiffré comme JWE, ou garder l'information côté serveur."
+    },
+    {
+      "question": "À quoi sert la rotation des refresh tokens ?",
+      "reponse": "Chaque utilisation du refresh token en délivre un nouveau et invalide l'ancien. Si un ancien jeton est présenté à nouveau, c'est qu'il a été copié : deux parties le détiennent. Le serveur révoque alors toute la chaîne issue de la connexion, ce qui coupe l'accès du voleur, au prix d'une reconnexion de l'utilisateur légitime."
+    },
+    {
+      "question": "Quel est l'intérêt et la contrepartie de stocker le jeton dans un cookie HttpOnly plutôt que dans localStorage ?",
+      "reponse": "Un script injecté par XSS ne peut pas lire un cookie HttpOnly, donc il ne peut pas exfiltrer le jeton pour l'utiliser ailleurs, alors que tout le contenu de localStorage est lisible. La contrepartie est que le cookie est envoyé automatiquement par le navigateur : l'authentification devient ambiante et il faut se protéger du CSRF. Le XSS peut toujours agir depuis la page tant qu'elle est ouverte."
+    },
+    {
+      "question": "Quelles vérifications un serveur doit-il faire en recevant un JWT, au-delà de la signature ?",
+      "reponse": "Imposer l'algorithme attendu au lieu de lire celui de l'en-tête (refuser `none` et la confusion entre RS256 et HS256), vérifier l'expiration `exp` et éventuellement `nbf`, l'émetteur `iss` et le destinataire `aud`, et choisir la clé de vérification uniquement parmi les clés connues, même si l'en-tête indique un `kid`."
+    }
+  ]
+}

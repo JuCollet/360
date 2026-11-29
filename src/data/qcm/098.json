@@ -1,0 +1,50 @@
+{
+  "numero": 98,
+  "questions": [
+    {
+      "question": "Pourquoi 100 % de disponibilité est-il un mauvais objectif ?",
+      "bonne": "C'est impossible (réseau, dépendances), inutile au-delà d'un seuil que l'utilisateur perçoit, et très coûteux en redondance et en prudence.",
+      "distracteurs": [
+        "C'est interdit par les contrats des fournisseurs cloud, qui imposent contractuellement un maximum de 99,99 % de disponibilité pour toutes les applications.",
+        "C'est facile à atteindre mais peu valorisant, car les utilisateurs ne remarquent jamais la disponibilité d'un service.",
+        "C'est mesurable seulement sur un an, ce qui rend l'objectif inutile pour piloter les déploiements au quotidien."
+      ]
+    },
+    {
+      "question": "Quelle différence entre SLI, SLO et SLA ?",
+      "bonne": "SLI : la mesure ; SLO : la cible interne ; SLA : l'engagement contractuel, plus bas que le SLO.",
+      "distracteurs": [
+        "Le SLA est la mesure, le SLI la cible interne et le SLO le contrat, fixé plus haut que la cible pour rassurer les clients.",
+        "Ce sont trois niveaux de gravité d'incident, du moins grave au plus grave, utilisés pour prioriser les alertes.",
+        "Le SLO est la mesure, le SLA la cible interne et le SLI le contrat avec le fournisseur cloud de l'application."
+      ]
+    },
+    {
+      "question": "Qu'est-ce que le budget d'erreur et comment sert-il à décider ?",
+      "bonne": "La part d'échecs tolérée par le SLO, dépensée en déploiements ; quand elle s'épuise, une politique écrite gèle les mises en production non urgentes.",
+      "distracteurs": [
+        "Le budget financier alloué chaque trimestre à la correction des bogues, réparti entre les équipes selon leur nombre d'incidents en production.",
+        "Le nombre maximal d'alertes qu'une équipe peut recevoir par semaine avant d'en désactiver certaines.",
+        "Le temps de travail réservé aux tests, qui augmente automatiquement quand le nombre d'erreurs diminue."
+      ]
+    },
+    {
+      "question": "Pourquoi alerter sur le taux de consommation du budget avec deux fenêtres, plutôt que sur un seuil d'erreur fixe ?",
+      "bonne": "Le taux de consommation reflète l'impact sur l'objectif ; la fenêtre longue garantit que c'est significatif, la courte que c'est encore en cours.",
+      "distracteurs": [
+        "Un seuil fixe est interdit par les outils de supervision modernes, qui n'acceptent que des alertes à deux fenêtres pour des raisons de compatibilité.",
+        "Deux fenêtres permettent d'alerter deux équipes différentes, l'une le jour et l'autre la nuit.",
+        "La fenêtre courte mesure les erreurs et la longue la latence, les deux étant nécessaires pour calculer le budget."
+      ]
+    },
+    {
+      "question": "Quelles sont les priorités pendant un incident et après celui-ci ?",
+      "bonne": "Pendant : rétablir avant de comprendre, rôles clairs, canal unique, atténuation connue et communication ; après : post-mortem sans reproche et actions suivies.",
+      "distracteurs": [
+        "Pendant : trouver le coupable et la cause racine exacte avant toute action ; après : sanctionner la personne responsable pour éviter que l'erreur se reproduise.",
+        "Pendant : redémarrer tous les services par précaution ; après : désactiver les alertes qui se sont déclenchées.",
+        "Pendant : attendre que l'incident se résolve seul ; après : ajouter un serveur pour éviter qu'il se reproduise."
+      ]
+    }
+  ]
+}

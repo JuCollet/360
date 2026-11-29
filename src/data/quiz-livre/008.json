@@ -1,0 +1,26 @@
+{
+  "numero": 8,
+  "titre": "Cache HTTP et CDN",
+  "questions": [
+    {
+      "question": "Quelle est la différence entre `no-cache` et `no-store` ? Dans quel cas utiliser chacun ?",
+      "reponse": "`no-cache` autorise le stockage mais impose une revalidation auprès du serveur avant chaque réutilisation ; on l'utilise pour une ressource qui peut changer à tout moment, comme `index.html`. `no-store` interdit tout stockage ; on le réserve aux données sensibles, qu'aucun cache ni disque ne doit conserver."
+    },
+    {
+      "question": "Décrivez le mécanisme de revalidation avec un ETag. Qu'est-ce qu'il économise, et qu'est-ce qu'il n'économise pas ?",
+      "reponse": "Le serveur fournit un ETag avec la réponse ; une fois la copie périmée, le navigateur renvoie la requête avec `If-None-Match` et cet ETag. Si rien n'a changé, le serveur répond 304 sans corps et la copie est réutilisée ; sinon il renvoie un 200 avec le nouveau contenu. Cela économise le transfert du contenu, mais pas l'aller-retour vers le serveur."
+    },
+    {
+      "question": "Pourquoi peut-on mettre en cache `app.4f8a2c.js` pendant un an, mais pas `index.html` ? Quel en-tête donner à chacun ?",
+      "reponse": "Le nom du fichier versionné contient une empreinte de son contenu : s'il change, son nom change, donc la copie en cache ne peut jamais être fausse. On lui donne `max-age=31536000, immutable`. `index.html` garde toujours le même nom et référence les fichiers versionnés : il doit être revalidé à chaque visite pour découvrir les nouveaux noms, avec `no-cache`."
+    },
+    {
+      "question": "Une API renvoie le profil de l'utilisateur connecté. Quelle directive est indispensable si un CDN se trouve sur le trajet, et pourquoi ?",
+      "reponse": "`private` (ou `no-store` si la donnée est sensible). Sans elle, le CDN, qui est un cache partagé, pourrait garder la réponse et servir le profil d'un utilisateur à d'autres personnes appelant la même URL."
+    },
+    {
+      "question": "Qu'est-ce qu'un hit et un miss dans un CDN ? Citez deux avantages d'un CDN en dehors du cache.",
+      "reponse": "Un hit, c'est quand le point de présence possède une copie fraîche et répond directement ; un miss, quand il doit aller chercher la ressource sur l'origine avant de la garder. En dehors du cache, un CDN termine TLS au plus près de l'utilisateur (handshake plus court), apporte HTTP/2 et HTTP/3, compresse, et absorbe les pics de trafic et certaines attaques."
+    }
+  ]
+}

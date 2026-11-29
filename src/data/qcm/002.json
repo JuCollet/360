@@ -1,0 +1,50 @@
+{
+  "numero": 2,
+  "questions": [
+    {
+      "question": "Que signifie la notation `192.168.1.0/24`, et combien de machines ce réseau peut-il accueillir ?",
+      "bonne": "Les 24 premiers bits désignent le réseau et les 8 derniers les machines : 256 adresses, moins le réseau et la diffusion, soit 254 machines.",
+      "distracteurs": [
+        "Les 24 derniers bits désignent les machines : cela fait environ 16 millions d'adresses, soit autant de machines possibles sur ce réseau local.",
+        "Le réseau peut accueillir 24 machines au maximum, le nombre après la barre indiquant la taille du sous-réseau.",
+        "Les 8 premiers bits désignent le réseau et les 24 derniers les machines : 256 machines, sans adresse réservée."
+      ]
+    },
+    {
+      "question": "Une machine veut envoyer un paquet. Comment décide-t-elle de l'envoyer directement ou à sa passerelle ? Et dans le premier cas, à quoi sert ARP ?",
+      "bonne": "Elle compare la partie réseau de la destination à la sienne grâce au masque ; si la destination est locale, ARP trouve la MAC qui correspond à l'IP visée.",
+      "distracteurs": [
+        "Elle envoie tout à sa passerelle, qui lui renvoie le paquet si la destination est locale ; ARP sert alors à traduire le nom de domaine en adresse IP.",
+        "Elle interroge le DNS pour savoir si la machine est locale ; ARP sert ensuite à attribuer une adresse IP à la carte réseau.",
+        "Elle compare les adresses MAC de la source et de la destination ; ARP sert à trouver l'adresse IP publique de la passerelle."
+      ]
+    },
+    {
+      "question": "Deux routes correspondent à une destination dans la table d'un routeur : `10.0.0.0/8` et `10.1.2.0/24`. Laquelle est choisie, et pourquoi ?",
+      "bonne": "`10.1.2.0/24`, car le routeur retient la correspondance au préfixe le plus long, la plus précise.",
+      "distracteurs": [
+        "`10.0.0.0/8`, car le routeur préfère la route qui couvre le plus d'adresses, donc la plus générale.",
+        "La première route inscrite dans la table, car les routeurs lisent leur table dans l'ordre et s'arrêtent au premier résultat.",
+        "Les deux, en alternance, car le routeur répartit le trafic entre les routes qui correspondent à la même destination."
+      ]
+    },
+    {
+      "question": "Expliquez comment le NAT d'une box permet à plusieurs appareils de partager une seule adresse publique. Pourquoi un serveur hébergé derrière cette box n'est-il pas joignable depuis Internet par défaut ?",
+      "bonne": "La box substitue son adresse publique et un port libre à l'adresse et au port privés, et note la correspondance ; un paquet entrant inconnu est jeté.",
+      "distracteurs": [
+        "La box attribue à chaque appareil une adresse publique temporaire ; un serveur derrière elle n'est pas joignable car ces adresses changent trop souvent.",
+        "La box chiffre le trafic de chaque appareil avec une clé distincte ; un serveur n'est pas joignable car les paquets entrants ne peuvent pas être déchiffrés.",
+        "La box diffuse chaque réponse à tous les appareils, qui gardent celle qui les concerne ; un serveur n'est pas joignable car le DNS public ignore les adresses privées."
+      ]
+    },
+    {
+      "question": "Un serveur de développement écoute sur `0.0.0.0:5173`. Quelle adresse faut-il saisir sur un téléphone connecté au même Wi-Fi pour y accéder, et pourquoi pas `0.0.0.0` ?",
+      "bonne": "L'IP locale de l'ordinateur, par exemple `http://192.168.1.42:5173` : `0.0.0.0` signifie « écouter sur toutes les interfaces », ce n'est pas une destination.",
+      "distracteurs": [
+        "`http://0.0.0.0:5173`, car cette adresse désigne toute machine du réseau local et le téléphone la routera vers l'ordinateur.",
+        "`http://localhost:5173`, car un réseau Wi-Fi partagé fait que `localhost` désigne la même machine pour tous les appareils qui y sont connectés en même temps.",
+        "L'adresse publique de la box, car le téléphone doit passer par Internet pour atteindre un serveur de développement."
+      ]
+    }
+  ]
+}

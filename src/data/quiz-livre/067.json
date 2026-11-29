@@ -1,0 +1,26 @@
+{
+  "numero": 67,
+  "titre": "Théorème CAP et PACELC",
+  "questions": [
+    {
+      "question": "Que dit exactement le théorème CAP, et pourquoi la formule « choisir deux propriétés sur trois » est-elle trompeuse ?",
+      "reponse": "Quand une partition réseau survient, un système dont les données sont répliquées doit choisir entre cohérence, au sens de linéarisabilité, et disponibilité. La tolérance au partitionnement n'est pas un choix, puisque les coupures arrivent forcément dans un système distribué : un système « CA » ne décrit qu'une base sur une seule machine. Hors partition, CAP ne dit rien."
+    },
+    {
+      "question": "Deux répliques sont séparées par une coupure, et un client écrit sur l'une pendant qu'un autre lit sur l'autre. Quelles sont les options de la seconde réplique ?",
+      "reponse": "Elle peut répondre avec la valeur qu'elle connaît, qui est périmée : le système reste disponible mais n'est plus cohérent. Ou elle peut refuser de répondre ou attendre la fin de la coupure : le système reste cohérent mais n'est plus disponible pour ce client. Elle ne peut pas connaître une écriture qu'elle n'a jamais reçue."
+    },
+    {
+      "question": "Qu'ajoute PACELC à CAP ?",
+      "reponse": "PACELC reprend CAP pour les partitions (choisir entre disponibilité et cohérence), puis ajoute qu'en fonctionnement normal il faut arbitrer entre latence et cohérence. Garantir que toutes les copies sont à jour avant de répondre oblige à attendre leur confirmation, ce qui ralentit chaque requête ; répondre depuis une seule copie est rapide mais peut renvoyer une valeur périmée. Ce compromis se paie tout le temps, pas seulement pendant les incidents."
+    },
+    {
+      "question": "Comment fonctionnent les quorums de lecture et d'écriture ?",
+      "reponse": "Avec N copies, une écriture doit être confirmée par W répliques et une lecture interroge R répliques. Si W + R est supérieur à N, chaque lecture touche au moins une réplique qui a reçu la dernière écriture, et l'on garde la version la plus récente. Avec N = 3, W = 2, R = 2, on tolère la perte d'une réplique ; avec W = 1 et R = 1, on gagne en latence et en disponibilité au prix de lectures possiblement périmées."
+    },
+    {
+      "question": "Comment décider entre cohérence et disponibilité pour une fonctionnalité donnée ?",
+      "reponse": "Selon le coût métier d'une incohérence. Un compteur de vues, un fil d'actualité ou un panier tolèrent une valeur légèrement périmée et privilégient la disponibilité et la latence. Un solde, un stock limité ou un identifiant unique exigent la cohérence au moment de la décision. Beaucoup de métiers acceptent aussi une incohérence temporaire avec compensation ensuite, et le choix peut se faire opération par opération."
+    }
+  ]
+}

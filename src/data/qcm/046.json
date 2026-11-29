@@ -1,0 +1,50 @@
+{
+  "numero": 46,
+  "questions": [
+    {
+      "question": "Quelle différence fait-on entre découpage logique et découpage physique, et pourquoi est-elle importante dans ce débat ?",
+      "bonne": "Le logique sépare le code en parties aux frontières claires, le physique sépare les déploiements ; beaucoup de bénéfices attendus viennent du logique, sans le coût du réseau.",
+      "distracteurs": [
+        "Le logique sépare les bases de données, le physique sépare les équipes ; les bénéfices attendus des microservices viennent donc surtout du nombre de bases indépendantes en production.",
+        "Le logique désigne le code exécuté côté client, le physique le code serveur ; les microservices déplacent la logique côté serveur pour la sécuriser.",
+        "Le logique est le découpage en couches techniques, le physique le découpage par fonctionnalité ; seuls les microservices permettent le second."
+      ]
+    },
+    {
+      "question": "Qu'est-ce qu'un monolithe modulaire et comment empêcher ses frontières de s'éroder ?",
+      "bonne": "Un seul déploiement divisé en modules métier à interface réduite et tables propres ; on vérifie les frontières automatiquement, par des tests d'architecture.",
+      "distracteurs": [
+        "Un ensemble de microservices regroupés sur une même machine ; on empêche l'érosion en interdisant tout appel réseau entre eux.",
+        "Un monolithe dont chaque couche technique est un module séparé ; on préserve les frontières par une revue de code manuelle à chaque fusion, sans outil.",
+        "Un monolithe déployé en plusieurs copies identiques ; on préserve les frontières en donnant une base de données à chaque copie."
+      ]
+    },
+    {
+      "question": "Pourquoi une opération qui touche plusieurs microservices ne peut-elle pas être une simple transaction, et que fait-on à la place ?",
+      "bonne": "Chaque service a sa base, donc aucune transaction ne couvre l'ensemble ; on utilise une saga d'étapes locales avec des compensations.",
+      "distracteurs": [
+        "Les transactions ne fonctionnent pas sur HTTP ; on regroupe tous les services dans une transaction distribuée à deux phases systématique.",
+        "Les microservices n'ont pas de base de données ; on stocke l'état de l'opération dans le navigateur jusqu'à la fin du processus.",
+        "Les transactions sont trop lentes entre services ; on supprime les vérifications et on corrige les incohérences à la main chaque nuit."
+      ]
+    },
+    {
+      "question": "Qu'est-ce que la loi de Conway et quel lien a-t-elle avec les microservices ?",
+      "bonne": "L'architecture reflète la communication de l'organisation ; les microservices servent l'autonomie des équipes.",
+      "distracteurs": [
+        "Le nombre de services double tous les deux ans dans une organisation qui grandit ; les microservices doivent donc être fusionnés régulièrement pour rester gérables.",
+        "Un système est d'autant plus fiable qu'il a de composants ; les microservices sont donc toujours préférables à un monolithe.",
+        "La latence d'un système croît avec le nombre d'équipes ; les microservices réduisent cette latence en parallélisant le travail."
+      ]
+    },
+    {
+      "question": "Qu'est-ce qu'un monolithe distribué, et comment le motif de l'étrangleur aide-t-il à migrer proprement ?",
+      "bonne": "Des services couplés (base partagée, appels synchrones en chaîne, déploiements liés) ; l'étrangleur place une façade et redirige les routes une à une.",
+      "distracteurs": [
+        "Un monolithe déployé sur plusieurs serveurs identiques ; l'étrangleur le découpe en une seule fois, en réécrivant toute l'application en parallèle de l'ancienne.",
+        "Un monolithe dont la base est répliquée ; l'étrangleur supprime la réplication pour revenir à une seule base de données partagée.",
+        "Des microservices écrits dans des langages différents ; l'étrangleur impose un langage commun avant de poursuivre la migration."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,994 @@
+[
+  {
+    "numero": "I",
+    "nom": "Réseau",
+    "slug": "reseau",
+    "presentation": "Toute application distribuée repose sur le réseau, et la plupart de ses lenteurs comme de ses pannes s'y jouent. Cette partie parcourt la pile de bas en haut : le modèle en couches, l'adressage IP et le NAT, TCP et UDP, le DNS, TLS, les versions successives de HTTP, le cache et les CDN, les techniques de temps réel, les répartiteurs de charge, puis le rôle de la latence. Elle se termine par le trajet complet d'une requête, du clavier jusqu'à l'affichage de la page.",
+    "publieLe": "2026-12-01",
+    "cours": [
+      {
+        "numero": 1,
+        "slug": "001-le-modele-en-couches-osi-et-tcp-ip",
+        "titre": "Le modèle en couches (OSI et TCP/IP)",
+        "objectif": "Situer n'importe quel protocole dans la pile et comprendre ce que chaque couche apporte.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 2,
+        "slug": "002-ip-sous-reseaux-et-nat",
+        "titre": "IP, sous-réseaux et NAT",
+        "objectif": "Comprendre comment un paquet trouve sa route, comparer IPv4 et IPv6, et voir pourquoi un routeur domestique fait du NAT.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 3,
+        "slug": "003-tcp-handshake-fiabilite-congestion",
+        "titre": "TCP : handshake, fiabilité, congestion",
+        "objectif": "Expliquer comment TCP garantit l'ordre et la livraison, et ce que cela coûte.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 4,
+        "slug": "004-udp-et-quand-le-preferer",
+        "titre": "UDP et quand le préférer",
+        "objectif": "Savoir pourquoi la vidéo, les jeux, le DNS et QUIC utilisent UDP.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 5,
+        "slug": "005-dns-de-bout-en-bout",
+        "titre": "DNS de bout en bout",
+        "objectif": "Suivre une résolution DNS, comprendre les types d'enregistrements, le TTL et les caches.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 6,
+        "slug": "006-tls-et-https",
+        "titre": "TLS et HTTPS",
+        "objectif": "Expliquer le handshake TLS, les certificats, la chaîne de confiance et le certificate pinning.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 7,
+        "slug": "007-http-1-1-http-2-http-3-et-quic",
+        "titre": "HTTP/1.1, HTTP/2, HTTP/3 et QUIC",
+        "objectif": "Comprendre l'évolution de HTTP et le head-of-line blocking à chaque niveau.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 8,
+        "slug": "008-cache-http-et-cdn",
+        "titre": "Cache HTTP et CDN",
+        "objectif": "Maîtriser Cache-Control, ETag, et le rôle d'un CDN dans la performance.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 9,
+        "slug": "009-websockets-sse-et-long-polling",
+        "titre": "WebSockets, SSE et long polling",
+        "objectif": "Choisir la bonne technique de temps réel et connaître leurs limites.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 10,
+        "slug": "010-load-balancers-et-reverse-proxies",
+        "titre": "Load balancers et reverse proxies",
+        "objectif": "Différencier L4 et L7, comprendre nginx, sticky sessions et health checks.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 11,
+        "slug": "011-latence-bande-passante-et-lenteur",
+        "titre": "Latence, bande passante et lenteur",
+        "objectif": "Savoir pourquoi la latence compte souvent plus que le débit, et comment la réduire.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 12,
+        "slug": "012-ce-qui-se-passe-quand-on-tape-une-url",
+        "titre": "Ce qui se passe quand on tape une URL",
+        "objectif": "Synthèse : raconter tout le trajet d'une requête, du clavier au rendu.",
+        "publieLe": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "numero": "II",
+    "nom": "Bases de données",
+    "slug": "bases-de-donnees",
+    "presentation": "Une base de données est rarement une boîte noire bien longtemps : dès que le volume ou la concurrence augmentent, il faut comprendre ce qu'elle fait réellement. Cette partie descend dans le stockage et les index, la lecture des plans d'exécution, les transactions, les niveaux d'isolation et les verrous, puis remonte vers la modélisation, les ORM et les familles NoSQL. Elle aborde enfin ce qui se passe quand une base ne tient plus sur une seule machine, et comment faire évoluer un schéma en production.",
+    "publieLe": "2026-12-01",
+    "cours": [
+      {
+        "numero": 13,
+        "slug": "013-comment-une-base-stocke-les-donnees",
+        "titre": "Comment une base stocke les données",
+        "objectif": "Comprendre pages, B-trees et LSM-trees, et pourquoi certaines bases écrivent plus vite.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 14,
+        "slug": "014-les-index-en-profondeur",
+        "titre": "Les index en profondeur",
+        "objectif": "Savoir quand un index aide, quand il nuit, et comment marchent les index composites.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 15,
+        "slug": "015-lire-un-plan-d-execution-explain",
+        "titre": "Lire un plan d'exécution (EXPLAIN)",
+        "objectif": "Diagnostiquer une requête lente en lisant ce que fait vraiment la base.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 16,
+        "slug": "016-transactions-et-acid",
+        "titre": "Transactions et ACID",
+        "objectif": "Savoir ce qu'une transaction garantit vraiment, et ce qu'elle ne garantit pas.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 17,
+        "slug": "017-niveaux-d-isolation-et-anomalies",
+        "titre": "Niveaux d'isolation et anomalies",
+        "objectif": "Reconnaître lost update, write skew, lectures fantômes, et choisir le bon niveau.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 18,
+        "slug": "018-verrous-pessimistes-et-optimistes",
+        "titre": "Verrous pessimistes et optimistes",
+        "objectif": "Résoudre les accès concurrents : SELECT FOR UPDATE, versions, updates atomiques.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 19,
+        "slug": "019-modelisation-et-normalisation",
+        "titre": "Modélisation et normalisation",
+        "objectif": "Concevoir un schéma propre et savoir quand dénormaliser.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 20,
+        "slug": "020-le-probleme-n-1-et-les-orm",
+        "titre": "Le problème N+1 et les ORM",
+        "objectif": "Comprendre ce que fait un ORM en coulisses et éviter ses pièges classiques.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 21,
+        "slug": "021-les-familles-nosql",
+        "titre": "Les familles NoSQL",
+        "objectif": "Document, clé-valeur, colonnes, graphe : savoir quand chacune a du sens.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 22,
+        "slug": "022-replication",
+        "titre": "Réplication",
+        "objectif": "Comprendre primaire et réplique, le replication lag et ses effets visibles côté utilisateur.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 23,
+        "slug": "023-partitionnement-et-sharding",
+        "titre": "Partitionnement et sharding",
+        "objectif": "Savoir comment on répartit les données sur plusieurs machines et ce que cela complique.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 24,
+        "slug": "024-migrations-de-schema-sans-interruption",
+        "titre": "Migrations de schéma sans interruption",
+        "objectif": "Faire évoluer une base en production sans casser l'app ni bloquer les tables.",
+        "publieLe": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "numero": "III",
+    "nom": "Sécurité",
+    "slug": "securite",
+    "presentation": "La sécurité n'est pas une couche que l'on ajoute à la fin, mais une propriété de chaque décision. Cette partie part de la carte des failles web les plus courantes, puis détaille le contrôle d'accès, les injections, le XSS, le CSRF et CORS. Elle traite ensuite de l'authentification, des jetons, d'OAuth et d'OpenID Connect, du stockage des mots de passe, de la cryptographie pratique et des secrets, avant d'élargir aux dépendances et à la modélisation des menaces.",
+    "publieLe": "2026-12-01",
+    "cours": [
+      {
+        "numero": 25,
+        "slug": "025-owasp-top-10-la-carte",
+        "titre": "OWASP Top 10 : la carte",
+        "objectif": "Avoir une vue d'ensemble des grandes familles de failles web actuelles.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 26,
+        "slug": "026-controle-d-acces-casse-et-idor",
+        "titre": "Contrôle d'accès cassé et IDOR",
+        "objectif": "Comprendre la faille n°1 de l'OWASP et pourquoi le frontend ne protège rien.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 27,
+        "slug": "027-injections-sql-et-de-commandes",
+        "titre": "Injections SQL et de commandes",
+        "objectif": "Savoir comment elles fonctionnent et pourquoi les requêtes paramétrées les bloquent.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 28,
+        "slug": "028-xss-en-profondeur-et-csp",
+        "titre": "XSS en profondeur et CSP",
+        "objectif": "Connaître les types de XSS, les pièges en React et comment configurer une CSP.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 29,
+        "slug": "029-csrf-samesite-et-cors",
+        "titre": "CSRF, SameSite et CORS",
+        "objectif": "Approfondir les limites de chaque protection et ce que CORS ne fait pas.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 30,
+        "slug": "030-cookies-jetons-et-jwt",
+        "titre": "Cookies, jetons et JWT",
+        "objectif": "Comparer les modèles d'authentification, révocation, refresh tokens et stockage.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 31,
+        "slug": "031-oauth-2-0-et-openid-connect",
+        "titre": "OAuth 2.0 et OpenID Connect",
+        "objectif": "Comprendre les flows, PKCE, et la différence entre autorisation et authentification.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 32,
+        "slug": "032-stockage-des-mots-de-passe",
+        "titre": "Stockage des mots de passe",
+        "objectif": "Savoir pourquoi on hache avec bcrypt ou argon2, ce qu'est un sel et pourquoi SHA-256 ne suffit pas.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 33,
+        "slug": "033-cryptographie-pratique",
+        "titre": "Cryptographie pratique",
+        "objectif": "Symétrique, asymétrique, signatures, hachage : qui sert à quoi dans la vraie vie.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 34,
+        "slug": "034-gestion-des-secrets",
+        "titre": "Gestion des secrets",
+        "objectif": "Savoir où et comment stocker clés et mots de passe, et gérer leur rotation.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 35,
+        "slug": "035-securite-de-la-supply-chain",
+        "titre": "Sécurité de la supply chain",
+        "objectif": "Comprendre les risques des dépendances npm et les protections possibles.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 36,
+        "slug": "036-modelisation-des-menaces",
+        "titre": "Modélisation des menaces",
+        "objectif": "Analyser une fonctionnalité comme un attaquant, avec une méthode simple comme STRIDE.",
+        "publieLe": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "numero": "IV",
+    "nom": "Backend & API",
+    "slug": "backend-et-api",
+    "presentation": "Une API est un contrat entre équipes autant qu'une interface technique. Cette partie compare REST, GraphQL et gRPC, puis aborde ce qui rend une API durable : le versionnement, la pagination, la limitation de débit, les traitements asynchrones, l'idempotence et le cache côté serveur. Elle se termine par la lecture d'un backend Java et Spring, pour reconnaître son organisation en couches et l'injection de dépendances.",
+    "publieLe": "2026-12-01",
+    "cours": [
+      {
+        "numero": 37,
+        "slug": "037-rest-bien-fait",
+        "titre": "REST bien fait",
+        "objectif": "Ressources, verbes, codes de statut, idempotence : concevoir une API claire.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 38,
+        "slug": "038-graphql-forces-et-pieges",
+        "titre": "GraphQL : forces et pièges",
+        "objectif": "Savoir quand GraphQL aide vraiment et ce qu'il complique côté serveur.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 39,
+        "slug": "039-grpc-et-protobuf",
+        "titre": "gRPC et Protobuf",
+        "objectif": "Comprendre pourquoi les services communiquent souvent en binaire entre eux.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 40,
+        "slug": "040-versionner-une-api",
+        "titre": "Versionner une API",
+        "objectif": "Faire évoluer une API sans casser les clients existants.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 41,
+        "slug": "041-pagination-filtrage-et-rate-limiting",
+        "titre": "Pagination, filtrage et rate limiting",
+        "objectif": "Offset vs curseur, et comment protéger une API contre les abus.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 42,
+        "slug": "042-traitements-asynchrones-queues-et-workers",
+        "titre": "Traitements asynchrones : queues et workers",
+        "objectif": "Savoir quand sortir un traitement de la requête HTTP et comment.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 43,
+        "slug": "043-idempotence-et-retries",
+        "titre": "Idempotence et retries",
+        "objectif": "Rendre une opération rejouable sans effets en double, comme un paiement.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 44,
+        "slug": "044-cache-serveur-et-invalidation",
+        "titre": "Cache serveur et invalidation",
+        "objectif": "Utiliser Redis à bon escient et gérer le problème le plus dur : l'invalidation.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 45,
+        "slug": "045-un-backend-java-spring-vu-par-un-dev-frontend",
+        "titre": "Un backend Java/Spring vu par un dev frontend",
+        "objectif": "Lire et comprendre la structure d'une app Spring : controllers, services, repositories, injection.",
+        "publieLe": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "numero": "V",
+    "nom": "Architecture",
+    "slug": "architecture",
+    "presentation": "L'architecture est l'ensemble des décisions difficiles à changer plus tard. Cette partie donne un vocabulaire pour les juger : monolithe et microservices, couplage et cohésion, principes SOLID, inversion des dépendances, architectures propre et hexagonale. Elle présente ensuite le Domain-Driven Design, l'architecture événementielle, l'event sourcing et CQRS, les options d'architecture côté frontend, et la façon de documenter une décision pour en garder le pourquoi.",
+    "publieLe": "2026-12-01",
+    "cours": [
+      {
+        "numero": 46,
+        "slug": "046-monolithe-monolithe-modulaire-microservices",
+        "titre": "Monolithe, monolithe modulaire, microservices",
+        "objectif": "Connaître les vrais compromis de chaque approche, au-delà de la mode.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 47,
+        "slug": "047-couplage-et-cohesion",
+        "titre": "Couplage et cohésion",
+        "objectif": "Avoir un vocabulaire précis pour juger une architecture.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 48,
+        "slug": "048-principes-solid",
+        "titre": "Principes SOLID",
+        "objectif": "Comprendre chaque principe avec des exemples concrets, frontend et backend.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 49,
+        "slug": "049-inversion-de-dependances-et-ports-adapters",
+        "titre": "Inversion de dépendances et ports & adapters",
+        "objectif": "Savoir qui doit posséder une interface et comment isoler le métier des détails techniques.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 50,
+        "slug": "050-clean-architecture-et-architecture-hexagonale",
+        "titre": "Clean architecture et architecture hexagonale",
+        "objectif": "Comprendre ces modèles et savoir quand ils sont excessifs.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 51,
+        "slug": "051-domain-driven-design-l-essentiel",
+        "titre": "Domain-Driven Design : l'essentiel",
+        "objectif": "Bounded contexts, langage ubiquitaire, agrégats : les idées utiles sans le jargon.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 52,
+        "slug": "052-architecture-evenementielle-et-event-sourcing",
+        "titre": "Architecture événementielle et event sourcing",
+        "objectif": "Comprendre les systèmes pilotés par événements et ce qu'ils coûtent.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 53,
+        "slug": "053-cqrs",
+        "titre": "CQRS",
+        "objectif": "Séparer lecture et écriture : pourquoi, quand, et quand surtout pas.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 54,
+        "slug": "054-architecture-frontend-micro-frontends-et-bff",
+        "titre": "Architecture frontend : micro-frontends et BFF",
+        "objectif": "Connaître les options d'architecture à l'échelle d'une organisation.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 55,
+        "slug": "055-ecrire-une-adr",
+        "titre": "Écrire une ADR",
+        "objectif": "Documenter une décision d'architecture pour convaincre et garder la trace du pourquoi.",
+        "publieLe": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "numero": "VI",
+    "nom": "Design patterns",
+    "slug": "design-patterns",
+    "presentation": "Les design patterns forment un vocabulaire commun plus qu'un catalogue de recettes. Cette partie présente ceux que l'on rencontre réellement dans le code d'aujourd'hui, côté serveur comme côté navigateur : Strategy, Observer, Factory et Builder, Adapter, Facade et Proxy, Decorator et middleware, Command, State et machines à états, Repository et Unit of Work, et enfin les patterns fonctionnels. Pour chacun, elle précise aussi quand il est superflu.",
+    "publieLe": "2026-12-01",
+    "cours": [
+      {
+        "numero": 56,
+        "slug": "056-pourquoi-les-design-patterns-et-quand-les-eviter",
+        "titre": "Pourquoi les design patterns (et quand les éviter)",
+        "objectif": "Voir les patterns comme un vocabulaire commun, pas comme des recettes à appliquer.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 57,
+        "slug": "057-strategy",
+        "titre": "Strategy",
+        "objectif": "Remplacer des conditions par des comportements interchangeables.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 58,
+        "slug": "058-observer-et-pub-sub",
+        "titre": "Observer et pub/sub",
+        "objectif": "Reconnaître ce pattern partout, des events DOM à Kafka.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 59,
+        "slug": "059-factory-et-builder",
+        "titre": "Factory et Builder",
+        "objectif": "Savoir quand encapsuler la création d'objets, et quand c'est inutile en JS.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 60,
+        "slug": "060-adapter-facade-et-proxy",
+        "titre": "Adapter, Facade et Proxy",
+        "objectif": "Isoler du code externe ou complexe derrière une interface propre.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 61,
+        "slug": "061-decorator-et-middleware",
+        "titre": "Decorator et middleware",
+        "objectif": "Ajouter du comportement sans modifier le code d'origine, d'Express aux HOC.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 62,
+        "slug": "062-command",
+        "titre": "Command",
+        "objectif": "Transformer une action en objet : undo/redo, files d'attente, historique.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 63,
+        "slug": "063-state-et-machines-a-etats",
+        "titre": "State et machines à états",
+        "objectif": "Modéliser des états explicites pour éliminer les combinaisons impossibles.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 64,
+        "slug": "064-repository-et-unit-of-work",
+        "titre": "Repository et Unit of Work",
+        "objectif": "Comprendre comment le backend isole l'accès aux données.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 65,
+        "slug": "065-patterns-fonctionnels",
+        "titre": "Patterns fonctionnels",
+        "objectif": "Immutabilité, composition, Result/Option : l'essentiel sans théorie des catégories.",
+        "publieLe": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "numero": "VII",
+    "nom": "Systèmes distribués",
+    "slug": "systemes-distribues",
+    "presentation": "Dès qu'un système s'étend sur plusieurs machines, les pannes partielles, les délais et les désaccords deviennent la norme. Cette partie part des fausses hypothèses qui font tomber les systèmes en production, puis présente les compromis fondamentaux, les modèles de cohérence, l'ordre des événements et le consensus. Elle aborde ensuite le streaming d'événements avec Kafka, les sagas pour les opérations qui traversent plusieurs services, et les mécanismes qui empêchent une panne locale de se propager.",
+    "publieLe": "2026-12-01",
+    "cours": [
+      {
+        "numero": 66,
+        "slug": "066-les-illusions-des-systemes-distribues",
+        "titre": "Les illusions des systèmes distribués",
+        "objectif": "Connaître les fausses hypothèses qui font tomber les systèmes en production.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 67,
+        "slug": "067-theoreme-cap-et-pacelc",
+        "titre": "Théorème CAP et PACELC",
+        "objectif": "Comprendre les compromis fondamentaux, et ce que CAP ne dit pas.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 68,
+        "slug": "068-coherence-forte-et-coherence-a-terme",
+        "titre": "Cohérence forte et cohérence à terme",
+        "objectif": "Savoir ce que l'utilisateur voit selon le modèle de cohérence.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 69,
+        "slug": "069-horloges-et-ordre-des-evenements",
+        "titre": "Horloges et ordre des événements",
+        "objectif": "Comprendre pourquoi on ne peut pas faire confiance à l'heure d'une machine.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 70,
+        "slug": "070-le-consensus-raft-en-version-intuitive",
+        "titre": "Le consensus (Raft) en version intuitive",
+        "objectif": "Comprendre comment plusieurs machines se mettent d'accord malgré les pannes.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 71,
+        "slug": "071-kafka-et-le-streaming-d-evenements",
+        "titre": "Kafka et le streaming d'événements",
+        "objectif": "Topics, partitions, consumer groups : le modèle mental de Kafka.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 72,
+        "slug": "072-saga-et-transactions-distribuees",
+        "titre": "Saga et transactions distribuées",
+        "objectif": "Gérer une opération qui touche plusieurs services sans transaction globale.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 73,
+        "slug": "073-resilience-timeouts-circuit-breaker-backoff",
+        "titre": "Résilience : timeouts, circuit breaker, backoff",
+        "objectif": "Empêcher une panne locale de faire tomber tout le système.",
+        "publieLe": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "numero": "VIII",
+    "nom": "Linux & OS",
+    "slug": "linux-et-os",
+    "presentation": "Sous chaque conteneur et chaque serveur se trouve un système d'exploitation, et la plupart des diagnostics finissent par y descendre. Cette partie présente les processus et threads, la mémoire, les fichiers et les permissions, puis l'usage efficace du shell. Elle compare les modèles de concurrence, explique le cycle de vie d'un service avec les signaux et systemd, et donne une méthode pour diagnostiquer une machine et observer le réseau depuis l'intérieur.",
+    "publieLe": "2026-12-01",
+    "cours": [
+      {
+        "numero": 74,
+        "slug": "074-processus-threads-et-scheduler",
+        "titre": "Processus, threads et scheduler",
+        "objectif": "Comprendre comment l'OS partage le CPU entre les programmes.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 75,
+        "slug": "075-memoire-pile-tas-memoire-virtuelle",
+        "titre": "Mémoire : pile, tas, mémoire virtuelle",
+        "objectif": "Savoir où vivent les données d'un programme et ce qu'est vraiment une fuite mémoire.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 76,
+        "slug": "076-fichiers-permissions-et-utilisateurs",
+        "titre": "Fichiers, permissions et utilisateurs",
+        "objectif": "Lire et régler des permissions sans chmod 777.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 77,
+        "slug": "077-le-shell-efficace",
+        "titre": "Le shell efficace",
+        "objectif": "Pipes, redirections, grep, awk, jq : combiner les outils pour gagner du temps.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 78,
+        "slug": "078-concurrence-event-loop-et-threads",
+        "titre": "Concurrence : event loop et threads",
+        "objectif": "Comparer le modèle de Node avec celui de Java et savoir où chacun brille.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 79,
+        "slug": "079-signaux-demons-et-systemd",
+        "titre": "Signaux, démons et systemd",
+        "objectif": "Comprendre comment un service démarre, s'arrête proprement et redémarre.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 80,
+        "slug": "080-diagnostiquer-une-machine",
+        "titre": "Diagnostiquer une machine",
+        "objectif": "top, lsof, strace, df : trouver ce qui ne va pas sur un serveur.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 81,
+        "slug": "081-le-reseau-sous-linux",
+        "titre": "Le réseau sous Linux",
+        "objectif": "Ports, sockets, pare-feu : voir le réseau depuis la machine.",
+        "publieLe": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "numero": "IX",
+    "nom": "Infra & DevOps",
+    "slug": "infra-et-devops",
+    "presentation": "Livrer souvent et sans crainte demande une chaîne outillée de bout en bout. Cette partie explique ce qu'est réellement un conteneur et comment écrire une bonne image, puis monte une pile locale avec Compose et présente les concepts essentiels de Kubernetes. Elle suit ensuite le chemin d'un changement jusqu'à la production : pipelines, stratégies de déploiement, infrastructure as code, Git en profondeur, monorepos, et enfin le GitOps, qui fait de Git la source de vérité du déploiement.",
+    "publieLe": "2026-12-01",
+    "cours": [
+      {
+        "numero": 82,
+        "slug": "082-conteneurs-namespaces-cgroups-couches",
+        "titre": "Conteneurs : namespaces, cgroups, couches",
+        "objectif": "Comprendre ce qu'est vraiment un conteneur et une image.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 83,
+        "slug": "083-ecrire-un-bon-dockerfile",
+        "titre": "Écrire un bon Dockerfile",
+        "objectif": "Multi-stage builds, cache des couches, images légères et sûres, multi-arch.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 84,
+        "slug": "084-docker-compose-et-environnements-locaux",
+        "titre": "Docker Compose et environnements locaux",
+        "objectif": "Monter une stack complète en local : app, base, cache.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 85,
+        "slug": "085-kubernetes-les-concepts-essentiels",
+        "titre": "Kubernetes : les concepts essentiels",
+        "objectif": "Pods, deployments, services, ingress : savoir de quoi parlent les ops.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 86,
+        "slug": "086-ci-cd-pipelines-et-artefacts",
+        "titre": "CI/CD : pipelines et artefacts",
+        "objectif": "Comprendre ce qui se passe entre un merge et la mise en production.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 87,
+        "slug": "087-strategies-de-deploiement",
+        "titre": "Stratégies de déploiement",
+        "objectif": "Blue/green, canary, feature flags : déployer sans stress et revenir en arrière vite.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 88,
+        "slug": "088-infrastructure-as-code",
+        "titre": "Infrastructure as Code",
+        "objectif": "Comprendre Terraform et pourquoi on décrit l'infra en code.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 89,
+        "slug": "089-git-en-profondeur",
+        "titre": "Git en profondeur",
+        "objectif": "Objets, commits, rebase vs merge, et se sortir de n'importe quelle situation.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 90,
+        "slug": "090-monorepos-outils-et-compromis",
+        "titre": "Monorepos : outils et compromis",
+        "objectif": "Comprendre Nx, Turborepo, le cache de build et les frontières entre packages.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 91,
+        "slug": "091-gitops-et-argocd",
+        "titre": "GitOps et ArgoCD",
+        "objectif": "Comprendre le déploiement piloté par Git et le rôle d'ArgoCD dans la chaîne CI/CD.",
+        "publieLe": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "numero": "X",
+    "nom": "Cloud",
+    "slug": "cloud",
+    "presentation": "Le cloud change moins la technique que la répartition des responsabilités et la manière de payer. Cette courte partie compare les modèles IaaS, PaaS et serverless, présente les briques communes à tous les grands fournisseurs, puis s'attarde sur deux sujets à l'origine de nombreux incidents et de nombreuses surprises : la gestion des identités et des droits, et la facture.",
+    "publieLe": "2026-12-01",
+    "cours": [
+      {
+        "numero": 92,
+        "slug": "092-iaas-paas-et-serverless",
+        "titre": "IaaS, PaaS et serverless",
+        "objectif": "Savoir ce qu'on délègue au fournisseur dans chaque modèle.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 93,
+        "slug": "093-les-services-cloud-de-base",
+        "titre": "Les services cloud de base",
+        "objectif": "Compute, stockage objet, bases managées, files : les briques communes à AWS, Azure et GCP.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 94,
+        "slug": "094-iam-et-moindre-privilege",
+        "titre": "IAM et moindre privilège",
+        "objectif": "Comprendre les rôles et politiques d'accès, source de beaucoup d'incidents.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 95,
+        "slug": "095-les-couts-du-cloud",
+        "titre": "Les coûts du cloud",
+        "objectif": "Savoir ce qui coûte cher et pourquoi la facture surprend souvent.",
+        "publieLe": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "numero": "XI",
+    "nom": "Observabilité & performance",
+    "slug": "observabilite-et-performance",
+    "presentation": "On ne corrige bien que ce que l'on sait mesurer. Cette partie présente les trois piliers de l'observabilité et le traçage distribué avec OpenTelemetry, puis la définition d'objectifs de fiabilité et la gestion des incidents. Elle relie ensuite la performance perçue dans le navigateur au réseau et au serveur, détaille le profilage et les tests de charge, et termine par les façons de faire grandir une application et ce qui l'en empêche.",
+    "publieLe": "2026-12-01",
+    "cours": [
+      {
+        "numero": 96,
+        "slug": "096-logs-metriques-et-traces",
+        "titre": "Logs, métriques et traces",
+        "objectif": "Connaître les trois piliers de l'observabilité et quand utiliser chacun.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 97,
+        "slug": "097-opentelemetry-et-tracage-distribue",
+        "titre": "OpenTelemetry et traçage distribué",
+        "objectif": "Suivre une requête à travers plusieurs services, du navigateur à la base.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 98,
+        "slug": "098-sli-slo-et-gestion-d-incidents",
+        "titre": "SLI, SLO et gestion d'incidents",
+        "objectif": "Définir la fiabilité attendue et bien réagir lors d'un incident.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 99,
+        "slug": "099-performance-web-cote-reseau-et-serveur",
+        "titre": "Performance web côté réseau et serveur",
+        "objectif": "Relier Core Web Vitals, TTFB, cache et architecture serveur.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 100,
+        "slug": "100-profiling-et-tests-de-charge",
+        "titre": "Profiling et tests de charge",
+        "objectif": "Mesurer avant d'optimiser, et savoir combien d'utilisateurs une application encaisse.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 101,
+        "slug": "101-scalabilite-verticale-et-horizontale",
+        "titre": "Scalabilité verticale et horizontale",
+        "objectif": "Savoir comment une application grandit, et ce qui l'empêche de grandir.",
+        "publieLe": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "numero": "XII",
+    "nom": "Fondamentaux",
+    "slug": "fondamentaux",
+    "presentation": "Certaines notions traversent tous les domaines de l'informatique et reviennent dès qu'un problème devient sérieux. Cette partie revient sur la complexité algorithmique en pratique et les structures de données utiles, l'encodage du texte, la façon dont les moteurs compilent et exécutent le code, la gestion automatique de la mémoire et ses pauses, et enfin WebAssembly, dans le navigateur et au-delà.",
+    "publieLe": "2026-12-01",
+    "cours": [
+      {
+        "numero": 102,
+        "slug": "102-complexite-algorithmique-en-pratique",
+        "titre": "Complexité algorithmique en pratique",
+        "objectif": "Lire un Big O et repérer un code qui explosera avec le volume.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 103,
+        "slug": "103-les-structures-de-donnees-utiles",
+        "titre": "Les structures de données utiles",
+        "objectif": "Hash map, arbre, tas, graphe : savoir laquelle choisir et pourquoi.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 104,
+        "slug": "104-encodage-unicode-utf-8-base64",
+        "titre": "Encodage : Unicode, UTF-8, base64",
+        "objectif": "Comprendre les octets derrière le texte et déjouer les pièges des caractères invisibles.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 105,
+        "slug": "105-compilateurs-interpreteurs-et-jit",
+        "titre": "Compilateurs, interpréteurs et JIT",
+        "objectif": "Savoir comment V8 ou la JVM exécutent le code.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 106,
+        "slug": "106-garbage-collection",
+        "titre": "Garbage collection",
+        "objectif": "Comprendre comment la mémoire est libérée et pourquoi ça cause des pauses.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 107,
+        "slug": "107-webassembly",
+        "titre": "WebAssembly",
+        "objectif": "Savoir ce que WASM permet dans le navigateur et au-delà.",
+        "publieLe": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "numero": "XIII",
+    "nom": "IA & LLM",
+    "slug": "ia-et-llm",
+    "presentation": "Les grands modèles de langage sont devenus un composant comme un autre, avec ses forces, ses coûts et ses modes de défaillance. Cette partie part du fonctionnement d'un LLM et des embeddings, puis présente le RAG, les outils, les agents et MCP, l'évaluation et les failles propres à ces systèmes. Elle descend ensuite au niveau de l'API et du contexte, du prompting et de la boucle agentique en code, avant d'aborder les architectures d'agents, la mémoire, l'adaptation des modèles, l'inférence locale, la mise en production, l'observabilité et les agents de programmation.",
+    "publieLe": "2026-12-01",
+    "cours": [
+      {
+        "numero": 108,
+        "slug": "108-comment-fonctionne-un-llm",
+        "titre": "Comment fonctionne un LLM",
+        "objectif": "Tokens, attention, entraînement : le modèle mental sans les maths.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 109,
+        "slug": "109-embeddings-et-recherche-semantique",
+        "titre": "Embeddings et recherche sémantique",
+        "objectif": "Comprendre comment on représente le sens en vecteurs et les bases vectorielles.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 110,
+        "slug": "110-rag",
+        "titre": "RAG",
+        "objectif": "Brancher un LLM sur des documents : comment ça marche et où ça échoue.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 111,
+        "slug": "111-agents-outils-et-mcp",
+        "titre": "Agents, outils et MCP",
+        "objectif": "Comprendre comment un LLM appelle des outils et comment MCP standardise leur accès.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 112,
+        "slug": "112-evaluer-un-systeme-a-base-de-llm",
+        "titre": "Évaluer un système à base de LLM",
+        "objectif": "Tester quelque chose de non déterministe : evals, jeux de tests, critères.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 113,
+        "slug": "113-securite-des-llm-et-prompt-injection",
+        "titre": "Sécurité des LLM et prompt injection",
+        "objectif": "Connaître les nouvelles failles des apps qui intègrent de l'IA.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 114,
+        "slug": "114-inference-parametres-streaming-et-cout-en-tokens",
+        "titre": "Inférence : paramètres, streaming et coût en tokens",
+        "objectif": "Température, top-p, max tokens, streaming : ce qui se passe quand on appelle un modèle par API, et comment se calcule la facture.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 115,
+        "slug": "115-fenetre-de-contexte-et-context-engineering",
+        "titre": "Fenêtre de contexte et context engineering",
+        "objectif": "Limites du contexte, dégradation sur les longues conversations, prompt caching, compaction : choisir ce que le modèle voit.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 116,
+        "slug": "116-prompting-pour-developpeurs",
+        "titre": "Prompting pour développeurs",
+        "objectif": "System prompts, exemples, raisonnement étendu, sorties structurées en JSON : écrire des prompts qu'un programme peut exploiter de façon fiable.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 117,
+        "slug": "117-tool-use-via-l-api-la-boucle-agentique-en-code",
+        "titre": "Tool use via l'API : la boucle agentique en code",
+        "objectif": "Déclarer des outils, recevoir un appel, renvoyer le résultat : coder soi-même la boucle que les applications d'IA exécutent en coulisses.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 118,
+        "slug": "118-serveurs-mcp-distants-transports-et-oauth",
+        "titre": "Serveurs MCP distants : transports et OAuth",
+        "objectif": "JSON-RPC, Streamable HTTP, serveurs avec ou sans état, flux OAuth et conception des outils : les serveurs MCP accessibles à distance.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 119,
+        "slug": "119-architectures-d-agents",
+        "titre": "Architectures d'agents",
+        "objectif": "Workflows vs agents, orchestrateur et sous-agents, planification, quand un agent est une mauvaise idée.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 120,
+        "slug": "120-memoire-des-assistants-ia",
+        "titre": "Mémoire des assistants IA",
+        "objectif": "Mémoire de conversation, mémoire long terme, résumés, stockage externe : comment une IA se « souvient », et ses pièges.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 121,
+        "slug": "121-prompting-rag-ou-fine-tuning",
+        "titre": "Prompting, RAG ou fine-tuning ?",
+        "objectif": "Les trois façons d'adapter un modèle à son besoin, ce que chacune coûte et quand choisir laquelle (LoRA, distillation en concept).",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 122,
+        "slug": "122-modeles-open-weights-et-inference-locale",
+        "titre": "Modèles open-weights et inférence locale",
+        "objectif": "Quantization, VRAM, CPU vs GPU, Ollama et llama.cpp : ce qu'on peut faire tourner chez soi, et à quel prix en qualité.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 123,
+        "slug": "123-mettre-une-app-llm-en-production",
+        "titre": "Mettre une app LLM en production",
+        "objectif": "Latence, coûts, limites de débit, routage entre modèles, repli et cache : les compromis d'une application d'IA réelle.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 124,
+        "slug": "124-observabilite-des-apps-llm",
+        "titre": "Observabilité des apps LLM",
+        "objectif": "Tracer les appels, prompts et outils, mesurer la qualité en production, détecter les régressions quand on change un prompt ou un modèle.",
+        "publieLe": "2026-12-01"
+      },
+      {
+        "numero": 125,
+        "slug": "125-agents-de-programmation-fonctionnement-et-bonnes-p",
+        "titre": "Agents de programmation : fonctionnement et bonnes pratiques",
+        "objectif": "Outils de fichiers et de shell, fichier d'instructions du dépôt, permissions, bac à sable, sous-agents : comprendre un agent de programmation pour mieux travailler avec lui.",
+        "publieLe": "2026-12-01"
+      }
+    ]
+  }
+]

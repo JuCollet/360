@@ -1,0 +1,26 @@
+{
+  "numero": 50,
+  "titre": "Clean architecture et architecture hexagonale",
+  "questions": [
+    {
+      "question": "Quel point commun partagent l'architecture hexagonale, l'architecture en oignon et la clean architecture, et en quoi rompent-elles avec les couches traditionnelles ?",
+      "reponse": "Toutes placent le métier au centre, indépendant des technologies, avec des dépendances qui pointent toutes vers lui. Dans l'architecture en couches traditionnelle, le métier dépend de l'accès aux données, donc de la base ; ces modèles inversent cette dépendance pour que la base et l'interface web deviennent des détails branchés sur le métier."
+    },
+    {
+      "question": "Qu'énonce la règle de dépendance de la clean architecture, et quelles conséquences concrètes a-t-elle sur une entité du domaine ?",
+      "reponse": "Le code source ne peut dépendre que de cercles plus intérieurs : aucun nom défini à l'extérieur n'apparaît à l'intérieur. Une entité du domaine ne devrait donc pas porter d'annotations JPA ou Jackson, ni connaître les cas d'utilisation, les contrôleurs ou les formats HTTP ; quand l'intérieur doit appeler l'extérieur, il passe par un port qu'il définit."
+    },
+    {
+      "question": "Quel est le rôle d'un cas d'utilisation, et pourquoi ne doit-il pas contenir les règles métier fondamentales ?",
+      "reponse": "Il représente une intention de l'utilisateur et en orchestre l'exécution : il reçoit une demande, charge les entités par des ports, appelle leurs méthodes, enregistre, déclenche les effets et renvoie un résultat. Les règles fondamentales restent dans les entités pour être garanties quel que soit le cas d'utilisation qui les manipule, et non dupliquées dans chacun d'eux."
+    },
+    {
+      "question": "Où placer la validation de format, les invariants métier et la frontière transactionnelle dans ce type d'architecture ?",
+      "reponse": "La validation de format (champ obligatoire, format d'une adresse) se fait à l'entrée, dans l'adaptateur primaire. Les invariants métier sont garantis par les entités, qui refusent d'entrer dans un état invalide. La frontière transactionnelle correspond en général au cas d'utilisation, les effets externes passant de préférence par un événement publié avec l'outbox."
+    },
+    {
+      "question": "Dans quels cas une clean architecture est-elle excessive, et quelle approche adopter alors ?",
+      "reponse": "Quand le métier est mince, comme une application essentiellement CRUD : on voit des cas d'utilisation d'une ligne, des entités sans comportement, des interfaces à implémentation unique et l'ajout d'un champ qui touche de nombreux fichiers. On décide module par module : cercles complets pour les modules au métier riche, organisation directe ou tranches verticales pour les modules simples."
+    }
+  ]
+}

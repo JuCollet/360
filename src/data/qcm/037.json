@@ -1,0 +1,50 @@
+{
+  "numero": 37,
+  "questions": [
+    {
+      "question": "Quelle est la différence entre une méthode sûre et une méthode idempotente ? Donnez un exemple de chaque.",
+      "bonne": "Une méthode sûre ne modifie rien (`GET`) ; une idempotente laisse le même état après plusieurs appels (`PUT`, `DELETE`).",
+      "distracteurs": [
+        "Une méthode sûre exige une authentification, comme `POST` ; une méthode idempotente peut être appelée sans jeton, comme `GET` ou `HEAD`.",
+        "Une méthode sûre est chiffrée par TLS, comme `PUT` ; une méthode idempotente renvoie toujours exactement la même réponse, comme `POST`.",
+        "Une méthode sûre ne peut pas échouer, comme `HEAD` ; une méthode idempotente peut être mise en cache par les CDN, comme `PATCH`."
+      ]
+    },
+    {
+      "question": "Pourquoi est-il dangereux qu'une requête `GET` modifie des données ?",
+      "bonne": "Navigateurs, robots, prévisualisations et caches rejouent librement un `GET` : l'effet survient sans l'utilisateur.",
+      "distracteurs": [
+        "Un `GET` ne peut pas porter de corps de requête, donc les données modifiées sont tronquées au-delà de la limite de longueur des URL.",
+        "Les serveurs web refusent par défaut toute écriture en base pendant un `GET`, ce qui provoque des erreurs 500 aléatoires une fois l'application en production.",
+        "Un `GET` n'est pas chiffré par TLS, contrairement à `POST`, si bien que les données modifiées circulent en clair sur le réseau."
+      ]
+    },
+    {
+      "question": "Quand utiliser `PUT` plutôt que `PATCH` ?",
+      "bonne": "`PUT` remplace la ressource entière quand le client envoie l'objet complet ; `PATCH` ne modifie que les champs présents.",
+      "distracteurs": [
+        "`PUT` crée toujours une nouvelle ressource avec un nouvel identifiant ; `PATCH` modifie une ressource existante et conserve son identifiant.",
+        "`PUT` est réservé aux fichiers binaires comme les images ; `PATCH` s'utilise pour les données JSON, quelle que soit la taille de la modification.",
+        "`PUT` n'est pas idempotent et doit être protégé par une clé ; `PATCH` est idempotent et peut être réessayé librement par le client."
+      ]
+    },
+    {
+      "question": "Quelle est la différence entre les codes `401` et `403`, et pourquoi la distinction entre 4xx et 5xx compte-t-elle pour le client ?",
+      "bonne": "`401` : authentification manquante ou échouée ; `403` : authentifié mais sans droit. Un 4xx ne sert à rien à renvoyer tel quel, un 5xx peut réussir au nouvel essai.",
+      "distracteurs": [
+        "`401` : droit insuffisant ; `403` : session expirée. Un 4xx doit être réessayé immédiatement par le client, un 5xx indique en revanche que la requête du client est mal formée.",
+        "`401` : ressource introuvable ; `403` : méthode non autorisée. Les 4xx et 5xx sont traités de la même façon par les mécanismes de nouvel essai.",
+        "`401` : trop de requêtes ; `403` : serveur en maintenance. Un 4xx est mis en cache par le navigateur, un 5xx ne l'est jamais par aucun cache."
+      ]
+    },
+    {
+      "question": "Comment un `ETag` permet-il d'éviter une mise à jour perdue ?",
+      "bonne": "Le client renvoie l'`ETag` lu dans `If-Match` ; si la ressource a changé entre-temps, le serveur répond `412` au lieu d'écraser.",
+      "distracteurs": [
+        "Le serveur verrouille la ressource tant que le client garde l'`ETag`, et les autres clients reçoivent `423 Locked` jusqu'à la fin de son édition.",
+        "Le client compare lui-même l'`ETag` avant d'écrire, ce qui évite d'envoyer la requête si la ressource a été modifiée par un autre utilisateur.",
+        "L'`ETag` contient l'horodatage de la dernière écriture, et le serveur garde automatiquement la version la plus récente des deux modifications."
+      ]
+    }
+  ]
+}

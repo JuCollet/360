@@ -1,0 +1,149 @@
+---
+import Base from "../layouts/Base.astro";
+import { PARTIES, INDEX_COURS, TOUS_LES_COURS, urlPartie, urlCours, estNouveau, aDesNouveauxCours } from "../lib/livre";
+const premier = TOUS_LES_COURS[0];
+---
+<Base titre="Accueil" accueil>
+  <main class="accueil-page">
+    <header class="conteneur large hero">
+      <img class="logo-hero" src="/logo-360.svg" alt="360°" width="56" height="58" />
+      <h1 class="accroche">{TOUS_LES_COURS.length} sessions pour faire le tour de l’IT</h1>
+    </header>
+
+    <section class="conteneur large progression-zone" aria-label="Ta progression">
+      <div class="progression" id="progression" hidden>
+        <div class="jauge" aria-hidden="true"><div class="jauge-barre" id="jauge"></div></div>
+        <p class="progression-statut"><strong id="pct">0 %</strong> <span id="detail"></span></p>
+        <a class="bouton-blanc" id="continuer" href="#">
+          <span class="bouton-libelle">Continuer le cours</span>
+          <span class="bouton-detail" id="continuer-titre"></span>
+        </a>
+      </div>
+      <div class="progression" id="demarrer">
+        <a class="bouton-blanc" href={urlCours(premier)}>
+          <span class="bouton-libelle">Commencer</span>
+          <span class="bouton-detail">{premier.numero}. {premier.titre}</span>
+        </a>
+      </div>
+    </section>
+
+    <nav class="conteneur large" aria-label="Chapitres">
+      <ul class="tuiles">
+        {PARTIES.map((p) => (
+          <li>
+            <a class="tuile" href={urlPartie(p)} data-cours={p.cours.map((c) => c.numero).join(",")}>
+              <span class="tuile-haut">
+                <span class="tuile-num">{p.numero}</span>
+                {estNouveau(p.publieLe) && <span class="badge">Nouveau</span>}
+                {aDesNouveauxCours(p) && <span class="badge">Nouveaux cours</span>}
+              </span>
+              <span class="tuile-nom">{p.nom}</span>
+              <span class="tuile-pied">
+                <span class="tuile-compte"><span class="faits">0</span>/{p.cours.length} cours</span>
+                <span class="mini-jauge" aria-hidden="true"><span></span></span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="lien-glossaire"><a href="/glossaire/">Glossaire des termes et sigles</a></p>
+    </nav>
+  </main>
+
+  <script is:inline type="application/json" id="index-cours" set:html={JSON.stringify(INDEX_COURS)} />
+  <script>
+    import { lire, aCommence, estValide, prochainCours, EVENEMENT_MAJ, type CoursIndex } from "../scripts/progression";
+    const index: CoursIndex[] = JSON.parse(document.getElementById("index-cours")!.textContent!);
+
+    function afficher() {
+      const p = lire();
+      document.querySelectorAll<HTMLAnchorElement>(".tuile").forEach((tuile) => {
+        const numeros = tuile.dataset.cours!.split(",").map(Number);
+        const faits = numeros.filter((n) => estValide(p, n)).length;
+        tuile.querySelector(".faits")!.textContent = String(faits);
+        (tuile.querySelector(".mini-jauge span") as HTMLElement).style.width = `${(faits / numeros.length) * 100}%`;
+        tuile.classList.toggle("terminee", faits === numeros.length);
+      });
+
+      const commence = aCommence(p);
+      document.getElementById("progression")!.hidden = !commence;
+      document.getElementById("demarrer")!.hidden = commence;
+      if (!commence) return;
+      const valides = index.filter((c) => estValide(p, c.n)).length;
+      document.getElementById("pct")!.textContent = `${Math.round((valides / index.length) * 100)}\u202F%`;
+      document.getElementById("jauge")!.style.width = `${(valides / index.length) * 100}%`;
+      const suivant = prochainCours(p, index);
+      const bouton = document.getElementById("continuer") as HTMLAnchorElement;
+      bouton.hidden = !suivant;
+      document.getElementById("detail")!.textContent = suivant
+        ? `· ${valides} cours validé${valides > 1 ? "s" : ""} sur ${index.length}`
+        : "· tous les cours sont validés, bravo !";
+      if (suivant) {
+        bouton.href = suivant.u;
+        document.getElementById("continuer-titre")!.textContent = `${suivant.n}. ${suivant.t}`;
+      }
+    }
+
+    afficher();
+    window.addEventListener(EVENEMENT_MAJ, afficher);
+  </script>
+
+  <style is:global>
+    body.accueil { background: var(--jaune); color: var(--noir); color-scheme: light; }
+    body.accueil .pied { border-color: rgba(0, 0, 0, 0.12); color: rgba(0, 0, 0, 0.6); }
+  </style>
+  <style>
+    .hero { padding-top: 28px; padding-bottom: 20px; text-align: center; }
+    .logo-hero { width: 56px; height: auto; display: block; margin: 0 auto 20px; }
+    .accroche {
+      font: 700 clamp(1.35rem, 5.5vw, 1.9rem)/1.25 var(--serif);
+      margin: 0 auto; max-width: 22ch; text-wrap: balance;
+    }
+
+    .progression-zone { margin-bottom: 28px; }
+    .progression { max-width: 30rem; margin: 0 auto; }
+    .progression[hidden], #continuer[hidden] { display: none; }
+    .jauge { height: 8px; background: rgba(0, 0, 0, 0.12); border-radius: 99px; overflow: hidden; }
+    .jauge-barre { height: 100%; width: 0; background: var(--noir); border-radius: 99px; transition: width 0.4s ease; }
+    .progression-statut { margin: 10px 0 16px; font-size: 0.92rem; text-align: center; }
+    .progression-statut strong { font-weight: 700; }
+
+    .bouton-blanc {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      min-height: 56px; padding: 12px 20px; border-radius: 14px;
+      background: var(--blanc); color: var(--noir); text-decoration: none; text-align: center;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+    .bouton-libelle { font-weight: 600; font-size: 1.02rem; }
+    .bouton-detail { font-size: 0.82rem; color: #666; line-height: 1.3; }
+    .bouton-detail:empty { display: none; }
+    @media (hover: hover) { .bouton-blanc:hover { box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12); } }
+
+    .tuiles {
+      list-style: none; margin: 0; padding: 0;
+      display: grid; gap: 10px;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+    }
+    .tuile {
+      display: flex; flex-direction: column; gap: 6px; height: 100%; min-height: 140px;
+      padding: 14px; border-radius: 14px;
+      background: var(--noir); color: var(--blanc); text-decoration: none;
+      transition: transform 0.12s ease;
+    }
+    .tuile:active { transform: scale(0.98); }
+    @media (hover: hover) { .tuile:hover { transform: translateY(-2px); } }
+    .tuile-haut { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .tuile-num { font: 700 0.8rem var(--mono); color: #8a8a8a; }
+    .badge {
+      font: 700 0.62rem/1 var(--sans); text-transform: uppercase; letter-spacing: 0.06em;
+      padding: 4px 7px; border-radius: 99px; background: var(--jaune); color: var(--noir); white-space: nowrap;
+    }
+    .tuile-nom { font: 600 1.12rem/1.2 var(--serif); hyphens: auto; overflow-wrap: anywhere; }
+    .tuile-pied { margin-top: auto; display: grid; gap: 6px; font-size: 0.78rem; color: #9a9a9a; }
+    .mini-jauge { height: 3px; background: #333; border-radius: 9px; overflow: hidden; }
+    .mini-jauge span { display: block; height: 100%; width: 0; background: var(--jaune); }
+    .tuile.terminee .tuile-compte { color: var(--jaune); }
+
+    .lien-glossaire { margin: 24px 0 0; text-align: center; font-weight: 500; }
+  </style>
+</Base>

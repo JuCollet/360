@@ -1,0 +1,26 @@
+{
+  "numero": 109,
+  "titre": "Embeddings et recherche sémantique",
+  "questions": [
+    {
+      "question": "Qu'est-ce qu'un embedding, et pourquoi permet-il de trouver un document qui ne contient aucun des mots de la requête ?",
+      "reponse": "C'est un vecteur de taille fixe, calculé par un modèle d'embedding, qui représente le sens d'un texte. Le modèle a été entraîné à rapprocher les vecteurs de textes qui vont ensemble, questions et réponses, reformulations. Une requête et un document qui expriment la même intention avec des mots différents obtiennent donc des vecteurs proches, et la recherche par proximité les rapproche sans aucun mot commun."
+    },
+    {
+      "question": "Comment compare-t-on deux embeddings, et pourquoi faut-il se méfier d'un seuil de similarité fixe ?",
+      "reponse": "On utilise le plus souvent la similarité cosinus, qui mesure l'angle entre deux vecteurs et se réduit au produit scalaire quand ils sont normalisés. Les valeurs absolues dépendent du modèle : deux textes sans rapport peuvent obtenir un score assez élevé avec un modèle et bas avec un autre. Un seuil se calibre donc sur des exemples réels, et l'on raisonne d'abord sur le classement relatif des k plus proches."
+    },
+    {
+      "question": "Dans quels cas la recherche lexicale fait-elle mieux que la recherche sémantique, et comment combiner les deux ?",
+      "reponse": "La recherche lexicale est meilleure sur les codes d'erreur, les références de produits, les identifiants, les noms propres rares et les termes techniques précis, que les embeddings rapprochent de termes voisins mais différents. Elle est aussi plus explicable. La recherche hybride lance les deux recherches et fusionne leurs listes, par exemple par fusion des rangs réciproques, puis un modèle de reclassement peut trier finement les meilleurs candidats."
+    },
+    {
+      "question": "Pourquoi utilise-t-on des index approchés comme HNSW, et quel compromis acceptent-ils ?",
+      "reponse": "La recherche exacte compare la requête à chaque vecteur, soit un coût proportionnel au nombre de vecteurs multiplié par leur dimension, trop lent pour des millions de vecteurs en interactif. HNSW organise les vecteurs en graphe à plusieurs niveaux et descend vers la zone de la requête en quelques sauts. En échange, il ne garantit pas de trouver tous les vrais plus proches voisins : on mesure son rappel et on règle ses paramètres entre rappel, vitesse et mémoire."
+    },
+    {
+      "question": "Quelles précautions prendre en exploitant une base vectorielle dans une application ?",
+      "reponse": "Utiliser le même modèle et la même version pour les documents et les requêtes, et enregistrer ce modèle avec chaque vecteur pour pouvoir réindexer en parallèle lors d'un changement. Stocker les métadonnées nécessaires aux filtres et appliquer les droits d'accès à la recherche, pour ne jamais renvoyer un morceau qu'un utilisateur n'a pas le droit de voir. Vérifier le comportement des filtres sélectifs sur le rappel, et réindexer les documents modifiés pour ne pas servir de contenu obsolète."
+    }
+  ]
+}

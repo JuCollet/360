@@ -1,0 +1,26 @@
+{
+  "numero": 99,
+  "titre": "Performance web côté réseau et serveur",
+  "questions": [
+    {
+      "question": "Que mesurent LCP, INP et CLS, et comment évalue-t-on qu'une page est bonne ?",
+      "reponse": "Le LCP mesure l'affichage du plus grand élément visible, donc le ressenti de chargement ; l'INP mesure le délai entre une interaction et l'affichage suivant, donc la réactivité ; le CLS mesure les déplacements inattendus de contenu, donc la stabilité. Les seuils sont 2,5 secondes, 200 millisecondes et 0,1, évalués au 75e centile des visites réelles, séparément sur mobile et sur ordinateur."
+    },
+    {
+      "question": "Pourquoi distinguer données de laboratoire et données de terrain ?",
+      "reponse": "Les données de laboratoire (Lighthouse, WebPageTest, tests synthétiques) sont reproductibles et détaillées, utiles pour diagnostiquer et bloquer les régressions en CI, mais ne représentent qu'un appareil et un réseau. Les données de terrain, collectées dans les navigateurs des utilisateurs réels, reflètent la diversité des appareils et des réseaux et servent à fixer les objectifs. Un bon score de laboratoire peut cacher une mauvaise expérience sur les téléphones lents."
+    },
+    {
+      "question": "Comment diagnostiquer un TTFB élevé ?",
+      "reponse": "On le décompose en résolution DNS, connexion TCP, négociation TLS et attente du serveur, avec `curl -w` ou l'onglet Réseau. Si le réseau domine, on agit sur la réutilisation des connexions, HTTP/3, le CDN ou la distance. Si l'attente domine, on regarde l'en-tête Server-Timing et les traces pour trouver la base lente, les requêtes N+1 ou les appels en série, puis on applique cache, index, parallélisme ou traitement asynchrone."
+    },
+    {
+      "question": "Quelle politique de cache appliquer aux fichiers à empreinte et au document HTML, et pourquoi ?",
+      "reponse": "Les fichiers dont le nom contient un hachage de leur contenu se mettent en cache un an avec `immutable`, car toute nouvelle version change de nom. Le HTML garde un nom fixe et référence ces fichiers : il reçoit une durée courte, éventuellement `s-maxage` pour le CDN et `stale-while-revalidate`, afin qu'un déploiement soit visible rapidement sans sacrifier le TTFB. Un HTML mis en cache longtemps servirait des références vers d'anciens fichiers."
+    },
+    {
+      "question": "Quels compromis entre rendu côté client, rendu côté serveur et génération statique ?",
+      "reponse": "Le rendu côté client donne un TTFB rapide mais retarde le LCP, qui attend le JavaScript et les appels d'API. Le rendu côté serveur affiche le contenu dès l'arrivée du HTML mais allonge le TTFB et impose une hydratation qui peut dégrader l'INP. La génération statique sert un HTML prêt depuis le CDN, idéale pour un contenu commun, avec régénération périodique. Le rendu en flux et la périphérie améliorent le premier affichage, à condition que les données soient proches."
+    }
+  ]
+}

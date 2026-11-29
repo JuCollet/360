@@ -1,0 +1,50 @@
+{
+  "numero": 113,
+  "questions": [
+    {
+      "question": "Pourquoi l'injection de prompt est-elle plus difficile à corriger que l'injection SQL ?",
+      "bonne": "Rien ne sépare structurellement instructions et données : tout arrive au modèle en une suite de tokens.",
+      "distracteurs": [
+        "Les modèles n'acceptent pas les requêtes paramétrées, car leur API ne prend qu'une chaîne de caractères en entrée.",
+        "L'injection de prompt n'est détectable qu'après l'exécution de l'action, alors que l'injection SQL est détectée avant.",
+        "Les fournisseurs refusent de corriger le problème, qui leur permettrait de collecter davantage de données."
+      ]
+    },
+    {
+      "question": "Quelle différence entre injection directe et injection indirecte, et laquelle est la plus dangereuse ?",
+      "bonne": "La directe vient de l'utilisateur ; l'indirecte est placée par un tiers dans un contenu lu pour une victime, et agit avec ses droits : c'est la plus dangereuse.",
+      "distracteurs": [
+        "La directe passe par l'API et l'indirecte par l'interface ; la directe est la plus dangereuse car elle contourne l'interface.",
+        "La directe modifie le prompt système et l'indirecte les réponses ; elles sont aussi dangereuses l'une que l'autre.",
+        "La directe vient d'un tiers et l'indirecte de l'utilisateur lui-même ; l'indirecte est donc inoffensive, puisque l'utilisateur a déjà tous les droits sur ses données."
+      ]
+    },
+    {
+      "question": "Quelles sont les trois conditions qui rendent une fuite possible, et comment s'en protéger ?",
+      "bonne": "Données privées, contenu non fiable, moyen d'exfiltration : on retire l'une des trois ou on sépare les rôles.",
+      "distracteurs": [
+        "Un modèle trop grand, un prompt trop long et une température trop haute ; on réduit les trois pour empêcher les fuites.",
+        "Un utilisateur non authentifié, une connexion non chiffrée et un serveur public ; on ajoute TLS et une authentification forte, ce qui suffit à supprimer le risque.",
+        "Un historique trop long, un cache de prompt actif et un journal détaillé ; on désactive les trois en production."
+      ]
+    },
+    {
+      "question": "Pourquoi faut-il traiter la sortie d'un modèle comme une entrée non fiable ? Donner des exemples.",
+      "bonne": "Une injection peut l'influencer : HTML non assaini (XSS), SQL exécuté avec tous les droits, URL appelée par le serveur, sortie passée au shell.",
+      "distracteurs": [
+        "La sortie peut contenir des fautes d'orthographe ou des émojis, qui cassent l'affichage de l'application dans certains navigateurs anciens.",
+        "La sortie est trop longue pour les colonnes de la base, ce qui provoque des erreurs de troncature à l'insertion.",
+        "La sortie est en Markdown, que les navigateurs ne savent pas afficher sans une bibliothèque externe."
+      ]
+    },
+    {
+      "question": "Quels risques présente un serveur MCP tiers, et quelles précautions prendre ?",
+      "bonne": "Descriptions d'outils piégées ou modifiées après approbation, imitation d'outils, code local avec les droits de l'utilisateur ; sources connues, versions épinglées, relecture.",
+      "distracteurs": [
+        "Les serveurs MCP tiers consomment trop de tokens ; on limite leur nombre à trois par application.",
+        "Les serveurs MCP tiers sont lents ; on les remplace par des appels HTTP directs aux API concernées.",
+        "Les serveurs MCP tiers ne gèrent pas l'Unicode et corrompent les accents ; on traduit donc toutes les entrées en ASCII avant chaque appel et on décode leurs réponses."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "numero": 88,
+  "titre": "Infrastructure as Code",
+  "questions": [
+    {
+      "question": "Quels problèmes l'infrastructure as code résout-elle par rapport à une infrastructure créée à la main ?",
+      "reponse": "Une infrastructure créée à la main n'est pas reproductible (recréer un environnement dépend de la mémoire de quelqu'un), pas relue (une erreur de sécurité passe inaperçue), pas traçable (on ignore qui a changé quoi et pourquoi) et produit des serveurs uniques que personne n'ose toucher. Avec l'IaC, la description est versionnée dans Git, chaque changement passe par une demande de fusion relue et vérifiée, l'historique sert de journal, et un environnement se recrée en appliquant les mêmes fichiers avec d'autres paramètres."
+    },
+    {
+      "question": "Quelle différence entre une approche déclarative et des scripts impératifs ?",
+      "reponse": "Un script impératif enchaîne des actions (créer ceci, puis cela) et doit gérer lui-même le cas où les ressources existent déjà ou doivent être modifiées. Une approche déclarative décrit l'état souhaité ; l'outil compare cet état à la réalité et calcule les actions nécessaires. Appliquer deux fois la même description ne change rien la seconde fois : l'opération est idempotente, comme la réconciliation de Kubernetes ou le rendu de React."
+    },
+    {
+      "question": "À quoi sert le fichier d'état de Terraform, et comment le gérer en équipe ?",
+      "reponse": "Il associe chaque ressource déclarée à l'objet réel correspondant et mémorise ses attributs, ce qui permet à Terraform de calculer les différences. Comme il contient souvent des secrets et doit être partagé, on le place dans un état distant chiffré, à accès restreint, avec un verrou qui empêche deux applications simultanées. On le découpe par domaine et par environnement, et on ne le modifie qu'avec les commandes prévues (import, déplacement), jamais à la main."
+    },
+    {
+      "question": "Que signifie le symbole de remplacement dans un plan, et pourquoi est-il dangereux pour une base de données ?",
+      "reponse": "Il indique que la ressource sera détruite puis recréée, parce que l'attribut modifié ne peut pas être changé en place (une zone, un nom, certains paramètres). Pour une ressource sans état, c'est anodin ; pour une base de données, c'est la perte de ses données. On relit donc chaque plan, et l'on protège les ressources critiques par `prevent_destroy` et par la protection contre la suppression du fournisseur."
+    },
+    {
+      "question": "Qu'est-ce que la dérive, et comment la gérer ?",
+      "reponse": "C'est l'écart entre la description dans le code et l'infrastructure réelle, causé par une modification faite hors de l'outil, souvent pendant un incident. Au prochain `apply`, Terraform annulerait cette modification. On la détecte en exécutant régulièrement un plan et en alertant s'il n'est pas vide, et on la corrige en reportant toute intervention manuelle dans le code ; un attribut modifié légitimement par un autre système, comme un autoscaler, peut être explicitement ignoré."
+    }
+  ]
+}

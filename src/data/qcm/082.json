@@ -1,0 +1,50 @@
+{
+  "numero": 82,
+  "questions": [
+    {
+      "question": "En quoi un conteneur diffère-t-il d'une machine virtuelle, et quelles en sont les conséquences ?",
+      "bonne": "Un conteneur est un processus de l'hôte qui partage son noyau : il démarre vite et pèse peu, mais isole moins bien qu'une VM.",
+      "distracteurs": [
+        "Un conteneur embarque son propre noyau allégé : il démarre plus vite qu'une VM, avec une isolation équivalente mais moins de pilotes.",
+        "Un conteneur est une VM sans interface graphique : il consomme autant de mémoire qu'une VM mais se télécharge plus vite.",
+        "Un conteneur tourne dans l'hyperviseur au lieu du système invité : il est plus sûr qu'une VM mais ne peut pas accéder au réseau."
+      ]
+    },
+    {
+      "question": "Quel est le rôle des espaces de noms et des cgroups ? Donner un exemple de chacun.",
+      "bonne": "Les espaces de noms restreignent ce que le processus voit (PID, réseau, montages) ; les cgroups limitent ce qu'il consomme (`memory.max`, `cpu.max`).",
+      "distracteurs": [
+        "Les espaces de noms chiffrent les fichiers du conteneur avec une clé propre ; les cgroups attribuent un utilisateur distinct à chaque processus du conteneur.",
+        "Les espaces de noms donnent un nom DNS au conteneur ; les cgroups regroupent plusieurs conteneurs dans un même pod.",
+        "Les espaces de noms limitent la mémoire ; les cgroups isolent la vue sur les processus et les interfaces réseau."
+      ]
+    },
+    {
+      "question": "Pourquoi une JVM ou une application Node mal configurée peut-elle être tuée ou bridée dans un conteneur alors qu'elle fonctionnait sur une machine classique ?",
+      "bonne": "`/proc/meminfo` et `nproc` montrent souvent l'hôte : l'application vise trop haut, dépasse `memory.max` (137) ou se fait brider ; on fixe tas et fils d'après les limites.",
+      "distracteurs": [
+        "Les conteneurs interdisent la compilation à la volée pour des raisons de sécurité, ce qui ralentit la JVM et Node au point de déclencher les sondes de vitalité de Kubernetes.",
+        "Les conteneurs n'ont pas accès au fichier d'échange, si bien que toute allocation au-delà de 512 Mo est refusée par le noyau.",
+        "Les conteneurs utilisent un ordonnanceur différent qui ne gère qu'un fil par processus, ce qui sérialise toutes les requêtes."
+      ]
+    },
+    {
+      "question": "Comment fonctionnent les couches d'une image, et pourquoi un secret supprimé dans une étape ultérieure reste-t-il dans l'image ?",
+      "bonne": "Une image est une pile de couches immuables ; supprimer un fichier plus tard ne fait que le masquer, son contenu reste dans la couche d'origine.",
+      "distracteurs": [
+        "Les couches sont fusionnées en un seul fichier à la publication, mais Docker garde une copie de sauvegarde de chaque fichier supprimé dans le registre.",
+        "Le secret reste en cache dans le démon Docker de la machine de construction, et il est envoyé avec l'image au registre.",
+        "Les couches sont chiffrées avec le secret lui-même, qui doit rester dans l'image pour qu'elle puisse être déchiffrée."
+      ]
+    },
+    {
+      "question": "Pourquoi dit-on que le root d'un conteneur est dangereux, et quelles précautions prendre ?",
+      "bonne": "Sans espace de noms utilisateur, il est le root de l'hôte à peine restreint ; on lance l'application sous un utilisateur non privilégié, sans `--privileged`.",
+      "distracteurs": [
+        "Le root du conteneur peut modifier l'image publiée dans le registre ; on signe donc l'image pour empêcher toute modification.",
+        "Le root du conteneur consomme plus de mémoire qu'un utilisateur normal ; on le remplace pour réduire la consommation.",
+        "Le root du conteneur ne peut pas écrire dans les volumes montés depuis l'hôte ; on lance donc l'application sous root uniquement pendant les écritures."
+      ]
+    }
+  ]
+}

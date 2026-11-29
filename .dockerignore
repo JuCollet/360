@@ -1,0 +1,8 @@
+node_modules
+dist
+.astro
+api
+.git
+.claude
+docs
+scripts

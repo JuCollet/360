@@ -1,0 +1,50 @@
+{
+  "numero": 27,
+  "questions": [
+    {
+      "question": "Pourquoi la saisie `' OR '1'='1` permet-elle de récupérer tous les comptes dans une requête construite par concaténation ?",
+      "bonne": "L'apostrophe ferme la chaîne, la suite devient du SQL : `OR '1'='1'` est toujours vrai et tout est renvoyé.",
+      "distracteurs": [
+        "La saisie déclenche une erreur de syntaxe SQL que la base corrige automatiquement en supprimant la clause WHERE de la requête reçue.",
+        "La base convertit `'1'='1'` en commentaire SQL, ce qui désactive la vérification du mot de passe sans toucher au reste.",
+        "L'ORM interprète `OR` comme une jointure avec la table des comptes et renvoie ainsi le contenu complet des deux tables."
+      ]
+    },
+    {
+      "question": "Pourquoi une requête paramétrée bloque-t-elle l'injection, plutôt que d'échapper les caractères dangereux ?",
+      "bonne": "La base analyse la structure avant de recevoir les valeurs, transmises à part : une valeur ne peut pas modifier la structure.",
+      "distracteurs": [
+        "La requête paramétrée chiffre les valeurs avant de les envoyer, ce qui empêche la base d'en interpréter les caractères spéciaux.",
+        "La requête paramétrée supprime les apostrophes et les points-virgules des valeurs, ce qui est plus fiable qu'un échappement manuel.",
+        "La requête paramétrée limite la longueur des valeurs, ce qui empêche d'y glisser une seconde instruction SQL complète."
+      ]
+    },
+    {
+      "question": "Comment gérer en sécurité un tri dont la colonne est choisie par l'utilisateur ?",
+      "bonne": "On fait correspondre le choix à une liste blanche de colonnes écrites dans le code, avec une valeur par défaut.",
+      "distracteurs": [
+        "On passe le nom de colonne en paramètre de la requête préparée, comme pour toute autre valeur fournie par l'utilisateur.",
+        "On échappe le nom de colonne avec la fonction de la bibliothèque SQL, puis on l'insère entre guillemets dans la requête.",
+        "On vérifie que le nom ne contient ni espace ni apostrophe, ce qui suffit à empêcher l'ajout d'une instruction SQL."
+      ]
+    },
+    {
+      "question": "Qu'est-ce qu'une injection SQL à l'aveugle ?",
+      "bonne": "Une injection dont le résultat ne s'affiche pas : on observe si la réponse ou son délai change selon une condition.",
+      "distracteurs": [
+        "Une injection réalisée sans connaître le nom des tables, que l'attaquant devine en essayant les noms les plus courants.",
+        "Une injection qui vise une base de données sans journal, si bien que l'administrateur ne peut pas la détecter après coup.",
+        "Une injection insérée dans un champ masqué du formulaire, que l'utilisateur légitime ne voit pas à l'écran."
+      ]
+    },
+    {
+      "question": "Comment appeler un programme externe sans risque d'injection de commandes ?",
+      "bonne": "Sans shell : arguments passés en tableau (`execFile`, `ProcessBuilder`) et validation par liste blanche.",
+      "distracteurs": [
+        "En passant la commande complète à `exec` entre guillemets doubles, qui empêchent le shell d'interpréter les caractères spéciaux de la saisie.",
+        "En exécutant la commande avec un utilisateur administrateur, pour que le système vérifie lui-même la validité des arguments.",
+        "En encodant les arguments en Base64 avant de les passer au shell, qui les décode sans interpréter les caractères spéciaux."
+      ]
+    }
+  ]
+}

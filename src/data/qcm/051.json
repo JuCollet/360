@@ -1,0 +1,50 @@
+{
+  "numero": 51,
+  "questions": [
+    {
+      "question": "Qu'est-ce que le langage ubiquitaire, et quels bénéfices concrets apporte-t-il ?",
+      "bonne": "Un vocabulaire commun au métier et aux développeurs, jusque dans le code, qui révèle les ambiguïtés.",
+      "distracteurs": [
+        "Un langage de programmation dédié au domaine, compilé vers Java, qui permet aux experts métier d'écrire eux-mêmes le code de production.",
+        "Une traduction systématique des termes métier en anglais, pour que tous les développeurs du monde puissent comprendre le code.",
+        "Un glossaire réservé aux développeurs, qui renomme les termes métier ambigus pour éviter de les utiliser dans le code."
+      ]
+    },
+    {
+      "question": "Pourquoi le DDD renonce-t-il à un modèle unique pour toute l'organisation, et qu'est-ce qu'un contexte délimité ?",
+      "bonne": "Un même terme change de sens selon les équipes ; le contexte délimité borne un modèle et son langage cohérents.",
+      "distracteurs": [
+        "Un modèle unique est trop lent à interroger quand les données grossissent ; un contexte délimité est simplement un cache de lecture spécialisé pour chaque équipe.",
+        "Un modèle unique ne tient pas dans une seule base ; un contexte délimité est un shard de la base attribué à une équipe.",
+        "Le DDD interdit toute base partagée ; un contexte délimité est simplement un microservice avec sa propre base de données."
+      ]
+    },
+    {
+      "question": "Quelle différence y a-t-il entre une entité et un objet valeur ? Donner un exemple de chaque.",
+      "bonne": "L'entité a une identité durable (une commande) ; l'objet valeur se définit par ses attributs et est immuable (un montant).",
+      "distracteurs": [
+        "L'entité est immuable et définie par ses attributs (un montant) ; l'objet valeur a une identité qui change à chaque modification (une commande).",
+        "L'entité est stockée en base (une commande) ; l'objet valeur n'existe qu'en mémoire et ne peut jamais être enregistré (un montant).",
+        "L'entité est une classe et l'objet valeur une structure ; la différence ne concerne que les langages qui distinguent les deux."
+      ]
+    },
+    {
+      "question": "Qu'est-ce qu'un agrégat, et quelles règles de conception lui appliquer ?",
+      "bonne": "Une unité de cohérence accessible par sa racine ; on la garde petite, on référence les autres par identifiant et on ne modifie qu'un agrégat par transaction.",
+      "distracteurs": [
+        "L'ensemble des entités d'un contexte, chargé en une seule fois ; on le garde aussi grand que possible pour éviter tout événement entre plusieurs agrégats.",
+        "Une requête qui agrège des données pour l'affichage ; on la place dans le modèle de lecture et on la recalcule à chaque modification.",
+        "Un groupe de microservices qui partagent une base ; on le déploie en une fois et on le versionne comme une seule unité."
+      ]
+    },
+    {
+      "question": "À quoi sert une couche anticorruption, et dans quelle situation la mettre en place ?",
+      "bonne": "Elle traduit le modèle d'un système amont (ancien, externe) dans le langage du contexte aval, qu'il ne contamine pas.",
+      "distracteurs": [
+        "Elle chiffre les données échangées entre contextes délimités, pour qu'un contexte compromis ne puisse jamais lire les données d'un autre contexte.",
+        "Elle valide les données saisies par les utilisateurs avant qu'elles atteignent le domaine, pour éviter les injections.",
+        "Elle copie la base de l'ancien système dans le nouveau, pour que les deux modèles restent identiques pendant la migration."
+      ]
+    }
+  ]
+}

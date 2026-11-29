@@ -1,0 +1,50 @@
+{
+  "numero": 53,
+  "questions": [
+    {
+      "question": "Quelle différence y a-t-il entre le principe CQS et le motif CQRS ?",
+      "bonne": "CQS sépare au niveau des méthodes ce qui modifie et ce qui lit ; CQRS sépare au niveau d'un composant le modèle d'écriture et le modèle de lecture.",
+      "distracteurs": [
+        "CQS sépare physiquement les bases de lecture et d'écriture ; CQRS sépare seulement les méthodes, ce qui en fait une version plus légère du même principe.",
+        "CQS est un motif de messagerie et CQRS un principe de programmation ; ils n'ont en commun que leur acronyme.",
+        "CQS impose l'event sourcing, CQRS non ; c'est la seule différence entre les deux approches de conception."
+      ]
+    },
+    {
+      "question": "Pourquoi un modèle unique sert-il mal à la fois l'écriture et la lecture ?",
+      "bonne": "L'écriture vise la cohérence d'un agrégat, la lecture l'affichage en volume : un seul modèle sert mal les deux.",
+      "distracteurs": [
+        "Un modèle unique empêche d'utiliser des index, ce qui rend toutes les lectures lentes dès que la table dépasse quelques milliers de lignes.",
+        "Un modèle unique impose une seule base, qui ne peut pas être répliquée, ce qui limite la disponibilité de l'application.",
+        "Un modèle unique oblige à écrire les requêtes à la main, l'ORM ne pouvant gérer qu'un seul usage par entité."
+      ]
+    },
+    {
+      "question": "Décrire les trois niveaux d'application du CQRS et leurs compromis.",
+      "bonne": "1 : base unique et modèles séparés dans le code ; 2 : modèles de lecture préparés dans la même base ; 3 : bases de lecture séparées alimentées par des événements.",
+      "distracteurs": [
+        "1 : bases séparées dès le départ ; 2 : event sourcing généralisé ; 3 : un microservice par requête. Chaque niveau supprime tous les compromis du précédent.",
+        "1 : cache côté client ; 2 : cache côté serveur ; 3 : CDN. Chaque niveau rapproche la lecture de l'utilisateur sans compromis.",
+        "1 : lecture seule ; 2 : écriture seule ; 3 : lecture et écriture. Le niveau 3 est le seul à respecter réellement CQRS."
+      ]
+    },
+    {
+      "question": "Un utilisateur modifie son adresse, revient à la liste et voit l'ancienne. Comment l'éviter dans un CQRS asynchrone ?",
+      "bonne": "Garantir la lecture de ses propres écritures : renvoyer les données modifiées, attendre la version, mise à jour optimiste ou message d'attente.",
+      "distracteurs": [
+        "Passer toute l'application en réplication synchrone entre les bases, ce qui supprime définitivement le délai entre l'écriture et la mise à jour des projections.",
+        "Recharger automatiquement la page toutes les secondes jusqu'à ce que la nouvelle adresse apparaisse dans la liste affichée.",
+        "Désactiver le cache HTTP du navigateur, seul responsable de l'affichage de l'ancienne valeur après une modification."
+      ]
+    },
+    {
+      "question": "Dans quels cas faut-il éviter le CQRS complet ?",
+      "bonne": "Pour un domaine essentiellement CRUD, une équipe incapable d'exploiter des projections, ou quand l'effet doit être visible immédiatement partout.",
+      "distracteurs": [
+        "Pour toute application qui utilise une base relationnelle, le CQRS complet exigeant obligatoirement une base NoSQL séparée pour le modèle de lecture.",
+        "Pour les applications mobiles, qui ne peuvent pas recevoir les événements de mise à jour des projections asynchrones.",
+        "Pour les domaines réglementés, où la séparation des modèles est interdite par les exigences d'audit."
+      ]
+    }
+  ]
+}

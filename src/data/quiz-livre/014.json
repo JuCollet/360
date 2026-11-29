@@ -1,0 +1,26 @@
+{
+  "numero": 14,
+  "titre": "Les index en profondeur",
+  "questions": [
+    {
+      "question": "Pourquoi un index accélère-t-il certaines lectures mais ralentit-il toujours les écritures ?",
+      "reponse": "L'index est une copie triée de colonnes avec des pointeurs vers les lignes, ce qui évite de parcourir toute la table pour une recherche sélective. Mais c'est une structure séparée : chaque insertion, modification ou suppression doit aussi mettre à jour tous les index concernés, ce qui ajoute des écritures, du journal et de la place occupée en mémoire."
+    },
+    {
+      "question": "Une table contient 10 millions de lignes, dont 95 % avec `actif = true`. Pourquoi la base ignore-t-elle l'index sur `actif` pour `WHERE actif = true` ?",
+      "reponse": "La requête n'est pas sélective. Passer par l'index imposerait des millions d'accès aléatoires à la table, souvent plusieurs fois à la même page, alors qu'un parcours séquentiel lit chaque page une seule fois et dans l'ordre. Le planificateur estime ce coût et choisit à juste titre le parcours séquentiel."
+    },
+    {
+      "question": "Avec un index sur `(client_id, date)`, quelles requêtes peuvent l'utiliser efficacement, et laquelle ne le peut pas ?",
+      "reponse": "Un filtre sur `client_id` seul, ou sur `client_id` combiné à une condition ou un tri sur `date`, utilise l'index, car il respecte le préfixe le plus à gauche. Un filtre sur `date` seul ne le peut pas efficacement, puisque les dates sont dispersées dans tout l'index, comme les prénoms dans un annuaire trié par nom."
+    },
+    {
+      "question": "Pourquoi `WHERE lower(email) = 'x'` n'utilise-t-il pas un index sur `email`, et comment corriger ?",
+      "reponse": "L'index est trié sur les valeurs brutes de `email`, pas sur le résultat de `lower(email)` : la base devrait calculer la fonction pour chaque ligne. On corrige avec un index sur expression, `CREATE INDEX ON users (lower(email))`, ou en stockant l'e-mail déjà normalisé."
+    },
+    {
+      "question": "Qu'est-ce qu'un index couvrant et quel avantage apporte-t-il ?",
+      "reponse": "C'est un index qui contient toutes les colonnes demandées par une requête, éventuellement grâce à des colonnes ajoutées avec `INCLUDE`. La base répond depuis l'index seul (index-only scan) sans aller lire la table, ce qui économise de nombreuses lectures de pages. Le prix est un index plus gros."
+    }
+  ]
+}

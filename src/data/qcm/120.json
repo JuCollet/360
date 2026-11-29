@@ -1,0 +1,50 @@
+{
+  "numero": 120,
+  "questions": [
+    {
+      "question": "Comment un assistant peut-il se « souvenir » alors que le modèle est sans état ?",
+      "bonne": "C'est l'application qui crée la mémoire : historique renvoyé, profil dans le prompt système et outils de lecture et d'écriture dans un stockage.",
+      "distracteurs": [
+        "Le modèle ajuste légèrement ses poids après chaque conversation, pour retenir durablement les informations importantes de chaque utilisateur.",
+        "Le fournisseur garde en cache les conversations précédentes et les relit automatiquement à chaque appel.",
+        "Le navigateur stocke les réponses du modèle et les lui renvoie discrètement à chaque nouvelle question."
+      ]
+    },
+    {
+      "question": "Comment décider de ce qu'il faut retenir, et quand l'écrire ?",
+      "bonne": "Les faits durables déclarés par l'utilisateur, avec leur portée exacte ; écrits pendant la conversation par un outil, ou après par une consolidation.",
+      "distracteurs": [
+        "Tout ce que dit l'utilisateur, mot pour mot, pour ne rien perdre de ses préférences ; écrit ensuite à la fin de chaque journée par un administrateur humain.",
+        "Les inférences du modèle sur la personnalité de l'utilisateur ; écrites avant la conversation pour la personnaliser.",
+        "Uniquement les erreurs du modèle, pour qu'il ne les reproduise pas ; écrites par le fournisseur lors des mises à jour."
+      ]
+    },
+    {
+      "question": "Quelles stratégies de rappel existent, et quel est le risque d'un rappel trop généreux ?",
+      "bonne": "Profil injecté, recherche sémantique ou hybride, ou outil de lecture à la demande ; un rappel trop généreux distrait, coûte et produit des mentions hors de propos.",
+      "distracteurs": [
+        "Le rappel de toute la mémoire à chaque appel, seule stratégie fiable pour ne rien oublier ; le risque est uniquement un coût en tokens légèrement plus élevé.",
+        "Rappel aléatoire de quelques souvenirs, pour varier les réponses ; le risque est une perte de cohérence.",
+        "Rappel par ordre chronologique inverse ; le risque est d'oublier les souvenirs les plus anciens."
+      ]
+    },
+    {
+      "question": "Comment gérer la mise à jour et l'oubli ?",
+      "bonne": "La consolidation ajoute, met à jour, remplace ou ignore ; l'utilisateur voit et supprime ses souvenirs, dérivés compris, sans qu'une consolidation les fasse revenir.",
+      "distracteurs": [
+        "Les souvenirs ne sont jamais modifiés, seulement ajoutés à la suite des anciens ; l'oubli est impossible par conception, afin de garder un historique complet et auditable.",
+        "L'oubli est automatique après trente jours, sans possibilité pour l'utilisateur d'intervenir sur ses souvenirs.",
+        "La mise à jour se fait en réentraînant le modèle, et l'oubli en revenant à une version antérieure du modèle."
+      ]
+    },
+    {
+      "question": "Qu'est-ce que l'empoisonnement de la mémoire, et comment s'en protéger ?",
+      "bonne": "Une instruction cachée lue par l'assistant devient un souvenir rejoué partout ; on n'enregistre que les faits déclarés, avec leur provenance, et on traite le rappel comme des données.",
+      "distracteurs": [
+        "Un utilisateur enregistre trop de souvenirs et sature le stockage ; on limite le nombre de souvenirs par compte.",
+        "Le modèle invente des souvenirs à partir de ses données d'entraînement ; on baisse la température lors du rappel.",
+        "Deux utilisateurs partagent le même souvenir à cause d'une collision d'identifiants dans la base ; on s'en protège en chiffrant chaque souvenir avec une clé propre à chaque utilisateur."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "numero": 31,
+  "questions": [
+    {
+      "question": "Quel problème OAuth 2.0 résout-il, et pourquoi n'est-il pas un protocole d'authentification ?",
+      "bonne": "Il délègue un accès limité sans livrer le mot de passe ; le jeton dit ce qu'on peut faire, pas qui on est.",
+      "distracteurs": [
+        "Il chiffre les mots de passe transmis aux applications tierces ; il n'authentifie pas car il ne gère pas la double authentification des utilisateurs.",
+        "Il remplace les cookies de session par des jetons signés ; il n'authentifie pas car il ne fonctionne qu'entre serveurs.",
+        "Il synchronise les comptes entre plusieurs fournisseurs ; il n'authentifie pas car l'identité est vérifiée par le navigateur."
+      ]
+    },
+    {
+      "question": "Comment PKCE empêche-t-il l'utilisation d'un code d'autorisation intercepté ?",
+      "bonne": "Le client envoie l'empreinte d'un secret au départ, puis le secret lui-même à l'échange ; un attaquant ayant le code ne connaît pas ce secret.",
+      "distracteurs": [
+        "Le serveur chiffre le code d'autorisation avec la clé publique du client ; seul le client légitime peut le déchiffrer.",
+        "Le code d'autorisation n'est valable que depuis l'adresse IP exacte du client qui l'a demandé, adresse que le serveur vérifie au moment de l'échange.",
+        "Le client signe le code avec son secret partagé avant de l'échanger ; un attaquant ne peut pas produire cette signature."
+      ]
+    },
+    {
+      "question": "Pourquoi le flow Implicit est-il abandonné ?",
+      "bonne": "Il renvoyait le jeton d'accès dans l'URL, où il pouvait fuir, sans lien avec le client ; le code avec PKCE ne fait passer qu'un code inutilisable seul.",
+      "distracteurs": [
+        "Il imposait de placer un secret client dans le navigateur, que n'importe qui pouvait lire dans le code ; il a été remplacé par le flow Client Credentials.",
+        "Il ne fonctionnait pas avec HTTPS, car le jeton était transmis dans un en-tête non chiffré ; HTTP/2 a rendu son usage impossible.",
+        "Il demandait le mot de passe de l'utilisateur à l'application ; il a été remplacé par le flow Resource Owner Password Credentials."
+      ]
+    },
+    {
+      "question": "Quelle est la différence entre un ID token et un jeton d'accès ?",
+      "bonne": "L'ID token dit au client qui s'est connecté ; le jeton d'accès sert à appeler une API, dans ses scopes.",
+      "distracteurs": [
+        "L'ID token sert à appeler les API et le jeton d'accès à afficher le nom de l'utilisateur ; ils sont interchangeables dans la plupart des cas.",
+        "L'ID token est opaque et le jeton d'accès est toujours un JWT ; le client lit le second pour identifier l'utilisateur connecté.",
+        "L'ID token dure plus longtemps et remplace le refresh token ; le jeton d'accès sert uniquement à la déconnexion."
+      ]
+    },
+    {
+      "question": "Pourquoi une application monopage est-elle un client public, et quelle architecture contourne cette limite ?",
+      "bonne": "Son code est lisible par tous : aucun secret possible, jetons exposés au XSS ; un BFF les garde côté serveur.",
+      "distracteurs": [
+        "Elle est hébergée sur un CDN public : ses jetons sont mis en cache par le CDN ; un service worker les garde dans un cache privé.",
+        "Elle n'a pas de nom de domaine propre : le serveur d'autorisation ne peut pas l'identifier ; un sous-domaine dédié règle ce problème.",
+        "Elle s'exécute sans serveur : elle ne peut pas recevoir de redirection ; une fenêtre surgissante remplace la redirection OAuth."
+      ]
+    }
+  ]
+}

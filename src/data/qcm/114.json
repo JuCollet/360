@@ -1,0 +1,50 @@
+{
+  "numero": 114,
+  "questions": [
+    {
+      "question": "Que fait la température, et pourquoi une température nulle ne garantit-elle pas des réponses identiques ?",
+      "bonne": "Elle aplatit ou accentue la distribution ; même à zéro, flottants, regroupement en lots et mises à jour du modèle peuvent faire diverger deux appels.",
+      "distracteurs": [
+        "Elle fixe la longueur des réponses ; à zéro, le modèle répond toujours par une seule phrase identique.",
+        "Elle règle la vitesse de génération des tokens ; à zéro, le modèle est le plus lent mais aussi parfaitement déterministe d'un appel à l'autre.",
+        "Elle choisit la langue de la réponse ; à zéro, le modèle répond dans la langue de son entraînement."
+      ]
+    },
+    {
+      "question": "Pourquoi le paramètre de nombre maximal de tokens ne sert-il pas à obtenir des réponses courtes, et que faut-il vérifier dans la réponse ?",
+      "bonne": "La limite est inconnue du modèle et coupe net la sortie ; on demande la brièveté et on lit la raison d'arrêt.",
+      "distracteurs": [
+        "Le modèle résume automatiquement sa réponse pour tenir dans la limite fixée ; il faut seulement vérifier que ce résumé reste fidèle à la question.",
+        "Le modèle refuse de répondre si la limite est trop basse ; il faut vérifier le code d'erreur renvoyé par l'API.",
+        "Le modèle répartit les tokens sur plusieurs réponses ; il faut vérifier que toutes les parties sont arrivées."
+      ]
+    },
+    {
+      "question": "Qu'apporte le streaming, et quelles précautions demande-t-il côté serveur ?",
+      "bonne": "Le premier mot apparaît vite sans changer la durée totale ; il faut gérer le tampon, accumuler les arguments d'outils, détecter les coupures et propager l'annulation.",
+      "distracteurs": [
+        "Il réduit le coût de chaque appel de moitié, les tokens envoyés en flux étant facturés au tarif réduit ; il suffit d'activer la compression HTTP sur le serveur.",
+        "Il rend la génération deux fois plus rapide ; aucune précaution n'est nécessaire côté serveur.",
+        "Il permet au modèle de corriger ses tokens déjà émis ; il faut afficher les corrections dans l'interface."
+      ]
+    },
+    {
+      "question": "Comment se calcule le coût d'un appel, et pourquoi une conversation longue coûte-t-elle de plus en plus cher ?",
+      "bonne": "Tokens d'entrée, de sortie et en cache multipliés par leurs prix ; le modèle étant sans état, tout l'historique est refacturé à chaque tour.",
+      "distracteurs": [
+        "Un prix fixe par appel ; une conversation longue coûte plus cher car le fournisseur facture la durée de la session.",
+        "Le nombre de mots de la réponse uniquement ; une conversation longue coûte plus cher car les réponses du modèle s'allongent naturellement avec le temps.",
+        "Le temps de calcul du serveur ; une conversation longue coûte plus cher car le modèle réfléchit plus longtemps."
+      ]
+    },
+    {
+      "question": "Quels sont les principaux leviers pour réduire le coût d'une fonctionnalité à base de LLM ?",
+      "bonne": "Le plus petit modèle qui réussit l'évaluation, un contexte réduit et mis en cache, une sortie courte et des lots asynchrones, pilotés par le coût unitaire.",
+      "distracteurs": [
+        "Choisir le plus grand modèle disponible, qui fait moins d'erreurs et donc moins de nouveaux essais, ce qui réduit le coût global malgré un prix par token plus élevé.",
+        "Un historique complet à chaque appel, pour éviter que le modèle redemande des informations à l'utilisateur.",
+        "Une température élevée, qui produit des réponses plus courtes et donc moins de tokens de sortie."
+      ]
+    }
+  ]
+}

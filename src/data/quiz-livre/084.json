@@ -1,0 +1,26 @@
+{
+  "numero": 84,
+  "titre": "Docker Compose et environnements locaux",
+  "questions": [
+    {
+      "question": "Une API conteneurisée par Compose n'arrive pas à joindre sa base avec l'adresse `localhost:5432`, alors que la même configuration fonctionnait quand l'API tournait directement sur le poste. Pourquoi, et que faire ?",
+      "reponse": "Chaque conteneur a sa propre pile réseau ; à l'intérieur du conteneur de l'API, `localhost` désigne ce conteneur lui-même, où aucune base n'écoute. Compose crée un réseau par projet avec un DNS interne qui résout le nom de chaque service : l'API doit utiliser `db:5432`. Le port publié sur l'hôte ne sert qu'aux programmes lancés sur l'hôte lui-même."
+    },
+    {
+      "question": "Pourquoi `depends_on` ne suffit-il pas à garantir que l'API démarre quand la base est prête, et comment y remédier ?",
+      "reponse": "Sans condition, `depends_on` attend seulement que le conteneur de la base soit démarré, pas que PostgreSQL accepte les connexions, ce qui peut prendre plusieurs secondes. On déclare un `healthcheck` sur la base (par exemple `pg_isready`) et `condition: service_healthy` dans les dépendances de l'API. L'application doit malgré tout savoir réessayer sa connexion, car la base peut redémarrer plus tard."
+    },
+    {
+      "question": "Quelle différence entre un volume nommé et un montage lié, et à quoi sert chacun dans un environnement local ?",
+      "reponse": "Le volume nommé est un stockage géré par Docker, indépendant du cycle de vie des conteneurs : il sert aux données persistantes, comme les fichiers de la base, et n'est supprimé que par `docker compose down -v` ou explicitement. Le montage lié expose un répertoire précis de l'hôte dans le conteneur : il sert à monter le code source pour le rechargement à chaud ou un fichier de configuration. Un volume anonyme sur `node_modules` évite de masquer les dépendances du conteneur par celles de l'hôte."
+    },
+    {
+      "question": "Pourquoi publier les ports d'un service sur `127.0.0.1` plutôt que sur toutes les interfaces ?",
+      "reponse": "Par défaut, Docker publie le port sur toutes les interfaces de la machine, et ses règles de NAT passent avant celles d'un pare-feu comme ufw : une base de développement avec un mot de passe trivial devient joignable depuis le réseau local. En publiant sur `127.0.0.1`, seul le poste lui-même y accède. Un service utilisé uniquement par d'autres conteneurs n'a même pas besoin de port publié."
+    },
+    {
+      "question": "Pourquoi Compose n'est-il pas une plateforme de production, et qu'est-ce qui la remplace ?",
+      "reponse": "Compose gère des conteneurs sur une seule machine : il ne répartit pas la charge sur plusieurs serveurs, ne déplace pas les conteneurs quand une machine tombe, n'offre ni mise à l'échelle automatique ni déploiement progressif. L'option de redémarrage suffit pour un petit service, pas pour de la haute disponibilité. Un orchestrateur comme Kubernetes assure ces fonctions ; Compose reste l'outil du développement local, des tests d'intégration et de la CI."
+    }
+  ]
+}

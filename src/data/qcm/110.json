@@ -1,0 +1,50 @@
+{
+  "numero": 110,
+  "questions": [
+    {
+      "question": "Décrivez les trois étapes d'un système RAG et ce que chacune apporte.",
+      "bonne": "Récupérer les extraits pertinents, les insérer dans le prompt, puis générer en les citant.",
+      "distracteurs": [
+        "Collecte de toutes les données de l'entreprise, entraînement du modèle sur ces données, puis génération des réponses sans contexte supplémentaire.",
+        "Compression du corpus, chiffrement des extraits, puis génération par un modèle hébergé sur site uniquement.",
+        "Traduction de la question, recherche sur Internet, puis génération dans la langue d'origine de l'utilisateur."
+      ]
+    },
+    {
+      "question": "Pourquoi le RAG est-il souvent préféré au fine-tuning et au long contexte pour répondre à partir de documents ?",
+      "bonne": "Le fine-tuning apprend mal les faits et ne cite pas, le long contexte coûte et ne passe pas à l'échelle ; le RAG se met à jour par réindexation et cite ses sources.",
+      "distracteurs": [
+        "Le RAG est toujours moins cher car il n'appelle jamais de modèle génératif, seulement un moteur de recherche.",
+        "Le fine-tuning est interdit par les fournisseurs pour les données d'entreprise, et le long contexte ne peut contenir que des conversations, ce qui laisse le RAG comme seule option.",
+        "Le long contexte ne peut pas contenir de documents, seulement des conversations, contrairement au RAG."
+      ]
+    },
+    {
+      "question": "Quelles décisions de découpage influencent la qualité d'un RAG, et pourquoi ?",
+      "bonne": "La taille (contexte perdu ou sens dilué), le découpage selon la structure avec chevauchement, et un préfixe de titre ou de contexte par morceau.",
+      "distracteurs": [
+        "Uniquement le nombre de documents indexés, la taille, la forme et le contexte des morceaux n'ayant aucun effet sur la qualité de la recherche.",
+        "Le format des fichiers d'origine, les PDF donnant toujours de meilleurs résultats que les pages HTML.",
+        "Le découpage aléatoire, qui garantit une meilleure diversité des extraits récupérés."
+      ]
+    },
+    {
+      "question": "Comment distinguer un échec de récupération d'un échec de génération, et pourquoi cette distinction est-elle utile ?",
+      "bonne": "On regarde si le bon passage était dans les extraits : absent, c'est la récupération (rappel à k) ; présent mais mal utilisé, c'est la génération (fidélité).",
+      "distracteurs": [
+        "On compte le nombre de tokens de la réponse : trop court, c'est la récupération ; trop long, c'est la génération.",
+        "On demande au modèle d'indiquer lui-même l'étape qui a échoué, ce qui suffit à orienter la correction.",
+        "On mesure la latence de chaque réponse : une réponse lente indique un échec de récupération, une réponse rapide mais fausse indique un échec de génération."
+      ]
+    },
+    {
+      "question": "Quels risques de sécurité propres au RAG faut-il traiter ?",
+      "bonne": "L'injection de prompt indirecte via les documents, des droits à appliquer à la recherche elle-même, et le retrait des documents supprimés de l'index.",
+      "distracteurs": [
+        "Le vol du modèle génératif à travers les extraits renvoyés, et le dépassement de la taille maximale du contexte par l'index vectoriel lors de chaque recherche.",
+        "La corruption de la base vectorielle par les requêtes, et la fuite des embeddings vers les utilisateurs.",
+        "Le déni de service par des questions trop longues, et la fuite du prompt système dans les citations."
+      ]
+    }
+  ]
+}

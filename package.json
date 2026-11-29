@@ -1,0 +1,19 @@
+{
+  "name": "360-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "import": "node scripts/import-livre.mjs",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "qcm:separer": "node scripts/qcm-separer.mjs",
+    "qcm:controle": "node scripts/qcm-controle.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/lora": "^5.3.0",
+    "@fontsource/space-mono": "^5.3.0",
+    "astro": "^5.18.2",
+    "marked": "^18.3.0"
+  }
+}

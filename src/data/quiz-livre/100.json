@@ -1,0 +1,26 @@
+{
+  "numero": 100,
+  "titre": "Profiling et tests de charge",
+  "questions": [
+    {
+      "question": "Pourquoi le profilage par échantillonnage est-il préféré à l'instrumentation, et que ne montre pas un profil processeur ?",
+      "reponse": "L'échantillonnage relève la pile d'appels à intervalle régulier, avec un surcoût faible qui ne fausse pas les mesures et le rend utilisable en production ; l'instrumentation mesure chaque appel exactement mais alourdit fortement le programme. Un profil processeur ne voit que les fils en train de calculer : les attentes de base, de réseau ou de verrou n'y apparaissent pas. Pour elles, on utilise un profil du temps mur, un profil des verrous ou les traces distribuées."
+    },
+    {
+      "question": "Comment lit-on un graphe en flammes ?",
+      "reponse": "Chaque rectangle est une fonction, posée sur sa fonction appelante. Sa largeur est proportionnelle au nombre d'échantillons qui la contiennent, donc au temps passé dans la fonction et ses appels ; l'axe horizontal n'est pas le temps. On cherche les plateaux, rectangles larges au sommet qui consomment du temps par eux-mêmes. Un graphe différentiel colore les écarts entre deux profils pour montrer ce qu'une version a changé."
+    },
+    {
+      "question": "Qu'est-ce que l'omission coordonnée et comment l'éviter ?",
+      "reponse": "Dans un modèle fermé, chaque utilisateur virtuel attend la réponse avant d'envoyer la requête suivante ; quand le système ralentit, le générateur envoie moins de requêtes et omet celles qui auraient subi la lenteur, ce qui rend les centiles élevés faussement bons. On l'évite avec un modèle ouvert, à taux d'arrivée fixé, qui continue d'envoyer des requêtes au même rythme comme le font de vrais utilisateurs, et en dimensionnant assez d'utilisateurs virtuels pour tenir ce rythme."
+    },
+    {
+      "question": "Quels types de tests de charge existe-t-il et quelle question pose chacun ?",
+      "reponse": "Le test de fumée vérifie que le script et la cible fonctionnent ; le test de charge vérifie que les SLO tiennent sous le trafic attendu ; le test de stress cherche le point de rupture et la manière de rompre et de récupérer ; le test de pic vérifie qu'un afflux brutal est absorbé ; le test d'endurance révèle fuites, dérives et épuisement sur plusieurs heures ; le test de capacité mesure par paliers le débit maximal compatible avec les SLO."
+    },
+    {
+      "question": "Comment détermine-t-on la capacité utile d'un service à partir d'un test de charge ?",
+      "reponse": "On trace la latence, en centiles élevés, en fonction du débit. La latence reste stable puis forme un coude quand une ressource sature et que les files se remplissent. La capacité utile se situe avant ce coude, là où les SLO sont encore respectés, et non au point de rupture. On garde ensuite une marge pour les pics et pour la perte d'une instance ou d'une zone, et l'on observe pendant le test, avec métriques, traces et profil, pour savoir quelle ressource sature."
+    }
+  ]
+}

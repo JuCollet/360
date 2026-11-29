@@ -1,0 +1,26 @@
+{
+  "numero": 65,
+  "titre": "Patterns fonctionnels",
+  "questions": [
+    {
+      "question": "Pourquoi `const` en JavaScript ou `final` en Java ne suffisent-ils pas à garantir l'immutabilité ?",
+      "reponse": "Ils empêchent seulement de réaffecter la variable ou le champ à une autre référence. L'objet référencé reste modifiable : on peut ajouter un élément à un tableau déclaré `const` ou modifier une liste contenue dans un champ `final`. L'immutabilité exige que la valeur elle-même ne puisse plus changer, par exemple avec des records, des collections immuables ou des types en lecture seule."
+    },
+    {
+      "question": "Comment l'immutabilité reste-t-elle bon marché malgré la création d'une nouvelle version à chaque modification ?",
+      "reponse": "Grâce au partage structurel : la nouvelle version ne recrée que le chemin modifié et réutilise tel quel tout le reste de l'ancienne. Ajouter une ligne à un panier crée un nouveau panier et un nouveau tableau, mais les lignes existantes restent les mêmes objets. Conserver de nombreuses versions ne coûte donc que leurs différences, ce qui rend l'historique et l'annulation peu coûteux."
+    },
+    {
+      "question": "Qu'est-ce que le principe du noyau fonctionnel et de l'enveloppe impérative ?",
+      "reponse": "La logique de décision est écrite sous forme de fonctions pures, qui ne dépendent que de leurs arguments et n'ont pas d'effet. Une fine couche extérieure lit les données (base, horloge, requête), appelle le noyau, puis applique les effets décidés (écriture, envoi). Le noyau se teste sans faux ni préparation, par exemple en passant la date du jour en argument au lieu de la lire à l'intérieur."
+    },
+    {
+      "question": "Quand utiliser un type `Result` plutôt qu'une exception ?",
+      "reponse": "Pour les échecs métier attendus, comme une validation, une règle non respectée ou une ressource introuvable : le `Result` les rend visibles dans la signature, avec des erreurs typées, et le compilateur oblige l'appelant à les traiter. Les exceptions restent pour l'exceptionnel (base injoignable, bogue), qu'on ne sait pas traiter localement et qu'on laisse remonter jusqu'à un gestionnaire global."
+    },
+    {
+      "question": "Que garantit un type somme, comme une union discriminée ou une interface scellée, avec un `switch` exhaustif ?",
+      "reponse": "Une valeur est exactement l'une des variantes déclarées, et le compilateur vérifie que chaque `switch` les traite toutes. Ajouter une variante fait échouer la compilation de chaque traitement incomplet, ce qui évite d'oublier un cas. Ajouter une opération est simple, ajouter une variante oblige à revoir toutes les opérations, compromis adapté aux ensembles de variantes stables."
+    }
+  ]
+}

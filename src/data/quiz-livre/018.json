@@ -1,0 +1,26 @@
+{
+  "numero": 18,
+  "titre": "Verrous pessimistes et optimistes",
+  "questions": [
+    {
+      "question": "Pourquoi `UPDATE produits SET stock = stock - 1 WHERE id = 7 AND stock > 0` est-il plus sûr qu'un SELECT suivi d'un UPDATE avec la valeur calculée ?",
+      "reponse": "La lecture et l'écriture se font en une seule opération, sur la valeur à jour et sous verrou : deux ventes simultanées s'appliquent l'une après l'autre au lieu de s'écraser. La condition `stock > 0` empêche de passer sous zéro, et l'absence de ligne modifiée indique à l'application que le stock était épuisé."
+    },
+    {
+      "question": "Que fait `SELECT ... FOR UPDATE`, et que se passe-t-il pour une autre transaction qui veut modifier la même ligne ?",
+      "reponse": "Il lit la ligne en posant un verrou exclusif, conservé jusqu'à la fin de la transaction. Une autre transaction qui veut la modifier ou la verrouiller attend la fin de la première, puis travaille sur la version à jour. Les lectures simples ne sont pas bloquées grâce au MVCC."
+    },
+    {
+      "question": "Qu'est-ce qu'un interblocage, et comment le prévenir ?",
+      "reponse": "Deux transactions détiennent chacune un verrou dont l'autre a besoin, et s'attendent mutuellement sans fin. La base détecte le cycle et annule l'une d'elles. On le prévient en verrouillant toujours les ressources dans le même ordre, par exemple par identifiant croissant, et en gardant les transactions courtes."
+    },
+    {
+      "question": "Comment fonctionne le verrouillage optimiste avec une colonne version, et comment l'application détecte-t-elle un conflit ?",
+      "reponse": "On lit la ligne avec sa version, puis on écrit avec la condition `WHERE id = ... AND version = <version lue>` en incrémentant la version. Si la mise à jour ne modifie aucune ligne, quelqu'un a écrit entre-temps : c'est le conflit. L'application réessaie, fusionne ou prévient l'utilisateur."
+    },
+    {
+      "question": "Deux utilisateurs éditent la même fiche client dans un formulaire pendant plusieurs minutes. Quelle approche choisir et comment la répercuter jusqu'à l'interface ?",
+      "reponse": "Le verrouillage optimiste, car on ne peut pas garder une transaction ouverte pendant la saisie. Le formulaire conserve la version lue (ou l'ETag) et la renvoie avec la modification ; l'API répond 409 Conflict, ou 412 avec If-Match, si la version a changé. L'interface propose alors de recharger, de comparer ou de réappliquer la saisie."
+    }
+  ]
+}

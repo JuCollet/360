@@ -1,0 +1,26 @@
+{
+  "numero": 56,
+  "titre": "Pourquoi les design patterns (et quand les éviter)",
+  "questions": [
+    {
+      "question": "Qu'est-ce qu'un design pattern, et quels éléments le décrivent ?",
+      "reponse": "C'est un nom donné à une solution récurrente à un problème de conception, et non un morceau de code à copier. Il se décrit par un nom, un problème (la situation et ses forces), une solution sous forme de structure de collaboration adaptable, et des conséquences, c'est-à-dire ce que la solution apporte et ce qu'elle coûte."
+    },
+    {
+      "question": "Adapter, Proxy et Decorator ont presque la même structure. Qu'est-ce qui les distingue ?",
+      "reponse": "Leur intention. Tous enveloppent un objet, mais l'Adapter change l'interface pour la rendre compatible avec ce qu'attend le client, le Proxy conserve la même interface pour contrôler l'accès (chargement différé, sécurité, transaction), et le Decorator conserve la même interface pour ajouter un comportement. Le nom communique l'intention au lecteur."
+    },
+    {
+      "question": "Pourquoi de nombreux patterns du Gang of Four semblent-ils disparaître en JavaScript ?",
+      "reponse": "Parce qu'ils compensaient l'absence de fonctions comme valeurs ou d'autres mécanismes dans les langages de l'époque. En JavaScript, une Strategy devient une fonction passée en paramètre, une Command une fermeture, l'Iterator est intégré au langage et l'Observer est fourni par les écouteurs d'événements. L'idée reste valable, seule la cérémonie disparaît."
+    },
+    {
+      "question": "Quels sont les défauts du Singleton classique, et par quoi le remplacer ?",
+      "reponse": "L'accès global par une méthode statique crée un état caché, rend les dépendances invisibles et complique les tests, qui ne peuvent pas facilement le remplacer et deviennent dépendants de leur ordre. On sépare les deux idées : l'unicité de l'instance est une décision du conteneur d'injection (beans singletons par défaut dans Spring), et la dépendance est injectée explicitement par le constructeur."
+    },
+    {
+      "question": "Comment reconnaître un usage excessif des patterns, et quelle démarche adopter à la place ?",
+      "reponse": "Interfaces à implémentation unique, factories de factories, noms qui empilent les patterns, modifications simples qui traversent de nombreux fichiers, flexibilité conçue pour des besoins imaginés. On écrit d'abord le code simple, puis on refactorise vers un pattern quand une douleur réelle apparaît (condition répétée, dépendance externe à isoler, constructeur trop chargé), en appliquant la règle de trois et le principe YAGNI."
+    }
+  ]
+}

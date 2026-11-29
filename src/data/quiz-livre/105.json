@@ -1,0 +1,26 @@
+{
+  "numero": 105,
+  "titre": "Compilateurs, interpréteurs et JIT",
+  "questions": [
+    {
+      "question": "Quelles sont les grandes étapes d'un compilateur, et pourquoi l'AST est-il utile au-delà de la compilation ?",
+      "reponse": "L'analyse lexicale découpe le texte en jetons, l'analyse syntaxique les assemble en arbre, l'analyse sémantique vérifie les déclarations et les types, puis le compilateur passe par une représentation intermédiaire qu'il optimise avant de générer le code cible. L'AST ne garde que la structure du programme, ce qui permet à des outils comme TypeScript, ESLint, Prettier, Babel ou les codemods d'analyser et de transformer le code de façon fiable, sans confondre un identifiant avec du texte."
+    },
+    {
+      "question": "Comment un compilateur à la volée peut-il produire un code plus rapide qu'un compilateur anticipé, et quel est le revers ?",
+      "reponse": "Il compile pendant l'exécution à partir d'un profil réel : types effectivement rencontrés, branches prises, implémentations chargées. Il peut donc spécialiser le code, faire de l'inlining spéculatif et reléguer les chemins jamais empruntés. Le revers est l'échauffement, pendant lequel le code est interprété ou peu optimisé et le processeur occupé à compiler, et la désoptimisation quand une hypothèse cesse d'être vraie."
+    },
+    {
+      "question": "Pourquoi la forme des objets compte-t-elle pour la performance en JavaScript ?",
+      "reponse": "V8 associe à chaque objet une forme qui décrit ses propriétés et leur position. Chaque site d'accès retient dans un cache en ligne les formes déjà rencontrées : avec une seule forme, l'accès devient une lecture mémoire directe ; avec trop de formes, il devient mégamorphe et passe par une recherche générique lente. Créer les propriétés dans le même ordre, éviter d'en ajouter après coup et éviter `delete` gardent les formes stables."
+    },
+    {
+      "question": "Qu'est-ce qu'un point de sûreté et comment peut-il allonger une pause ?",
+      "reponse": "C'est un endroit du code compilé où l'état d'un fil est entièrement connu, comme un retour de méthode ou le saut arrière d'une boucle. Pour arrêter tous les fils, lors de certaines phases du ramasse-miettes ou d'une désoptimisation, la JVM lève un drapeau et attend que chacun atteigne son prochain point de sûreté. Un fil engagé dans une longue boucle comptée sans point de sûreté retarde tous les autres, et ce délai d'atteinte s'ajoute à la pause."
+    },
+    {
+      "question": "Quelles précautions l'échauffement impose-t-il pour mesurer un code et pour mettre en service une nouvelle instance ?",
+      "reponse": "Pour mesurer, il faut des itérations d'échauffement avant la mesure, plusieurs processus, et consommer le résultat pour que le compilateur ne l'élimine pas comme code mort, ce que fait JMH. Pour une nouvelle instance, il faut l'échauffer par du trafic synthétique et ne la déclarer prête qu'ensuite, anticiper la mise à l'échelle, ou réduire l'échauffement avec le partage de données de classes, la sauvegarde d'un processus échauffé ou une image native."
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "numero": 25,
+  "questions": [
+    {
+      "question": "Pourquoi le Top 10 de l'OWASP ne suffit-il pas comme checklist pour sécuriser une application ?",
+      "bonne": "C'est un document de sensibilisation qui classe des risques fréquents, sans exigences vérifiables ; pour vérifier, on utilise l'ASVS.",
+      "distracteurs": [
+        "C'est une liste exhaustive mais réservée aux applications Java, dont les exigences ne s'appliquent pas aux applications JavaScript ou Python.",
+        "C'est une norme obligatoire mais mise à jour tous les dix ans seulement, si bien qu'elle ignore la plupart des failles apparues depuis.",
+        "C'est un classement des produits les plus vulnérables, qui ne dit rien des failles de l'application que l'on développe soi-même."
+      ]
+    },
+    {
+      "question": "Quelle est la différence entre une CWE et une CVE ?",
+      "bonne": "Une CWE décrit un type de faiblesse ; une CVE identifie une vulnérabilité concrète dans un logiciel et une version précis.",
+      "distracteurs": [
+        "Une CVE décrit un type de faiblesse générique ; une CWE identifie une faille dans un produit précis, avec son score de gravité CVSS.",
+        "Une CWE concerne les applications web et une CVE les systèmes d'exploitation ; le Top 10 ne s'appuie que sur les CVE publiées.",
+        "Ce sont deux catalogues concurrents décrivant les mêmes failles, l'un tenu par l'OWASP et l'autre par le gouvernement américain."
+      ]
+    },
+    {
+      "question": "Que signifie « conception non sécurisée », et pourquoi un code parfait ne la corrige-t-il pas ?",
+      "bonne": "Le défaut est dans le modèle ou les règles métier : le code fait ce qui était prévu, mais la décision est fautive.",
+      "distracteurs": [
+        "Le défaut vient d'un framework obsolète : un code parfait ne peut pas compenser une bibliothèque vulnérable, qu'il faut mettre à jour.",
+        "Le défaut vient d'une mauvaise configuration du serveur : un code parfait reste exposé tant que les en-têtes de sécurité manquent.",
+        "Le défaut vient d'un manque de tests : un code parfait non testé est considéré comme non sécurisé par l'OWASP par définition."
+      ]
+    },
+    {
+      "question": "Quelle tendance se dégage entre les éditions 2021 et 2025 du Top 10 ?",
+      "bonne": "Les failles de code comme l'injection reculent grâce aux frameworks, tandis que configuration, chaîne d'approvisionnement et conception montent.",
+      "distracteurs": [
+        "L'injection progresse fortement, car les frameworks modernes génèrent davantage de requêtes SQL dynamiques qu'auparavant.",
+        "Le Top 10 se réduit désormais aux failles côté navigateur, les failles côté serveur étant entièrement couvertes par les fournisseurs de cloud.",
+        "Les catégories restent identiques, seul leur ordre change selon le nombre de CVE publiées pendant l'année écoulée."
+      ]
+    },
+    {
+      "question": "Pourquoi dit-on que le frontend n'est pas une frontière de sécurité ?",
+      "bonne": "Son code tourne chez l'utilisateur, qui peut le modifier ou appeler l'API : la sécurité se fait côté serveur.",
+      "distracteurs": [
+        "Le frontend est hébergé sur un CDN partagé avec d'autres clients, ce qui l'expose à leurs failles et empêche d'y placer des contrôles.",
+        "Le frontend est écrit en JavaScript, un langage interprété qui ne permet pas de vérifier les types et donc de valider les données.",
+        "Le frontend ne peut pas utiliser HTTPS pour ses propres appels, ce qui rend ses contrôles visibles pour un observateur du réseau."
+      ]
+    }
+  ]
+}
