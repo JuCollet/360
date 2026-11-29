@@ -38,8 +38,8 @@ sur le nouveau SHA, comme pour kitchen.
 4. **Tunnel Cloudflare** — ajouter le nom d'hôte public `360.julco.dev` vers Traefik, comme
    `kitchen.julco.dev`.
 
-5. **Dépôt GitHub** `JuCollet/360-web` : pousser ce projet, et ajouter le secret
-   `HOMELAB_DEPLOY_KEY` (la même clé de déploiement que kitchen, avec écriture sur `homelab-deploy`).
+5. **Dépôt GitHub** `JuCollet/360` : pousser ce projet, et ajouter le secret
+   `HOMELAB_DEPLOY_KEY` (une clé de déploiement « 360-ci » avec écriture sur `homelab-deploy`, déjà en place).
 
 6. **Activer** : commiter `prod/360/` et `argocd/360.yaml` dans `homelab-deploy`. Les
    manifests pointent sur un SHA factice (`000…`) jusqu'au premier passage de la CI sur `main`.

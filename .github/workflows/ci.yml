@@ -77,7 +77,7 @@ jobs:
           context: ${{ matrix.context }}
           push: true
           tags: ghcr.io/jucollet/${{ matrix.name }}:${{ github.sha }}
-          labels: org.opencontainers.image.source=https://github.com/JuCollet/360-web
+          labels: org.opencontainers.image.source=https://github.com/JuCollet/360
           cache-from: type=gha,scope=${{ matrix.name }}
           cache-to: type=gha,mode=max,scope=${{ matrix.name }}
 
