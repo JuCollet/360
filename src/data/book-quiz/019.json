@@ -1,0 +1,26 @@
+{
+  "number": 19,
+  "title": "Modélisation et normalisation",
+  "questions": [
+    {
+      "question": "Comment représente-t-on une relation plusieurs à plusieurs entre commandes et produits, et quelles informations peut porter la table qui la représente ?",
+      "answer": "Par une table d'association, par exemple `lignes_commande`, qui contient une clé étrangère vers chaque table et souvent une clé primaire composée des deux. Elle porte les informations propres à la rencontre des deux entités : quantité, prix unitaire au moment de l'achat, remise."
+    },
+    {
+      "question": "Pourquoi préfère-t-on souvent une clé de substitution à une clé naturelle comme l'adresse e-mail ?",
+      "answer": "Parce que les clés naturelles changent (un utilisateur change d'adresse) ou se révèlent moins uniques que prévu, et qu'une clé primaire est recopiée dans toutes les clés étrangères : la modifier toucherait de nombreuses tables. On garde une contrainte d'unicité sur la clé naturelle pour éviter les doublons."
+    },
+    {
+      "question": "Une table `commandes` contient `client_id`, `client_nom` et `client_ville`. Quel principe est violé et quels problèmes cela provoque-t-il ?",
+      "answer": "La troisième forme normale : le nom et la ville dépendent du client, pas de la commande. Cela provoque des anomalies de mise à jour (modifier la ville dans toutes les commandes, avec des oublis possibles), d'insertion (pas de client sans commande) et de suppression (perdre le client avec sa dernière commande)."
+    },
+    {
+      "question": "Copier le prix du produit dans chaque ligne de commande est-il une erreur de normalisation ?",
+      "answer": "Non. Le prix payé à une date donnée est un fait historique distinct du prix actuel du produit : il ne doit pas changer quand le tarif évolue. Le critère est de se demander si la copie doit suivre la source : si non, c'est une donnée à part entière."
+    },
+    {
+      "question": "Quand et comment dénormaliser ?",
+      "answer": "Après avoir normalisé, et seulement quand une mesure montre qu'une lecture fréquente ou lourde en a besoin : compteur, total stocké, vue matérialisée, table de reporting. Il faut prévoir la synchronisation de la copie, dans la même transaction, par un trigger ou en asynchrone avec un léger retard, et pouvoir la recalculer depuis la source."
+    }
+  ]
+}

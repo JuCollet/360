@@ -1,0 +1,50 @@
+{
+  "number": 9,
+  "questions": [
+    {
+      "question": "Pourquoi HTTP ne permet-il pas nativement au serveur de prévenir le client ? Quelle est la différence entre le polling et le long polling ?",
+      "correct": "HTTP est en requête-réponse et seul le client initie un échange ; le polling redemande à intervalle fixe, le long polling garde la requête ouverte jusqu'à avoir une information.",
+      "distractors": [
+        "HTTP interdit les réponses de plus de 30 secondes ; le polling garde la requête ouverte, le long polling redemande à intervalle fixe.",
+        "HTTP chiffre les réponses avec la clé du client, ce qui empêche le serveur de les envoyer spontanément ; le long polling passe par UDP pour contourner cette limite du protocole.",
+        "Le serveur ne connaît pas l'adresse du client ; le polling passe par un CDN, le long polling par un WebSocket temporaire."
+      ]
+    },
+    {
+      "question": "Quels sont les avantages des Server-Sent Events par rapport aux WebSockets ? Et leur principale limite ?",
+      "correct": "Ce sont des réponses HTTP standard, compatibles avec proxys et authentification, avec reconnexion et reprise automatiques ; mais ils ne vont que du serveur vers le client.",
+      "distractors": [
+        "Ils sont bidirectionnels et binaires, donc plus rapides que les WebSockets pour les gros volumes de données ; mais ils ne passent ni les proxys d'entreprise ni les CDN.",
+        "Ils utilisent UDP, ce qui réduit la latence ; mais ils ne gèrent pas la reconnexion, que l'application doit coder.",
+        "Ils sont chiffrés de bout en bout sans TLS ; mais ils sont limités à un seul message par connexion."
+      ]
+    },
+    {
+      "question": "Décrivez comment une connexion WebSocket est établie. Que devient la connexion TCP ensuite ?",
+      "correct": "Une requête `Upgrade: websocket` reçoit `101 Switching Protocols` ; la connexion porte ensuite des messages bidirectionnels.",
+      "distractors": [
+        "Le client ouvre une connexion UDP séparée après une requête HTTP ; la connexion TCP d'origine est fermée pour libérer le port.",
+        "Le serveur envoie une réponse 200 avec un en-tête `Keep-Alive` ; la connexion TCP continue ensuite à transporter des requêtes HTTP classiques, une par une.",
+        "Le navigateur ouvre une seconde connexion TCP dédiée au retour ; la première reste réservée aux messages envoyés par le client."
+      ]
+    },
+    {
+      "question": "À quoi servent les heartbeats dans une connexion WebSocket ? Que faut-il prévoir côté client en cas de coupure ?",
+      "correct": "Ils évitent qu'un proxy, un pare-feu ou un NAT ferme la connexion et détectent une coupure silencieuse ; le client doit se reconnecter avec des délais croissants et resynchroniser.",
+      "distractors": [
+        "Ils mesurent la bande passante disponible pour adapter la qualité des messages ; en cas de coupure, le client doit stocker tous les messages en attente dans un cookie de session.",
+        "Ils renouvellent le chiffrement TLS de la connexion ; le client doit recharger la page entière en cas de coupure.",
+        "Ils synchronisent les horloges du client et du serveur ; le client doit rouvrir immédiatement la connexion, sans attente."
+      ]
+    },
+    {
+      "question": "Une application de chat tourne sur trois serveurs derrière un load balancer. Un utilisateur connecté au serveur A envoie un message à un utilisateur connecté au serveur C. Quel problème se pose, et comment le résoudre ?",
+      "correct": "La connexion du destinataire est sur C, pas sur A ; on ajoute une diffusion entre serveurs (pub/sub Redis, bus de messages) : A publie, C relaie.",
+      "distractors": [
+        "Le load balancer perd le message, car il ne sait pas router les WebSockets entre serveurs ; on repasse donc au long polling pour ce cas précis.",
+        "Le message est livré deux fois ; on rend le serveur C idempotent grâce à un identifiant de message.",
+        "Rien de particulier : le load balancer transmet le message de A vers C, puisqu'il voit toutes les connexions."
+      ]
+    }
+  ]
+}

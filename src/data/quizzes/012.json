@@ -1,0 +1,50 @@
+{
+  "number": 12,
+  "questions": [
+    {
+      "question": "Avant d'envoyer le moindre paquet, quelles vérifications le navigateur peut-il faire pour éviter des allers-retours ou sécuriser la visite ?",
+      "correct": "Il consulte sa liste HSTS pour passer directement en HTTPS, le service worker et le cache HTTP, ses caches DNS, et peut réutiliser une connexion ouverte.",
+      "distractors": [
+        "Il vérifie la validité du certificat dans son cache, télécharge la liste de révocation de l'autorité, puis teste la vitesse de la connexion pour choisir HTTP/2 ou HTTP/3.",
+        "Il interroge le CDN pour savoir si le site est en ligne, puis précharge toutes les ressources de la page en parallèle.",
+        "Il vide son cache DNS pour obtenir l'adresse la plus récente et ferme les connexions ouvertes pour éviter les fuites."
+      ]
+    },
+    {
+      "question": "Combien d'allers-retours faut-il, au minimum, avant que la requête HTTP parte lors d'une première visite en HTTP/2 ? Et avec HTTP/3 ? Détaillez les étapes.",
+      "correct": "HTTP/2 : DNS, TCP et TLS 1.3, soit trois ; HTTP/3 : DNS puis QUIC, qui intègre TLS, soit deux.",
+      "distractors": [
+        "En HTTP/2 : un seul aller-retour, car TLS 1.3 fusionne DNS, TCP et chiffrement ; en HTTP/3 : zéro, car QUIC n'a aucun handshake à faire.",
+        "En HTTP/2 : cinq (DNS, TCP, deux pour TLS, un pour HTTP) ; en HTTP/3 : quatre, car seul le DNS est supprimé.",
+        "En HTTP/2 comme en HTTP/3 : trois, car QUIC ne change que la gestion des pertes, pas le nombre d'allers-retours."
+      ]
+    },
+    {
+      "question": "Pendant son trajet, qu'arrive-t-il aux différentes enveloppes d'un paquet à la sortie de la box, puis à chaque routeur ?",
+      "correct": "Le NAT de la box remplace l'IP et le port source privés par l'adresse publique ; à chaque routeur, la trame de couche 2 est remplacée et le TTL décrémenté, les IP restant identiques.",
+      "distractors": [
+        "La box chiffre le paquet avec la clé de l'opérateur ; chaque routeur le déchiffre, réécrit l'adresse IP de destination pour le saut suivant, puis le rechiffre avant de le transmettre.",
+        "La box remplace l'adresse MAC par l'adresse IP publique ; chaque routeur ajoute ensuite son propre en-tête IP autour du paquet.",
+        "Rien ne change à la sortie de la box ; chaque routeur remplace les adresses IP source et destination par les siennes."
+      ]
+    },
+    {
+      "question": "Citez trois intermédiaires qu'une requête peut traverser côté serveur avant d'atteindre l'application, et le rôle de chacun.",
+      "correct": "Le point de présence d'un CDN (TLS proche, réponse directe), un load balancer (choix d'une instance saine), un reverse proxy (routage, statiques, adresse du visiteur).",
+      "distractors": [
+        "Le résolveur DNS (qui chiffre la requête de bout en bout), la box du client (qui répartit la charge) et le navigateur (qui partage son cache entre utilisateurs).",
+        "Un pare-feu (compression), un serveur racine (routage) et un service worker (vérification des certificats).",
+        "Le registre du domaine (TLS), le routeur de l'opérateur (cache HTTP) et la base de données (répartition des requêtes)."
+      ]
+    },
+    {
+      "question": "Pourquoi une deuxième visite est-elle beaucoup plus rapide que la première ? Citez au moins trois mécanismes qui y contribuent.",
+      "correct": "Réponse DNS en cache, connexion réutilisée ou reprise rapide, fichiers versionnés en cache pour un an, `index.html` seulement revalidé (304).",
+      "distractors": [
+        "Le serveur a gardé la page complète en mémoire pour ce visiteur précis, le certificat n'est plus vérifié et le navigateur saute entièrement l'étape de rendu.",
+        "Le navigateur passe en HTTP/1.1, plus léger, désactive TLS et précharge toutes les pages liées.",
+        "Le CDN réserve une connexion dédiée au visiteur, compresse davantage et supprime les en-têtes de cache."
+      ]
+    }
+  ]
+}

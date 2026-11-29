@@ -1,130 +1,175 @@
 import pg from "pg";
 import { config } from "./config.ts";
-import { vide, type Progression } from "./progression.ts";
+import { emptyProgress, type Progress } from "./progress.ts";
 
 export const pool = new pg.Pool({ connectionString: config.databaseUrl, max: 10 });
 
-/** Schéma créé au démarrage (idempotent) : suffisant tant que le modèle reste aussi simple. */
-export async function migrer() {
+/**
+ * Renames the schema created by the first release (French names) to English names, in place and
+ * without data loss. Runs once: it does nothing when the old tables are absent.
+ */
+const RENAME_LEGACY_SCHEMA = `
+  DO $$
+  BEGIN
+    IF to_regclass('public.utilisateurs') IS NOT NULL AND to_regclass('public.users') IS NULL THEN
+      ALTER TABLE utilisateurs RENAME TO users;
+      ALTER TABLE users RENAME COLUMN nom TO name;
+      ALTER TABLE users RENAME COLUMN photo TO picture;
+      ALTER TABLE users RENAME COLUMN cree_le TO created_at;
+      ALTER TABLE users RENAME COLUMN vu_le TO seen_at;
+      ALTER TABLE users RENAME COLUMN dernier_cours TO last_course;
+      ALTER TABLE users RENAME COLUMN dernier_le TO last_at;
+      ALTER TABLE users RENAME CONSTRAINT utilisateurs_pkey TO users_pkey;
+      ALTER TABLE users RENAME CONSTRAINT utilisateurs_google_sub_key TO users_google_sub_key;
+      ALTER SEQUENCE utilisateurs_id_seq RENAME TO users_id_seq;
+
+      ALTER TABLE sessions RENAME COLUMN jeton_hash TO token_hash;
+      ALTER TABLE sessions RENAME COLUMN utilisateur_id TO user_id;
+      ALTER TABLE sessions RENAME COLUMN cree_le TO created_at;
+      ALTER TABLE sessions RENAME COLUMN expire_le TO expires_at;
+      ALTER TABLE sessions RENAME CONSTRAINT sessions_utilisateur_id_fkey TO sessions_user_id_fkey;
+      ALTER INDEX sessions_utilisateur RENAME TO sessions_user_id;
+
+      ALTER TABLE validations RENAME TO completions;
+      ALTER TABLE completions RENAME COLUMN utilisateur_id TO user_id;
+      ALTER TABLE completions RENAME COLUMN cours TO course;
+      ALTER TABLE completions RENAME COLUMN valide_le TO completed_at;
+      ALTER TABLE completions RENAME CONSTRAINT validations_pkey TO completions_pkey;
+      ALTER TABLE completions RENAME CONSTRAINT validations_utilisateur_id_fkey TO completions_user_id_fkey;
+      ALTER TABLE completions RENAME CONSTRAINT validations_score_check TO completions_score_check;
+
+      ALTER TABLE ouvertures RENAME TO openings;
+      ALTER TABLE openings RENAME COLUMN utilisateur_id TO user_id;
+      ALTER TABLE openings RENAME COLUMN cours TO course;
+      ALTER TABLE openings RENAME COLUMN ouvert_le TO opened_at;
+      ALTER TABLE openings RENAME CONSTRAINT ouvertures_pkey TO openings_pkey;
+      ALTER TABLE openings RENAME CONSTRAINT ouvertures_utilisateur_id_fkey TO openings_user_id_fkey;
+    END IF;
+  END
+  $$;
+`;
+
+/** Schema created at startup (idempotent): enough while the model stays this simple. */
+export async function migrate() {
+  await pool.query(RENAME_LEGACY_SCHEMA);
   await pool.query(`
-    CREATE TABLE IF NOT EXISTS utilisateurs (
-      id            bigserial PRIMARY KEY,
-      google_sub    text NOT NULL UNIQUE,
-      email         text NOT NULL,
-      nom           text,
-      photo         text,
-      cree_le       timestamptz NOT NULL DEFAULT now(),
-      vu_le         timestamptz NOT NULL DEFAULT now(),
-      dernier_cours integer,
-      dernier_le    timestamptz
+    CREATE TABLE IF NOT EXISTS users (
+      id          bigserial PRIMARY KEY,
+      google_sub  text NOT NULL UNIQUE,
+      email       text NOT NULL,
+      name        text,
+      picture     text,
+      created_at  timestamptz NOT NULL DEFAULT now(),
+      seen_at     timestamptz NOT NULL DEFAULT now(),
+      last_course integer,
+      last_at     timestamptz
     );
     CREATE TABLE IF NOT EXISTS sessions (
-      jeton_hash     bytea PRIMARY KEY,
-      utilisateur_id bigint NOT NULL REFERENCES utilisateurs(id) ON DELETE CASCADE,
-      cree_le        timestamptz NOT NULL DEFAULT now(),
-      expire_le      timestamptz NOT NULL
+      token_hash bytea PRIMARY KEY,
+      user_id    bigint NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      created_at timestamptz NOT NULL DEFAULT now(),
+      expires_at timestamptz NOT NULL
     );
-    CREATE INDEX IF NOT EXISTS sessions_utilisateur ON sessions (utilisateur_id);
-    CREATE TABLE IF NOT EXISTS validations (
-      utilisateur_id bigint NOT NULL REFERENCES utilisateurs(id) ON DELETE CASCADE,
-      cours          integer NOT NULL,
-      score          smallint NOT NULL CHECK (score BETWEEN 0 AND 5),
-      valide_le      timestamptz NOT NULL,
-      PRIMARY KEY (utilisateur_id, cours)
+    CREATE INDEX IF NOT EXISTS sessions_user_id ON sessions (user_id);
+    CREATE TABLE IF NOT EXISTS completions (
+      user_id      bigint NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      course       integer NOT NULL,
+      score        smallint NOT NULL CHECK (score BETWEEN 0 AND 5),
+      completed_at timestamptz NOT NULL,
+      PRIMARY KEY (user_id, course)
     );
-    CREATE TABLE IF NOT EXISTS ouvertures (
-      utilisateur_id bigint NOT NULL REFERENCES utilisateurs(id) ON DELETE CASCADE,
-      cours          integer NOT NULL,
-      ouvert_le      timestamptz NOT NULL,
-      PRIMARY KEY (utilisateur_id, cours)
+    CREATE TABLE IF NOT EXISTS openings (
+      user_id   bigint NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      course    integer NOT NULL,
+      opened_at timestamptz NOT NULL,
+      PRIMARY KEY (user_id, course)
     );
   `);
 }
 
-export type Utilisateur = { id: string; email: string; nom: string | null; photo: string | null };
+export type User = { id: string; email: string; name: string | null; picture: string | null };
 
-export async function enregistrerUtilisateur(sub: string, email: string, nom: string | null, photo: string | null): Promise<Utilisateur> {
+export async function upsertUser(sub: string, email: string, name: string | null, picture: string | null): Promise<User> {
   const { rows } = await pool.query(
-    `INSERT INTO utilisateurs (google_sub, email, nom, photo) VALUES ($1, $2, $3, $4)
-     ON CONFLICT (google_sub) DO UPDATE SET email = EXCLUDED.email, nom = EXCLUDED.nom, photo = EXCLUDED.photo, vu_le = now()
-     RETURNING id, email, nom, photo`,
-    [sub, email, nom, photo],
+    `INSERT INTO users (google_sub, email, name, picture) VALUES ($1, $2, $3, $4)
+     ON CONFLICT (google_sub) DO UPDATE SET email = EXCLUDED.email, name = EXCLUDED.name, picture = EXCLUDED.picture, seen_at = now()
+     RETURNING id, email, name, picture`,
+    [sub, email, name, picture],
   );
   return rows[0];
 }
 
-export async function creerSession(jetonHash: Buffer, utilisateurId: string) {
+export async function createSession(tokenHash: Buffer, userId: string) {
   await pool.query(
-    `INSERT INTO sessions (jeton_hash, utilisateur_id, expire_le) VALUES ($1, $2, now() + make_interval(days => $3))`,
-    [jetonHash, utilisateurId, config.dureeSessionJours],
+    `INSERT INTO sessions (token_hash, user_id, expires_at) VALUES ($1, $2, now() + make_interval(days => $3))`,
+    [tokenHash, userId, config.sessionDays],
   );
 }
 
-export async function utilisateurDeSession(jetonHash: Buffer): Promise<Utilisateur | null> {
+export async function findSessionUser(tokenHash: Buffer): Promise<User | null> {
   const { rows } = await pool.query(
-    `SELECT u.id, u.email, u.nom, u.photo FROM sessions s JOIN utilisateurs u ON u.id = s.utilisateur_id
-     WHERE s.jeton_hash = $1 AND s.expire_le > now()`,
-    [jetonHash],
+    `SELECT u.id, u.email, u.name, u.picture FROM sessions s JOIN users u ON u.id = s.user_id
+     WHERE s.token_hash = $1 AND s.expires_at > now()`,
+    [tokenHash],
   );
   return rows[0] ?? null;
 }
 
-export async function supprimerSession(jetonHash: Buffer) {
-  await pool.query(`DELETE FROM sessions WHERE jeton_hash = $1`, [jetonHash]);
+export async function deleteSession(tokenHash: Buffer) {
+  await pool.query(`DELETE FROM sessions WHERE token_hash = $1`, [tokenHash]);
 }
 
-export async function purgerSessionsExpirees() {
-  await pool.query(`DELETE FROM sessions WHERE expire_le <= now()`);
+export async function deleteExpiredSessions() {
+  await pool.query(`DELETE FROM sessions WHERE expires_at <= now()`);
 }
 
-export async function lireProgressionUtilisateur(utilisateurId: string, client: pg.PoolClient | pg.Pool = pool): Promise<Progression> {
-  const p = vide();
-  const [v, o, u] = await Promise.all([
-    client.query(`SELECT cours, score, valide_le FROM validations WHERE utilisateur_id = $1`, [utilisateurId]),
-    client.query(`SELECT cours, ouvert_le FROM ouvertures WHERE utilisateur_id = $1`, [utilisateurId]),
-    client.query(`SELECT dernier_cours, dernier_le FROM utilisateurs WHERE id = $1`, [utilisateurId]),
+export async function readUserProgress(userId: string, client: pg.PoolClient | pg.Pool = pool): Promise<Progress> {
+  const p = emptyProgress();
+  const [completions, openings, user] = await Promise.all([
+    client.query(`SELECT course, score, completed_at FROM completions WHERE user_id = $1`, [userId]),
+    client.query(`SELECT course, opened_at FROM openings WHERE user_id = $1`, [userId]),
+    client.query(`SELECT last_course, last_at FROM users WHERE id = $1`, [userId]),
   ]);
-  for (const r of v.rows) p.valides[r.cours] = { score: r.score, date: r.valide_le.toISOString() };
-  for (const r of o.rows) p.ouverts[r.cours] = r.ouvert_le.toISOString();
-  if (u.rows[0]?.dernier_cours != null) {
-    p.dernier = u.rows[0].dernier_cours;
-    p.dernierLe = u.rows[0].dernier_le?.toISOString() ?? null;
+  for (const r of completions.rows) p.completed[r.course] = { score: r.score, at: r.completed_at.toISOString() };
+  for (const r of openings.rows) p.opened[r.course] = r.opened_at.toISOString();
+  if (user.rows[0]?.last_course != null) {
+    p.last = user.rows[0].last_course;
+    p.lastAt = user.rows[0].last_at?.toISOString() ?? null;
   }
   return p;
 }
 
-/** Fusionne la progression reçue dans celle de l'utilisateur (meilleur score, première ouverture, dernier cours récent). */
-export async function fusionnerProgression(utilisateurId: string, recue: Progression): Promise<Progression> {
+/** Merges received progress into the user's (best score, first opening, most recent last course). */
+export async function mergeUserProgress(userId: string, received: Progress): Promise<Progress> {
   const client = await pool.connect();
   try {
     await client.query("BEGIN");
-    for (const [cours, { score, date }] of Object.entries(recue.valides)) {
+    for (const [course, { score, at }] of Object.entries(received.completed)) {
       await client.query(
-        `INSERT INTO validations (utilisateur_id, cours, score, valide_le) VALUES ($1, $2, $3, $4)
-         ON CONFLICT (utilisateur_id, cours) DO UPDATE
-         SET score = EXCLUDED.score, valide_le = EXCLUDED.valide_le
-         WHERE EXCLUDED.score > validations.score
-            OR (EXCLUDED.score = validations.score AND EXCLUDED.valide_le < validations.valide_le)`,
-        [utilisateurId, Number(cours), score, date],
+        `INSERT INTO completions (user_id, course, score, completed_at) VALUES ($1, $2, $3, $4)
+         ON CONFLICT (user_id, course) DO UPDATE
+         SET score = EXCLUDED.score, completed_at = EXCLUDED.completed_at
+         WHERE EXCLUDED.score > completions.score
+            OR (EXCLUDED.score = completions.score AND EXCLUDED.completed_at < completions.completed_at)`,
+        [userId, Number(course), score, at],
       );
     }
-    for (const [cours, date] of Object.entries(recue.ouverts)) {
+    for (const [course, at] of Object.entries(received.opened)) {
       await client.query(
-        `INSERT INTO ouvertures (utilisateur_id, cours, ouvert_le) VALUES ($1, $2, $3)
-         ON CONFLICT (utilisateur_id, cours) DO UPDATE SET ouvert_le = LEAST(ouvertures.ouvert_le, EXCLUDED.ouvert_le)`,
-        [utilisateurId, Number(cours), date],
+        `INSERT INTO openings (user_id, course, opened_at) VALUES ($1, $2, $3)
+         ON CONFLICT (user_id, course) DO UPDATE SET opened_at = LEAST(openings.opened_at, EXCLUDED.opened_at)`,
+        [userId, Number(course), at],
       );
     }
-    if (recue.dernier != null) {
+    if (received.last != null) {
       await client.query(
-        `UPDATE utilisateurs SET dernier_cours = $2, dernier_le = $3
-         WHERE id = $1 AND (dernier_le IS NULL OR dernier_le < $3)`,
-        [utilisateurId, recue.dernier, recue.dernierLe],
+        `UPDATE users SET last_course = $2, last_at = $3 WHERE id = $1 AND (last_at IS NULL OR last_at < $3)`,
+        [userId, received.last, received.lastAt],
       );
     }
-    const resultat = await lireProgressionUtilisateur(utilisateurId, client);
+    const result = await readUserProgress(userId, client);
     await client.query("COMMIT");
-    return resultat;
+    return result;
   } catch (e) {
     await client.query("ROLLBACK");
     throw e;

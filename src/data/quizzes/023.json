@@ -1,0 +1,50 @@
+{
+  "number": 23,
+  "questions": [
+    {
+      "question": "Quelle est la différence entre réplication et sharding ?",
+      "correct": "La réplication copie les mêmes données sur plusieurs machines ; le sharding les répartit, chacune n'en ayant qu'une partie.",
+      "distractors": [
+        "La réplication découpe les données par date ; le sharding les découpe par client, et chaque shard est une copie complète de la base.",
+        "Le sharding copie les données pour la disponibilité ; la réplication les découpe pour dépasser les limites d'écriture d'une machine.",
+        "Ce sont deux noms du même principe, utilisés respectivement dans le monde relationnel et dans le monde NoSQL."
+      ]
+    },
+    {
+      "question": "Quels sont les avantages du partitionnement par date d'une table d'événements dans une seule base ?",
+      "correct": "Les requêtes par période ne lisent que les bonnes partitions, les index sont petits, et purger revient à détacher.",
+      "distractors": [
+        "Chaque partition est stockée sur un serveur différent, ce qui multiplie la capacité d'écriture sans changer le code de l'application.",
+        "Les partitions sont répliquées automatiquement entre elles, ce qui remplace les sauvegardes pour les données d'événements anciens.",
+        "La base peut ignorer les transactions sur les anciennes partitions, ce qui accélère les écritures sur la partition courante."
+      ]
+    },
+    {
+      "question": "Pourquoi la formule `hash(clé) % nombre_de_shards` pose-t-elle problème, et quelles techniques l'évitent ?",
+      "correct": "Changer le nombre de shards déplace presque toutes les clés ; d'où les partitions logiques ou le hachage cohérent.",
+      "distractors": [
+        "Le hachage modulo répartit les clés de façon trop inégale ; on le remplace par un découpage alphabétique des clés, plus équilibré.",
+        "Cette formule interdit les requêtes par intervalle de clés ; on la remplace donc par un shard unique pour toutes les clés récentes, plus simple à gérer.",
+        "Le calcul du hachage est trop lent à chaque requête ; on le remplace par une table de correspondance stockée sur chaque client."
+      ]
+    },
+    {
+      "question": "Une application SaaS partitionne par identifiant d'entreprise cliente. Quelles requêtes deviennent coûteuses, et quel risque faut-il surveiller ?",
+      "correct": "Les requêtes sans tenant, qui interrogent tous les shards ; et le point chaud créé par un très gros tenant.",
+      "distractors": [
+        "Les requêtes sur un seul tenant, qui doivent traverser tous les shards ; et le risque de perdre un tenant lors du rééquilibrage.",
+        "Les écritures, qui doivent être répliquées sur tous les shards à la fois ; et le risque d'un shard vide qui consomme des ressources pour rien.",
+        "Les jointures internes à un tenant, interdites en sharding ; et le risque que deux tenants partagent par erreur le même identifiant."
+      ]
+    },
+    {
+      "question": "Citez trois choses qu'une base unique fait simplement et que le sharding complique.",
+      "correct": "Les jointures entre shards, les transactions multi-shards et les contraintes d'unicité globales.",
+      "distractors": [
+        "Les index secondaires, les clés primaires et les requêtes avec un filtre sur la clé de partitionnement.",
+        "Les sauvegardes incrémentales, la réplication asynchrone et la compression des pages de données.",
+        "Les requêtes préparées, les transactions courtes et les connexions persistantes depuis l'application."
+      ]
+    }
+  ]
+}

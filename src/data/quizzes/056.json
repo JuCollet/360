@@ -1,0 +1,50 @@
+{
+  "number": 56,
+  "questions": [
+    {
+      "question": "Qu'est-ce qu'un design pattern, et quels éléments le décrivent ?",
+      "correct": "Le nom d'une solution récurrente de conception : un nom, un problème, une solution adaptable, des conséquences.",
+      "distractors": [
+        "Un morceau de code de référence à copier tel quel, décrit par sa signature, ses dépendances, ses tests et sa licence d'utilisation.",
+        "Une bibliothèque standard fournie par le langage, décrite par son API publique, ses performances mesurées et sa compatibilité.",
+        "Une règle de style imposée par le compilateur, décrite par son identifiant, sa gravité, son message et sa correction automatique."
+      ]
+    },
+    {
+      "question": "Adapter, Proxy et Decorator ont presque la même structure. Qu'est-ce qui les distingue ?",
+      "correct": "L'intention : l'Adapter change l'interface, le Proxy contrôle l'accès, le Decorator ajoute un comportement.",
+      "distractors": [
+        "Leur nombre d'objets : l'Adapter en enveloppe un seul, le Proxy deux, le Decorator autant que nécessaire pour composer les comportements.",
+        "Leur langage : l'Adapter vient de C++, le Proxy de Java et le Decorator de Python, d'où des noms différents pour une même structure.",
+        "Leur coût : l'Adapter est gratuit, le Proxy ajoute un appel réseau et le Decorator double la consommation mémoire de l'objet."
+      ]
+    },
+    {
+      "question": "Pourquoi de nombreux patterns du Gang of Four semblent-ils disparaître en JavaScript ?",
+      "correct": "Ils compensaient l'absence de fonctions comme valeurs : en JavaScript, une Strategy devient une fonction, une Command une fermeture.",
+      "distractors": [
+        "JavaScript interdit les classes abstraites et les interfaces, ce qui rend impossible l'écriture de la plupart des patterns orientés objet.",
+        "Les moteurs JavaScript optimisent les patterns à la compilation et les suppriment du code exécuté pour réduire la taille des bundles.",
+        "Les frameworks comme React interdisent les patterns orientés objet et imposent leurs propres conventions de composition."
+      ]
+    },
+    {
+      "question": "Quels sont les défauts du Singleton classique, et par quoi le remplacer ?",
+      "correct": "L'accès global statique crée un état caché, masque les dépendances et complique les tests ; on laisse l'unicité au conteneur et on injecte la dépendance.",
+      "distractors": [
+        "Il consomme trop de mémoire car il est chargé dès le démarrage ; on le remplace donc par une nouvelle instance créée à chaque appel de méthode, plus économe.",
+        "Il ne fonctionne pas avec plusieurs threads ; on le remplace par une variable globale protégée par un verrou à chaque lecture.",
+        "Il est plus lent qu'une méthode statique ; on remplace toutes ses méthodes par des fonctions statiques regroupées dans une classe."
+      ]
+    },
+    {
+      "question": "Comment reconnaître un usage excessif des patterns, et quelle démarche adopter à la place ?",
+      "correct": "Interfaces à implémentation unique, factories de factories, flexibilité pour des besoins imaginés ; on écrit simple et on refactorise vers un pattern sur une douleur réelle.",
+      "distractors": [
+        "Un code sans aucun pattern nommé, signe d'une conception improvisée ; on applique dès le départ les patterns du catalogue à chaque classe.",
+        "Des patterns appliqués dans un ordre différent de celui du livre du Gang of Four ; on les réordonne alors un par un pour respecter la progression du catalogue d'origine.",
+        "Des classes de plus de cent lignes ; on découpe systématiquement chaque classe en appliquant un pattern par responsabilité identifiée."
+      ]
+    }
+  ]
+}

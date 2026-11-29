@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 #
-# Image de l'API 360° (Node exécute directement le TypeScript par effacement des types).
+# 360° API image (Node runs the TypeScript sources directly through type stripping).
 #   docker build -t 360-api api
 
 FROM node:26.13.1-slim
@@ -11,5 +11,5 @@ RUN npm ci --omit=dev && npm cache clean --force
 COPY src src
 USER node
 EXPOSE 8787
-# Forme tableau : node est le PID 1 et reçoit SIGTERM pour s'arrêter proprement.
-CMD ["node", "src/serveur.ts"]
+# Exec form: node is PID 1 and receives SIGTERM to shut down gracefully.
+CMD ["node", "src/server.ts"]

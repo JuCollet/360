@@ -6,8 +6,8 @@
     "node": ">=24"
   },
   "scripts": {
-    "start": "node src/serveur.ts",
-    "dev": "node --watch --env-file-if-exists=.env src/serveur.ts",
+    "start": "node src/server.ts",
+    "dev": "node --watch --env-file-if-exists=.env src/server.ts",
     "test": "node --test test/*.test.ts"
   },
   "dependencies": {

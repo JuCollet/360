@@ -1,0 +1,26 @@
+{
+  "number": 15,
+  "title": "Lire un plan d'exécution (EXPLAIN)",
+  "questions": [
+    {
+      "question": "Quelle est la différence entre `EXPLAIN` et `EXPLAIN ANALYZE`, et quelle précaution prendre avec le second ?",
+      "answer": "`EXPLAIN` montre le plan choisi avec les estimations, sans exécuter la requête. `EXPLAIN ANALYZE` exécute réellement la requête et ajoute les temps, lignes et boucles mesurés. Comme il exécute, il modifie vraiment les données pour un UPDATE ou un DELETE : on l'encadre d'un BEGIN et d'un ROLLBACK."
+    },
+    {
+      "question": "Sur quoi le planificateur s'appuie-t-il pour choisir un plan, et que se passe-t-il si cette information est fausse ?",
+      "answer": "Sur un modèle de coût alimenté par les statistiques des tables : nombre de lignes, valeurs distinctes, valeurs fréquentes, histogrammes. Si les statistiques sont obsolètes ou trompeuses, ses estimations de lignes sont fausses et il peut choisir un mauvais index, un mauvais ordre ou un mauvais algorithme de jointure. On les rafraîchit avec ANALYZE."
+    },
+    {
+      "question": "Un plan affiche `rows=12` estimées et `rows=480000` réelles sur un nœud. Pourquoi est-ce un signal important ?",
+      "answer": "Toutes les décisions prises au-dessus de ce nœud reposent sur l'hypothèse de 12 lignes : un Nested Loop prévu pour 12 itérations en fait 480 000, un tri prévu en mémoire peut déborder sur le disque. L'erreur d'estimation est souvent la vraie cause de la lenteur, et il faut en chercher l'origine : statistiques, colonnes corrélées, condition non estimable."
+    },
+    {
+      "question": "Dans quel cas un Nested Loop est-il un bon choix, et dans quel cas un Hash Join est-il préférable ?",
+      "answer": "Le Nested Loop est idéal quand le côté extérieur fournit peu de lignes et que l'intérieur est accessible par un index : quelques recherches rapides. Le Hash Join est préférable pour joindre de gros volumes sur une égalité : on construit une table de hachage sur le plus petit côté, puis on parcourt l'autre une seule fois."
+    },
+    {
+      "question": "Un nœud affiche `actual time=0.02..0.05 rows=3 loops=20000`. Combien de temps et de lignes représente-t-il au total ?",
+      "answer": "Les valeurs sont par boucle. Le total est d'environ 0,05 ms × 20 000 = 1 000 ms, soit une seconde, et 3 × 20 000 = 60 000 lignes. Un nœud qui paraît instantané peut donc dominer le temps de la requête à cause du nombre de boucles."
+    }
+  ]
+}

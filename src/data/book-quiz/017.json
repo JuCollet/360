@@ -1,0 +1,26 @@
+{
+  "number": 17,
+  "title": "Niveaux d'isolation et anomalies",
+  "questions": [
+    {
+      "question": "Qu'apporte le MVCC par rapport à un système où l'on verrouille chaque ligne lue ?",
+      "answer": "La base conserve plusieurs versions de chaque ligne et chaque transaction lit un instantané cohérent. Les lectures ne bloquent donc pas les écritures et inversement ; seules deux écritures sur la même ligne s'attendent. Le prix est le nettoyage des anciennes versions, que les transactions longues retardent."
+    },
+    {
+      "question": "Décrivez une mise à jour perdue et la façon la plus simple de l'éviter pour un compteur de stock.",
+      "answer": "Deux transactions lisent le même stock, calculent chacune la nouvelle valeur dans l'application et l'écrivent : la seconde écrase la première et une vente disparaît. Le plus simple est de laisser la base calculer en une seule instruction, `UPDATE produits SET stock = stock - 1 WHERE id = 7 AND stock > 0`."
+    },
+    {
+      "question": "Qu'est-ce que le write skew, et pourquoi le snapshot isolation ne l'empêche-t-il pas ?",
+      "answer": "Deux transactions lisent les mêmes données, vérifient une même règle, puis modifient chacune une ligne différente ; ensemble, elles violent la règle, comme deux médecins qui quittent la garde en même temps. Le snapshot isolation ne détecte que les conflits d'écriture sur une même ligne ; ici les lignes modifiées sont différentes, donc rien n'est détecté."
+    },
+    {
+      "question": "Quelle conséquence le niveau Serializable a-t-il sur le code de l'application ?",
+      "answer": "La base peut annuler une transaction avec une erreur de sérialisation, parfois au commit. L'application doit capturer cette erreur et rejouer toute la transaction depuis le début, en relisant les données. Il faut donc des transactions rejouables, sans effet de bord externe, et un nombre limité de tentatives."
+    },
+    {
+      "question": "Comment rendre impossible la double réservation d'une salle sur un même créneau, indépendamment du niveau d'isolation ?",
+      "answer": "Par une contrainte en base : un index unique sur `(salle, créneau)` pour des créneaux fixes, ou une contrainte d'exclusion interdisant le chevauchement des plages horaires pour une même salle. La seconde insertion échoue toujours, quel que soit le code qui écrit et le niveau d'isolation."
+    }
+  ]
+}

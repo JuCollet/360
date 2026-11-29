@@ -1,0 +1,50 @@
+{
+  "number": 33,
+  "questions": [
+    {
+      "question": "Pourquoi une empreinte SHA-256 publiée à côté d'un fichier ne suffit-elle pas à prouver son authenticité ?",
+      "correct": "Le hachage n'a pas de clé : qui remplace le fichier remplace aussi l'empreinte ; prouver l'origine demande une signature.",
+      "distractors": [
+        "SHA-256 est cassé depuis 2017 et des collisions sont faciles à produire ; il faut utiliser MD5, plus récent et plus robuste.",
+        "L'empreinte change selon le système d'exploitation, si bien qu'un fichier authentique peut sembler modifié sur un autre poste.",
+        "L'empreinte ne couvre que les premiers mégaoctets du fichier, si bien qu'une modification à la fin passe inaperçue."
+      ]
+    },
+    {
+      "question": "Quelle est la différence entre un HMAC et une signature numérique ?",
+      "correct": "Le HMAC utilise une clé secrète partagée, sans non-répudiation ; la signature utilise une paire de clés, et tout le monde peut vérifier sans pouvoir signer.",
+      "distractors": [
+        "Le HMAC chiffre le message et la signature le hache ; seul le HMAC garantit la confidentialité du contenu transmis.",
+        "La signature utilise une clé secrète partagée et le HMAC une paire de clés publique et privée ; le HMAC convient donc mieux quand les vérificateurs sont nombreux.",
+        "Ce sont deux noms du même mécanisme, le HMAC étant l'implémentation standardisée de la signature numérique."
+      ]
+    },
+    {
+      "question": "Pourquoi utilise-t-on le chiffrement hybride plutôt que de tout chiffrer en asymétrique ?",
+      "correct": "L'asymétrique est lent et limité en taille : on s'en sert pour convenir d'une clé symétrique, puis on chiffre les données en symétrique.",
+      "distractors": [
+        "L'asymétrique n'est pas assez sûr pour les données, car sa clé publique est connue de tous ; on le réserve donc aux métadonnées de la connexion.",
+        "L'asymétrique ne fonctionne qu'entre deux serveurs, et le navigateur ne sait faire que du symétrique.",
+        "L'asymétrique impose de changer de clé à chaque message, ce qui épuise rapidement les certificats disponibles."
+      ]
+    },
+    {
+      "question": "Que signifie qu'un mode de chiffrement est authentifié, et pourquoi est-ce important ?",
+      "correct": "Une étiquette détecte toute modification du chiffré ; sans elle, on altère le message de façon prévisible.",
+      "distractors": [
+        "Il exige que l'utilisateur s'authentifie avant de chiffrer, ce qui empêche un attaquant anonyme d'utiliser la clé du serveur.",
+        "Il signe le message avec un certificat X.509, ce qui prouve l'identité de l'expéditeur à tout destinataire disposant de sa clé publique.",
+        "Il chiffre deux fois le message avec deux clés différentes, ce qui double la longueur de clé effective et la sécurité."
+      ]
+    },
+    {
+      "question": "Quel est le rôle d'un certificat dans une connexion HTTPS ?",
+      "correct": "Il lie la clé publique du serveur à son nom de domaine, avec la signature d'une autorité reconnue ; sans lui, un attaquant présenterait sa propre clé.",
+      "distractors": [
+        "Il contient la clé symétrique de la session, chiffrée pour le navigateur, ce qui évite tout échange de clés au début de la connexion et accélère le handshake.",
+        "Il prouve que le serveur est à jour de ses correctifs de sécurité, vérifiés par l'autorité lors de chaque renouvellement annuel.",
+        "Il chiffre les données échangées avec la clé privée de l'autorité, que le navigateur déchiffre avec la clé racine préinstallée."
+      ]
+    }
+  ]
+}

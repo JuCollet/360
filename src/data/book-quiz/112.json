@@ -1,0 +1,26 @@
+{
+  "number": 112,
+  "title": "Évaluer un système à base de LLM",
+  "questions": [
+    {
+      "question": "Pourquoi les tests unitaires classiques ne suffisent-ils pas à garantir la qualité d'une fonctionnalité à base de LLM ?",
+      "answer": "Le système est non déterministe, la même entrée donnant des sorties différentes ; l'espace des bonnes réponses est ouvert, ce qui empêche de comparer à une chaîne attendue ; et la qualité est statistique, un changement pouvant améliorer certains cas et en dégrader d'autres. On mesure donc des taux de réussite sur un ensemble de cas, comparés avant et après chaque changement, les tests classiques restant utiles pour le code qui entoure le modèle."
+    },
+    {
+      "question": "Par où commencer une démarche d'évaluation, et comment constituer un bon jeu d'évaluation ?",
+      "answer": "On commence par faire tourner le système sur des cas réalistes, lire les sorties et les traces, noter chaque problème et regrouper ces notes en catégories : c'est l'analyse d'erreurs, qui révèle les défaillances qui comptent. Le jeu d'évaluation réunit des questions réelles anonymisées, des cas rédigés par des experts, des cas limites et adversariaux, et chaque échec de production transformé en cas de régression. Il est versionné, étiqueté par catégorie, représentatif et enrichi en continu."
+    },
+    {
+      "question": "Comment utiliser correctement un LLM comme juge ?",
+      "answer": "On lui donne la question, la réponse, les sources ou une référence et un critère précis et binaire, un seul par appel, en lui demandant une courte justification avant le verdict. On connaît ses biais, préférence pour les réponses longues, pour la première position, pour sa propre famille de modèles, et on les compense, par exemple en inversant l'ordre des comparaisons. Surtout, on le calibre sur des cas annotés par des humains et l'on mesure son accord avec eux avant de se fier à ses scores."
+    },
+    {
+      "question": "Comment tenir compte du non-déterminisme quand on compare deux versions d'un prompt ?",
+      "answer": "On exécute chaque cas plusieurs fois et l'on raisonne en taux de réussite par cas et par catégorie. On choisit la mesure adaptée : au moins une réussite sur k essais si un humain choisit parmi des propositions, toutes les réussites si le système doit être fiable à chaque fois. On vérifie que l'écart entre versions dépasse la variation observée entre deux exécutions identiques, et l'on examine les cas qui ont changé dans les deux sens."
+    },
+    {
+      "question": "Comment évaluer un agent qui accomplit des tâches avec des outils ?",
+      "answer": "On évalue d'abord le résultat, en vérifiant l'état final de l'environnement, ticket créé, fichier modifié, tests au vert, plutôt que ce que l'agent affirme. On évalue ensuite la trajectoire en vérifiant surtout les invariants, aucune action interdite, pas d'appels inutiles, coût et nombre de tours raisonnables, sans imposer un chemin unique. Chaque cas s'exécute dans un environnement isolé et réinitialisé, avec des doublures de services."
+    }
+  ]
+}

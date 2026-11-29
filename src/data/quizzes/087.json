@@ -1,0 +1,50 @@
+{
+  "number": 87,
+  "questions": [
+    {
+      "question": "Quelle différence entre une mise à jour progressive et un déploiement bleu-vert ?",
+      "correct": "La progressive remplace les instances par petits groupes, avec deux versions en parallèle ; le bleu-vert bascule d'un coup vers un second environnement complet.",
+      "distractors": [
+        "La progressive déploie d'abord sur un second environnement complet puis bascule ; le bleu-vert remplace les instances une à une dans le même environnement.",
+        "La progressive ne concerne que les bases de données, le bleu-vert que les applications sans état déployées sur Kubernetes.",
+        "Les deux sont identiques, le bleu-vert étant simplement le nom commercial de la mise à jour progressive chez les fournisseurs cloud."
+      ]
+    },
+    {
+      "question": "Comment fonctionne un déploiement canari, et de quoi a-t-il besoin ?",
+      "correct": "Une petite part du trafic va à la nouvelle version, dont on compare les indicateurs avant d'augmenter ; il faut un routage par pourcentage et des métriques par version.",
+      "distractors": [
+        "La nouvelle version est déployée sur un seul serveur choisi au hasard, sans routage particulier ni métrique par version ; il faut seulement un journal centralisé.",
+        "La nouvelle version est testée par un groupe d'employés pendant une semaine ; il faut un environnement de préproduction dédié.",
+        "La nouvelle version remplace l'ancienne pendant la nuit, quand le trafic est faible ; il faut une alerte sur le taux d'erreur."
+      ]
+    },
+    {
+      "question": "Pourquoi une migration qui renomme une colonne est-elle dangereuse pendant un déploiement progressif, et comment la mener ?",
+      "correct": "L'ancienne version lit encore l'ancienne colonne et échouerait ; on ajoute la nouvelle, écrit dans les deux, migre, puis retire l'ancienne plus tard.",
+      "distractors": [
+        "Le renommage bloque la table pendant des heures sur les grosses tables ; on le lance donc la nuit, après avoir arrêté toutes les instances de l'application.",
+        "Le renommage supprime les données de la colonne ; on fait une sauvegarde complète avant chaque déploiement.",
+        "Le renommage est interdit par les ORM ; on supprime la table et on la recrée avec le nouveau nom de colonne."
+      ]
+    },
+    {
+      "question": "Qu'apportent les drapeaux de fonctionnalité, et quel est leur coût ?",
+      "correct": "Ils séparent le déploiement de l'activation, permettant une activation progressive et une coupure instantanée ; leur coût est la multiplication des chemins et la dette des drapeaux oubliés.",
+      "distractors": [
+        "Ils accélèrent l'application en désactivant les fonctionnalités inutiles ; leur coût est un temps de démarrage plus long.",
+        "Ils remplacent les tests automatisés en laissant les premiers utilisateurs signaler les bogues en production ; leur coût principal est une baisse temporaire de satisfaction des clients.",
+        "Ils permettent de déployer plusieurs langages dans une même application ; leur coût est une consommation mémoire plus élevée."
+      ]
+    },
+    {
+      "question": "Lors du déploiement d'une application monopage, pourquoi faut-il conserver un temps les anciens fichiers JavaScript ?",
+      "correct": "Un onglet resté ouvert demandera encore les fragments de l'ancienne version : s'ils ont disparu, l'import dynamique échoue et la page casse.",
+      "distractors": [
+        "Les moteurs de recherche indexent les anciens fichiers et pénalisent les sites qui les suppriment trop tôt.",
+        "Le CDN refuse de servir les nouveaux fichiers tant que les anciens n'ont pas expiré de son cache.",
+        "Le service worker ne peut s'installer que si l'ancienne et la nouvelle version sont disponibles en même temps sur le serveur pendant une heure."
+      ]
+    }
+  ]
+}

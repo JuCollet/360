@@ -1,0 +1,50 @@
+{
+  "number": 48,
+  "questions": [
+    {
+      "question": "Que signifie précisément le principe de responsabilité unique, et pourquoi « ne faire qu'une seule chose » est-il une mauvaise lecture ?",
+      "correct": "Un module n'a qu'une raison de changer, donc un seul acteur ; « ne faire qu'une chose » mènerait à des classes d'une seule méthode.",
+      "distractors": [
+        "Un module ne contient qu'une seule classe publique ; « ne faire qu'une chose » est correct mais concerne les fonctions, pas les modules.",
+        "Un module n'est modifié que par un seul développeur ; « ne faire qu'une chose » oublie que plusieurs équipes peuvent partager un module.",
+        "Un module n'a qu'une seule dépendance ; « ne faire qu'une chose » est trop vague car il ne dit pas comment compter les dépendances."
+      ]
+    },
+    {
+      "question": "Comment appliquer le principe ouvert et fermé à une suite de conditions sur un type, et quelle est la limite de ce principe ?",
+      "correct": "On remplace les conditions par du polymorphisme, une table de stratégies ou de la composition ; on n'introduit l'extension que quand l'axe de variation est connu.",
+      "distractors": [
+        "On interdit toute modification du fichier après sa première revue de code ; la limite est qu'il faut alors copier le fichier entier pour chaque nouveau cas.",
+        "On ajoute un `else` final qui lève une exception pour les cas inconnus ; la limite est que les exceptions coûtent cher à l'exécution.",
+        "On transforme chaque condition en paramètre de configuration ; la limite est que les fichiers de configuration deviennent trop longs."
+      ]
+    },
+    {
+      "question": "Pourquoi un carré qui hérite d'un rectangle modifiable viole-t-il le principe de Liskov, et quel est l'équivalent en frontend ?",
+      "correct": "Le carré ne peut pas respecter le contrat du rectangle (largeur et hauteur indépendantes) ; en frontend, un composant qui ignore `disabled` ou `ref` d'un bouton natif.",
+      "distractors": [
+        "Le carré a moins de propriétés que le rectangle, ce qu'interdit l'héritage en Java ; en frontend, l'équivalent est un composant qui reçoit moins de props que son composant parent.",
+        "Le carré est plus lent à calculer que le rectangle ; en frontend, un composant qui se rend plus souvent que celui dont il hérite.",
+        "Le carré devrait hériter d'un losange et non d'un rectangle ; en frontend, un composant de classe qui hérite d'un composant fonctionnel."
+      ]
+    },
+    {
+      "question": "Quel problème le principe de ségrégation des interfaces résout-il dans un composant React ?",
+      "correct": "Recevoir un objet entier, c'est dépendre de toute sa forme ; ne déclarer que les props utilisées rend réutilisable et testable.",
+      "distractors": [
+        "Un composant qui reçoit trop de props se rend trop souvent ; ségréguer les interfaces réduit le nombre de rendus inutiles grâce au mémo.",
+        "Un composant qui utilise le contexte React ne peut pas être testé unitairement ; ségréguer les interfaces remplace le contexte par des props explicites.",
+        "Un composant qui expose plusieurs méthodes est difficile à importer ; ségréguer les interfaces impose un seul export par fichier."
+      ]
+    },
+    {
+      "question": "Quelle différence y a-t-il entre inversion des dépendances et injection de dépendances ?",
+      "correct": "L'inversion est un principe (dépendre d'abstractions métier) ; l'injection, un mécanisme qui fournit les collaborateurs.",
+      "distractors": [
+        "L'inversion est le mécanisme du conteneur Spring qui crée les objets ; l'injection est le principe qui impose de dépendre d'abstractions plutôt que de classes.",
+        "Ce sont deux noms du même principe : l'injection est simplement le terme utilisé dans les frameworks Java et l'inversion ailleurs.",
+        "L'inversion consiste à inverser l'ordre des paramètres d'un constructeur ; l'injection consiste à les passer par des setters."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "number": 24,
+  "title": "Migrations de schéma sans interruption",
+  "questions": [
+    {
+      "question": "Pourquoi une migration a priori instantanée peut-elle bloquer toute l'application, et comment s'en protéger ?",
+      "answer": "Pour prendre son verrou exclusif, elle attend la fin des transactions en cours sur la table, et toutes les nouvelles requêtes s'empilent derrière elle. Une seule transaction longue suffit à tout bloquer. On fixe un `lock_timeout` court pour que la migration échoue proprement et soit relancée plus tard."
+    },
+    {
+      "question": "Comment créer un index sur une grosse table en production sans bloquer les écritures ?",
+      "answer": "Avec `CREATE INDEX CONCURRENTLY`, qui construit l'index sans bloquer les écritures, au prix d'une durée plus longue. Il s'exécute hors transaction, et en cas d'échec il faut supprimer l'index invalide laissé derrière avant de recommencer."
+    },
+    {
+      "question": "Pourquoi ne peut-on pas simplement renommer une colonne lors d'un déploiement ?",
+      "answer": "Pendant le déploiement, l'ancienne version du code tourne encore et utilise l'ancien nom : elle échoue dès le renommage. Un retour arrière poserait le même problème. Le schéma doit rester compatible avec les deux versions du code à chaque instant."
+    },
+    {
+      "question": "Décrivez les étapes du pattern expand / contract pour renommer une colonne.",
+      "answer": "Ajouter la nouvelle colonne nullable ; déployer un code qui écrit dans les deux colonnes ; recopier les valeurs existantes par lots ; déployer un code qui lit la nouvelle colonne ; déployer un code qui n'utilise plus l'ancienne, puis la supprimer quand plus aucune ancienne instance ne tourne."
+    },
+    {
+      "question": "Pourquoi faire le rattrapage des données par petits lots plutôt qu'en un seul UPDATE ?",
+      "answer": "Un seul UPDATE massif verrouillerait les lignes longtemps, bloquant les écritures, produirait d'un coup un énorme volume de journal qui ferait exploser le retard des répliques, et devrait tout annuler en cas d'échec. Des lots courts et rejouables limitent l'impact et peuvent être interrompus puis repris."
+    }
+  ]
+}

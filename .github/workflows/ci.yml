@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   site:
-    name: Site (Astro) et QCM
+    name: Site (Astro) and quizzes
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -25,7 +25,7 @@ jobs:
           node-version-file: .tool-versions
           cache: npm
       - run: npm ci
-      - run: npm run qcm:controle
+      - run: npm run quiz:check
       - run: npm run build
 
   api:
@@ -46,7 +46,7 @@ jobs:
       - run: npm ci
       - run: npm test
 
-  # Images publiées sur GHCR, étiquetées par le SHA du commit, seulement sur main et après les tests.
+  # Images are published to GHCR, tagged with the commit SHA, only on main and after the tests.
   images:
     name: Image ${{ matrix.name }}
     if: github.event_name == 'push'
@@ -81,9 +81,9 @@ jobs:
           cache-from: type=gha,scope=${{ matrix.name }}
           cache-to: type=gha,mode=max,scope=${{ matrix.name }}
 
-  # Promotion : on pointe les manifests du dépôt homelab-deploy sur les nouvelles images (ArgoCD déploie).
+  # Promotion: point the homelab-deploy manifests at the new images (ArgoCD deploys them).
   deploy:
-    name: Promotion sur le homelab
+    name: Promote to homelab
     if: github.event_name == 'push'
     needs: [images]
     runs-on: ubuntu-latest
@@ -98,7 +98,7 @@ jobs:
           repository: JuCollet/homelab-deploy
           ref: main
           ssh-key: ${{ secrets.HOMELAB_DEPLOY_KEY }}
-      - name: Pointer les manifests sur les nouvelles images
+      - name: Point the manifests at the new images
         env:
           SHA: ${{ github.sha }}
         run: |
@@ -107,7 +107,7 @@ jobs:
           grep -q "360-web:${SHA}" prod/360/web.yaml
           grep -q "360-api:${SHA}" prod/360/api.yaml
           if git diff --quiet; then
-            echo "Manifests déjà à jour."
+            echo "Manifests already up to date."
             exit 0
           fi
           git config user.name "360-ci"

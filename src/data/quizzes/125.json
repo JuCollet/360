@@ -1,0 +1,50 @@
+{
+  "number": 125,
+  "questions": [
+    {
+      "question": "Comment fonctionne un agent de programmation en ligne de commande, et quel rôle joue le harnais ?",
+      "correct": "Une boucle agentique où le harnais envoie contexte et outils, exécute les appels, applique permissions et bac à sable et gère le contexte.",
+      "distractors": [
+        "Un modèle qui génère tout le code du projet en une seule réponse, le harnais se contentant d'écrire les fichiers produits sur le disque.",
+        "Un compilateur intelligent qui corrige le code à la compilation, le harnais étant l'éditeur de texte utilisé.",
+        "Un service cloud qui clone le dépôt et le modifie seul, le harnais étant le système d'intégration continue."
+      ]
+    },
+    {
+      "question": "Pourquoi l'édition par remplacement exact et l'exploration juste à temps sont-elles préférées à la réécriture de fichiers entiers et au chargement de tout le dépôt ?",
+      "correct": "Le remplacement exact ne produit que l'utile et échoue proprement ; l'exploration ciblée reste à jour et évite de saturer l'attention avec tout le dépôt.",
+      "distractors": [
+        "La réécriture complète d'un fichier est interdite par Git dans un dépôt partagé, et le chargement du dépôt entier dépasse toujours les quotas du fournisseur du modèle.",
+        "Le remplacement exact est plus rapide à exécuter par le disque, et l'exploration ciblée évite de télécharger le dépôt.",
+        "Les deux sont imposés par les licences des modèles, qui interdisent de lire plus de dix fichiers par conversation."
+      ]
+    },
+    {
+      "question": "Que doit contenir le fichier d'instructions du dépôt, et quelles précautions prendre ?",
+      "correct": "Commandes, organisation, conventions, pièges et interdits, en restant court, versionné et à jour ; dans un dépôt non fiable, c'est un vecteur d'injection.",
+      "distractors": [
+        "La totalité de la documentation du projet, pour que l'agent n'ait jamais besoin d'explorer le code source.",
+        "Les mots de passe et les clés d'accès nécessaires aux tests et au déploiement, pour que l'agent puisse travailler sans jamais interrompre l'utilisateur.",
+        "Le code source des fonctions principales, pour éviter que l'agent ait à le relire à chaque tâche."
+      ]
+    },
+    {
+      "question": "Quelle est la différence entre les permissions et le bac à sable, et pourquoi faut-il les deux ?",
+      "correct": "Les permissions décident ce que l'agent peut faire, avec ou sans confirmation ; le bac à sable limite au niveau système écriture, réseau et secrets : il couvre ce que les motifs laissent passer.",
+      "distractors": [
+        "Les permissions limitent le réseau et le bac à sable les commandes ; un seul des deux suffit selon le système d'exploitation.",
+        "Le bac à sable est réservé aux tests et les permissions à la production ; ils ne s'utilisent jamais ensemble.",
+        "Les permissions sont fixées une fois pour toutes par le fournisseur du modèle et le bac à sable par l'éditeur de code ; l'utilisateur ne peut modifier ni l'un ni l'autre, d'où leur complémentarité."
+      ]
+    },
+    {
+      "question": "Quelles pratiques permettent de bien travailler avec un agent de programmation ?",
+      "correct": "Demande précise avec critère vérifiable, plan avant les tâches complexes, petits incréments relus et commités, interruption tôt et outils de vérification rapides.",
+      "distractors": [
+        "Une seule longue conversation pour tout le projet, afin que l'agent garde l'ensemble du contexte en mémoire.",
+        "Accepter toutes les modifications sans relecture, l'agent vérifiant lui-même la qualité de son code.",
+        "Désactiver les tests et le linter pendant que l'agent travaille, car il risquerait sinon de les modifier pour les faire passer, puis les réactiver avant la fusion."
+      ]
+    }
+  ]
+}

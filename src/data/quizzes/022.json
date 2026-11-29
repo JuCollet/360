@@ -1,0 +1,50 @@
+{
+  "number": 22,
+  "questions": [
+    {
+      "question": "Quelle est la différence entre réplication synchrone et asynchrone, et quel compromis représente chacune ?",
+      "correct": "En synchrone, le primaire attend une réplique : aucune perte mais des écritures plus lentes ; en asynchrone, il confirme aussitôt : rapide mais avec risque de perte et retard.",
+      "distractors": [
+        "En synchrone, les répliques servent les écritures et le primaire les lectures ; en asynchrone, tous les nœuds acceptent les écritures en même temps, sans primaire désigné.",
+        "En synchrone, la réplication se fait chaque nuit par sauvegarde ; en asynchrone, elle se fait en continu, ce qui la rend toujours plus sûre.",
+        "Aucune différence de garantie : la réplication synchrone est simplement plus récente et remplace progressivement l'asynchrone."
+      ]
+    },
+    {
+      "question": "Un utilisateur modifie son profil, puis voit l'ancienne valeur après la redirection. Expliquez la cause et deux façons de l'éviter.",
+      "correct": "Une réplique en retard a servi la lecture ; on lit sur le primaire juste après l'écriture, ou on met à jour le cache client.",
+      "distractors": [
+        "Le navigateur a gardé l'ancienne page en cache ; on ajoute `no-store` sur toutes les réponses et on désactive le cache HTTP pour l'application.",
+        "La transaction d'écriture a été annulée par la base ; on relance automatiquement la modification jusqu'à ce que la réplique la confirme.",
+        "Le primaire a perdu l'écriture lors d'un checkpoint ; on passe en réplication synchrone sur toutes les tables pour supprimer ce risque."
+      ]
+    },
+    {
+      "question": "Qu'est-ce que le split brain lors d'une bascule, et pourquoi est-il dangereux ?",
+      "correct": "L'ancien primaire isolé accepte encore des écritures pendant qu'une réplique est promue : deux nœuds divergent.",
+      "distractors": [
+        "La réplique promue perd toutes les connexions des clients, qui doivent se reconnecter ; le service est indisponible pendant quelques minutes.",
+        "Les données sont coupées en deux moitiés réparties entre deux nœuds, ce qui double la latence de chaque lecture pendant la bascule.",
+        "Le journal est écrit deux fois sur la même réplique, ce qui double l'espace disque consommé jusqu'au prochain checkpoint."
+      ]
+    },
+    {
+      "question": "Dans un système sans primaire avec N = 3 copies, pourquoi choisir W = 2 et R = 2 ?",
+      "correct": "Car W + R > N : deux nœuds lus chevauchent toujours les deux écrits, et un nœud peut tomber.",
+      "distractors": [
+        "Parce que W + R = 4 est pair, ce qui permet de départager les votes en cas d'égalité entre deux nœuds en désaccord.",
+        "Parce que deux nœuds suffisent toujours à reconstituer le troisième par parité, comme sur une grappe de disques RAID 5.",
+        "Parce qu'avec W = 2, on peut écrire deux versions différentes en parallèle, que la lecture fusionne automatiquement."
+      ]
+    },
+    {
+      "question": "Pourquoi la réplication ne remplace-t-elle pas les sauvegardes ?",
+      "correct": "Elle rejoue aussi un `DELETE` erroné ou une corruption sur toutes les copies ; seules des sauvegardes indépendantes et testées permettent de revenir en arrière.",
+      "distractors": [
+        "Elle ne copie que les tables indexées, si bien que les données sans index sont perdues lorsque le primaire tombe définitivement.",
+        "Elle s'interrompt lors des migrations de schéma, ce qui laisse les répliques dans un état incomplet qu'il faut reconstruire.",
+        "Elle est trop coûteuse à garder en continu en production, alors qu'une sauvegarde quotidienne offre exactement les mêmes garanties de récupération des données."
+      ]
+    }
+  ]
+}

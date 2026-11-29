@@ -1,0 +1,26 @@
+{
+  "number": 11,
+  "title": "Latence, bande passante et lenteur",
+  "questions": [
+    {
+      "question": "Quelle est la différence entre latence et bande passante ? Illustrez avec une analogie.",
+      "answer": "La bande passante est la quantité de données qui peut passer par seconde ; la latence est le temps que met une donnée pour faire le trajet, souvent mesurée en aller-retour (RTT). Sur une autoroute, la bande passante correspond au nombre de voies et la latence à la longueur du trajet : ajouter des voies ne fait pas arriver une voiture plus vite."
+    },
+    {
+      "question": "Pourquoi est-il physiquement impossible d'avoir moins de 60 ms d'aller-retour entre Bruxelles et New York ?",
+      "answer": "La lumière voyage dans la fibre à environ 200 000 km/s. Pour environ 5 900 km, l'aller simple prend au moins 30 ms, soit 60 ms pour l'aller-retour, même en ligne droite et sans aucun équipement. Les détours des câbles et les routeurs portent la valeur réelle autour de 80 à 90 ms."
+    },
+    {
+      "question": "Pourquoi passer d'une connexion à 100 Mb/s à une connexion à 1 Gb/s n'accélère-t-il presque pas le chargement d'une page web ?",
+      "answer": "Le chargement d'une page est fait d'une succession d'allers-retours souvent dépendants (DNS, TCP, TLS, HTML, CSS, scripts, appels d'API), dont la durée dépend de la latence et non du débit. De plus, le slow start de TCP empêche une connexion neuve d'atteindre le débit maximal avant la fin du chargement d'une page de taille modeste."
+    },
+    {
+      "question": "Qu'est-ce que le p99, et pourquoi la latence de queue est-elle particulièrement importante pour une page qui fait de nombreux appels d'API ?",
+      "answer": "Le p99 est le temps sous lequel se trouvent 99 % des réponses : il décrit l'expérience du 1 % le plus mal servi. Une page attend le plus lent de ses appels ; avec vingt appels ayant chacun 1 % de risque d'être lents, environ 18 % des chargements en subissent au moins un. Plus on agrège d'appels, plus la queue domine le temps total."
+    },
+    {
+      "question": "Qu'est-ce qu'une cascade de requêtes dans une application à composants, et comment l'éviter ?",
+      "answer": "C'est un enchaînement où chaque composant ne lance sa requête qu'après l'affichage de son parent, qui attendait lui-même ses données : chaque niveau ajoute un aller-retour complet. On l'évite en lançant au plus tôt et en parallèle les requêtes indépendantes, par exemple dans les loaders du routeur ou par préchargement, ou en regroupant les données d'un écran dans un seul appel."
+    }
+  ]
+}

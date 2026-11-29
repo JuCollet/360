@@ -1,0 +1,26 @@
+{
+  "number": 27,
+  "title": "Injections SQL et de commandes",
+  "questions": [
+    {
+      "question": "Pourquoi la saisie `' OR '1'='1` permet-elle de récupérer tous les comptes dans une requête construite par concaténation ?",
+      "answer": "L'apostrophe ferme la chaîne prévue par le développeur, et le reste de la saisie devient du SQL. La condition `OR '1'='1'` est toujours vraie, donc la clause WHERE sélectionne toutes les lignes. La donnée est passée du rôle de valeur à celui de structure de la requête."
+    },
+    {
+      "question": "Pourquoi une requête paramétrée bloque-t-elle l'injection, plutôt que d'échapper les caractères dangereux ?",
+      "answer": "La base analyse la structure de la requête avant de recevoir les valeurs, qui sont transmises séparément. Une valeur ne peut donc jamais modifier la structure, quel que soit son contenu. L'échappement, lui, dépend du contexte et du jeu de caractères, et un seul oubli rouvre la faille."
+    },
+    {
+      "question": "Comment gérer en sécurité un tri dont la colonne est choisie par l'utilisateur ?",
+      "answer": "Un nom de colonne ne peut pas être passé en paramètre. On fait correspondre le choix de l'utilisateur à une liste blanche de colonnes autorisées, écrites dans le code, avec une valeur par défaut pour tout le reste, et on n'insère dans la requête que la valeur issue de cette liste."
+    },
+    {
+      "question": "Qu'est-ce qu'une injection SQL à l'aveugle ?",
+      "answer": "Une injection dont le résultat ne s'affiche pas, mais qui reste exploitable en observant si la réponse change selon qu'une condition est vraie ou fausse, ou en mesurant son temps de réponse. En posant de nombreuses questions, souvent avec un outil automatique, l'attaquant reconstitue les données caractère par caractère."
+    },
+    {
+      "question": "Comment appeler un programme externe sans risque d'injection de commandes ?",
+      "answer": "En évitant le shell : on appelle directement le programme avec ses arguments passés sous forme de tableau (`execFile` en Node, `ProcessBuilder` en Java), pour qu'aucun caractère spécial ne soit interprété. On valide les entrées par liste blanche et on se méfie des arguments commençant par un tiret. Mieux encore, on utilise une bibliothèque plutôt qu'un programme externe."
+    }
+  ]
+}

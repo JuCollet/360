@@ -1,0 +1,26 @@
+{
+  "number": 5,
+  "title": "DNS de bout en bout",
+  "questions": [
+    {
+      "question": "Pourquoi le DNS est-il hiérarchique et distribué plutôt que centralisé ?",
+      "answer": "Un annuaire central serait à la fois un point de panne unique pour tout Internet et un goulot d'étranglement face à des milliards de requêtes. La hiérarchie permet la délégation : chaque niveau (racine, registre du TLD, propriétaire du domaine) est géré par un acteur différent qui ne connaît que sa partie, et les caches répartissent la charge."
+    },
+    {
+      "question": "Décrivez le trajet complet d'une résolution sans aucun cache. Quel est le rôle du résolveur récursif ?",
+      "answer": "Le client consulte ses caches (navigateur, système), puis interroge le résolveur récursif. Celui-ci demande à un serveur racine qui gère le TLD, puis à un serveur du TLD qui gère le domaine, puis au serveur faisant autorité pour le domaine, qui donne l'adresse. Le résolveur fait toute cette tournée à la place du client, lui renvoie la réponse finale et la garde en cache."
+    },
+    {
+      "question": "Quelle est la différence entre un enregistrement A et un CNAME, et dans quel cas utilise-t-on un CNAME ?",
+      "answer": "Le A associe un nom à une adresse IPv4, et un nom peut en avoir plusieurs. Le CNAME fait d'un nom l'alias d'un autre nom ; il est exclusif, donc impossible sur le domaine nu. On l'utilise quand un fournisseur gère l'adresse réelle, par exemple `www` vers le nom fourni par un hébergeur : si celui-ci change ses adresses, rien n'est à modifier."
+    },
+    {
+      "question": "Après un changement d'adresse IP d'un site, certains utilisateurs arrivent encore sur l'ancien serveur pendant des heures. Pourquoi, et comment l'éviter ?",
+      "answer": "Les résolveurs et les clients ont gardé l'ancienne réponse en cache jusqu'à l'expiration de son TTL ; la « propagation » n'est que cette expiration progressive. Il fallait baisser le TTL (par exemple à 300 secondes) un jour ou deux avant la bascule, changer l'adresse, puis remonter le TTL une fois tout stabilisé."
+    },
+    {
+      "question": "Quelle est la différence entre `dns-prefetch` et `preconnect` ?",
+      "answer": "`dns-prefetch` demande seulement au navigateur de résoudre le nom de domaine à l'avance. `preconnect` va plus loin : résolution DNS, handshake TCP et négociation TLS, pour que la connexion soit prête. Il fait gagner plus de temps mais consomme des ressources, donc on le réserve aux quelques domaines critiques."
+    }
+  ]
+}

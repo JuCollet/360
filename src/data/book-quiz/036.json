@@ -1,0 +1,26 @@
+{
+  "number": 36,
+  "title": "Modélisation des menaces",
+  "questions": [
+    {
+      "question": "Pourquoi les frontières de confiance sont-elles au centre de la modélisation des menaces ?",
+      "answer": "Une frontière de confiance sépare deux zones qui n'ont pas le même niveau de confiance, comme le navigateur et l'API, ou l'API et un service tiers. Chaque flux qui la traverse fait entrer des données potentiellement contrôlées par un attaquant dans une zone plus fiable : c'est là que se concentrent les attaques, et donc là qu'il faut appliquer STRIDE et placer les contrôles."
+    },
+    {
+      "question": "À quelle propriété de sécurité correspond chaque lettre de STRIDE ?",
+      "answer": "Usurpation d'identité (Spoofing) et authentification ; altération (Tampering) et intégrité ; répudiation (Repudiation) et non-répudiation ; divulgation d'informations (Information disclosure) et confidentialité ; déni de service (Denial of service) et disponibilité ; élévation de privilèges (Elevation of privilege) et autorisation."
+    },
+    {
+      "question": "Donnez un exemple de menace de répudiation et la mesure qui y répond.",
+      "answer": "Un administrateur supprime un compte client ou modifie un montant, puis nie l'avoir fait, et rien ne permet de prouver le contraire. La mesure est un journal d'audit : enregistrer qui a fait quelle action sensible, quand et sur quelle ressource, dans un stockage que l'auteur de l'action ne peut pas modifier."
+    },
+    {
+      "question": "Quelles sont les quatre façons de traiter une menace identifiée ?",
+      "answer": "L'atténuer en ajoutant un contrôle qui réduit sa probabilité ou son impact ; l'éliminer en supprimant la fonctionnalité ou la donnée qui la rend possible ; la transférer à un tiers mieux armé, comme un prestataire de paiement ; ou l'accepter en connaissance de cause, en documentant la décision, son auteur et la date de réévaluation."
+    },
+    {
+      "question": "Pourquoi vaut-il mieux modéliser les menaces pendant la conception plutôt qu'après la mise en production ?",
+      "answer": "Une faille de conception, comme un identifiant prévisible ou une vérification confiée au client, se corrige en effaçant une ligne sur un schéma pendant la conception. Après la mise en production, la correction touche le modèle de données, l'API, les clients déployés et parfois des données déjà exposées. Ces failles de logique ne sont en outre pas détectées par les scanners automatiques."
+    }
+  ]
+}

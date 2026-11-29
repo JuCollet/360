@@ -1,0 +1,26 @@
+{
+  "number": 79,
+  "title": "Signaux, démons et systemd",
+  "questions": [
+    {
+      "question": "Que se passe-t-il quand un orchestrateur arrête un processus, et que signifient les codes de retour 143 et 137 ?",
+      "answer": "L'orchestrateur envoie d'abord SIGTERM, une demande polie que le processus peut intercepter pour s'arrêter proprement, puis attend un délai de grâce (90 s pour systemd, 10 s pour Docker, 30 s pour Kubernetes) avant d'envoyer SIGKILL, qui ne peut pas être intercepté. Un processus tué par le signal N affiche le code 128 + N : 143 signifie qu'il est mort de SIGTERM sans l'intercepter, 137 qu'il a reçu SIGKILL, soit parce qu'il a dépassé le délai de grâce, soit par l'OOM killer."
+    },
+    {
+      "question": "Décrire les étapes d'un arrêt propre pour un serveur HTTP qui reçoit SIGTERM.",
+      "answer": "Cesser d'accepter du nouveau travail (fermer le port d'écoute ou faire échouer la sonde de disponibilité pour que le répartiteur envoie le trafic ailleurs), laisser se terminer les requêtes et les messages en cours, fermer les connexions à la base, vider journaux et métriques, relâcher verrous et baux, puis sortir avec le code 0. Le délai interne doit rester inférieur au délai de grâce de l'orchestrateur, sinon SIGKILL coupera l'arrêt."
+    },
+    {
+      "question": "Pourquoi un traitement lancé à la main sur un serveur s'arrête-t-il à la déconnexion SSH, et comment l'éviter ? Quel autre usage a pris ce signal ?",
+      "answer": "À la fermeture du terminal, SIGHUP est envoyé aux processus lancés depuis celui-ci, et son action par défaut les termine. On y échappe avec nohup, qui lance le programme en ignorant SIGHUP et redirige sa sortie vers un fichier, ou avec un multiplexeur comme tmux qui garde un espace de travail vivant après la déconnexion. Comme un démon n'a pas de terminal, SIGHUP sert par convention à demander le rechargement de la configuration sans redémarrage (nginx, systemctl reload)."
+    },
+    {
+      "question": "Que décrit une unité de service systemd, et quelle différence y a-t-il entre After= et Requires= ?",
+      "answer": "L'unité décrit comment lancer le service (commande, type, répertoire, variables d'environnement), sous quel compte, avec quelles limites et protections (MemoryMax, NoNewPrivileges, ProtectSystem, capacités), quelle politique de redémarrage et de délai d'arrêt, et à quelle cible le rattacher au démarrage. After= fixe seulement l'ordre de démarrage ; Requires= (ou Wants= pour une dépendance faible) exprime la dépendance elle-même. Sans After=, deux unités dépendantes démarrent en parallèle."
+    },
+    {
+      "question": "Pourquoi un conteneur dont la commande est écrite sous forme de chaîne peut-il mettre dix secondes à s'arrêter et finir avec le code 137 ?",
+      "answer": "La forme chaîne lance la commande via un shell, qui devient le PID 1 du conteneur. Le shell ne relaie pas SIGTERM au programme, et le noyau n'applique aucune action par défaut aux signaux d'un PID 1 qui ne les intercepte pas : rien ne se passe jusqu'à la fin du délai de grâce, puis SIGKILL tue tout (128 + 9 = 137). On corrige avec la forme en tableau, un exec en fin de script, un petit processus d'initialisation (--init) et un gestionnaire de SIGTERM dans l'application."
+    }
+  ]
+}

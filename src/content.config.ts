@@ -1,14 +1,14 @@
 import { defineCollection, z } from "astro:content";
 import { glob } from "astro/loaders";
 
-const cours = defineCollection({
-  loader: glob({ pattern: "*.md", base: "./src/content/cours" }),
+const courses = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/courses" }),
   schema: z.object({
-    numero: z.number(),
-    titre: z.string(),
-    objectif: z.string(),
-    partie: z.string(),
+    number: z.number(),
+    title: z.string(),
+    goal: z.string(),
+    part: z.string(),
   }),
 });
 
-export const collections = { cours };
+export const collections = { courses };

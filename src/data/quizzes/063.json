@@ -1,0 +1,50 @@
+{
+  "number": 63,
+  "questions": [
+    {
+      "question": "Pourquoi plusieurs booléens comme `isLoading`, `error` et `data` posent-ils problème, et que propose une machine à états ?",
+      "correct": "Chaque booléen double les combinaisons, souvent absurdes ; une machine à états impose un état unique parmi une liste finie, avec des transitions permises.",
+      "distractors": [
+        "Les booléens consomment plus de mémoire qu'une chaîne ; une machine à états stocke l'état dans un seul octet, plus compact.",
+        "Les booléens ne peuvent pas être sérialisés en JSON par les navigateurs ; une machine à états convertit donc l'état en texte pour pouvoir l'envoyer au serveur.",
+        "Les booléens provoquent trop de rendus React ; une machine à états regroupe les mises à jour en un seul rendu par seconde."
+      ]
+    },
+    {
+      "question": "Quelle différence y a-t-il entre le pattern State et le pattern Strategy, alors que leur structure est la même ?",
+      "correct": "Avec Strategy, l'appelant choisit ; avec State, l'objet change lui-même, chaque état décidant du suivant.",
+      "distractors": [
+        "Avec State, l'appelant choisit l'algorithme ; avec Strategy, chaque stratégie décide de la stratégie suivante à appliquer.",
+        "State utilise l'héritage et Strategy la composition ; c'est la seule différence entre les deux, le comportement à l'exécution étant identique.",
+        "Strategy ne gère qu'un seul algorithme à la fois, State peut en exécuter plusieurs en parallèle dans des threads différents."
+      ]
+    },
+    {
+      "question": "Comment l'union discriminée de TypeScript aide-t-elle à modéliser des états ?",
+      "correct": "Chaque état est une variante distinguée par un champ commun et ne porte que ses données ; le compilateur interdit l'accès ailleurs et vérifie l'exhaustivité.",
+      "distractors": [
+        "L'union discriminée fusionne tous les états en un seul objet, ce qui évite de manipuler plusieurs types dans le code de l'interface.",
+        "L'union discriminée génère automatiquement les transitions entre états à partir de leurs noms, ce qui évite d'écrire la moindre fonction de transition.",
+        "L'union discriminée vérifie à l'exécution que l'état reçu du serveur est valide, ce qui remplace toute validation côté API."
+      ]
+    },
+    {
+      "question": "Où déclencher les effets de bord d'une transition, comme un appel d'API ou l'envoi d'un courriel ?",
+      "correct": "Hors de la transition, qui reste pure : en réaction au changement d'état, via un effet ou un événement.",
+      "distractors": [
+        "Dans la fonction de transition elle-même, pour garantir que l'effet et le changement d'état se produisent exactement au même instant, de façon atomique.",
+        "Dans le constructeur de chaque état, pour que l'effet soit déclenché dès que l'objet représentant l'état est créé en mémoire.",
+        "Dans le composant d'affichage, au moment du rendu, pour que l'effet ne se déclenche que si l'utilisateur voit l'état."
+      ]
+    },
+    {
+      "question": "Comment protéger une transition persistée en base contre deux requêtes concurrentes ?",
+      "correct": "Par une mise à jour conditionnelle sur l'état de départ (`WHERE statut = 'PAYEE'`), avec éventuellement une version ; aucune ligne modifiée signale un conflit.",
+      "distractors": [
+        "Par un cache applicatif qui garde l'état courant de chaque commande en mémoire partagée, consulté avant chaque transition pour refuser les doublons éventuels.",
+        "Par un délai aléatoire avant chaque transition, qui rend très improbable l'arrivée simultanée de deux requêtes.",
+        "Par un trigger qui recalcule l'état à partir de l'historique après chaque écriture et corrige les incohérences."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "number": 13,
+  "title": "Comment une base stocke les données",
+  "questions": [
+    {
+      "question": "Pourquoi dit-on qu'une base raisonne en pages plutôt qu'en lignes, et quel rôle joue le buffer pool ?",
+      "answer": "Le disque se lit par blocs : la base lit et écrit des pages de taille fixe (8 Ko ou 16 Ko), si bien que lire une ligne coûte une page entière. Le coût d'une requête dépend donc du nombre de pages touchées. Le buffer pool garde en mémoire les pages récemment utilisées pour éviter de retourner sur le disque, comme un cache."
+    },
+    {
+      "question": "Pourquoi un B-tree permet-il de retrouver une valeur parmi des centaines de millions en seulement quelques lectures ?",
+      "answer": "Chaque nœud est une page contenant des centaines de clés triées, donc l'arbre est très large et très peu profond : trois ou quatre niveaux suffisent pour des centaines de millions de valeurs. On descend de la racine à la feuille en lisant une page par niveau, et les niveaux supérieurs sont presque toujours en mémoire."
+    },
+    {
+      "question": "À quoi sert le WAL, et pourquoi rend-il les écritures à la fois plus sûres et plus rapides ?",
+      "answer": "Chaque modification est d'abord ajoutée à la fin du journal, et la transaction est validée dès que cette entrée est sur le disque. Plus sûr : après un plantage, la base rejoue le journal pour retrouver les modifications validées. Plus rapide : on remplace des écritures aléatoires de pages par des ajouts séquentiels, les pages étant écrites plus tard par lots lors des checkpoints."
+    },
+    {
+      "question": "Comment un LSM-tree traite-t-il une écriture, et quel prix paie-t-il pour son débit élevé ?",
+      "answer": "L'écriture va dans le journal et dans une memtable triée en mémoire ; quand elle est pleine, la memtable est écrite d'un bloc en SSTable immuable, et la compaction fusionne les SSTables en arrière-plan. Rien n'est écrit en place, tout est séquentiel. Le prix : des lectures plus coûteuses (plusieurs SSTables à consulter, atténuées par les filtres de Bloom) et une compaction qui consomme disque et processeur."
+    },
+    {
+      "question": "Pour un tableau de bord qui calcule des moyennes sur plusieurs années de ventes, quel type de stockage serait le plus adapté, et pourquoi ?",
+      "answer": "Un stockage orienté colonne, typique des bases analytiques (OLAP). La requête ne lit que les quelques colonnes utiles au lieu de lignes entières, et les valeurs d'une même colonne, voisines et de même type, se compressent très bien : beaucoup moins de données à lire."
+    }
+  ]
+}

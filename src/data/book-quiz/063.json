@@ -1,0 +1,26 @@
+{
+  "number": 63,
+  "title": "State et machines à états",
+  "questions": [
+    {
+      "question": "Pourquoi plusieurs booléens comme `isLoading`, `error` et `data` posent-ils problème, et que propose une machine à états ?",
+      "answer": "Chaque booléen double le nombre de combinaisons, et la plupart n'ont pas de sens (chargement avec une erreur et des données). Le code doit deviner quelle combinaison prime, et rien n'empêche les états incohérents. Une machine à états remplace ces drapeaux par un état unique, choisi dans une liste finie, avec des transitions explicitement permises : les états impossibles ne peuvent plus être représentés."
+    },
+    {
+      "question": "Quelle différence y a-t-il entre le pattern State et le pattern Strategy, alors que leur structure est la même ?",
+      "answer": "Dans les deux cas, un objet délègue son comportement à un autre objet derrière une interface. Avec Strategy, c'est l'appelant qui choisit l'algorithme de l'extérieur, et il ne change pas de lui-même. Avec State, l'objet change lui-même de comportement au fil de ses transitions : chaque état décide de l'état suivant."
+    },
+    {
+      "question": "Comment l'union discriminée de TypeScript aide-t-elle à modéliser des états ?",
+      "answer": "Chaque état devient une variante distinguée par un champ commun (`statut`) et ne porte que les données qui ont du sens pour lui : les données n'existent que dans l'état de succès, l'erreur que dans l'état d'échec. Le compilateur interdit d'y accéder ailleurs et, avec une vérification d'exhaustivité, signale tout `switch` qui oublie un état ajouté."
+    },
+    {
+      "question": "Où déclencher les effets de bord d'une transition, comme un appel d'API ou l'envoi d'un courriel ?",
+      "answer": "Pas dans la fonction de transition, qui doit rester pure pour être prévisible et testable. Les effets se déclenchent en réaction au changement d'état : un effet React qui observe l'entrée dans l'état de chargement, ou, côté serveur, un événement du domaine enregistré par la transition et traité par un gestionnaire séparé, idéalement via l'outbox pour ne pas perdre l'effet."
+    },
+    {
+      "question": "Comment protéger une transition persistée en base contre deux requêtes concurrentes ?",
+      "answer": "Par une mise à jour conditionnelle qui vérifie l'état de départ (`WHERE statut = 'PAYEE'`), éventuellement combinée à un contrôle de version optimiste. Si aucune ligne n'est modifiée, la transition est refusée ou un conflit est signalé, au lieu que la seconde requête écrase la première. Toutes les modifications doivent passer par ces transitions, jamais par une écriture directe de la colonne."
+    }
+  ]
+}

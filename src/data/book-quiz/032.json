@@ -1,0 +1,26 @@
+{
+  "number": 32,
+  "title": "Stockage des mots de passe",
+  "questions": [
+    {
+      "question": "Pourquoi hacher les mots de passe plutôt que les chiffrer ?",
+      "answer": "Le serveur n'a besoin que de vérifier une saisie, pas de retrouver le mot de passe : une empreinte à sens unique suffit. Le chiffrement est réversible, et la clé doit se trouver sur le serveur pour être utilisée, donc un attaquant qui compromet le serveur peut souvent récupérer à la fois la base et la clé, et déchiffrer tous les mots de passe."
+    },
+    {
+      "question": "À quoi sert un sel, et pourquoi n'a-t-il pas besoin d'être secret ?",
+      "answer": "Le sel est une valeur aléatoire propre à chaque utilisateur, ajoutée avant le hachage. Il rend différentes les empreintes de mots de passe identiques et rend inutiles les tables précalculées. Il n'a pas besoin d'être secret, car son rôle n'est pas de cacher quelque chose, mais d'obliger l'attaquant à attaquer chaque compte séparément."
+    },
+    {
+      "question": "Pourquoi SHA-256, même salé, est-il inadapté au stockage des mots de passe ?",
+      "answer": "Il est conçu pour être rapide : une carte graphique en calcule des milliards par seconde. Les mots de passe humains appartiennent à un espace réduit, et une attaque par dictionnaire retrouve vite la plupart d'entre eux, compte par compte. Il faut une fonction volontairement lente et réglable, comme Argon2id ou bcrypt."
+    },
+    {
+      "question": "Qu'apporte Argon2id par rapport à bcrypt ?",
+      "answer": "En plus du coût en temps, il impose un coût en mémoire réglable, ce qui réduit l'avantage des cartes graphiques et des circuits spécialisés, riches en unités de calcul mais pauvres en mémoire rapide par unité. Il règle aussi le parallélisme et n'a pas la limite des 72 octets de bcrypt. C'est la recommandation actuelle de l'OWASP."
+    },
+    {
+      "question": "Comment augmenter le coût de hachage pour des comptes existants, sans connaître leurs mots de passe ?",
+      "answer": "Les paramètres sont stockés dans chaque empreinte. À la connexion suivante, le serveur dispose du mot de passe saisi : après une vérification réussie, il recalcule l'empreinte avec les nouveaux paramètres et la remplace. Pour d'anciennes empreintes rapides, on peut aussi les envelopper immédiatement dans une fonction lente, puis les remplacer à la connexion."
+    }
+  ]
+}

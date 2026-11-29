@@ -1,0 +1,50 @@
+{
+  "number": 59,
+  "questions": [
+    {
+      "question": "Quels avantages une méthode de fabrique statique offre-t-elle par rapport à un constructeur Java ?",
+      "correct": "Un nom explicite, une validation avant construction, la réutilisation d'instances et un sous-type caché possible.",
+      "distractors": [
+        "Elle s'exécute plus vite qu'un constructeur, car la machine virtuelle n'alloue pas de mémoire pour un objet créé par une méthode statique.",
+        "Elle permet l'héritage multiple, que les constructeurs Java interdisent, en combinant les champs de plusieurs classes parentes.",
+        "Elle rend l'objet automatiquement immuable et sérialisable, sans avoir à déclarer les champs `final` ni à implémenter d'interface."
+      ]
+    },
+    {
+      "question": "Quand une fabrique écrite à la main reste-t-elle utile dans une application qui utilise l'injection de dépendances ?",
+      "correct": "Quand l'objet dépend d'une donnée connue à l'exécution : on injecte la fabrique, l'appelant fournit la donnée.",
+      "distractors": [
+        "Jamais : le conteneur d'injection remplace toutes les fabriques, y compris pour les objets créés à partir de données saisies par l'utilisateur.",
+        "Quand l'objet est un singleton, car le conteneur ne sait créer que des instances nouvelles à chaque injection dans un service.",
+        "Quand l'application démarre trop lentement, car une fabrique manuelle évite au conteneur d'analyser les annotations des classes."
+      ]
+    },
+    {
+      "question": "Quel problème le Builder résout-il, et quel rôle joue la méthode `build()` ?",
+      "correct": "Il évite les longs constructeurs ordonnés ; `build()` produit l'objet final et vérifie sa cohérence.",
+      "distractors": [
+        "Il permet de créer des objets sans mémoire ; `build()` alloue la mémoire au dernier moment, ce qui réduit la consommation de l'application.",
+        "Il remplace l'héritage par la composition ; `build()` assemble les classes parentes en une seule classe générée à l'exécution.",
+        "Il rend les objets modifiables après leur création ; `build()` renvoie une copie que l'on peut compléter avec des setters."
+      ]
+    },
+    {
+      "question": "Pourquoi Factory et Builder sont-ils souvent inutiles en JavaScript, et dans quels cas gardent-ils un intérêt ?",
+      "correct": "Une fonction est déjà une fabrique et un objet d'options remplace le Builder ; celui-ci reste utile pour une construction progressive ou les données de test.",
+      "distractors": [
+        "JavaScript n'a pas de constructeurs, si bien que ces patterns y sont impossibles à écrire ; on les remplace toujours par des classes TypeScript compilées.",
+        "Les moteurs JavaScript créent les objets en parallèle, ce qui rend inutile toute construction progressive ; ils ne servent jamais.",
+        "Les bundlers suppriment ces patterns au build ; ils ne gardent un intérêt que pour le code exécuté sur le serveur avec Node."
+      ]
+    },
+    {
+      "question": "Qu'est-ce qu'un test data builder, et pourquoi améliore-t-il les tests ?",
+      "correct": "Une fonction qui crée un objet de test valide par défaut ; le test ne précise que ce qui compte pour lui.",
+      "distractors": [
+        "Un outil qui génère automatiquement des données aléatoires pour chaque test exécuté, ce qui garantit de couvrir tous les cas possibles du modèle métier.",
+        "Une base de données de test préremplie au démarrage, que chaque test lit sans jamais la modifier pour rester indépendant des autres.",
+        "Un enregistreur qui capture les objets de production pour les rejouer dans les tests, ce qui garantit des données réalistes."
+      ]
+    }
+  ]
+}

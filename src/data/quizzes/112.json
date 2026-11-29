@@ -1,0 +1,50 @@
+{
+  "number": 112,
+  "questions": [
+    {
+      "question": "Pourquoi les tests unitaires classiques ne suffisent-ils pas à garantir la qualité d'une fonctionnalité à base de LLM ?",
+      "correct": "Le système est non déterministe, les bonnes réponses sont ouvertes et la qualité est statistique : on mesure des taux de réussite sur un ensemble de cas.",
+      "distractors": [
+        "Les tests unitaires ne savent pas appeler une API HTTP externe, ce qui empêche techniquement de tester un modèle hébergé chez un fournisseur, même avec des doublures.",
+        "Les fournisseurs interdisent les tests automatisés sur leurs modèles, pour éviter la surcharge de leurs serveurs.",
+        "Les LLM donnent toujours la même réponse, ce qui rend inutiles les tests répétés sur une même entrée."
+      ]
+    },
+    {
+      "question": "Par où commencer une démarche d'évaluation, et comment constituer un bon jeu d'évaluation ?",
+      "correct": "Par l'analyse d'erreurs sur des cas réalistes ; le jeu réunit questions réelles anonymisées, cas d'experts, cas limites et échecs de production, versionné et étiqueté.",
+      "distractors": [
+        "Par le choix d'un outil de tableau de bord adapté ; le jeu d'évaluation est ensuite généré automatiquement par le modèle lui-même, sans aucune intervention ni relecture humaine.",
+        "Par un test de charge ; le jeu contient uniquement les questions les plus fréquentes, sans cas limites.",
+        "Par la rédaction d'un cahier des charges ; le jeu est fixé une fois pour toutes et ne doit jamais évoluer."
+      ]
+    },
+    {
+      "question": "Comment utiliser correctement un LLM comme juge ?",
+      "correct": "Un critère précis et binaire par appel, une justification avant le verdict, des biais connus et compensés, et un calibrage sur des cas annotés par des humains.",
+      "distractors": [
+        "Plusieurs critères notés de 1 à 10 en un seul appel, en utilisant de préférence le même modèle que celui évalué pour garantir la cohérence des jugements.",
+        "Le juge reçoit seulement la réponse, sans la question ni les sources, pour éviter qu'il soit influencé.",
+        "On fait confiance au score du juge sans vérification, puisqu'il est plus objectif qu'un humain."
+      ]
+    },
+    {
+      "question": "Comment tenir compte du non-déterminisme quand on compare deux versions d'un prompt ?",
+      "correct": "Plusieurs exécutions par cas, des taux par cas et catégorie, une mesure adaptée à l'usage, et un écart supérieur à la variation entre exécutions identiques.",
+      "distractors": [
+        "Une seule exécution par cas à température nulle, ce qui supprime entièrement le non-déterminisme.",
+        "On garde la meilleure réponse sur dix essais pour chaque version du prompt, puis on compare ces deux meilleures réponses, ce qui donne une comparaison équitable.",
+        "On compare le nombre total de tokens générés, plus stable que la qualité des réponses."
+      ]
+    },
+    {
+      "question": "Comment évaluer un agent qui accomplit des tâches avec des outils ?",
+      "correct": "On vérifie l'état final de l'environnement, puis les invariants de la trajectoire, dans un environnement isolé et réinitialisé avec des doublures.",
+      "distractors": [
+        "On lit le message final de l'agent, qui indique s'il a réussi sa tâche, ce qui suffit à l'évaluer.",
+        "On impose une trajectoire unique écrite à l'avance et l'on vérifie que l'agent appelle exactement les outils prévus, dans l'ordre prévu, sans aucun écart.",
+        "On l'évalue directement en production sur de vrais clients, seule façon d'obtenir des résultats réalistes."
+      ]
+    }
+  ]
+}

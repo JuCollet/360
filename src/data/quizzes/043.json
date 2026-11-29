@@ -1,0 +1,50 @@
+{
+  "number": 43,
+  "questions": [
+    {
+      "question": "Pourquoi un délai d'expiration sur une requête de paiement pose-t-il un problème, et qu'apporte l'idempotence ?",
+      "correct": "On ignore si la requête ou seulement la réponse s'est perdue ; l'idempotence permet de réessayer sans double débit.",
+      "distractors": [
+        "Le délai indique que le paiement a échoué à coup sûr, et l'idempotence permet au serveur de le rejouer seul sans attendre le client.",
+        "Le délai bloque la carte bancaire pendant une heure, et l'idempotence permet de la débloquer en renvoyant exactement la même requête.",
+        "Le délai provoque l'annulation automatique de la transaction, et l'idempotence garantit que cette annulation n'est faite qu'une fois."
+      ]
+    },
+    {
+      "question": "Classez `GET`, `POST`, `PUT` et `DELETE` selon les propriétés sûre et idempotente.",
+      "correct": "`GET` sûre et idempotente ; `PUT` et `DELETE` idempotentes mais pas sûres ; `POST` ni l'une ni l'autre.",
+      "distractors": [
+        "`GET` et `POST` sûres ; `PUT` idempotente mais pas sûre ; `DELETE` ni sûre ni idempotente, car le second appel renvoie `404`.",
+        "Toutes idempotentes sauf `DELETE` ; seule `GET` est sûre, car elle est la seule à ne pas porter de corps de requête.",
+        "`GET`, `PUT` et `DELETE` sûres ; `POST` idempotente, car la clé primaire empêche la création d'un second enregistrement."
+      ]
+    },
+    {
+      "question": "Comment un serveur traite-t-il une requête munie d'une clé d'idempotence ?",
+      "correct": "Clé inconnue : il l'enregistre, exécute et mémorise la réponse ; clé connue : il renvoie la réponse mémorisée ; en cours : `409` ; empreinte différente : `422`.",
+      "distractors": [
+        "Il exécute toujours l'opération, puis supprime le doublon en base s'il en trouve un avec la même clé dans les dernières vingt-quatre heures, en remboursant si besoin.",
+        "Il refuse toute requête dont la clé a déjà été vue, avec un `400`, ce qui oblige le client à générer une nouvelle clé à chaque essai.",
+        "Il transmet la clé au service de paiement, qui seul sait détecter les doublons, et renvoie sa réponse sans rien mémoriser localement."
+      ]
+    },
+    {
+      "question": "Quelles erreurs faut-il réessayer, et comment espacer les tentatives ?",
+      "correct": "Les erreurs passagères (réseau, délais, `502`, `503`, `504`, `429`), sur des opérations idempotentes, avec une attente exponentielle plafonnée et une gigue.",
+      "distractors": [
+        "Toutes les erreurs, y compris `400` et `422`, avec un intervalle fixe d'une seconde entre chaque essai, pour que le serveur ait le temps de se rétablir.",
+        "Seulement les erreurs `400` et `404`, qui indiquent un problème temporaire du serveur, sans délai pour limiter la latence perçue.",
+        "Les erreurs `401` et `403`, en renouvelant le jeton entre chaque essai, avec une attente qui diminue à chaque tentative."
+      ]
+    },
+    {
+      "question": "Qu'est-ce que l'amplification des nouveaux essais, et comment l'éviter ?",
+      "correct": "Des réessais à chaque niveau se multiplient (27 pour 3×3) ; on réessaie à un seul niveau, avec budget, gigue et disjoncteur.",
+      "distractors": [
+        "Chaque nouvel essai double la taille de la requête en y ajoutant l'historique des tentatives ; on supprime donc cet historique côté serveur avant traitement.",
+        "Les nouveaux essais sont enregistrés comme de nouveaux clients, ce qui fausse les quotas ; on les identifie par une adresse IP fixe.",
+        "Le client réessaie trop lentement et les requêtes s'accumulent en mémoire ; on supprime la gigue et l'attente entre les tentatives."
+      ]
+    }
+  ]
+}

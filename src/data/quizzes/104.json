@@ -1,0 +1,50 @@
+{
+  "number": 104,
+  "questions": [
+    {
+      "question": "Quelle différence fait-on entre Unicode et UTF-8, et pourquoi UTF-8 s'est-il imposé ?",
+      "correct": "Unicode numérote les caractères, UTF-8 les écrit sur 1 à 4 octets en gardant l'ASCII intact.",
+      "distractors": [
+        "UTF-8 numérote les caractères, Unicode les écrit en octets ; UTF-8 s'est imposé car il code tous les caractères sur un seul octet.",
+        "Unicode est un encodage sur deux octets et UTF-8 sa version compressée ; UTF-8 s'est imposé grâce à son chiffrement intégré.",
+        "Ce sont deux noms du même standard ; UTF-8 est simplement le nom utilisé dans les en-têtes HTTP et les bases de données."
+      ]
+    },
+    {
+      "question": "Pourquoi `\"\\u{1F600}\".length` vaut-il 2 en JavaScript, et comment compter correctement les caractères affichés ?",
+      "correct": "Les chaînes sont en UTF-16 et un émoji occupe deux unités ; pour compter ce que l'utilisateur voit, on segmente par graphème avec `Intl.Segmenter`.",
+      "distractors": [
+        "Le moteur ajoute un caractère invisible de fin de chaîne ; on soustrait 1 à `length` pour obtenir le nombre réel de caractères.",
+        "Les émojis sont stockés en UTF-8 sur deux octets ; on divise `length` par deux pour obtenir le nombre de caractères affichés.",
+        "JavaScript compte les octets et non les caractères de la chaîne ; on utilise donc `TextEncoder` pour obtenir le nombre exact de caractères affichés."
+      ]
+    },
+    {
+      "question": "Un nom de client s'affiche « RenÃ© » au lieu de « René ». Que s'est-il passé et comment l'éviter ?",
+      "correct": "Du texte UTF-8 a été décodé en Latin-1, octet par octet ; on utilise UTF-8 partout en le déclarant aux frontières.",
+      "distractors": [
+        "La police utilisée ne contient pas le caractère « é » ; il suffit d'installer une police complète sur le serveur pour corriger définitivement l'affichage.",
+        "La base a converti le texte en majuscules accentuées ; on désactive la conversion de casse dans la configuration de la base.",
+        "Le navigateur a appliqué une compression gzip incorrecte ; on désactive la compression pour les réponses contenant des accents."
+      ]
+    },
+    {
+      "question": "Deux identifiants qui s'affichent de façon identique sont jugés différents par une comparaison. Quelles causes envisager ?",
+      "correct": "Formes Unicode différentes (à normaliser en NFC), caractères invisibles ou homoglyphes ; on affiche les points de code pour enquêter.",
+      "distractors": [
+        "Une différence de police entre les deux affichages, qui modifie les octets stockés en mémoire lors du rendu.",
+        "Un bogue de l'opérateur de comparaison du langage, qui compare les adresses mémoire des deux chaînes plutôt que leur contenu réel.",
+        "Une différence de longueur maximale des colonnes, qui tronque silencieusement l'un des deux identifiants."
+      ]
+    },
+    {
+      "question": "Les valeurs d'un Secret Kubernetes sont en base64. Sont-elles protégées ? Quelle différence entre encodage, hachage et chiffrement ?",
+      "correct": "Non : base64 est un encodage réversible par tous ; le hachage est à sens unique, le chiffrement exige une clé, et la protection repose sur le chiffrement et l'accès.",
+      "distractors": [
+        "Oui : base64 est un chiffrement léger dont la clé est stockée dans le cluster lui-même, ce qui suffit largement pour des données internes qui ne sont pas exposées.",
+        "Oui, à condition que le cluster soit privé : base64 est un hachage qu'on ne peut pas inverser sans la table d'origine.",
+        "Non, car base64 est un hachage faible ; il faut le remplacer par SHA-256 pour que les secrets soient chiffrés."
+      ]
+    }
+  ]
+}

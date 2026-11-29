@@ -1,0 +1,50 @@
+{
+  "number": 13,
+  "questions": [
+    {
+      "question": "Pourquoi dit-on qu'une base raisonne en pages plutôt qu'en lignes, et quel rôle joue le buffer pool ?",
+      "correct": "Le disque se lit par blocs : la base lit des pages entières, et le buffer pool garde en mémoire les pages récentes.",
+      "distractors": [
+        "La base lit une ligne à la fois pour économiser le disque, et le buffer pool regroupe les écritures en attente avant de les envoyer au journal.",
+        "Les pages servent à paginer les résultats envoyés au client, et le buffer pool stocke les requêtes préparées pour éviter de les recompiler.",
+        "Chaque page correspond à une table entière chargée d'un coup, et le buffer pool sert de zone de tri temporaire pour les ORDER BY."
+      ]
+    },
+    {
+      "question": "Pourquoi un B-tree permet-il de retrouver une valeur parmi des centaines de millions en seulement quelques lectures ?",
+      "correct": "Chaque nœud est une page de centaines de clés triées : l'arbre est très large et peu profond, trois ou quatre niveaux suffisent.",
+      "distractors": [
+        "Le B-tree garde toutes les valeurs dans une table de hachage en mémoire, ce qui donne un accès direct sans aucune lecture disque.",
+        "Le B-tree est un arbre binaire équilibré : chaque lecture divise l'ensemble par deux, d'où une trentaine de lectures pour des millions de lignes.",
+        "Le B-tree trie physiquement la table sur le disque, ce qui permet une recherche dichotomique directement dans le fichier de données."
+      ]
+    },
+    {
+      "question": "À quoi sert le WAL, et pourquoi rend-il les écritures à la fois plus sûres et plus rapides ?",
+      "correct": "Chaque modification est d'abord ajoutée au journal : on peut le rejouer après un plantage, et les écritures deviennent séquentielles.",
+      "distractors": [
+        "Le WAL garde une copie complète de la base à chaque transaction, ce qui permet de restaurer n'importe quel instant passé sans sauvegarde.",
+        "Le WAL écrit les pages modifiées directement à leur place sur le disque avant le commit, ce qui évite d'avoir à les réécrire lors des checkpoints.",
+        "Le WAL compresse les modifications en mémoire et ne les écrit qu'à l'arrêt propre de la base, ce qui supprime presque toutes les écritures."
+      ]
+    },
+    {
+      "question": "Comment un LSM-tree traite-t-il une écriture, et quel prix paie-t-il pour son débit élevé ?",
+      "correct": "Écriture dans le journal et une memtable, vidée en SSTables immuables que la compaction fusionne ; le prix est des lectures plus coûteuses.",
+      "distractors": [
+        "Écriture directe en place dans un B-tree trié, avec un verrou par page ; le prix est une forte contention lorsque beaucoup de clients écrivent en même temps.",
+        "Écriture dans un fichier par clé, sans journal ni tri ; le prix est une consommation d'inodes très élevée et des sauvegardes plus longues à réaliser.",
+        "Écriture en mémoire uniquement, sans aucune persistance ; le prix est la perte de toutes les données récentes en cas de coupure de courant."
+      ]
+    },
+    {
+      "question": "Pour un tableau de bord qui calcule des moyennes sur plusieurs années de ventes, quel type de stockage serait le plus adapté, et pourquoi ?",
+      "correct": "Un stockage orienté colonne : on ne lit que les colonnes utiles, et des valeurs voisines de même type se compressent très bien.",
+      "distractors": [
+        "Un stockage orienté ligne avec un index sur chaque colonne, pour que la base retrouve rapidement chaque vente individuelle par sa date.",
+        "Une base clé-valeur en mémoire, car les moyennes sur plusieurs années tiennent dans un seul objet que l'on met à jour à chaque vente.",
+        "Un LSM-tree, car son débit d'écriture élevé accélère aussi les lectures analytiques qui parcourent des années de données."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "number": 93,
+  "title": "Les services cloud de base",
+  "questions": [
+    {
+      "question": "Quelle différence entre une région et une zone de disponibilité, et quel niveau de répartition viser pour la production ?",
+      "answer": "Une région est une zone géographique indépendante ; elle contient plusieurs zones de disponibilité, des centres de données distincts avec leur propre alimentation et leur réseau, reliés par des liaisons à très faible latence. La production se répartit au minimum sur plusieurs zones d'une même région, ce qui survit à la perte d'une zone à faible coût ; le multirégion protège contre la perte d'une région mais ajoute latence, coûts et compromis de cohérence."
+    },
+    {
+      "question": "Pourquoi place-t-on les bases de données dans des sous-réseaux privés, et comment les protège-t-on en plus ?",
+      "answer": "Un sous-réseau privé n'a pas de route entrante depuis Internet : la base n'est pas joignable de l'extérieur, même en cas d'erreur de configuration de son pare-feu. On ajoute un groupe de sécurité qui n'autorise son port que depuis le groupe de sécurité de l'application, des droits d'accès par rôle, le chiffrement au repos et en transit, et l'on accède aux services managés par des points de terminaison privés."
+    },
+    {
+      "question": "En quoi le stockage objet diffère-t-il d'un système de fichiers, et à quoi sert une URL présignée ?",
+      "answer": "Le stockage objet range des objets identifiés par une clé dans des compartiments, sans vrais répertoires ; on y accède par une API HTTP, et un objet se remplace entièrement plutôt que de se modifier en place. Il est très durable et pratiquement illimité. Une URL présignée accorde, pour une durée limitée, le droit de lire ou d'écrire un objet précis à un client sans identifiants, par exemple pour qu'un navigateur téléverse un fichier directement dans le compartiment sans passer par l'API."
+    },
+    {
+      "question": "Qu'est-ce qu'une base managée prend en charge, et que reste-t-il à faire à l'équipe ?",
+      "answer": "Le fournisseur installe et met à jour le moteur, applique les correctifs dans une fenêtre de maintenance, fait les sauvegardes et la restauration à un instant donné, assure la haute disponibilité multi-zones avec bascule automatique et propose des répliques en lecture. L'équipe garde le schéma, les index, les requêtes, le dimensionnement, les migrations, la gestion du nombre de connexions, la tolérance de l'application à une bascule et la vérification que les restaurations fonctionnent."
+    },
+    {
+      "question": "À quoi sert le délai de visibilité d'une file de messages, et quel problème pose-t-il s'il est mal réglé ?",
+      "answer": "Un message reçu par un consommateur devient invisible pendant ce délai ; si le consommateur ne le supprime pas avant la fin, parce qu'il a échoué, le message réapparaît pour être retraité, ce qui garantit la livraison au moins une fois. Si le délai est plus court que la durée normale du traitement, le message réapparaît alors qu'il est encore en cours et un autre consommateur le traite aussi, ce qui crée des doublons ; d'où un délai adapté et des traitements idempotents."
+    }
+  ]
+}

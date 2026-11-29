@@ -1,0 +1,50 @@
+{
+  "number": 30,
+  "questions": [
+    {
+      "question": "Pourquoi la révocation est-elle simple avec un état de connexion côté serveur et difficile avec un JWT ?",
+      "correct": "Côté serveur, on supprime l'état relu à chaque requête ; un JWT, vérifié localement, vaut jusqu'à expiration.",
+      "distractors": [
+        "Un JWT est stocké dans la base et sa suppression prend du temps ; un état côté serveur est supprimé dès que le cookie est effacé.",
+        "La révocation d'un JWT exige de changer la clé de signature de chaque utilisateur, ce qui est impossible sans le déconnecter.",
+        "Un état côté serveur expire de lui-même après chaque requête, alors qu'un JWT ne contient aucune date d'expiration lisible."
+      ]
+    },
+    {
+      "question": "Peut-on mettre une information confidentielle dans un JWT ? Pourquoi ?",
+      "correct": "Non : un JWT est signé, pas chiffré ; sa charge est en Base64URL, lisible par tous.",
+      "distractors": [
+        "Oui : la signature chiffre la charge, que seul le serveur détenteur de la clé peut déchiffrer et lire.",
+        "Oui, à condition d'utiliser l'algorithme RS256, qui chiffre la charge avec la clé publique du destinataire.",
+        "Non, car un JWT est limité à 256 octets, ce qui empêche d'y stocker autre chose qu'un identifiant."
+      ]
+    },
+    {
+      "question": "À quoi sert la rotation des refresh tokens ?",
+      "correct": "Chaque usage en délivre un nouveau et invalide l'ancien ; un ancien jeton présenté de nouveau signale un vol et fait révoquer la chaîne.",
+      "distractors": [
+        "Elle allonge automatiquement la durée de vie de la session à chaque requête, ce qui évite à l'utilisateur de se reconnecter trop souvent sur ses appareils.",
+        "Elle change la clé de signature des jetons d'accès toutes les heures, ce qui rend inutilisables les jetons volés.",
+        "Elle répartit les jetons entre plusieurs serveurs d'autorisation, ce qui évite un point de panne unique."
+      ]
+    },
+    {
+      "question": "Quel est l'intérêt et la contrepartie de stocker le jeton dans un cookie HttpOnly plutôt que dans localStorage ?",
+      "correct": "Un script injecté ne peut pas lire un cookie HttpOnly ; mais il part tout seul, d'où le risque de CSRF.",
+      "distractors": [
+        "Un cookie HttpOnly est chiffré par le navigateur avec la clé du site ; en contrepartie, il ne peut jamais être envoyé vers une API hébergée sur un autre domaine.",
+        "Un cookie HttpOnly empêche tout XSS sur la page ; en contrepartie, il doit être renouvelé à chaque rechargement de la page.",
+        "Un cookie HttpOnly est partagé entre tous les onglets ; en contrepartie, il est limité à 4 Ko et ne peut pas contenir un JWT."
+      ]
+    },
+    {
+      "question": "Quelles vérifications un serveur doit-il faire en recevant un JWT, au-delà de la signature ?",
+      "correct": "Imposer l'algorithme, vérifier `exp`, `iss` et `aud`, et ne prendre la clé que parmi les clés connues.",
+      "distractors": [
+        "Vérifier que l'algorithme indiqué dans l'en-tête est supporté, puis utiliser la clé désignée par l'URL `jku` de l'en-tête.",
+        "Vérifier que le jeton a moins d'une heure grâce à son `iat`, et accepter l'algorithme `none` pour les appels internes.",
+        "Décoder la charge et vérifier qu'elle contient un identifiant d'utilisateur, la signature étant facultative en HTTPS."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "number": 48,
+  "title": "Principes SOLID",
+  "questions": [
+    {
+      "question": "Que signifie précisément le principe de responsabilité unique, et pourquoi « ne faire qu'une seule chose » est-il une mauvaise lecture ?",
+      "answer": "Un module ne doit avoir qu'une seule raison de changer, c'est-à-dire ne répondre qu'à un seul acteur susceptible de demander des modifications. « Ne faire qu'une chose » pousserait à des classes d'une seule méthode ; le principe vise à éviter qu'une demande d'un acteur casse ce qui sert un autre, par exemple une règle de temps de travail qui fausse la paie."
+    },
+    {
+      "question": "Comment appliquer le principe ouvert et fermé à une suite de conditions sur un type, et quelle est la limite de ce principe ?",
+      "answer": "On remplace les conditions par du polymorphisme, une table de stratégies ou de la composition, de sorte qu'un nouveau cas s'ajoute sans modifier le code existant. La limite est qu'on ne peut pas prévoir tous les axes d'extension : on introduit le point d'extension quand l'axe de variation est connu, au deuxième ou troisième cas, pas par anticipation."
+    },
+    {
+      "question": "Pourquoi un carré qui hérite d'un rectangle modifiable viole-t-il le principe de Liskov, et quel est l'équivalent en frontend ?",
+      "answer": "Le carré ne peut pas respecter le contrat du rectangle, qui permet de modifier largeur et hauteur indépendamment : un code correct pour le rectangle devient faux avec le carré. En frontend, un composant qui enveloppe un bouton ou un champ natif mais ignore `disabled`, `type`, `onBlur` ou `ref` casse les usages qui comptaient sur le comportement standard."
+    },
+    {
+      "question": "Quel problème le principe de ségrégation des interfaces résout-il dans un composant React ?",
+      "answer": "Un composant qui reçoit un objet entier pour n'en utiliser que deux champs dépend de toute la forme de l'objet. En ne déclarant que les propriétés utilisées, il devient réutilisable avec d'autres données, plus simple à tester, et n'est plus affecté par les évolutions des champs qu'il n'utilise pas."
+    },
+    {
+      "question": "Quelle différence y a-t-il entre inversion des dépendances et injection de dépendances ?",
+      "answer": "L'inversion des dépendances est un principe de conception : le métier dépend d'abstractions qu'il définit, et les détails techniques les implémentent. L'injection de dépendances est un mécanisme de construction qui fournit à un objet ses collaborateurs de l'extérieur. On peut injecter des classes concrètes sans rien inverser, et inverser les dépendances en assemblant les objets à la main."
+    }
+  ]
+}

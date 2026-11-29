@@ -1,0 +1,26 @@
+{
+  "number": 90,
+  "title": "Monorepos : outils et compromis",
+  "questions": [
+    {
+      "question": "Quelle différence entre un monorepo et un monolithe ?",
+      "answer": "Un monorepo est une organisation du code source : plusieurs projets dans un même dépôt, chacun avec ses dépendances et éventuellement son propre déploiement. Un monolithe est une architecture d'exécution : une seule unité déployée. Un monorepo peut contenir de nombreux services déployés séparément, et un monolithe peut vivre seul dans son dépôt ; un monorepo sans frontières, où tout dépend de tout, finit cependant par se comporter comme un monolithe."
+    },
+    {
+      "question": "Comment fonctionne le cache de construction d'un outil comme Turborepo ou Nx ?",
+      "answer": "L'outil calcule une empreinte des entrées de chaque tâche : fichiers sources, sorties des dépendances, versions des outils, verrouillage, variables d'environnement déclarées, configuration. Si une tâche de même empreinte a déjà été exécutée, il restitue ses sorties et ses journaux sans la relancer. Le cache peut être local ou distant et partagé entre la CI et les postes, ce qui transforme des minutes de construction en secondes de téléchargement."
+    },
+    {
+      "question": "Pourquoi une entrée non déclarée est-elle dangereuse pour le cache ?",
+      "answer": "Si une tâche lit une information qui ne fait pas partie de l'empreinte, typiquement une variable d'environnement, deux exécutions avec des valeurs différentes ont la même empreinte. Le cache restitue alors le résultat de l'une pour l'autre, par exemple une application construite avec la configuration de préproduction déployée en production. On déclare donc toutes les entrées, on utilise le mode strict qui masque les variables non déclarées, et l'on garde les tâches déterministes."
+    },
+    {
+      "question": "Comment un outil de monorepo détermine-t-il les projets touchés par une demande de fusion ?",
+      "answer": "Il compare la branche à sa base de fusion avec la branche principale pour obtenir la liste des fichiers modifiés, en déduit les packages qui les contiennent, puis ajoute tous les packages qui en dépendent directement ou indirectement dans le graphe de projets. Seuls ces projets sont analysés, testés et construits. Une modification d'un fichier global, comme le verrouillage ou la configuration racine, touche par prudence tous les projets."
+    },
+    {
+      "question": "Quelles frontières mettre en place entre les packages d'un monorepo, et pourquoi ?",
+      "answer": "Chaque package expose une API publique par son point d'entrée et interdit l'import de ses fichiers internes, par exemple avec le champ `exports`. Les directions de dépendance sont réglementées par types de projets et vérifiées par la CI, les cycles sont interdits, et chaque répertoire a une équipe propriétaire. Sans ces règles, la facilité d'import produit un graphe enchevêtré où chaque changement touche tout et où l'on ne peut plus rien modifier sans risque."
+    }
+  ]
+}

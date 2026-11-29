@@ -1,0 +1,26 @@
+{
+  "number": 61,
+  "title": "Decorator et middleware",
+  "questions": [
+    {
+      "question": "Pourquoi le Decorator est-il préférable à l'héritage pour ajouter des comportements optionnels comme un cache ou une journalisation ?",
+      "answer": "Avec l'héritage, chaque combinaison de comportements exige une sous-classe, ce qui mène à une explosion combinatoire. Avec le Decorator, chaque comportement est une classe distincte qui implémente la même interface et délègue à l'objet enveloppé ; on combine librement les couches à l'assemblage, à l'exécution, même sur des classes non modifiables, et chaque classe garde une seule responsabilité."
+    },
+    {
+      "question": "Comment s'écrit un décorateur en JavaScript, et quels exemples en connaît-on ?",
+      "answer": "C'est une fonction d'ordre supérieur qui reçoit une fonction et renvoie une nouvelle fonction de même signature, qui appelle l'originale en ajoutant un comportement. La mémoïsation, `debounce` et `throttle`, les réessais avec attente exponentielle, le chronométrage ou l'ajout d'un jeton d'authentification à chaque appel en sont des exemples."
+    },
+    {
+      "question": "Qu'est-ce qu'un middleware, et en quoi relève-t-il de la chaîne de responsabilité ?",
+      "answer": "C'est une fonction qui reçoit une requête, peut agir dessus, puis passe la main au suivant avec `next()` ou interrompt la chaîne en répondant elle-même, comme un middleware d'authentification qui renvoie un 401. La requête traverse une suite de gestionnaires jusqu'à ce que l'un la traite, ce qui définit la chaîne de responsabilité. On retrouve ce modèle dans Express, les filtres de servlets, Spring Security, les intercepteurs HTTP et les middlewares de Redux."
+    },
+    {
+      "question": "Pourquoi l'ordre des middlewares ou des décorateurs est-il important ? Donnez des exemples.",
+      "answer": "Chaque couche voit ce que les couches extérieures ont fait et enveloppe les couches intérieures. La gestion des erreurs doit envelopper toutes les autres, le CORS doit précéder l'authentification pour ne pas rejeter les requêtes préliminaires, l'authentification doit précéder l'autorisation. Pour des décorateurs, un journal placé autour du cache mesure la durée vue de l'extérieur, alors que placé à l'intérieur il ne mesure que les accès réels à la base."
+    },
+    {
+      "question": "Qu'est-ce qu'un composant d'ordre supérieur en React, et pourquoi les hooks l'ont-ils largement remplacé ?",
+      "answer": "C'est une fonction qui reçoit un composant et renvoie un composant enrichi, comme `avecAuthentification(Page)`, sur le modèle du décorateur. Leur empilement produisait un arbre profond difficile à déboguer, des conflits de props et un typage laborieux. Les hooks personnalisés permettent de réutiliser la même logique à l'intérieur du composant sans l'envelopper ; les HOC restent utiles pour ce qui doit vraiment entourer le rendu, comme une garde de route."
+    }
+  ]
+}

@@ -1,9 +1,10 @@
 # 360°
 
-Site du livre 360° : 125 sessions pour faire le tour de l'IT, chacune validée par un quiz à choix
-multiple. Déployé sur https://360.julco.dev.
+Website of the book 360°: 125 sessions covering the whole field of IT, each one validated by a
+multiple-choice quiz. Live at https://360.julco.dev. The site content is in French; the code is in
+English.
 
-- `src/` : site statique Astro (contenu importé de `livre-360` par `npm run import`)
-- `src/data/qcm/` : les QCM, un fichier par cours (règles dans `docs/qcm.md`)
-- `api/` : API Node (connexion Google, progression en base PostgreSQL)
-- `docs/deploiement.md` : déploiement sur le homelab (ArgoCD) et développement local
+- `src/`: static Astro site (book content imported from `livre-360` with `npm run import`)
+- `src/data/quizzes/`: multiple-choice quizzes, one file per course (rules in `docs/quizzes.md`)
+- `api/`: Node API (Google sign-in, progress stored in PostgreSQL)
+- `docs/deployment.md`: deployment to the homelab (ArgoCD) and local development

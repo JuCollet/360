@@ -1,0 +1,26 @@
+{
+  "number": 114,
+  "title": "Inférence : paramètres, streaming et coût en tokens",
+  "questions": [
+    {
+      "question": "Que fait la température, et pourquoi une température nulle ne garantit-elle pas des réponses identiques ?",
+      "answer": "La température divise les scores bruts avant leur transformation en probabilités. Basse, elle accentue la domination du token le plus probable et rend la sortie plus stable ; haute, elle aplatit la distribution et donne plus de chances aux tokens improbables. Même à zéro, les calculs en virgule flottante, le regroupement des requêtes en lots chez le fournisseur et les mises à jour du modèle peuvent faire diverger deux appels identiques."
+    },
+    {
+      "question": "Pourquoi le paramètre de nombre maximal de tokens ne sert-il pas à obtenir des réponses courtes, et que faut-il vérifier dans la réponse ?",
+      "answer": "Le modèle ne connaît pas la limite ; il génère normalement et la génération est coupée net quand la limite est atteinte, ce qui produit une phrase ou un JSON tronqués. Pour obtenir une réponse courte, on le demande dans le prompt. Il faut toujours lire la raison d'arrêt, fin naturelle, limite atteinte, séquence d'arrêt, appel d'outil, refus, et traiter explicitement la troncature."
+    },
+    {
+      "question": "Qu'apporte le streaming, et quelles précautions demande-t-il côté serveur ?",
+      "answer": "Il envoie chaque fragment dès sa génération, généralement en Server-Sent Events, ce qui fait apparaître le premier mot en quelques centaines de millisecondes au lieu d'attendre toute la réponse ; la durée totale ne change pas. Côté serveur, il faut gérer les événements coupés entre deux lectures avec un tampon, accumuler les arguments d'outils, distinguer une fin normale d'une coupure, empêcher les proxys de mettre le flux en mémoire tampon et propager l'annulation jusqu'au fournisseur."
+    },
+    {
+      "question": "Comment se calcule le coût d'un appel, et pourquoi une conversation longue coûte-t-elle de plus en plus cher ?",
+      "answer": "On multiplie les tokens d'entrée, de sortie et éventuellement lus en cache par leurs prix respectifs par million, la sortie et les tokens de raisonnement étant les plus chers. Le modèle étant sans état, chaque appel renvoie le prompt système, les définitions d'outils et tout l'historique, qui sont refacturés en entrée : le coût d'un tour croît avec la longueur de la conversation, et le coût total encore plus vite."
+    },
+    {
+      "question": "Quels sont les principaux leviers pour réduire le coût d'une fonctionnalité à base de LLM ?",
+      "answer": "D'abord choisir le plus petit modèle qui réussit le jeu d'évaluation, éventuellement avec un routage selon la difficulté. Ensuite réduire le contexte, moins d'extraits, historique résumé, outils limités, et mettre en cache les préfixes répétés. Puis raccourcir la sortie, le poste le plus cher au token, et traiter par lots asynchrones à prix réduit ce qui n'attend pas de réponse immédiate. Le tout se pilote par le coût unitaire mesuré à partir du champ d'usage."
+    }
+  ]
+}

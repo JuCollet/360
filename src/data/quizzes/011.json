@@ -1,0 +1,50 @@
+{
+  "number": 11,
+  "questions": [
+    {
+      "question": "Quelle est la différence entre latence et bande passante ? Illustrez avec une analogie.",
+      "correct": "La bande passante est la quantité de données par seconde, la latence la durée du trajet ; ajouter des voies à une autoroute ne raccourcit pas le trajet.",
+      "distractors": [
+        "La latence est la quantité de données transférée par seconde, la bande passante la durée du trajet ; une autoroute plus courte transporte donc plus de voitures.",
+        "La bande passante mesure les pertes et la latence la gigue ; une autoroute encombrée perd des voitures sans les ralentir.",
+        "Ce sont deux mesures du débit, l'une en lecture et l'autre en écriture ; comme les deux sens d'une autoroute."
+      ]
+    },
+    {
+      "question": "Pourquoi est-il physiquement impossible d'avoir moins de 60 ms d'aller-retour entre Bruxelles et New York ?",
+      "correct": "La lumière va à environ 200 000 km/s dans la fibre : pour 5 900 km, l'aller-retour prend au moins 60 ms, même en ligne droite.",
+      "distractors": [
+        "Les câbles transatlantiques sont limités à 60 ms par accord entre les opérateurs, pour répartir équitablement la capacité entre leurs clients.",
+        "Chaque routeur ajoute 10 ms, et il en faut au moins six pour traverser l'océan, quel que soit le câble.",
+        "Le chiffrement TLS impose un délai minimal de 60 ms par aller-retour sur les liaisons internationales."
+      ]
+    },
+    {
+      "question": "Pourquoi passer d'une connexion à 100 Mb/s à une connexion à 1 Gb/s n'accélère-t-il presque pas le chargement d'une page web ?",
+      "correct": "La page est faite d'allers-retours souvent dépendants dont la durée dépend de la latence, et le slow start empêche d'atteindre le débit maximal.",
+      "distractors": [
+        "Les navigateurs brident le débit à 100 Mb/s par onglet pour préserver la batterie et la mémoire.",
+        "Les serveurs web envoient toujours à 100 Mb/s au maximum, quelle que soit la connexion du client, si bien qu'une fibre plus rapide reste inexploitée.",
+        "Le Wi-Fi domestique ne dépasse pas 100 Mb/s, donc la fibre à 1 Gb/s n'est jamais exploitée."
+      ]
+    },
+    {
+      "question": "Qu'est-ce que le p99, et pourquoi la latence de queue est-elle particulièrement importante pour une page qui fait de nombreux appels d'API ?",
+      "correct": "Le temps sous lequel se trouvent 99 % des réponses ; une page attend son appel le plus lent, donc avec vingt appels, environ 18 % des chargements subissent la queue.",
+      "distractors": [
+        "Le temps moyen des 99 premières requêtes de la journée ; une page fait rarement plus de 99 appels, donc la latence de queue ne concerne que les très grosses pages.",
+        "Le pourcentage de requêtes réussies ; une page qui fait vingt appels a 99 % de chances d'en voir au moins un échouer.",
+        "Le temps de la requête la plus rapide sur 100 ; une page affiche ses données dès que la plus rapide répond, donc la queue compte peu."
+      ]
+    },
+    {
+      "question": "Qu'est-ce qu'une cascade de requêtes dans une application à composants, et comment l'éviter ?",
+      "correct": "Chaque composant attend l'affichage de son parent avant de lancer sa requête ; on lance au plus tôt et en parallèle les requêtes indépendantes, ou on les regroupe.",
+      "distractors": [
+        "Chaque requête attend la fin du rendu complet de la page avant de partir ; on l'évite en désactivant le rendu côté serveur et en chargeant toutes les données au clic.",
+        "Les requêtes se répètent en boucle à chaque rendu ; on l'évite en ajoutant un délai fixe entre deux appels.",
+        "Plusieurs composants demandent les mêmes données ; on l'évite en ouvrant une connexion par composant."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "number": 96,
+  "questions": [
+    {
+      "question": "Quelle question chacun des trois signaux permet-il de résoudre, et dans quel ordre les utilise-t-on lors d'une enquête ?",
+      "correct": "Métriques : combien et quelle tendance ; traces : où passe le temps ; journaux : ce qui s'est passé exactement. On va de l'alerte à la trace puis aux journaux.",
+      "distractors": [
+        "Métriques : ce qui s'est passé ; traces : combien de requêtes ; journaux : où passe le temps. On commence donc toujours une enquête par lire les journaux bruts.",
+        "Les trois répondent à la même question avec des formats différents ; on choisit celui que l'outil de supervision affiche en premier.",
+        "Traces : tendance ; journaux : alertes ; métriques : détail d'un événement. On commence par la trace la plus récente du système."
+      ]
+    },
+    {
+      "question": "Pourquoi préférer des journaux structurés, et que ne faut-il jamais y écrire ?",
+      "correct": "Des champs nommés se filtrent et s'agrègent et se relient par identifiant de trace ; jamais de mots de passe, jetons, cartes ou données personnelles superflues.",
+      "distractors": [
+        "Les journaux structurés sont plus compacts que le texte libre et coûtent moins cher ; on n'y écrit jamais les codes d'erreur HTTP, réservés aux métriques.",
+        "Les journaux structurés sont chiffrés par défaut ; on n'y écrit jamais d'horodatage, ajouté automatiquement par le système.",
+        "Les journaux structurés sont obligatoires pour le RGPD ; on n'y écrit jamais le nom du service, déduit de l'adresse IP."
+      ]
+    },
+    {
+      "question": "Qu'est-ce que l'explosion de cardinalité et comment l'éviter ?",
+      "correct": "Chaque combinaison d'étiquettes crée une série ; une étiquette à valeurs innombrables, comme un identifiant d'utilisateur, en crée trop. On garde des étiquettes bornées.",
+      "distractors": [
+        "Le nombre de journaux double chaque jour ; on l'évite en supprimant les journaux de plus de vingt-quatre heures.",
+        "Le nombre de traces dépasse le nombre de requêtes ; on l'évite en désactivant les spans des bases de données.",
+        "Les tableaux de bord affichent trop de graphiques pour être lisibles ; on l'évite en limitant chaque tableau de bord à dix graphiques et chaque graphique à trois courbes."
+      ]
+    },
+    {
+      "question": "Pourquoi ne pas surveiller la latence moyenne, et comment calculer correctement un 99e centile sur plusieurs instances ?",
+      "correct": "La moyenne masque les lentes ; pour un 99e centile global, on additionne les histogrammes avant de le calculer.",
+      "distractors": [
+        "La moyenne est trop coûteuse à calculer en continu ; pour un 99e centile global, on fait simplement la moyenne des 99e centiles de chaque instance.",
+        "La moyenne n'est pas disponible dans les outils de supervision ; pour le 99e centile, on prend la valeur maximale observée.",
+        "La moyenne ignore les erreurs ; pour le 99e centile, on garde uniquement l'instance la plus chargée du groupe."
+      ]
+    },
+    {
+      "question": "Comment relier un pic de latence sur un tableau de bord aux journaux qui l'expliquent ?",
+      "correct": "Par un identifiant de trace commun : l'exemplaire mène à la trace du pic, puis à ses journaux.",
+      "distractors": [
+        "Par l'horodatage exact du pic sur le graphique, en cherchant dans les journaux de tous les services toutes les lignes écrites à la même milliseconde.",
+        "Par l'adresse IP du client le plus actif, que l'on recherche ensuite dans les journaux de tous les services.",
+        "Par le nom du tableau de bord, que chaque ligne de journal mentionne pour faciliter la corrélation."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "number": 65,
+  "questions": [
+    {
+      "question": "Pourquoi `const` en JavaScript ou `final` en Java ne suffisent-ils pas à garantir l'immutabilité ?",
+      "correct": "Ils empêchent seulement de réaffecter la référence ; l'objet référencé reste modifiable, il faut des records ou des collections immuables.",
+      "distractors": [
+        "Ils sont ignorés par le moteur après la compilation, ce qui permet en pratique de modifier la variable à l'exécution malgré la déclaration.",
+        "Ils ne s'appliquent qu'aux nombres et aux chaînes, si bien qu'un objet déclaré `const` peut être réaffecté librement.",
+        "Ils rendent l'objet immuable mais pas ses copies, qui peuvent ensuite être modifiées et remplacer l'original."
+      ]
+    },
+    {
+      "question": "Comment l'immutabilité reste-t-elle bon marché malgré la création d'une nouvelle version à chaque modification ?",
+      "correct": "Par le partage structurel : seul le chemin modifié est recréé, le reste de l'ancienne version est réutilisé.",
+      "distractors": [
+        "Grâce au ramasse-miettes, qui supprime immédiatement l'ancienne version dès que la nouvelle est créée en mémoire.",
+        "Grâce à la compression des objets en mémoire, qui divise par dix la taille de chaque copie créée à chaque modification.",
+        "Grâce au moteur JavaScript, qui détecte les objets immuables et les modifie en place sans que le code ne s'en aperçoive."
+      ]
+    },
+    {
+      "question": "Qu'est-ce que le principe du noyau fonctionnel et de l'enveloppe impérative ?",
+      "correct": "La décision est en fonctions pures ; une fine couche lit les données, appelle le noyau et applique les effets.",
+      "distractors": [
+        "Le noyau contient tous les effets de bord et l'enveloppe les fonctions pures qui décident, pour que les effets restent centralisés au même endroit.",
+        "Le code fonctionnel s'exécute sur le serveur et le code impératif dans le navigateur, chacun dans son langage préféré.",
+        "Les fonctions pures sont réservées aux tests et le code impératif à la production, pour garder des tests rapides."
+      ]
+    },
+    {
+      "question": "Quand utiliser un type `Result` plutôt qu'une exception ?",
+      "correct": "Pour les échecs métier attendus, rendus visibles dans la signature ; les exceptions restent pour l'exceptionnel, comme une base injoignable.",
+      "distractors": [
+        "Pour les erreurs techniques comme une base injoignable ; les exceptions restent pour les validations, plus fréquentes.",
+        "Toujours : un `Result` est plus rapide qu'une exception et doit remplacer toutes les exceptions, y compris les pannes, dans une application moderne.",
+        "Seulement dans le code asynchrone, car les exceptions ne traversent pas les promesses en JavaScript."
+      ]
+    },
+    {
+      "question": "Que garantit un type somme, comme une union discriminée ou une interface scellée, avec un `switch` exhaustif ?",
+      "correct": "Une valeur est exactement l'une des variantes, et le compilateur vérifie que chaque `switch` les traite toutes.",
+      "distractors": [
+        "Une valeur peut appartenir à plusieurs variantes à la fois, et le `switch` exécute toutes les branches correspondantes.",
+        "Les variantes sont triées par ordre de déclaration, et le `switch` s'arrête à la première variante plus grande que la valeur.",
+        "Le compilateur génère automatiquement les branches manquantes du `switch`, avec un comportement par défaut vide."
+      ]
+    }
+  ]
+}

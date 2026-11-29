@@ -1,0 +1,26 @@
+{
+  "number": 54,
+  "title": "Architecture frontend : micro-frontends et BFF",
+  "questions": [
+    {
+      "question": "Quel problème justifie réellement les micro-frontends, et quelle solution plus simple faut-il envisager d'abord ?",
+      "answer": "Le besoin de livraison indépendante de plusieurs équipes sur une même interface, quand elles ne peuvent plus partager un pipeline et un calendrier de mise en production. Un problème de code (frontières floues, imports croisés) se résout d'abord par un frontend modulaire : un seul déploiement, des modules par domaine dans un monorepo, avec API publiques, propriétaires et règles d'import vérifiées."
+    },
+    {
+      "question": "Pourquoi l'intégration par paquets npm à la construction n'est-elle pas vraiment une architecture de micro-frontends ? Citer deux techniques d'intégration à l'exécution.",
+      "answer": "Parce que chaque changement d'une partie oblige à reconstruire et redéployer l'application hôte, ce qui supprime l'autonomie de livraison. À l'exécution, on peut utiliser la composition côté serveur de fragments HTML, le montage d'applications par route, la fédération de modules qui charge du code distant en partageant les dépendances, les Web Components ou les iframes."
+    },
+    {
+      "question": "Quelles difficultés concrètes posent les micro-frontends ?",
+      "answer": "Les dépendances partagées (éviter plusieurs copies de React, coordonner les versions des singletons), la performance (plus de code et de requêtes, chargements en cascade), la cohérence visuelle (design system partagé et versionné), la communication entre parties (à limiter à l'URL, à des événements documentés ou au backend, sans store global partagé), ainsi que l'authentification, le routage et les tests de bout en bout portés par une équipe de plateforme."
+    },
+    {
+      "question": "Qu'est-ce qu'un BFF, et quels services rend-il à l'interface ?",
+      "answer": "Un backend dédié à une expérience utilisateur précise (un pour le web, un pour le mobile), développé de préférence par l'équipe de l'interface. Il agrège plusieurs appels internes en un seul, en parallèle, adapte les formats et protège l'interface des changements des services, gère la dégradation quand un service est indisponible, peut porter un cache, et garde les jetons côté serveur en ne donnant au navigateur qu'un cookie HttpOnly."
+    },
+    {
+      "question": "Quels sont les principaux risques d'un BFF ?",
+      "answer": "La fuite de logique métier dans le BFF, qui la duplique entre interfaces et l'éloigne des services propriétaires ; le BFF partagé par plusieurs interfaces, qui redevient une API générique ; et le coût opérationnel d'un saut réseau et d'un composant de plus, qui peut faire tomber toute l'interface s'il est indisponible."
+    }
+  ]
+}

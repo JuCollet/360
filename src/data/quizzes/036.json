@@ -1,0 +1,50 @@
+{
+  "number": 36,
+  "questions": [
+    {
+      "question": "Pourquoi les frontières de confiance sont-elles au centre de la modélisation des menaces ?",
+      "correct": "Chaque flux qui traverse une frontière fait entrer des données potentiellement hostiles dans une zone plus fiable : c'est là que se concentrent les attaques.",
+      "distractors": [
+        "Les frontières de confiance correspondent aux limites entre les équipes de l'entreprise, et les menaces naissent surtout des malentendus entre ces équipes.",
+        "Les frontières sont les seuls endroits où le chiffrement est possible, donc les seuls où l'on peut placer des contrôles.",
+        "Les frontières désignent les pare-feu du réseau, qui sont les seuls équipements que la modélisation des menaces examine."
+      ]
+    },
+    {
+      "question": "À quelle propriété de sécurité correspond chaque lettre de STRIDE ?",
+      "correct": "Usurpation/authentification, altération/intégrité, répudiation/non-répudiation, divulgation/confidentialité, déni de service/disponibilité, élévation/autorisation.",
+      "distractors": [
+        "Usurpation / confidentialité, altération / disponibilité, répudiation / authentification, divulgation / intégrité, déni de service / autorisation, élévation / non-répudiation.",
+        "Signature / intégrité, traçage / audit, réplication / disponibilité, isolation / confidentialité, détection / surveillance, chiffrement / autorisation.",
+        "Usurpation / autorisation, altération / confidentialité, répudiation / disponibilité, divulgation / authentification, déni de service / intégrité, élévation / audit."
+      ]
+    },
+    {
+      "question": "Donnez un exemple de menace de répudiation et la mesure qui y répond.",
+      "correct": "Un administrateur modifie un montant puis le nie ; on y répond par un journal d'audit non modifiable.",
+      "distractors": [
+        "Un attaquant lit les données d'un autre client grâce à un identifiant prévisible ; on y répond par une vérification de propriété.",
+        "Un utilisateur envoie des milliers de requêtes pour saturer l'API ; on y répond par une limitation de débit par compte.",
+        "Un développeur publie une clé d'API dans le dépôt ; on y répond par un gestionnaire de secrets et la rotation des clés."
+      ]
+    },
+    {
+      "question": "Quelles sont les quatre façons de traiter une menace identifiée ?",
+      "correct": "L'atténuer, l'éliminer, la transférer à un tiers mieux armé, ou l'accepter en documentant la décision.",
+      "distractors": [
+        "La signaler, la chiffrer, la répliquer ou la sauvegarder, selon la gravité indiquée par son score CVSS.",
+        "La corriger, la tester, la déployer ou la surveiller, dans cet ordre pour chaque menace identifiée.",
+        "L'ignorer, la masquer, la contourner ou la déléguer à l'équipe d'exploitation après la mise en production."
+      ]
+    },
+    {
+      "question": "Pourquoi vaut-il mieux modéliser les menaces pendant la conception plutôt qu'après la mise en production ?",
+      "correct": "Une faille de conception se corrige sur un schéma pendant la conception, alors qu'en production elle touche modèle, API et clients déployés.",
+      "distractors": [
+        "Les outils de modélisation des menaces ne fonctionnent qu'avant la mise en production, car ils analysent uniquement le code source non compilé du dépôt.",
+        "Une fois en production, la loi interdit de modifier l'architecture sans un nouvel audit complet de conformité.",
+        "Les scanners automatiques détectent toutes les failles en production, ce qui rend la modélisation inutile après coup."
+      ]
+    }
+  ]
+}

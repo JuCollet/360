@@ -3,12 +3,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "import": "node scripts/import-livre.mjs",
+    "import": "node scripts/import-book.mjs",
+    "quiz:check": "node scripts/check-quizzes.mjs",
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview",
-    "qcm:separer": "node scripts/qcm-separer.mjs",
-    "qcm:controle": "node scripts/qcm-controle.mjs"
+    "preview": "astro preview"
   },
   "dependencies": {
     "@fontsource-variable/lora": "^5.3.0",

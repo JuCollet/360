@@ -1,0 +1,26 @@
+{
+  "number": 74,
+  "title": "Processus, threads et scheduler",
+  "questions": [
+    {
+      "question": "Quelle différence y a-t-il entre un processus et un fil d'exécution, et quel compromis guide le choix entre les deux ?",
+      "answer": "Un processus a son propre espace mémoire, ses descripteurs et son PID ; les fils d'un même processus partagent la mémoire et les descripteurs, chacun avec sa pile et ses registres. Les processus offrent l'isolation (un plantage n'atteint pas les autres, pas de corruption mutuelle) au prix d'une création et d'une communication plus coûteuses ; les fils partagent les données sans copie mais exposent aux accès concurrents, et une erreur fatale fait tomber tout le processus."
+    },
+    {
+      "question": "Comment un shell lance-t-il une commande, et pourquoi la duplication du processus ne coûte-t-elle presque rien ?",
+      "answer": "Le shell appelle fork, qui crée un enfant copie du parent, puis l'enfant appelle exec pour remplacer son programme par la commande, en gardant son PID et ses descripteurs (ce qui permet les redirections). Le parent attend sa fin avec wait et lit son code de retour. Grâce à la copie sur écriture, parent et enfant partagent les pages mémoire tant qu'aucun n'y écrit ; comme exec suit aussitôt, presque rien n'est copié."
+    },
+    {
+      "question": "Qu'est-ce qu'un processus zombie, et comment s'en débarrasse-t-on ?",
+      "answer": "C'est un processus terminé dont le noyau garde une petite fiche (code de retour) tant que le parent ne l'a pas lue avec wait. Il ne consomme presque rien mais occupe un PID ; en grand nombre, il peut épuiser les PID. On ne peut pas le tuer puisqu'il est déjà mort : il faut corriger le parent pour qu'il ramasse ses enfants, ou l'arrêter, auquel cas le processus de PID 1 adopte et ramasse les zombies."
+    },
+    {
+      "question": "Une machine à 4 cœurs affiche une charge moyenne de 8 alors que le processeur est occupé à 20 %. Comment l'interpréter ?",
+      "answer": "La charge moyenne compte les fils prêts à s'exécuter et ceux en attente non interruptible (état D), en général sur le disque ou un stockage réseau. Rapportée à 4 cœurs, 8 indique une forte attente, mais un processeur peu occupé montre que ce n'est pas le calcul qui sature : il faut chercher du côté des entrées-sorties, par exemple un disque lent ou un montage réseau qui ne répond plus."
+    },
+    {
+      "question": "Pourquoi un service dans un conteneur limité à 1 processeur peut-il subir des pics de latence alors que son utilisation moyenne est faible ?",
+      "answer": "La limite est un quota de temps par période (par exemple 100 ms de calcul par 100 ms, tous fils confondus). Un processus multifil, ou un ramasse-miettes parallèle dimensionné sur tous les cœurs de la machine, peut consommer ce quota en quelques millisecondes puis être suspendu jusqu'à la période suivante : c'est le bridage. La moyenne reste basse mais certaines requêtes attendent des dizaines de millisecondes. On dimensionne les fils sur le quota et on surveille les métriques de bridage."
+    }
+  ]
+}

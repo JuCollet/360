@@ -1,51 +1,51 @@
 ---
 import Base from "../layouts/Base.astro";
-import glossaire from "../data/glossaire.json";
-import { TOUS_LES_COURS, urlCours } from "../lib/livre";
-import { typo } from "../lib/rehype-typo-francaise.mjs";
+import glossary from "../data/glossary.json";
+import { ALL_COURSES, courseUrl } from "../lib/book";
+import { frenchTypography } from "../lib/french-typography.mjs";
 
-const sansAccent = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "");
-const lettre = (t: string) => {
-  const l = sansAccent(t).charAt(0).toUpperCase();
+const withoutAccents = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "");
+const firstLetter = (term: string) => {
+  const l = withoutAccents(term).charAt(0).toUpperCase();
   return /[A-Z]/.test(l) ? l : "#";
 };
-const termes = [...glossaire].sort((a, b) => sansAccent(a.terme).localeCompare(sansAccent(b.terme), "fr", { sensitivity: "base" }));
-const groupes = new Map<string, typeof termes>();
-for (const t of termes) {
-  const l = lettre(t.terme);
-  if (!groupes.has(l)) groupes.set(l, []);
-  groupes.get(l)!.push(t);
+const terms = [...glossary].sort((a, b) => withoutAccents(a.term).localeCompare(withoutAccents(b.term), "fr", { sensitivity: "base" }));
+const groups = new Map<string, typeof terms>();
+for (const t of terms) {
+  const letter = firstLetter(t.term);
+  if (!groups.has(letter)) groups.set(letter, []);
+  groups.get(letter)!.push(t);
 }
-const coursParNumero = new Map(TOUS_LES_COURS.map((c) => [c.numero, c]));
+const coursesByNumber = new Map(ALL_COURSES.map((c) => [c.number, c]));
 ---
-<Base titre="Glossaire" description="Les termes techniques et les sigles du livre 360°." fil={{ texte: "Accueil", href: "/" }}>
-  <main class="conteneur">
-    <header class="entete">
-      <h1 class="titre">Glossaire</h1>
-      <p class="intro">{termes.length} termes et sigles, avec les cours où ils apparaissent.</p>
-      <label class="recherche">
-        <span class="visuellement-cache">Rechercher un terme</span>
-        <input type="search" id="filtre" placeholder="Rechercher un terme…" autocomplete="off" />
+<Base title="Glossaire" description="Les termes techniques et les sigles du livre 360°." breadcrumb={{ label: "Accueil", href: "/" }}>
+  <main class="container">
+    <header class="page-header">
+      <h1 class="title">Glossaire</h1>
+      <p class="intro">{terms.length} termes et sigles, avec les cours où ils apparaissent.</p>
+      <label class="search">
+        <span class="visually-hidden">Rechercher un terme</span>
+        <input type="search" id="filter" placeholder="Rechercher un terme…" autocomplete="off" />
       </label>
-      <nav class="lettres" aria-label="Lettres">
-        {[...groupes.keys()].map((l) => <a href={`#lettre-${l}`}>{l}</a>)}
+      <nav class="letters" aria-label="Lettres">
+        {[...groups.keys()].map((l) => <a href={`#letter-${l}`}>{l}</a>)}
       </nav>
     </header>
 
-    <p id="aucun" hidden>Aucun terme ne correspond.</p>
-    {[...groupes].map(([l, liste]) => (
-      <section class="groupe" id={`lettre-${l}`}>
-        <h2 class="lettre">{l}</h2>
+    <p id="no-match" hidden>Aucun terme ne correspond.</p>
+    {[...groups].map(([letter, list]) => (
+      <section class="group" id={`letter-${letter}`}>
+        <h2 class="letter">{letter}</h2>
         <dl>
-          {liste.map((t) => (
-            <div class="terme" data-recherche={sansAccent(`${t.terme} ${t.definition}`).toLowerCase()}>
-              <dt>{t.terme}</dt>
+          {list.map((t) => (
+            <div class="term" data-search={withoutAccents(`${t.term} ${t.definition}`).toLowerCase()}>
+              <dt>{t.term}</dt>
               <dd>
-                {typo(t.definition)}
-                {t.chapitres.length > 0 && (
-                  <span class="renvois">
-                    {t.chapitres.map((n) => coursParNumero.get(n)).filter(Boolean).map((c) => (
-                      <a href={urlCours(c!)} title={c!.titre}>{c!.numero}</a>
+                {frenchTypography(t.definition)}
+                {t.courses.length > 0 && (
+                  <span class="refs">
+                    {t.courses.map((n) => coursesByNumber.get(n)).filter(Boolean).map((c) => (
+                      <a href={courseUrl(c!)} title={c!.title}>{c!.number}</a>
                     ))}
                   </span>
                 )}
@@ -58,48 +58,48 @@ const coursParNumero = new Map(TOUS_LES_COURS.map((c) => [c.numero, c]));
   </main>
 
   <script>
-    const champ = document.getElementById("filtre") as HTMLInputElement;
-    const termes = [...document.querySelectorAll<HTMLElement>(".terme")];
-    const groupes = [...document.querySelectorAll<HTMLElement>(".groupe")];
-    const sansAccent = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
-    champ.addEventListener("input", () => {
-      const q = sansAccent(champ.value.trim());
-      let total = 0;
-      for (const t of termes) {
-        const visible = !q || t.dataset.recherche!.includes(q);
+    const input = document.getElementById("filter") as HTMLInputElement;
+    const terms = [...document.querySelectorAll<HTMLElement>(".term")];
+    const groups = [...document.querySelectorAll<HTMLElement>(".group")];
+    const normalize = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+    input.addEventListener("input", () => {
+      const query = normalize(input.value.trim());
+      let visibleCount = 0;
+      for (const t of terms) {
+        const visible = !query || t.dataset.search!.includes(query);
         t.hidden = !visible;
-        if (visible) total++;
+        if (visible) visibleCount++;
       }
-      for (const g of groupes) g.hidden = !g.querySelector(".terme:not([hidden])");
-      document.getElementById("aucun")!.hidden = total > 0;
+      for (const g of groups) g.hidden = !g.querySelector(".term:not([hidden])");
+      document.getElementById("no-match")!.hidden = visibleCount > 0;
     });
   </script>
 
   <style>
-    .entete { padding: 28px 0 8px; position: sticky; top: 56px; background: var(--fond); z-index: 5; }
-    .titre { font: 700 2.2rem/1.2 var(--serif); margin: 0; }
-    .intro { margin: 8px 0 14px; color: var(--texte-doux); font: 0.95rem var(--sans); }
-    .recherche input {
+    .page-header { padding: 28px 0 8px; position: sticky; top: 52px; background: var(--bg); z-index: 5; }
+    .title { font: 700 2.2rem/1.2 var(--serif); margin: 0; }
+    .intro { margin: 8px 0 14px; color: var(--text-muted); font: 0.95rem var(--sans); }
+    .search input {
       width: 100%; min-height: 48px; padding: 10px 14px; font: 1rem var(--sans);
-      border: 1px solid var(--trait); border-radius: 12px; background: var(--fond); color: var(--texte);
+      border: 1px solid var(--border); border-radius: 12px; background: var(--bg); color: var(--text);
     }
-    .lettres { display: flex; gap: 4px; overflow-x: auto; padding: 10px 0; scrollbar-width: none; }
-    .lettres a {
+    .letters { display: flex; gap: 4px; overflow-x: auto; padding: 10px 0; scrollbar-width: none; }
+    .letters a {
       flex: none; min-width: 32px; height: 32px; display: grid; place-items: center;
       font: 600 0.85rem var(--sans); text-decoration: none; border-radius: 8px;
     }
-    .lettres a:hover { background: var(--fond-doux); }
-    .groupe { scroll-margin-top: 240px; }
-    .groupe[hidden], .terme[hidden], #aucun[hidden] { display: none; }
-    .lettre { font: 700 1.5rem var(--serif); margin: 28px 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--trait); }
+    .letters a:hover { background: var(--bg-subtle); }
+    .group { scroll-margin-top: 240px; }
+    .group[hidden], .term[hidden], #no-match[hidden] { display: none; }
+    .letter { font: 700 1.5rem var(--serif); margin: 28px 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
     dl { margin: 0; }
-    .terme { padding: 12px 0; border-bottom: 1px solid var(--trait); }
+    .term { padding: 12px 0; border-bottom: 1px solid var(--border); }
     dt { font: 700 1.05rem var(--serif); }
-    dd { margin: 4px 0 0; font: 0.92rem/1.5 var(--sans); color: var(--texte-doux); }
-    .renvois { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-left: 6px; vertical-align: middle; }
-    .renvois a {
+    dd { margin: 4px 0 0; font: 0.92rem/1.5 var(--sans); color: var(--text-muted); }
+    .refs { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-left: 6px; vertical-align: middle; }
+    .refs a {
       font: 700 0.72rem var(--mono); text-decoration: none; padding: 1px 6px;
-      border-radius: 6px; background: var(--fond); border: 1px solid var(--trait);
+      border-radius: 6px; background: var(--bg); border: 1px solid var(--border);
     }
   </style>
 </Base>

@@ -1,0 +1,26 @@
+{
+  "number": 101,
+  "title": "Scalabilité verticale et horizontale",
+  "questions": [
+    {
+      "question": "Quels sont les avantages et les limites de la mise à l'échelle verticale ?",
+      "answer": "Elle ne demande aucun changement de code ni d'architecture et évite la complexité des systèmes distribués ; les machines actuelles sont très grandes, ce qui suffit souvent, notamment pour une base relationnelle. Ses limites : il existe une plus grosse machine, son prix croît plus vite que sa puissance, le changement de taille impose souvent un redémarrage, la machine reste un point unique de défaillance, et le programme doit savoir exploiter les cœurs supplémentaires."
+    },
+    {
+      "question": "Pourquoi la mise à l'échelle horizontale exige-t-elle une application sans état, et comment y parvient-on ?",
+      "answer": "Derrière un répartiteur, n'importe quelle instance doit pouvoir traiter n'importe quelle requête, et une instance peut disparaître à tout moment. On déplace donc l'état : état de connexion dans un magasin partagé ou un jeton signé, fichiers dans le stockage objet, caches locaux limités à des données reconstructibles, tâches planifiées confiées à un ordonnanceur externe ou à une instance élue. L'affinité de connexion masque le problème sans le résoudre."
+    },
+    {
+      "question": "Pourquoi ajouter des instances n'apporte-t-il pas un gain proportionnel ?",
+      "answer": "La loi d'Amdahl montre qu'une part séquentielle, même faible, plafonne le gain ; la loi de scalabilité universelle ajoute un coût de cohérence entre nœuds (verrous, invalidations, consensus) qui croît avec le carré du nombre de nœuds et peut faire baisser le débit total au-delà d'un certain point. On évite donc la coordination : partitionnement, cohérence à terme, services sans état."
+    },
+    {
+      "question": "Pourquoi multiplier les instances d'une API peut-il saturer la base, et que faire ?",
+      "answer": "Chaque instance ouvre son propre ensemble de connexions ; vingt instances avec trente connexions chacune demandent six cents connexions, bien au-delà de la limite de la base, et l'autoscaling aggrave le problème pendant un pic. On dimensionne les ensembles selon le nombre maximal d'instances, on place un mandataire de connexions qui multiplexe les connexions applicatives, et l'on réduit la charge de la base par l'optimisation des requêtes, le cache, les répliques en lecture, puis le partitionnement en dernier recours."
+    },
+    {
+      "question": "Quelles précautions rendent l'autoscaling efficace ?",
+      "answer": "Choisir une métrique qui reflète la charge réelle, pas seulement le processeur pour un service qui attend des entrées-sorties : requêtes par instance, latence ou profondeur de file. Garder un minimum d'instances suffisant pour un pic ordinaire et la perte d'une zone, car l'ajout prend une minute ou plus. Accélérer le démarrage, planifier la hausse avant les pics connus, stabiliser la baisse, vérifier les quotas, et prévoir le délestage pendant que la capacité arrive."
+    }
+  ]
+}

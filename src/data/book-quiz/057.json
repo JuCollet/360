@@ -1,0 +1,26 @@
+{
+  "number": 57,
+  "title": "Strategy",
+  "questions": [
+    {
+      "question": "Quels symptômes indiquent qu'une cascade de conditions gagnerait à être remplacée par le pattern Strategy ?",
+      "answer": "La même condition sur le même critère (un type, un mode) se répète dans plusieurs méthodes, si bien qu'ajouter une variante oblige à modifier plusieurs endroits ; chaque branche grossit et apporte ses propres dépendances ; tester une branche oblige à préparer le contexte des autres. Une condition à deux branches stables, utilisée une seule fois, ne justifie pas le pattern."
+    },
+    {
+      "question": "Décrivez les trois éléments du pattern et le rôle du polymorphisme.",
+      "answer": "Une interface de stratégie déclare l'opération qui varie, des stratégies concrètes implémentent chacune une variante, et un contexte détient une stratégie et lui délègue le travail. Le polymorphisme remplace le `switch` : c'est l'objet reçu qui sait se comporter, et le contexte n'a pas à connaître la liste des variantes, ce qui respecte le principe ouvert/fermé."
+    },
+    {
+      "question": "Comment le pattern s'exprime-t-il en JavaScript, et comment passe-t-on des paramètres à une stratégie ?",
+      "answer": "Une stratégie à une seule opération devient une fonction typée, et une stratégie à plusieurs opérations un objet littéral qui respecte un type. Les paramètres sont capturés par une fonction d'ordre supérieur qui renvoie la stratégie (fermeture), par exemple `remisePourcentage(10)`. Les comparateurs de `sort` ou les prédicats de `filter` sont déjà des stratégies."
+    },
+    {
+      "question": "Où et comment choisir la stratégie à utiliser ?",
+      "answer": "Une seule fois, près de la frontière du système, pour ne pas réintroduire la condition partout. On utilise un registre qui associe une clé à une stratégie (avec Spring, en injectant la liste des implémentations d'une interface), une configuration selon l'environnement, ou un paramètre fourni par l'appelant. Un test, ou un type `Record` en TypeScript, vérifie que chaque valeur possède sa stratégie."
+    },
+    {
+      "question": "Qu'est-ce qui distingue Strategy de State et du patron de méthode ?",
+      "answer": "Strategy et State ont la même structure, mais avec Strategy c'est l'extérieur qui choisit le comportement, alors qu'avec State l'objet change lui-même de comportement au fil de ses transitions. Le patron de méthode traite la variation par héritage (une classe abstraite fixe l'algorithme, les sous-classes fournissent les étapes), alors que Strategy la traite par composition, ce qui permet de changer de comportement à l'exécution et de combiner plusieurs stratégies."
+    }
+  ]
+}

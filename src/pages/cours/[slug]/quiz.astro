@@ -1,72 +1,73 @@
 ---
 import { marked } from "marked";
 import Base from "../../../layouts/Base.astro";
-import { TOUS_LES_COURS, INDEX_COURS, urlCours, partieDe, urlPartie } from "../../../lib/livre";
-import { typo, typoHtml } from "../../../lib/rehype-typo-francaise.mjs";
+import { ALL_COURSES, COURSE_INDEX, courseUrl, partOf, partUrl } from "../../../lib/book";
+import { frenchTypography, frenchTypographyHtml } from "../../../lib/french-typography.mjs";
 
-type QuestionLivre = { question: string; reponse: string };
-type Qcm = { numero: number; questions: { question: string; bonne: string; distracteurs: string[] }[] };
+type BookQuestion = { question: string; answer: string };
+type Quiz = { number: number; questions: { question: string; correct: string; distractors: string[] }[] };
 
-const livres = import.meta.glob<{ default: { questions: QuestionLivre[] } }>("../../../data/quiz-livre/*.json", { eager: true });
-const qcms = import.meta.glob<{ default: Qcm }>("../../../data/qcm/*.json", { eager: true });
-const cle = (n: number) => String(n).padStart(3, "0");
+const bookQuizzes = import.meta.glob<{ default: { questions: BookQuestion[] } }>("../../../data/book-quiz/*.json", { eager: true });
+const quizzes = import.meta.glob<{ default: Quiz }>("../../../data/quizzes/*.json", { eager: true });
+const fileKey = (n: number) => String(n).padStart(3, "0");
 
 export function getStaticPaths() {
-  return TOUS_LES_COURS.map((c) => ({ params: { slug: c.slug }, props: { cours: c } }));
+  return ALL_COURSES.map((c) => ({ params: { slug: c.slug }, props: { course: c } }));
 }
-const { cours } = Astro.props;
-const livre = livres[`../../../data/quiz-livre/${cle(cours.numero)}.json`]?.default;
-const qcm = qcms[`../../../data/qcm/${cle(cours.numero)}.json`]?.default;
-const enLigne = (s: string) => typoHtml(marked.parseInline(s) as string);
+const { course } = Astro.props;
+const bookQuiz = bookQuizzes[`../../../data/book-quiz/${fileKey(course.number)}.json`]?.default;
+const quiz = quizzes[`../../../data/quizzes/${fileKey(course.number)}.json`]?.default;
+const inline = (s: string) => frenchTypographyHtml(marked.parseInline(s) as string);
 
-// Format envoyé au navigateur : réponses en HTML, la bonne réponse en premier (mélangée côté client)
-const donnees = qcm?.questions.map((q, i) => ({
-  question: enLigne(q.question),
-  choix: [q.bonne, ...q.distracteurs].map(enLigne),
-  explication: enLigne(livre.questions[i].reponse),
+// Data sent to the browser, as HTML: the correct answer comes first (choices are shuffled client-side).
+const questions = quiz?.questions.map((q, i) => ({
+  question: inline(q.question),
+  choices: [q.correct, ...q.distractors].map(inline),
+  explanation: inline(bookQuiz.questions[i].answer),
 }));
-const partie = partieDe(cours.numero);
+const part = partOf(course.number);
 ---
-<Base titre={`Quiz · ${cours.titre}`} fil={{ texte: `${cours.numero}. ${cours.titre}`, href: urlCours(cours) }}>
-  <main class="conteneur quiz" data-numero={cours.numero}>
-    <header class="entete">
-      <p class="sur-titre">Quiz · cours {cours.numero}</p>
-      <h1 class="titre">{typo(cours.titre)}</h1>
+<Base title={`Quiz · ${course.title}`} breadcrumb={{ label: `${course.number}. ${course.title}`, href: courseUrl(course) }}>
+  <main class="container quiz" data-number={course.number}>
+    <header class="page-header">
+      <p class="eyebrow">Quiz · cours {course.number}</p>
+      <h1 class="title">{frenchTypography(course.title)}</h1>
     </header>
 
-    {donnees ? (
+    {questions ? (
       <>
-        <div class="avancement" aria-hidden="true">
-          {donnees.map((_, i) => <span class="pastille" data-i={i} />)}
+        <div class="steps" aria-hidden="true">
+          {questions.map((_, i) => <span class="step" data-i={i} />)}
         </div>
         <section id="question" aria-live="polite"></section>
-        <section id="resultat" hidden></section>
-        <script is:inline type="application/json" id="donnees-quiz" set:html={JSON.stringify(donnees)} />
-        <script is:inline type="application/json" id="index-cours" set:html={JSON.stringify(INDEX_COURS)} />
+        <section id="result" hidden></section>
+        <script is:inline type="application/json" id="quiz-data" set:html={JSON.stringify(questions)} />
+        <script is:inline type="application/json" id="course-index" set:html={JSON.stringify(COURSE_INDEX)} />
       </>
     ) : (
       <p>Le quiz de ce cours n'est pas encore disponible.</p>
     )}
-    <p class="retour"><a href={urlCours(cours)}>← Revenir au cours</a> · <a href={urlPartie(partie)}>{partie.nom}</a></p>
+    <p class="back"><a href={courseUrl(course)}>← Revenir au cours</a> · <a href={partUrl(part)}>{part.name}</a></p>
   </main>
 
   <script>
-    import { enregistrerQuiz, lire, prochainCours, type CoursIndex } from "../../../scripts/progression";
+    import { recordQuiz, readProgress, nextCourse, type CourseIndexEntry } from "../../../scripts/progress";
 
-    type Donnee = { question: string; choix: string[]; explication: string };
-    const brut = document.getElementById("donnees-quiz");
-    if (brut) {
-      const SEUIL = 4;
-      const numero = Number(document.querySelector<HTMLElement>(".quiz")!.dataset.numero);
-      const donnees: Donnee[] = JSON.parse(brut.textContent!);
-      const zone = document.getElementById("question")!;
-      const resultat = document.getElementById("resultat")!;
-      const pastilles = [...document.querySelectorAll<HTMLElement>(".pastille")];
-      let indice = 0;
+    type Question = { question: string; choices: string[]; explanation: string };
+    const raw = document.getElementById("quiz-data");
+    if (raw) {
+      const PASS_MARK = 4;
+      const courseNumber = Number(document.querySelector<HTMLElement>(".quiz")!.dataset.number);
+      const questions: Question[] = JSON.parse(raw.textContent!);
+      const questionArea = document.getElementById("question")!;
+      const resultArea = document.getElementById("result")!;
+      const steps = [...document.querySelectorAll<HTMLElement>(".step")];
+      const escapeHtml = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+      let current = 0;
       let score = 0;
 
-      const melanger = <T,>(t: T[]) => {
-        const r = [...t];
+      const shuffle = <T,>(items: T[]) => {
+        const r = [...items];
         for (let i = r.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
           [r[i], r[j]] = [r[j], r[i]];
@@ -74,143 +75,143 @@ const partie = partieDe(cours.numero);
         return r;
       };
 
-      function afficherQuestion() {
-        const d = donnees[indice];
-        const ordre = melanger(d.choix.map((html, i) => ({ html, bonne: i === 0 })));
-        pastilles.forEach((p, i) => p.classList.toggle("courante", i === indice));
-        zone.innerHTML = `
-          <p class="numero-question">Question ${indice + 1} sur ${donnees.length}</p>
-          <h2 class="enonce">${d.question}</h2>
-          <fieldset class="choix">
-            <legend class="visuellement-cache">Choisis une réponse</legend>
-            ${ordre.map((c, i) => `
-              <label class="choix-item" data-bonne="${c.bonne}">
-                <input type="radio" name="choix" value="${i}" />
-                <span class="lettre">${"ABCD"[i]}</span>
-                <span class="choix-texte">${c.html}</span>
+      function showQuestion() {
+        const q = questions[current];
+        const choices = shuffle(q.choices.map((html, i) => ({ html, correct: i === 0 })));
+        steps.forEach((s, i) => s.classList.toggle("current", i === current));
+        questionArea.innerHTML = `
+          <p class="question-number">Question ${current + 1} sur ${questions.length}</p>
+          <h2 class="prompt">${q.question}</h2>
+          <fieldset class="choices">
+            <legend class="visually-hidden">Choisis une réponse</legend>
+            ${choices.map((c, i) => `
+              <label class="choice" data-correct="${c.correct}">
+                <input type="radio" name="choice" value="${i}" />
+                <span class="letter">${"ABCD"[i]}</span>
+                <span class="choice-text">${c.html}</span>
               </label>`).join("")}
           </fieldset>
-          <div class="explication" hidden></div>
-          <button class="bouton plein" id="valider" type="button" disabled>Valider ma réponse</button>`;
-        const bouton = zone.querySelector<HTMLButtonElement>("#valider")!;
-        zone.querySelectorAll("input").forEach((input) =>
-          input.addEventListener("change", () => (bouton.disabled = false)));
-        bouton.addEventListener("click", () => corriger(bouton));
-        zone.scrollIntoView({ block: "start", behavior: "smooth" });
+          <div class="explanation" hidden></div>
+          <button class="button full" id="check-answer" type="button" disabled>Valider ma réponse</button>`;
+        const button = questionArea.querySelector<HTMLButtonElement>("#check-answer")!;
+        questionArea.querySelectorAll("input").forEach((input) =>
+          input.addEventListener("change", () => (button.disabled = false)));
+        button.addEventListener("click", () => checkAnswer(button));
+        questionArea.scrollIntoView({ block: "start", behavior: "smooth" });
       }
 
-      function corriger(bouton: HTMLButtonElement) {
-        const labels = [...zone.querySelectorAll<HTMLLabelElement>(".choix-item")];
-        const coche = labels.find((l) => l.querySelector("input")!.checked)!;
-        const juste = coche.dataset.bonne === "true";
-        if (juste) score++;
+      function checkAnswer(button: HTMLButtonElement) {
+        const labels = [...questionArea.querySelectorAll<HTMLLabelElement>(".choice")];
+        const picked = labels.find((l) => l.querySelector("input")!.checked)!;
+        const right = picked.dataset.correct === "true";
+        if (right) score++;
         labels.forEach((l) => {
           l.querySelector("input")!.disabled = true;
-          if (l.dataset.bonne === "true") l.classList.add("bonne");
-          else if (l === coche) l.classList.add("fausse");
+          if (l.dataset.correct === "true") l.classList.add("right");
+          else if (l === picked) l.classList.add("wrong");
         });
-        pastilles[indice].classList.add(juste ? "ok" : "ko");
-        const explication = zone.querySelector<HTMLElement>(".explication")!;
-        explication.innerHTML = `<p class="verdict ${juste ? "ok" : "ko"}">${juste ? "Bonne réponse" : "Mauvaise réponse"}</p>
-          <p class="reponse-livre"><span>La réponse du livre</span>${donnees[indice].explication}</p>`;
-        explication.hidden = false;
-        const dernier = indice === donnees.length - 1;
-        const suite = bouton.cloneNode() as HTMLButtonElement;
-        suite.textContent = dernier ? "Voir mon résultat" : "Question suivante";
-        suite.disabled = false;
-        suite.addEventListener("click", () => {
-          if (dernier) terminer();
-          else { indice++; afficherQuestion(); }
+        steps[current].classList.add(right ? "right" : "wrong");
+        const explanation = questionArea.querySelector<HTMLElement>(".explanation")!;
+        explanation.innerHTML = `<p class="verdict ${right ? "right" : "wrong"}">${right ? "Bonne réponse" : "Mauvaise réponse"}</p>
+          <p class="book-answer"><span>La réponse du livre</span>${questions[current].explanation}</p>`;
+        explanation.hidden = false;
+        const isLast = current === questions.length - 1;
+        const nextButton = button.cloneNode() as HTMLButtonElement;
+        nextButton.textContent = isLast ? "Voir mon résultat" : "Question suivante";
+        nextButton.disabled = false;
+        nextButton.addEventListener("click", () => {
+          if (isLast) finish();
+          else { current++; showQuestion(); }
         });
-        bouton.replaceWith(suite);
-        suite.focus({ preventScroll: true });
+        button.replaceWith(nextButton);
+        nextButton.focus({ preventScroll: true });
       }
 
-      function terminer() {
-        const valide = score >= SEUIL;
-        enregistrerQuiz(numero, score, valide);
-        const index: CoursIndex[] = JSON.parse(document.getElementById("index-cours")!.textContent!);
-        const suivant = prochainCours(lire(), index);
-        zone.hidden = true;
-        resultat.hidden = false;
-        resultat.innerHTML = `
-          <div class="bilan ${valide ? "reussi" : "rate"}">
-            <p class="score">${score}/${donnees.length}</p>
-            <p class="message">${valide
+      function finish() {
+        const passed = score >= PASS_MARK;
+        recordQuiz(courseNumber, score, passed);
+        const index: CourseIndexEntry[] = JSON.parse(document.getElementById("course-index")!.textContent!);
+        const next = nextCourse(readProgress(), index);
+        questionArea.hidden = true;
+        resultArea.hidden = false;
+        resultArea.innerHTML = `
+          <div class="summary ${passed ? "passed" : "failed"}">
+            <p class="score">${score}/${questions.length}</p>
+            <p class="message">${passed
               ? "Cours validé. Bien joué."
-              : `Il faut ${SEUIL} bonnes réponses pour valider. Relis les sections concernées, puis réessaie.`}</p>
+              : `Il faut ${PASS_MARK} bonnes réponses pour valider. Relis les sections concernées, puis réessaie.`}</p>
           </div>
           <div class="actions">
-            ${valide && suivant ? `<a class="bouton plein" href="${suivant.u}">Cours suivant · ${suivant.n}. ${suivant.t}</a>` : ""}
-            ${valide && !suivant ? `<a class="bouton plein" href="/">Tous les cours sont validés !</a>` : ""}
-            <button class="bouton plein ${valide ? "secondaire" : ""}" type="button" id="recommencer">Refaire le quiz</button>
-            <a class="bouton plein secondaire" href="${document.querySelector<HTMLAnchorElement>(".retour a")!.href}">Relire le cours</a>
+            ${passed && next ? `<a class="button full" href="${next.u}">Cours suivant · ${next.n}. ${escapeHtml(next.t)}</a>` : ""}
+            ${passed && !next ? `<a class="button full" href="/">Tous les cours sont validés !</a>` : ""}
+            <button class="button full ${passed ? "secondary" : ""}" type="button" id="retry">Refaire le quiz</button>
+            <a class="button full secondary" href="${document.querySelector<HTMLAnchorElement>(".back a")!.href}">Relire le cours</a>
           </div>`;
-        resultat.querySelector("#recommencer")!.addEventListener("click", () => {
-          indice = 0; score = 0;
-          pastilles.forEach((p) => p.classList.remove("ok", "ko"));
-          resultat.hidden = true; zone.hidden = false;
-          afficherQuestion();
+        resultArea.querySelector("#retry")!.addEventListener("click", () => {
+          current = 0; score = 0;
+          steps.forEach((s) => s.classList.remove("right", "wrong"));
+          resultArea.hidden = true; questionArea.hidden = false;
+          showQuestion();
         });
-        resultat.scrollIntoView({ block: "start", behavior: "smooth" });
+        resultArea.scrollIntoView({ block: "start", behavior: "smooth" });
       }
 
-      afficherQuestion();
+      showQuestion();
     }
   </script>
 
   <style>
-    .entete { padding: 28px 0 4px; }
-    .sur-titre { font: 600 0.78rem var(--sans); text-transform: uppercase; letter-spacing: 0.08em; color: var(--texte-doux); margin: 0 0 8px; }
-    .titre { font: 700 clamp(1.5rem, 6.5vw, 2rem)/1.2 var(--serif); margin: 0; }
-    .avancement { display: flex; gap: 6px; margin: 20px 0 8px; }
-    .pastille { flex: 1; height: 6px; border-radius: 9px; background: var(--trait); }
-    .pastille.courante { background: var(--texte-doux); }
-    .pastille.ok { background: var(--ok); }
-    .pastille.ko { background: var(--ko); }
-    #question, #resultat { scroll-margin-top: 72px; }
-    #resultat[hidden], #question[hidden] { display: none; }
-    .retour { margin-top: 32px; font-size: 0.9rem; }
+    .page-header { padding: 28px 0 4px; }
+    .eyebrow { font: 600 0.78rem var(--sans); text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin: 0 0 8px; }
+    .title { font: 700 clamp(1.5rem, 6.5vw, 2rem)/1.2 var(--serif); margin: 0; }
+    .steps { display: flex; gap: 6px; margin: 20px 0 8px; }
+    .step { flex: 1; height: 6px; border-radius: 9px; background: var(--border); }
+    .step.current { background: var(--text-muted); }
+    .step.right { background: var(--success); }
+    .step.wrong { background: var(--error); }
+    #question, #result { scroll-margin-top: 72px; }
+    #result[hidden], #question[hidden] { display: none; }
+    .back { margin-top: 32px; font-size: 0.9rem; }
 
-    .quiz :global(.numero-question) { font-size: 0.85rem; color: var(--texte-doux); margin: 16px 0 6px; }
-    .quiz :global(.enonce) { font: 700 1.25rem/1.4 var(--serif); margin: 0 0 18px; }
-    .quiz :global(.choix) { border: 0; margin: 0 0 16px; padding: 0; display: grid; gap: 10px; }
-    .quiz :global(.choix-item) {
+    .quiz :global(.question-number) { font-size: 0.85rem; color: var(--text-muted); margin: 16px 0 6px; }
+    .quiz :global(.prompt) { font: 700 1.25rem/1.4 var(--serif); margin: 0 0 18px; }
+    .quiz :global(.choices) { border: 0; margin: 0 0 16px; padding: 0; display: grid; gap: 10px; }
+    .quiz :global(.choice) {
       display: flex; gap: 12px; align-items: flex-start; cursor: pointer;
-      padding: 14px; border: 1px solid var(--trait); background: var(--fond); border-radius: 14px;
+      padding: 14px; border: 1px solid var(--border); background: var(--bg); border-radius: 14px;
       font: 0.98rem/1.45 var(--sans); transition: border-color 0.1s, background 0.1s;
     }
-    .quiz :global(.choix-item input) { position: absolute; opacity: 0; pointer-events: none; }
-    .quiz :global(.lettre) {
+    .quiz :global(.choice input) { position: absolute; opacity: 0; pointer-events: none; }
+    .quiz :global(.letter) {
       flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
-      border: 2px solid var(--trait); font: 700 0.8rem var(--mono);
+      border: 2px solid var(--border); font: 700 0.8rem var(--mono);
     }
-    .quiz :global(.choix-item:has(input:checked)) { border-color: var(--texte); }
-    .quiz :global(.choix-item:has(input:checked) .lettre) { background: var(--texte); color: var(--fond); border-color: var(--texte); }
-    .quiz :global(.choix-item:has(input:focus-visible)) { outline: 3px solid var(--jaune); outline-offset: 2px; }
-    .quiz :global(.choix-item:has(input:disabled)) { cursor: default; }
-    .quiz :global(.choix-item.bonne) { border-color: var(--ok); background: var(--ok-fond); }
-    .quiz :global(.choix-item.bonne .lettre) { background: var(--ok); border-color: var(--ok); color: var(--fond); }
-    .quiz :global(.choix-item.fausse) { border-color: var(--ko); background: var(--ko-fond); }
-    .quiz :global(.choix-item.fausse .lettre) { background: var(--ko); border-color: var(--ko); color: var(--fond); }
-    .quiz :global(code) { font-family: var(--code); font-size: 0.85em; background: var(--code-fond); padding: 0.05em 0.3em; border-radius: 4px; }
+    .quiz :global(.choice:has(input:checked)) { border-color: var(--text); }
+    .quiz :global(.choice:has(input:checked) .letter) { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .quiz :global(.choice:has(input:focus-visible)) { outline: 3px solid var(--yellow); outline-offset: 2px; }
+    .quiz :global(.choice:has(input:disabled)) { cursor: default; }
+    .quiz :global(.choice.right) { border-color: var(--success); background: var(--success-bg); }
+    .quiz :global(.choice.right .letter) { background: var(--success); border-color: var(--success); color: var(--bg); }
+    .quiz :global(.choice.wrong) { border-color: var(--error); background: var(--error-bg); }
+    .quiz :global(.choice.wrong .letter) { background: var(--error); border-color: var(--error); color: var(--bg); }
+    .quiz :global(code) { font-family: var(--code); font-size: 0.85em; background: var(--code-bg); padding: 0.05em 0.3em; border-radius: 4px; }
 
-    .quiz :global(.explication) { margin: 0 0 16px; }
+    .quiz :global(.explanation) { margin: 0 0 16px; }
     .quiz :global(.verdict) { font-weight: 600; margin: 0 0 10px; }
-    .quiz :global(.verdict.ok) { color: var(--ok); }
-    .quiz :global(.verdict.ko) { color: var(--ko); }
-    .quiz :global(.reponse-livre) {
-      margin: 0; padding: 14px 16px; border-radius: 12px; background: var(--fond); border: 1px solid var(--trait);
+    .quiz :global(.verdict.right) { color: var(--success); }
+    .quiz :global(.verdict.wrong) { color: var(--error); }
+    .quiz :global(.book-answer) {
+      margin: 0; padding: 14px 16px; border-radius: 12px; background: var(--bg); border: 1px solid var(--border);
       font: 0.98rem/1.6 var(--serif);
     }
-    .quiz :global(.reponse-livre span) {
+    .quiz :global(.book-answer span) {
       display: block; font: 700 0.75rem var(--sans); text-transform: uppercase; letter-spacing: 0.08em;
-      color: var(--texte-doux); margin-bottom: 6px;
+      color: var(--text-muted); margin-bottom: 6px;
     }
 
-    .quiz :global(.bilan) { margin: 20px 0; padding: 24px; border-radius: 16px; text-align: center; }
-    .quiz :global(.bilan.reussi) { background: var(--ok-fond); color: var(--texte); }
-    .quiz :global(.bilan.rate) { background: var(--fond); border: 1px solid var(--trait); }
+    .quiz :global(.summary) { margin: 20px 0; padding: 24px; border-radius: 16px; text-align: center; }
+    .quiz :global(.summary.passed) { background: var(--success-bg); color: var(--text); }
+    .quiz :global(.summary.failed) { background: var(--bg); border: 1px solid var(--border); }
     .quiz :global(.score) { font: 700 3.2rem/1 var(--mono); margin: 0 0 10px; }
     .quiz :global(.message) { margin: 0; font: 1rem/1.5 var(--sans); }
     .quiz :global(.actions) { display: grid; gap: 10px; }

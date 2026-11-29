@@ -1,0 +1,26 @@
+{
+  "number": 118,
+  "title": "Serveurs MCP distants : transports et OAuth",
+  "questions": [
+    {
+      "question": "Comment circulent les messages avec le transport Streamable HTTP, et que fait le serveur quand un outil prend du temps ?",
+      "answer": "Le serveur expose un seul point d'entrée. Le client y envoie chaque message JSON-RPC par POST, en acceptant JSON et Server-Sent Events, avec un en-tête qui rappelle la version du protocole. Pour une réponse rapide, le serveur renvoie un corps JSON ; pour un outil long, il ouvre un flux SSE sur lequel il envoie des notifications de progression, éventuellement des requêtes au client, puis la réponse finale. Un GET peut ouvrir un flux d'écoute pour les messages spontanés, et les identifiants d'événements permettent de reprendre un flux interrompu."
+    },
+    {
+      "question": "Quelle différence entre un serveur avec état de connexion et un serveur sans état, et lequel choisir par défaut ?",
+      "answer": "Avec état, le serveur attribue un identifiant à l'initialisation et garde en mémoire la négociation, les abonnements et les requêtes en cours, ce qui permet les notifications serveur mais rattache le client à une instance : il faut l'affinité ou un stockage partagé, et un redémarrage coupe les connexions. Sans état, chaque requête est authentifiée et traitée indépendamment, n'importe quelle instance peut répondre et les déploiements ne coupent rien. Pour un serveur qui expose surtout des outils, le mode sans état est le choix par défaut."
+    },
+    {
+      "question": "Comment un client MCP qui ne connaît pas un serveur découvre-t-il comment s'authentifier ?",
+      "answer": "Sa première requête sans jeton reçoit un 401 avec un en-tête qui donne l'adresse des métadonnées de ressource protégée. Ce document liste les serveurs d'autorisation acceptés et les portées. Le client lit ensuite les métadonnées du serveur d'autorisation, s'identifie par enregistrement dynamique, document de métadonnées du client ou identifiant préenregistré, puis suit le flux par code d'autorisation avec PKCE en précisant le serveur MCP visé avec le paramètre de ressource."
+    },
+    {
+      "question": "Pourquoi le paramètre de ressource et la vérification de l'audience sont-ils essentiels ?",
+      "answer": "Le paramètre de ressource demande un jeton dont l'audience est ce serveur MCP précis. Le serveur vérifie, en plus de la signature, de l'expiration et de l'émetteur, que l'audience est bien son adresse canonique. Sans cela, un jeton obtenu pour un serveur pourrait être rejoué sur un autre qui fait confiance au même serveur d'autorisation, et un serveur malveillant pourrait utiliser les jetons qu'il reçoit pour agir ailleurs au nom de l'utilisateur."
+    },
+    {
+      "question": "Un serveur MCP sert de façade à une API de tickets. Peut-il transmettre à cette API le jeton reçu du client ?",
+      "answer": "Non. Ce jeton a pour audience le serveur MCP, l'API en aval ne devrait pas l'accepter, et le transmettre ferait du serveur un adjoint confus qui prête son autorité à des requêtes qu'il ne contrôle pas. Le serveur obtient ses propres jetons pour l'API, par un échange de jeton ou par un second flux où l'utilisateur l'autorise auprès de l'API, et les stocke chiffrés, associés à l'utilisateur."
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "number": 60,
+  "questions": [
+    {
+      "question": "Qu'est-ce qui distingue Adapter, Facade et Proxy, alors qu'ils placent tous un objet devant un autre ?",
+      "correct": "Leur intention : l'Adapter rend une interface conforme, la Facade offre une interface plus simple sur un ensemble, le Proxy garde l'interface pour contrôler l'accès.",
+      "distractors": [
+        "Leur nombre de méthodes : l'Adapter n'en expose qu'une seule, la Facade toutes celles du sous-système, et le Proxy aucune de plus que l'objet original qu'il enveloppe.",
+        "Leur moment d'exécution : l'Adapter agit à la compilation, la Facade au démarrage et le Proxy uniquement lors des appels réseau.",
+        "Leur emplacement : l'Adapter est côté client, la Facade côté serveur et le Proxy dans le réseau, entre les deux machines."
+      ]
+    },
+    {
+      "question": "Que doit traduire un adaptateur vers un SDK de paiement, et quel est le principal piège ?",
+      "correct": "Données, erreurs et concepts ; le piège : un adaptateur qui fuit en exposant les types du SDK ou en recopiant son API.",
+      "distractors": [
+        "Uniquement les noms de méthodes du SDK ; le piège est de traduire aussi les erreurs, ce qui masque systématiquement les problèmes réels du prestataire.",
+        "Les clés d'API et les certificats ; le piège est de stocker ces secrets dans l'adaptateur plutôt que dans le SDK lui-même.",
+        "Les versions successives du SDK ; le piège est de mettre à jour le SDK sans réécrire entièrement l'adaptateur correspondant."
+      ]
+    },
+    {
+      "question": "Pourquoi une méthode annotée `@Transactional` appelée depuis la même classe ne s'exécute-t-elle pas dans une transaction ?",
+      "correct": "Spring gère la transaction dans un proxy autour du bean ; un appel interne via `this` contourne ce proxy.",
+      "distractors": [
+        "Spring interdit les transactions imbriquées, si bien que l'appel interne est exécuté hors transaction pour éviter un interblocage.",
+        "L'annotation n'est lue qu'au démarrage pour les méthodes publiques appelées depuis un contrôleur, jamais depuis un service.",
+        "La méthode appelée hérite de la transaction de l'appelant, qui est déjà validée au moment où l'appel interne s'exécute."
+      ]
+    },
+    {
+      "question": "Quel lien existe-t-il entre les proxies de JPA et la `LazyInitializationException` ?",
+      "correct": "Une relation paresseuse est un proxy chargé au premier accès ; après la transaction, ce chargement échoue.",
+      "distractors": [
+        "JPA crée un proxy par requête HTTP, détruit à la fin de la requête, et l'exception signale simplement que ce proxy est réutilisé dans une autre requête.",
+        "Le proxy JPA chiffre les entités en mémoire, et l'exception indique que la clé de déchiffrement n'est pas encore initialisée.",
+        "JPA charge toutes les relations au démarrage dans des proxies, et l'exception survient quand la mémoire disponible est épuisée."
+      ]
+    },
+    {
+      "question": "Donnez un exemple d'Adapter, de Facade et de Proxy dans le code frontend.",
+      "correct": "Adapter : une fonction qui convertit la réponse d'API ; Facade : un hook qui cache plusieurs appels ; Proxy : l'objet `Proxy` natif, base de Vue, MobX et Immer.",
+      "distractors": [
+        "Adapter : un service worker ; Facade : un CDN ; Proxy : le serveur de développement de Vite, qui redirige les appels vers l'API.",
+        "Adapter : un composant de classe React ; Facade : un composant fonctionnel ; Proxy : un composant d'ordre supérieur qui enveloppe une page entière de l'application.",
+        "Adapter : une feuille de style ; Facade : un fichier HTML ; Proxy : le DOM virtuel, qui intercepte les modifications du vrai DOM."
+      ]
+    }
+  ]
+}

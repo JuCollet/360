@@ -1,32 +1,32 @@
-// Configuration lue dans l'environnement au démarrage ; échoue tôt si une valeur manque.
+// Configuration read from the environment at startup; fails fast when a value is missing.
 
-function requise(nom: string): string {
-  const v = process.env[nom];
-  if (!v) throw new Error(`Variable d'environnement manquante : ${nom}`);
-  return v;
+function required(name: string): string {
+  const value = process.env[name];
+  if (!value) throw new Error(`Missing environment variable: ${name}`);
+  return value;
 }
 
-const urlPublique = new URL(process.env.PUBLIC_URL ?? "http://localhost:4321");
-const authDev = process.env.AUTH_DEV === "1";
-if (authDev && urlPublique.protocol === "https:") {
-  throw new Error("AUTH_DEV ne doit jamais être activé sur une URL publique en HTTPS");
+const publicUrl = new URL(process.env.PUBLIC_URL ?? "http://localhost:4321");
+const devAuth = process.env.AUTH_DEV === "1";
+if (devAuth && publicUrl.protocol === "https:") {
+  throw new Error("AUTH_DEV must never be enabled on a public HTTPS URL");
 }
 
 export const config = {
   port: Number(process.env.PORT ?? 8787),
-  databaseUrl: requise("DATABASE_URL"),
-  urlPublique,
-  /** Origine attendue dans l'en-tête Origin des requêtes qui modifient des données. */
-  origine: urlPublique.origin,
-  https: urlPublique.protocol === "https:",
+  databaseUrl: required("DATABASE_URL"),
+  publicUrl,
+  /** Origin expected in the Origin header of requests that change data. */
+  origin: publicUrl.origin,
+  https: publicUrl.protocol === "https:",
   google: {
-    clientId: authDev ? (process.env.GOOGLE_CLIENT_ID ?? "") : requise("GOOGLE_CLIENT_ID"),
-    clientSecret: authDev ? (process.env.GOOGLE_CLIENT_SECRET ?? "") : requise("GOOGLE_CLIENT_SECRET"),
+    clientId: devAuth ? (process.env.GOOGLE_CLIENT_ID ?? "") : required("GOOGLE_CLIENT_ID"),
+    clientSecret: devAuth ? (process.env.GOOGLE_CLIENT_SECRET ?? "") : required("GOOGLE_CLIENT_SECRET"),
   },
-  /** Clé HMAC qui signe le cookie temporaire du flux OAuth (state, nonce, PKCE). */
-  secret: requise("SESSION_SECRET"),
-  authDev,
-  dureeSessionJours: 90,
+  /** HMAC key signing the short-lived OAuth flow cookie (state, nonce, PKCE verifier). */
+  secret: required("SESSION_SECRET"),
+  devAuth,
+  sessionDays: 90,
 };
 
-export const urlRetourGoogle = new URL("/api/auth/callback", config.urlPublique).toString();
+export const googleRedirectUri = new URL("/api/auth/callback", config.publicUrl).toString();

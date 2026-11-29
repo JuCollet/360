@@ -1,0 +1,50 @@
+{
+  "number": 7,
+  "questions": [
+    {
+      "question": "Qu'est-ce que le blocage en tête de file en HTTP/1.1, et quels bricolages les développeurs ont-ils inventés pour le contourner ?",
+      "correct": "Une requête attend la fin de la réponse précédente sur sa connexion ; d'où six connexions par domaine, la concaténation, les sprites, le base64 et le domain sharding.",
+      "distractors": [
+        "Une requête perdue bloque toute la connexion TCP jusqu'à sa retransmission ; d'où le passage à UDP par les navigateurs et l'abandon des cookies pour alléger chaque en-tête.",
+        "Le serveur traite les requêtes d'un seul client à la fois ; d'où le recours aux CDN et au rendu côté serveur.",
+        "Le navigateur ne peut charger qu'un fichier par page ; d'où les bundles uniques et le chargement différé des images."
+      ]
+    },
+    {
+      "question": "Expliquez le multiplexage de HTTP/2. Pourquoi certaines optimisations de l'ère HTTP/1.1, comme le domain sharding, deviennent-elles contre-productives ?",
+      "correct": "Chaque requête devient un flux dont les trames s'entrelacent dans une seule connexion ; le sharding force des connexions supplémentaires avec leurs handshakes et leur slow start.",
+      "distractors": [
+        "Chaque requête ouvre sa propre connexion TCP en parallèle ; le sharding devient inutile mais reste sans effet négatif.",
+        "Les requêtes sont envoyées par lots compressés ; le sharding empêche la compression commune et alourdit les réponses.",
+        "Le serveur pousse toutes les ressources de la page à l'avance grâce au push ; le domain sharding empêche ce mécanisme, car le push ne fonctionne que sur un seul domaine à la fois."
+      ]
+    },
+    {
+      "question": "HTTP/2 résout le blocage en tête de file au niveau HTTP. Pourquoi le problème existe-t-il toujours, et dans quelles conditions se fait-il sentir ?",
+      "correct": "Tous les flux partagent une connexion TCP livrée dans l'ordre : un paquet perdu les bloque tous, surtout sur un réseau mobile qui perd des paquets.",
+      "distractors": [
+        "Les flux sont traités par le serveur strictement un par un ; le problème se fait sentir quand le serveur est surchargé, quel que soit l'état du réseau.",
+        "HTTP/2 limite à six le nombre de flux simultanés ; le problème apparaît sur les pages qui chargent beaucoup de ressources.",
+        "Le problème ne subsiste qu'avec les navigateurs anciens, qui ne savent pas entrelacer les trames binaires."
+      ]
+    },
+    {
+      "question": "Citez trois avantages de QUIC par rapport à TCP pour HTTP/3. Que se passe-t-il quand un téléphone passe du Wi-Fi au réseau mobile ?",
+      "correct": "Flux indépendants au niveau du transport, TLS 1.3 intégré au handshake et migration de connexion : identifiée par un identifiant, elle survit au changement d'adresse.",
+      "distractors": [
+        "Débit plus élevé, absence de chiffrement et compression des en-têtes ; au changement de réseau, la connexion est recréée plus vite qu'en TCP.",
+        "Retransmission matérielle, priorité aux images et fenêtre de congestion fixe ; au changement de réseau, le téléphone garde de toute façon la même adresse IP publique.",
+        "Connexion persistante, en-têtes en texte clair et multiplexage ; au changement de réseau, le navigateur repasse automatiquement en HTTP/1.1."
+      ]
+    },
+    {
+      "question": "Comment un navigateur découvre-t-il qu'un serveur parle HTTP/3, et que fait-il si UDP est bloqué ?",
+      "correct": "Le serveur l'annonce par l'en-tête Alt-Svc (ou un enregistrement DNS HTTPS) lors d'une connexion TCP ; si UDP est bloqué, le navigateur se replie sur TCP.",
+      "distractors": [
+        "Le navigateur tente toujours HTTP/3 en premier, sans indication du serveur ; si UDP est bloqué, la page ne peut pas se charger et affiche une erreur réseau.",
+        "Le certificat TLS indique les versions de HTTP supportées ; si UDP est bloqué, le navigateur passe par un tunnel WebSocket.",
+        "L'utilisateur doit l'activer dans les réglages du navigateur ; si UDP est bloqué, le serveur bascule de lui-même en HTTP/2."
+      ]
+    }
+  ]
+}

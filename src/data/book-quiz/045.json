@@ -1,0 +1,26 @@
+{
+  "number": 45,
+  "title": "Un backend Java/Spring vu par un dev frontend",
+  "questions": [
+    {
+      "question": "Qu'est-ce que l'injection de dépendances dans Spring, et pourquoi préfère-t-on l'injection par constructeur ?",
+      "answer": "Les classes annotées comme `@Service` ou `@Repository` deviennent des beans que le conteneur crée et relie : chaque bean reçoit les beans dont il dépend au lieu de les instancier. L'injection par constructeur rend les dépendances visibles, permet des champs `final` et facilite les tests, où l'on passe de fausses implémentations directement au constructeur."
+    },
+    {
+      "question": "Pourquoi un service Spring ne doit-il pas stocker d'information propre à une requête dans ses champs ?",
+      "answer": "Parce que les beans sont des singletons par défaut : une seule instance sert toutes les requêtes, traitées en parallèle par plusieurs fils d'exécution. Un champ modifié par une requête serait écrasé ou lu par une autre, ce qui provoque des erreurs aléatoires et peut faire fuiter les données d'un utilisateur vers un autre."
+    },
+    {
+      "question": "Quel est le rôle de chacune des trois couches classiques d'une application Spring ?",
+      "answer": "Le contrôleur traduit la requête HTTP, lit et valide les paramètres, appelle le service et construit la réponse avec des DTO ; le service porte la logique métier et délimite les transactions ; le repository accède aux données, souvent par une interface Spring Data dont les requêtes sont déduites du nom des méthodes ou fournies par `@Query`."
+    },
+    {
+      "question": "Dans quel cas l'annotation `@Transactional` est-elle ignorée, et pourquoi ?",
+      "answer": "Quand une méthode est appelée depuis une autre méthode de la même classe. Spring implémente `@Transactional` par un proxy qui enveloppe le bean et ouvre la transaction avant de déléguer ; un appel interne ne passe pas par ce proxy. Le même piège concerne `@Cacheable` et `@Async`. Par ailleurs, seules les exceptions non vérifiées annulent la transaction par défaut."
+    },
+    {
+      "question": "Pourquoi un contrôleur ne devrait-il pas renvoyer directement des entités JPA ?",
+      "answer": "L'entité reflète la table, pas le contrat de l'API : la renvoyer expose des champs internes, lie le format de l'API au schéma de la base, permet au client de modifier des champs non prévus s'il l'accepte aussi en entrée, et la conversion en JSON peut déclencher des chargements paresseux, donc des requêtes N+1. On renvoie des DTO dédiés."
+    }
+  ]
+}

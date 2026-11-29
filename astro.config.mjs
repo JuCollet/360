@@ -1,11 +1,11 @@
 import { defineConfig } from "astro/config";
-import typoFrancaise from "./src/lib/rehype-typo-francaise.mjs";
+import rehypeFrenchTypography from "./src/lib/french-typography.mjs";
 
 export default defineConfig({
   site: "https://360.julco.dev",
   trailingSlash: "ignore",
   build: { format: "directory" },
-  // En développement, les appels /api partent vers l'API locale (en production, c'est l'ingress qui route).
+  // In development, /api calls go to the local API (in production, the ingress routes them).
   vite: { server: { proxy: { "/api": { target: "http://127.0.0.1:8787", xfwd: true } } } },
   markdown: {
     shikiConfig: {
@@ -13,6 +13,6 @@ export default defineConfig({
       defaultColor: false,
       wrap: false,
     },
-    rehypePlugins: [typoFrancaise],
+    rehypePlugins: [rehypeFrenchTypography],
   },
 });

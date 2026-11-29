@@ -1,0 +1,26 @@
+{
+  "number": 29,
+  "title": "CSRF, SameSite et CORS",
+  "questions": [
+    {
+      "question": "Pourquoi la politique de même origine n'empêche-t-elle pas le CSRF ?",
+      "answer": "Elle empêche une page de lire les réponses d'une autre origine, mais pas d'y envoyer des requêtes, comme la soumission d'un formulaire. Le navigateur joint alors les cookies du site visé. L'attaquant ne lit pas la réponse, mais l'action est exécutée par le serveur, ce qui suffit au CSRF."
+    },
+    {
+      "question": "Une API qui exige un jeton dans l'en-tête Authorization est-elle exposée au CSRF ? Pourquoi ?",
+      "answer": "Pas au CSRF classique. Le jeton n'est pas ajouté automatiquement par le navigateur : c'est le JavaScript de l'application qui l'ajoute. Un formulaire d'un autre site ne peut pas définir cet en-tête, et le script de l'attaquant ne connaît pas le jeton. Le CSRF exige une authentification ambiante, comme les cookies."
+    },
+    {
+      "question": "Citez deux situations où SameSite Lax ne protège pas contre le CSRF.",
+      "answer": "Une route qui modifie des données en GET, puisque le cookie est envoyé lors d'une navigation de premier niveau ; et une attaque depuis un autre sous-domaine du même site, car SameSite raisonne sur le site et non sur l'origine. On peut aussi citer les navigateurs dont le comportement par défaut diffère quand l'attribut n'est pas défini."
+    },
+    {
+      "question": "Pourquoi dit-on que CORS est une ouverture et non une protection ?",
+      "answer": "Par défaut, la politique de même origine interdit déjà la lecture des réponses entre origines. CORS sert à lever cette interdiction pour des origines choisies. Il ne bloque pas l'envoi des requêtes simples, ne protège pas du CSRF et n'a aucun effet sur les clients hors navigateur comme curl."
+    },
+    {
+      "question": "Quel est le danger de renvoyer l'origine reçue dans Access-Control-Allow-Origin avec Allow-Credentials à true ?",
+      "answer": "N'importe quel site peut alors faire des requêtes avec les cookies de la victime et lire les réponses authentifiées : données personnelles, jetons, y compris un jeton anti-CSRF. Cela revient à contourner l'interdiction du joker avec les cookies. Il faut comparer l'origine à une liste exacte d'origines autorisées."
+    }
+  ]
+}

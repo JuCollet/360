@@ -1,0 +1,26 @@
+{
+  "number": 78,
+  "title": "Concurrence : event loop et threads",
+  "questions": [
+    {
+      "question": "Pourquoi `valeur++` exécuté par plusieurs fils peut-il perdre des incrémentations, et comment l'éviter en Java ?",
+      "answer": "L'incrémentation se décompose en lecture, calcul et écriture ; deux fils peuvent lire la même valeur avant que l'un n'écrive, et l'une des écritures écrase l'autre : c'est une condition de course. On l'évite avec une section critique protégée par un verrou (synchronized), ou mieux avec une variable atomique (AtomicLong) qui utilise la comparaison suivie d'échange, ou en évitant l'état partagé (confinement, immutabilité)."
+    },
+    {
+      "question": "Qu'est-ce qu'un interblocage et comment le prévenir ?",
+      "answer": "Deux fils (ou plus) détiennent chacun un verrou et attendent celui que détient l'autre ; aucun ne peut progresser et ils restent bloqués indéfiniment. On le prévient en acquérant toujours les verrous dans le même ordre global (par exemple par identifiant croissant), en limitant le nombre de verrous tenus à la fois, ou en utilisant des tentatives avec délai maximal qui transforment l'attente infinie en échec explicite. Un instantané des piles des fils permet de le diagnostiquer."
+    },
+    {
+      "question": "Comment un serveur Node peut-il gérer des milliers de connexions avec un seul fil, et quelle est la contrepartie ?",
+      "answer": "Le fil JavaScript ne bloque jamais : les entrées-sorties sont confiées au système ou à libuv, et la boucle d'événements exécute les rappels quand les résultats arrivent, en vidant les microtâches (suites des promesses) entre deux rappels. Chaque connexion ne coûte que quelques objets. La contrepartie est que tout calcul long ou toute fonction synchrone bloque toutes les requêtes ; on surveille le retard de la boucle et on déplace le calcul dans des worker_threads, d'autres processus ou d'autres services."
+    },
+    {
+      "question": "Pourquoi un code JavaScript monofil peut-il quand même vendre deux fois la dernière unité d'un stock ?",
+      "answer": "Chaque await est un point où d'autres rappels s'exécutent. Si deux requêtes lisent le stock (1), attendent, puis écrivent stock - 1, elles s'entrelacent comme deux fils : les deux voient 1 et réservent. Le fil unique ne protège que l'état en mémoire entre deux await, pas les données externes. On rend l'opération atomique là où vit la donnée, par exemple avec un UPDATE conditionnel en base."
+    },
+    {
+      "question": "Qu'apportent les fils virtuels de Java par rapport au modèle à fils classique et à la programmation réactive ?",
+      "answer": "Ils permettent d'écrire du code bloquant séquentiel, lisible et facile à déboguer comme dans le modèle à fil par requête, tout en gérant des dizaines de milliers de requêtes simultanées comme une boucle d'événements, car la JVM détache le fil virtuel de son fil porteur pendant les attentes. Par rapport au réactif, ils évitent les chaînes d'opérateurs difficiles à lire. Ils ne suppriment ni les conditions de course ni la limite des ressources réelles, comme les connexions à la base."
+    }
+  ]
+}

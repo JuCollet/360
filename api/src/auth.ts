@@ -1,105 +1,111 @@
-// Connexion avec Google (OpenID Connect, flux par code d'autorisation avec PKCE) et sessions par cookie.
+// Google sign-in (OpenID Connect, authorization code flow with PKCE) and cookie sessions.
 import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { createRemoteJWKSet, jwtVerify } from "jose";
-import { config, urlRetourGoogle } from "./config.ts";
+import { config, googleRedirectUri } from "./config.ts";
 
-const GOOGLE_AUTORISATION = "https://accounts.google.com/o/oauth2/v2/auth";
-const GOOGLE_JETON = "https://oauth2.googleapis.com/token";
-const GOOGLE_CLES = createRemoteJWKSet(new URL("https://www.googleapis.com/oauth2/v3/certs"));
-const GOOGLE_EMETTEURS = ["https://accounts.google.com", "accounts.google.com"];
+const GOOGLE_AUTHORIZE_URL = "https://accounts.google.com/o/oauth2/v2/auth";
+const GOOGLE_TOKEN_URL = "https://oauth2.googleapis.com/token";
+const GOOGLE_KEYS = createRemoteJWKSet(new URL("https://www.googleapis.com/oauth2/v3/certs"));
+const GOOGLE_ISSUERS = ["https://accounts.google.com", "accounts.google.com"];
 
-/** Préfixe __Host- en HTTPS : cookie lié à l'hôte exact, Secure et Path=/ obligatoires. */
-export const COOKIE_SESSION = config.https ? "__Host-session" : "session";
-export const COOKIE_FLUX = config.https ? "__Host-oauth" : "oauth";
+/** __Host- prefix over HTTPS: cookie bound to the exact host, Secure and Path=/ mandatory. */
+export const SESSION_COOKIE = config.https ? "__Host-session" : "session";
+export const FLOW_COOKIE = config.https ? "__Host-oauth" : "oauth";
 
-const aleatoire = (octets = 32) => randomBytes(octets).toString("base64url");
-export const hacherJeton = (jeton: string) => createHash("sha256").update(jeton).digest();
+const randomToken = (bytes = 32) => randomBytes(bytes).toString("base64url");
+export const hashToken = (token: string) => createHash("sha256").update(token).digest();
 
-export function nouveauJetonSession() {
-  const jeton = aleatoire(32);
-  return { jeton, hash: hacherJeton(jeton) };
+export function newSessionToken() {
+  const token = randomToken(32);
+  return { token, hash: hashToken(token) };
 }
 
-// Cookie du flux OAuth : contenu signé par HMAC, valable dix minutes.
-type EtatFlux = { state: string; nonce: string; verifier: string; retour: string; expire: number };
+// OAuth flow cookie: HMAC-signed content, valid for ten minutes.
+type FlowState = { state: string; nonce: string; verifier: string; returnTo: string; expiresAt: number };
 
-function signer(valeur: string) {
-  return createHmac("sha256", config.secret).update(valeur).digest("base64url");
+function sign(value: string) {
+  return createHmac("sha256", config.secret).update(value).digest("base64url");
 }
 
-export function emballerFlux(etat: EtatFlux) {
-  const charge = Buffer.from(JSON.stringify(etat)).toString("base64url");
-  return `${charge}.${signer(charge)}`;
+export function sealFlowState(flow: FlowState) {
+  const payload = Buffer.from(JSON.stringify(flow)).toString("base64url");
+  return `${payload}.${sign(payload)}`;
 }
 
-export function deballerFlux(valeur: string | undefined): EtatFlux | null {
-  if (!valeur) return null;
-  const [charge, signature] = valeur.split(".");
-  if (!charge || !signature) return null;
-  const attendue = Buffer.from(signer(charge));
-  const recue = Buffer.from(signature);
-  if (attendue.length !== recue.length || !timingSafeEqual(attendue, recue)) return null;
-  const etat = JSON.parse(Buffer.from(charge, "base64url").toString()) as EtatFlux;
-  return etat.expire > Date.now() ? etat : null;
+export function openFlowState(value: string | undefined): FlowState | null {
+  if (!value) return null;
+  const [payload, signature] = value.split(".");
+  if (!payload || !signature) return null;
+  const expected = Buffer.from(sign(payload));
+  const received = Buffer.from(signature);
+  if (expected.length !== received.length || !timingSafeEqual(expected, received)) return null;
+  const flow = JSON.parse(Buffer.from(payload, "base64url").toString()) as FlowState;
+  return flow.expiresAt > Date.now() ? flow : null;
 }
 
-/** N'accepte qu'un chemin local du site, pour éviter toute redirection ouverte. */
-export function retourSur(chemin: unknown): string {
-  return typeof chemin === "string" && /^\/(?![/\\])[\w\-./%?=&#]*$/.test(chemin) ? chemin : "/";
+/** Only accepts a local path on the site, to prevent open redirects. */
+export function safeReturnPath(path: unknown): string {
+  return typeof path === "string" && /^\/(?![/\\])[\w\-./%?=&#]*$/.test(path) ? path : "/";
 }
 
-export function debuterConnexion(retour: string) {
-  const etat: EtatFlux = { state: aleatoire(), nonce: aleatoire(), verifier: aleatoire(48), retour, expire: Date.now() + 10 * 60_000 };
-  const challenge = createHash("sha256").update(etat.verifier).digest("base64url");
-  const url = new URL(GOOGLE_AUTORISATION);
+export function startSignIn(returnTo: string) {
+  const flow: FlowState = {
+    state: randomToken(),
+    nonce: randomToken(),
+    verifier: randomToken(48),
+    returnTo,
+    expiresAt: Date.now() + 10 * 60_000,
+  };
+  const challenge = createHash("sha256").update(flow.verifier).digest("base64url");
+  const url = new URL(GOOGLE_AUTHORIZE_URL);
   url.search = new URLSearchParams({
     client_id: config.google.clientId,
-    redirect_uri: urlRetourGoogle,
+    redirect_uri: googleRedirectUri,
     response_type: "code",
     scope: "openid email profile",
-    state: etat.state,
-    nonce: etat.nonce,
+    state: flow.state,
+    nonce: flow.nonce,
     code_challenge: challenge,
     code_challenge_method: "S256",
     prompt: "select_account",
   }).toString();
-  return { url: url.toString(), cookie: emballerFlux(etat) };
+  return { url: url.toString(), cookie: sealFlowState(flow) };
 }
 
-export type IdentiteGoogle = { sub: string; email: string; nom: string | null; photo: string | null };
+export type GoogleIdentity = { sub: string; email: string; name: string | null; picture: string | null };
 
-/** Échange le code contre un ID token et vérifie signature, émetteur, audience, expiration et nonce. */
-export async function terminerConnexion(code: string, etat: EtatFlux): Promise<IdentiteGoogle> {
-  const reponse = await fetch(GOOGLE_JETON, {
+/** Exchanges the code for an ID token and checks signature, issuer, audience, expiry and nonce. */
+export async function finishSignIn(code: string, flow: FlowState): Promise<GoogleIdentity> {
+  const response = await fetch(GOOGLE_TOKEN_URL, {
     method: "POST",
     headers: { "content-type": "application/x-www-form-urlencoded" },
     body: new URLSearchParams({
       client_id: config.google.clientId,
       client_secret: config.google.clientSecret,
       code,
-      code_verifier: etat.verifier,
+      code_verifier: flow.verifier,
       grant_type: "authorization_code",
-      redirect_uri: urlRetourGoogle,
+      redirect_uri: googleRedirectUri,
     }),
     signal: AbortSignal.timeout(10_000),
   });
-  if (!reponse.ok) throw new Error(`Échange du code refusé par Google (${reponse.status})`);
-  const { id_token: idToken } = (await reponse.json()) as { id_token?: string };
-  if (!idToken) throw new Error("Réponse de Google sans id_token");
+  if (!response.ok) throw new Error(`Google rejected the code exchange (${response.status})`);
+  const { id_token: idToken } = (await response.json()) as { id_token?: string };
+  if (!idToken) throw new Error("Google response without id_token");
 
-  const { payload } = await jwtVerify(idToken, GOOGLE_CLES, {
-    issuer: GOOGLE_EMETTEURS,
+  const { payload } = await jwtVerify(idToken, GOOGLE_KEYS, {
+    issuer: GOOGLE_ISSUERS,
     audience: config.google.clientId,
     algorithms: ["RS256"],
   });
-  if (payload.nonce !== etat.nonce) throw new Error("nonce invalide");
+  if (payload.nonce !== flow.nonce) throw new Error("invalid nonce");
   if (typeof payload.sub !== "string" || typeof payload.email !== "string" || payload.email_verified !== true) {
-    throw new Error("identité Google incomplète ou e-mail non vérifié");
+    throw new Error("incomplete Google identity or unverified email");
   }
   return {
     sub: payload.sub,
     email: payload.email,
-    nom: typeof payload.name === "string" ? payload.name : null,
-    photo: typeof payload.picture === "string" ? payload.picture : null,
+    name: typeof payload.name === "string" ? payload.name : null,
+    picture: typeof payload.picture === "string" ? payload.picture : null,
   };
 }

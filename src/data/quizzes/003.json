@@ -1,0 +1,50 @@
+{
+  "number": 3,
+  "questions": [
+    {
+      "question": "Lors d'une première visite en HTTPS, que doit-il se passer avant l'envoi de la première requête, et pourquoi est-ce lent même avec un serveur instantané ?",
+      "correct": "Les handshakes TCP puis TLS, soit deux à trois allers-retours, dont la durée dépend de la latence, pas du serveur.",
+      "distractors": [
+        "Une requête DNS vers le serveur, qui doit générer son certificat à la volée, ce qui prend du temps de calcul même sur une machine rapide.",
+        "Le téléchargement du certificat racine de l'autorité, qui pèse plusieurs mégaoctets et dépend donc surtout de la bande passante.",
+        "Le slow start de TCP, qui oblige à envoyer un paquet vide par seconde avant la première requête, quelle que soit la latence."
+      ]
+    },
+    {
+      "question": "Un paquet se perd. Comment TCP s'en rend-il compte, et comment le navigateur reçoit-il malgré tout les données dans l'ordre ?",
+      "correct": "Le destinataire répète l'ACK du premier octet manquant ; après environ trois ACK identiques ou un délai, l'expéditeur retransmet, et les numéros de séquence remettent tout dans l'ordre.",
+      "distractors": [
+        "Le destinataire envoie un message d'erreur explicite à l'expéditeur, qui renvoie toute la fenêtre d'envoi ; le navigateur réordonne ensuite les données reçues grâce aux en-têtes HTTP.",
+        "Le routeur qui a perdu le paquet en informe l'expéditeur ; le navigateur reçoit les segments dans le désordre et les trie à l'aide des horodatages.",
+        "La somme de contrôle du segment suivant révèle la perte ; le destinataire ignore alors le trou et l'application reconstitue les octets manquants."
+      ]
+    },
+    {
+      "question": "Quelle est la différence entre contrôle de flux et contrôle de congestion ?",
+      "correct": "Le contrôle de flux protège le tampon du destinataire, qui annonce sa fenêtre ; le contrôle de congestion protège le réseau, l'expéditeur limitant ses données en vol.",
+      "distractors": [
+        "Le contrôle de flux protège le réseau en ralentissant à chaque perte ; le contrôle de congestion protège le destinataire, qui annonce sa capacité dans chaque ACK.",
+        "Ce sont deux noms du même mécanisme : la fenêtre de réception, qui double à chaque aller-retour jusqu'à la première perte.",
+        "Le contrôle de flux ordonne les segments, tandis que le contrôle de congestion retransmet les segments perdus après trois ACK identiques."
+      ]
+    },
+    {
+      "question": "Pourquoi réutiliser une connexion (keep-alive, HTTP/2) rend-il les requêtes suivantes plus rapides ?",
+      "correct": "Plus de handshakes TCP et TLS, et la fenêtre de congestion a déjà grandi : pas de retour au slow start.",
+      "distractors": [
+        "La connexion réutilisée passe en UDP, qui supprime les accusés de réception et donc la moitié des allers-retours.",
+        "Le serveur garde la réponse précédente en mémoire et la renvoie sans la recalculer pour les requêtes suivantes.",
+        "Les requêtes suivantes sont compressées avec le dictionnaire de la première, ce qui divise leur taille par dix."
+      ]
+    },
+    {
+      "question": "Pourquoi HTTP/2 souffre-t-il sur un réseau instable, et comment HTTP/3 règle-t-il ce problème ?",
+      "correct": "HTTP/2 passe tout par une connexion TCP ordonnée, où une perte bloque tout ; QUIC fiabilise flux par flux.",
+      "distractors": [
+        "HTTP/2 ouvre une connexion par requête, ce qui multiplie les handshakes ; HTTP/3 regroupe toutes les requêtes dans une seule connexion TCP.",
+        "HTTP/2 n'a pas de retransmission, donc chaque perte fait échouer une requête ; HTTP/3 ajoute la retransmission dans le protocole HTTP lui-même.",
+        "HTTP/2 chiffre chaque requête séparément, ce qui coûte cher en cas de perte ; HTTP/3 supprime le chiffrement pour réduire la latence."
+      ]
+    }
+  ]
+}

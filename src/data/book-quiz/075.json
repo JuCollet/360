@@ -1,0 +1,26 @@
+{
+  "number": 75,
+  "title": "Mémoire : pile, tas, mémoire virtuelle",
+  "questions": [
+    {
+      "question": "Qu'apporte la mémoire virtuelle par rapport à un accès direct à la mémoire physique ?",
+      "answer": "Chaque processus utilise des adresses virtuelles traduites par la MMU via une table des pages. Cela isole les processus (même adresse virtuelle, cadres physiques différents, erreur de segmentation hors des pages autorisées), permet de partager une page physique entre plusieurs processus (bibliothèques, copie sur écriture), d'allouer paresseusement (une page n'occupe de mémoire physique qu'au premier accès) et de déplacer des pages peu utilisées sur le disque."
+    },
+    {
+      "question": "Quelle différence y a-t-il entre la pile et le tas, et que signifie un débordement de pile ?",
+      "answer": "La pile, propre à chaque fil, empile un cadre par appel de fonction (paramètres, adresse de retour, variables locales) ; elle est très rapide, libérée automatiquement au retour, mais de taille limitée. Le tas accueille les objets dont la durée de vie dépasse l'appel, alloués et libérés dans un ordre quelconque, par un ramasse-miettes ou à la main. Un débordement de pile vient presque toujours d'une récursion sans fin ou trop profonde, pas d'un manque de mémoire de la machine."
+    },
+    {
+      "question": "Comment une fuite mémoire peut-elle exister dans un langage doté d'un ramasse-miettes ? Donnez deux exemples.",
+      "answer": "Le ramasse-miettes ne libère que ce qui n'est plus atteignable depuis les racines. Un objet inutile mais encore référencé n'est jamais libéré. Exemples : un cache statique sans taille maximale ni expiration qui grandit à chaque client, un écouteur jamais désinscrit qui retient sa fermeture, une fermeture qui capture un gros objet, un état attaché à un fil réutilisé, des nœuds DOM détachés encore référencés."
+    },
+    {
+      "question": "Un serveur affiche presque aucune mémoire dans la colonne free de la commande free. Faut-il s'inquiéter ?",
+      "answer": "Pas nécessairement : Linux utilise la mémoire inoccupée comme cache de pages pour les fichiers, qu'il rend dès qu'un processus en a besoin. Le bon indicateur est la colonne available, qui estime ce qui peut être alloué sans échange sur disque. On s'inquiète si available devient faible, si l'échange est intense ou si l'OOM killer intervient (traces dans dmesg)."
+    },
+    {
+      "question": "Un conteneur Java limité à 1 Go, avec un tas fixé à 1 Go, redémarre régulièrement avec le code 137 sans aucune OutOfMemoryError dans les journaux. Que se passe-t-il ?",
+      "answer": "Le code 137 signifie une fin par SIGKILL (128 + 9), ici par l'OOM killer du cgroup. Le processus Java consomme plus que son tas : métadonnées des classes, code compilé, piles des fils, tampons natifs. Le tas tient dans sa limite, donc pas d'OutOfMemoryError, mais le total dépasse 1 Go et le noyau tue le conteneur. On réserve au tas environ 70 à 75 % de la limite, par exemple avec MaxRAMPercentage."
+    }
+  ]
+}

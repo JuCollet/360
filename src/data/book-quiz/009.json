@@ -1,0 +1,26 @@
+{
+  "number": 9,
+  "title": "WebSockets, SSE et long polling",
+  "questions": [
+    {
+      "question": "Pourquoi HTTP ne permet-il pas nativement au serveur de prévenir le client ? Quelle est la différence entre le polling et le long polling ?",
+      "answer": "HTTP est en requête-réponse : seul le client initie un échange, et le navigateur n'accepte pas de connexion entrante. Avec le polling, le client redemande à intervalle fixe et reçoit souvent une réponse vide. Avec le long polling, le serveur garde la requête ouverte jusqu'à avoir une information (ou un délai maximal), puis le client relance immédiatement une requête : l'information arrive presque sans retard."
+    },
+    {
+      "question": "Quels sont les avantages des Server-Sent Events par rapport aux WebSockets ? Et leur principale limite ?",
+      "answer": "Ce sont des réponses HTTP standard, qui passent par les proxys, CDN et pare-feu et réutilisent l'authentification existante ; `EventSource` gère seul la reconnexion et la reprise grâce au dernier identifiant reçu ; l'API est très simple. Leur principale limite est le sens unique, du serveur vers le client, avec du texte seulement."
+    },
+    {
+      "question": "Décrivez comment une connexion WebSocket est établie. Que devient la connexion TCP ensuite ?",
+      "answer": "Le client envoie une requête HTTP avec les en-têtes `Upgrade: websocket` et `Connection: Upgrade` ; le serveur répond `101 Switching Protocols`. La même connexion TCP cesse alors de transporter du HTTP et sert à échanger des messages, texte ou binaires, dans les deux sens et à tout moment, avec un en-tête minimal."
+    },
+    {
+      "question": "À quoi servent les heartbeats dans une connexion WebSocket ? Que faut-il prévoir côté client en cas de coupure ?",
+      "answer": "Ils maintiennent la connexion active pour éviter qu'un proxy, un pare-feu ou un NAT ne la ferme, et permettent de détecter rapidement une coupure silencieuse. Côté client, il faut une reconnexion automatique avec des délais croissants et un peu d'aléa, puis une resynchronisation de l'état manqué pendant la coupure."
+    },
+    {
+      "question": "Une application de chat tourne sur trois serveurs derrière un load balancer. Un utilisateur connecté au serveur A envoie un message à un utilisateur connecté au serveur C. Quel problème se pose, et comment le résoudre ?",
+      "answer": "Chaque connexion WebSocket est attachée à un serveur : A reçoit le message mais n'a aucune connexion vers le destinataire, qui est sur C. On ajoute un système de diffusion entre serveurs, comme le pub/sub de Redis ou un bus de messages : A publie le message, et C, abonné, le transmet à son client."
+    }
+  ]
+}

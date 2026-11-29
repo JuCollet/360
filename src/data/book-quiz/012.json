@@ -1,0 +1,26 @@
+{
+  "number": 12,
+  "title": "Ce qui se passe quand on tape une URL",
+  "questions": [
+    {
+      "question": "Avant d'envoyer le moindre paquet, quelles vérifications le navigateur peut-il faire pour éviter des allers-retours ou sécuriser la visite ?",
+      "answer": "Il vérifie si le domaine est dans sa liste HSTS, pour passer directement en HTTPS sans requête HTTP interceptable. Il regarde si un service worker ou le cache HTTP peut répondre sans réseau. Il consulte ses caches DNS (navigateur, système) et peut réutiliser une connexion déjà ouverte vers ce domaine."
+    },
+    {
+      "question": "Combien d'allers-retours faut-il, au minimum, avant que la requête HTTP parte lors d'une première visite en HTTP/2 ? Et avec HTTP/3 ? Détaillez les étapes.",
+      "answer": "En HTTP/2 : la résolution DNS (un aller-retour, si le résolveur a la réponse en cache), le handshake TCP (un) et le handshake TLS 1.3 (un), soit trois avant l'envoi de la requête. En HTTP/3 : la résolution DNS puis le handshake QUIC, qui intègre TLS, soit deux. Dans les deux cas, la réponse demande encore un aller-retour."
+    },
+    {
+      "question": "Pendant son trajet, qu'arrive-t-il aux différentes enveloppes d'un paquet à la sortie de la box, puis à chaque routeur ?",
+      "answer": "À la sortie de la box, le NAT remplace l'adresse IP et le port source privés par l'adresse publique de la box et un port libre, en notant la correspondance. À chaque routeur, l'enveloppe de couche 2 est retirée et remplacée pour le saut suivant, le TTL est décrémenté, mais les adresses IP source et destination ne changent plus jusqu'à l'arrivée."
+    },
+    {
+      "question": "Citez trois intermédiaires qu'une requête peut traverser côté serveur avant d'atteindre l'application, et le rôle de chacun.",
+      "answer": "Le point de présence d'un CDN, qui termine TLS près de l'utilisateur et répond directement s'il a une copie fraîche ; un load balancer, qui choisit une instance en bonne santé grâce aux health checks ; un reverse proxy, qui route selon le chemin ou le domaine, sert les fichiers statiques et transmet l'adresse du visiteur à l'application."
+    },
+    {
+      "question": "Pourquoi une deuxième visite est-elle beaucoup plus rapide que la première ? Citez au moins trois mécanismes qui y contribuent.",
+      "answer": "La réponse DNS est en cache ; la connexion peut être réutilisée, ou reprise rapidement avec TLS 1.3 et HTTP/3 ; les fichiers versionnés sont en cache pour un an et ne sont pas redemandés ; `index.html` est seulement revalidé, avec une réponse 304 sans corps s'il n'a pas changé ; les données déjà en mémoire s'affichent pendant leur rafraîchissement."
+    }
+  ]
+}

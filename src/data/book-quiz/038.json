@@ -1,0 +1,26 @@
+{
+  "number": 38,
+  "title": "GraphQL : forces et pièges",
+  "questions": [
+    {
+      "question": "Quels problèmes de REST GraphQL résout-il pour un client frontend ?",
+      "answer": "Il supprime le sur-chargement, quand l'API renvoie beaucoup plus de champs que nécessaire, et le sous-chargement, quand il faut enchaîner plusieurs appels pour assembler un écran. Le client décrit exactement la forme des données voulues et les reçoit en un seul aller-retour, avec un contrat typé qui permet de générer des types et de valider les requêtes."
+    },
+    {
+      "question": "Pourquoi GraphQL provoque-t-il facilement des requêtes N+1, et comment les éviter ?",
+      "answer": "Chaque champ est produit par un résolveur appelé indépendamment : pour une liste de cinquante commandes dont on demande le client, le résolveur du client est appelé cinquante fois, chacun avec sa requête SQL. Un DataLoader, créé pour chaque requête, collecte les identifiants demandés pendant un tour de boucle d'événements et les charge en une seule requête groupée, puis met les résultats en cache pour la durée de la requête."
+    },
+    {
+      "question": "Comment protéger un serveur GraphQL contre des requêtes trop coûteuses ?",
+      "answer": "Limiter la profondeur d'imbrication, calculer un coût estimé avant exécution et refuser au-delà d'un plafond, imposer la pagination avec un maximum sur toutes les listes, fixer des délais d'expiration, et en production n'accepter que des requêtes persistées, enregistrées à la compilation et désignées par un identifiant. La limitation de débit peut compter des points de coût plutôt que des requêtes."
+    },
+    {
+      "question": "Pourquoi le cache HTTP fonctionne-t-il mal avec GraphQL, et que fait-on à la place ?",
+      "answer": "Les requêtes passent presque toutes par un `POST` sur un endpoint unique, et les caches HTTP, navigateur, CDN ou proxy, ne mettent pas en cache les `POST` ni ne distinguent les requêtes par leur corps. Le cache se déplace côté client, avec un cache normalisé par type et identifiant comme celui d'Apollo ou Relay. Les requêtes persistées envoyées en `GET` permettent de retrouver un cache HTTP pour les données publiques."
+    },
+    {
+      "question": "Pourquoi l'autorisation est-elle plus délicate en GraphQL qu'en REST ?",
+      "answer": "En REST, chaque endpoint est un point de contrôle unique. En GraphQL, une même donnée est accessible par plusieurs chemins du graphe, par exemple une commande via son client, via une recherche ou directement par identifiant. Une vérification placée dans un seul résolveur laisse les autres chemins ouverts. Il faut donc appliquer l'autorisation dans la couche métier ou au niveau du type, quel que soit le chemin."
+    }
+  ]
+}

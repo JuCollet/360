@@ -1,0 +1,50 @@
+{
+  "number": 21,
+  "questions": [
+    {
+      "question": "Que signifie que le modèle relationnel est « neutre vis-à-vis des requêtes », et en quoi les bases à colonnes larges s'y opposent-elles ?",
+      "correct": "En relationnel, on modélise puis on interroge librement ; en colonnes larges, chaque table sert une requête précise.",
+      "distractors": [
+        "Le relationnel ne permet aucune requête non prévue sans index ; les colonnes larges, elles, acceptent toute requête grâce à leur schéma souple.",
+        "Le relationnel stocke les requêtes à côté des données ; les colonnes larges les compilent à l'avance pour toutes les tables existantes.",
+        "Le relationnel optimise toutes les requêtes à la même vitesse ; les colonnes larges optimisent uniquement les écritures, jamais les lectures."
+      ]
+    },
+    {
+      "question": "Dans une base orientée document, quand faut-il incorporer une donnée dans un document plutôt que la référencer ?",
+      "correct": "Quand elle est lue avec le parent, lui appartient et reste bornée ; sinon, on la référence.",
+      "distractors": [
+        "Quand elle est partagée entre plusieurs documents, pour éviter les jointures ; on référence ce qui est lu avec le parent.",
+        "Toujours, car une base document ne permet aucune référence entre documents et n'a pas d'équivalent des clés étrangères.",
+        "Quand elle peut croître sans limite, comme les commentaires d'un article, car un document grossit automatiquement sans aucun coût particulier."
+      ]
+    },
+    {
+      "question": "Pourquoi dit-on qu'une base « sans schéma » a quand même un schéma ?",
+      "correct": "Le code qui lit et écrit suppose une structure : le schéma est appliqué à la lecture, dans le code, plutôt qu'à l'écriture.",
+      "distractors": [
+        "La base génère automatiquement un schéma à partir du premier document inséré et refuse ensuite tous les documents différents.",
+        "Le schéma est stocké dans un document caché de chaque collection, que la base applique à l'écriture sans le dire au développeur.",
+        "Le terme est purement marketing : ces bases imposent un schéma SQL strict, simplement exprimé dans une syntaxe JSON."
+      ]
+    },
+    {
+      "question": "Pour quel type de question une base graphe est-elle nettement plus adaptée qu'une base relationnelle ?",
+      "correct": "Les parcours de relations de profondeur variable (amis d'amis, chemins, dépendances transitives), dont le coût ne dépend pas de la taille de la base.",
+      "distractors": [
+        "Les agrégations sur de très grands volumes, comme des moyennes sur des années de ventes, grâce au stockage orienté colonne propre aux bases graphe.",
+        "Les recherches plein texte sur des documents longs, grâce à l'index inversé que chaque nœud du graphe maintient en mémoire.",
+        "Les écritures massives de journaux horodatés, grâce à la memtable qui regroupe les écritures avant de les envoyer sur disque."
+      ]
+    },
+    {
+      "question": "Quels sont les avantages et le coût de la persistance polyglotte ?",
+      "correct": "Chaque besoin est servi par l'outil adapté ; en contrepartie, chaque base est un système de plus à exploiter et à synchroniser.",
+      "distractors": [
+        "Une seule base sert tous les usages grâce à plusieurs moteurs internes ; en contrepartie, les licences coûtent nettement plus cher.",
+        "Les données sont toutes copiées dans chaque base pour la redondance ; en contrepartie, les écritures deviennent plus lentes.",
+        "Chaque microservice choisit son langage de requête ; en contrepartie, les développeurs doivent apprendre plusieurs dialectes SQL."
+      ]
+    }
+  ]
+}

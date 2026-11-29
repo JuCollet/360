@@ -1,0 +1,50 @@
+{
+  "number": 88,
+  "questions": [
+    {
+      "question": "Quels problèmes l'infrastructure as code résout-elle par rapport à une infrastructure créée à la main ?",
+      "correct": "Une infrastructure manuelle n'est ni reproductible, ni relue, ni traçable ; versionnée, chaque changement est relu et un environnement se recrée à l'identique.",
+      "distractors": [
+        "Une infrastructure manuelle coûte plus cher chez les fournisseurs cloud, qui facturent chaque intervention faite depuis la console web, contrairement aux appels d'API.",
+        "L'infrastructure as code supprime le besoin de sauvegardes, puisque tout peut être recréé, données comprises, à partir du code.",
+        "L'infrastructure as code rend les serveurs plus rapides, car les ressources créées par code sont optimisées par le fournisseur."
+      ]
+    },
+    {
+      "question": "Quelle différence entre une approche déclarative et des scripts impératifs ?",
+      "correct": "Un script impératif enchaîne des actions et gère lui-même l'existant ; le déclaratif décrit l'état souhaité et l'outil calcule les actions, de façon idempotente.",
+      "distractors": [
+        "Le déclaratif exécute les actions dans l'ordre exact où elles sont écrites, l'impératif les réordonne pour optimiser ; seul l'impératif est donc idempotent.",
+        "Le déclaratif ne sert qu'à la documentation, l'impératif à l'exécution ; on écrit les deux pour chaque ressource.",
+        "Le déclaratif est réservé à Kubernetes et l'impératif aux fournisseurs cloud ; ils ne peuvent pas être combinés."
+      ]
+    },
+    {
+      "question": "À quoi sert le fichier d'état de Terraform, et comment le gérer en équipe ?",
+      "correct": "Il associe chaque ressource déclarée à l'objet réel ; en équipe, on le place dans un état distant chiffré avec verrou, sans jamais l'éditer à la main.",
+      "distractors": [
+        "Il contient le code Terraform compilé ; en équipe, on le versionne dans Git avec le reste du code pour le relire.",
+        "Il liste les erreurs de la dernière exécution de Terraform ; en équipe, on le supprime avant chaque `apply` pour repartir d'un état propre et cohérent.",
+        "Il stocke les mots de passe des développeurs ; en équipe, chacun garde son propre fichier d'état sur son poste."
+      ]
+    },
+    {
+      "question": "Que signifie le symbole de remplacement dans un plan, et pourquoi est-il dangereux pour une base de données ?",
+      "correct": "La ressource sera détruite puis recréée, car l'attribut ne change pas en place ; pour une base, c'est la perte des données. On relit et on protège par `prevent_destroy`.",
+      "distractors": [
+        "La ressource sera déplacée dans une autre région du fournisseur, ce qui augmente la latence ; pour une base, cela ne cause qu'un ralentissement temporaire sans perte de données.",
+        "La ressource sera renommée sans autre effet ; pour une base, cela oblige seulement à changer la chaîne de connexion.",
+        "La ressource sera mise à jour vers la dernière version ; pour une base, cela déclenche une migration de schéma automatique."
+      ]
+    },
+    {
+      "question": "Qu'est-ce que la dérive, et comment la gérer ?",
+      "correct": "L'écart entre le code et la réalité, souvent dû à une intervention manuelle ; on le détecte par des plans réguliers et on reporte toute intervention dans le code.",
+      "distractors": [
+        "La différence de version entre Terraform et l'API du fournisseur cloud ; on la corrige en mettant à jour Terraform et tous ses modules chaque semaine, sans exception.",
+        "La lenteur progressive de l'infrastructure au fil du temps ; on la corrige en recréant toutes les ressources chaque mois.",
+        "Le décalage horaire entre les régions cloud ; on le gère en synchronisant les horloges de toutes les ressources."
+      ]
+    }
+  ]
+}

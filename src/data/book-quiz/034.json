@@ -1,0 +1,26 @@
+{
+  "number": 34,
+  "title": "Gestion des secrets",
+  "questions": [
+    {
+      "question": "Pourquoi une clé d'API placée dans une variable `VITE_` ou `NEXT_PUBLIC_` n'est-elle pas secrète ?",
+      "answer": "Ces variables sont remplacées par leur valeur au moment du build et intégrées au JavaScript livré au navigateur. N'importe quel visiteur peut la lire dans le code source ou les outils de développement. Une clé secrète doit rester côté serveur : le frontend appelle un backend, qui utilise la clé pour appeler le service tiers."
+    },
+    {
+      "question": "Une clé a été poussée par erreur dans un dépôt Git. Supprimer la ligne dans un nouveau commit suffit-il ?",
+      "answer": "Non. La clé reste dans l'historique Git, dans tous les clones et miroirs, et elle a pu être copiée par des robots dès sa publication. Il faut d'abord la révoquer chez le fournisseur et la remplacer, puis vérifier dans les journaux si elle a été utilisée. Réécrire l'historique peut compléter, mais ne remplace jamais la révocation."
+    },
+    {
+      "question": "Qu'apporte un gestionnaire de secrets par rapport à des variables d'environnement ?",
+      "answer": "Le chiffrement au repos, des droits fins par service, un journal d'audit des accès, la rotation automatisée et les secrets dynamiques. Les variables d'environnement ne sont ni chiffrées, ni auditées, ni renouvelées, et fuient facilement par les pages de diagnostic, les rapports d'erreur ou la description des conteneurs."
+    },
+    {
+      "question": "Qu'est-ce qu'un secret dynamique, et pourquoi limite-t-il l'impact d'une fuite ?",
+      "answer": "C'est un identifiant créé à la demande par le gestionnaire de secrets pour un client précis, par exemple un compte de base de données valable une heure avec des droits limités, puis supprimé automatiquement. S'il fuit, il expire rapidement, ses droits sont restreints, et le journal d'audit permet de savoir quelle instance l'avait obtenu."
+    },
+    {
+      "question": "Comment faire tourner un mot de passe de base de données sans interrompre le service ?",
+      "answer": "En passant par une période où l'ancien et le nouveau sont valides : on crée le nouveau mot de passe ou un second compte, on déploie la nouvelle valeur pour que les instances basculent progressivement, on vérifie que l'ancien n'est plus utilisé, puis on le révoque. Les instances encore sur l'ancienne valeur continuent de fonctionner pendant la transition."
+    }
+  ]
+}

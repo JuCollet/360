@@ -1,0 +1,50 @@
+{
+  "number": 77,
+  "questions": [
+    {
+      "question": "Quelle différence y a-t-il entre `commande > f.txt 2>&1` et `commande 2>&1 > f.txt` ?",
+      "correct": "Les redirections s'appliquent de gauche à droite : la première capture les deux flux, la seconde pas les erreurs.",
+      "distractors": [
+        "Les deux sont équivalentes : le shell réordonne les redirections pour envoyer d'abord la sortie standard, puis la sortie d'erreur.",
+        "La première laisse les erreurs à l'écran et la seconde envoie tout dans le fichier, car `2>&1` doit précéder la redirection du fichier.",
+        "La première écrase le fichier et la seconde y ajoute la sortie à la fin, comme le ferait l'opérateur `>>`."
+      ]
+    },
+    {
+      "question": "Pourquoi la commande `curl $URL | jq .` peut-elle passer pour un succès alors que la requête a échoué, et comment l'éviter ?",
+      "correct": "Un tube renvoie le code de sa dernière commande, ici jq ; pipefail le fait échouer si une étape échoue.",
+      "distractors": [
+        "curl renvoie toujours 0 même en cas d'erreur réseau, et seule l'option `-v` permet de voir l'échec dans la sortie standard.",
+        "jq transforme les erreurs de curl en JSON valide, ce qui empêche le shell de les détecter ; il faut remplacer jq par grep.",
+        "La variable `$URL` est évaluée après l'exécution du tube, si bien que curl reçoit une chaîne vide sans signaler d'erreur."
+      ]
+    },
+    {
+      "question": "Comment obtenir les dix adresses IP les plus fréquentes d'un journal d'accès, et pourquoi faut-il trier avant uniq ?",
+      "correct": "Extraire la colonne, `sort`, `uniq -c`, `sort -rn`, `head` ; uniq ne fusionne que les doublons consécutifs.",
+      "distractors": [
+        "Utiliser `uniq -c` puis `head`, sans tri ; `sort` est inutile car uniq trie lui-même les lignes avant de les compter.",
+        "Utiliser `grep -c` sur chaque adresse ; on trie avant uniq uniquement pour accélérer le traitement des gros fichiers.",
+        "Utiliser `wc -l` puis `sort` ; uniq doit venir après le tri car il ne sait pas lire les adresses IPv6 non triées."
+      ]
+    },
+    {
+      "question": "Pourquoi faut-il entourer les variables de guillemets doubles dans un script, et à quoi servent les guillemets simples ?",
+      "correct": "Sans guillemets, la valeur est découpée sur les espaces et les jokers développés ; les simples empêchent tout remplacement, pour grep, awk ou jq.",
+      "distractors": [
+        "Les guillemets doubles rendent la variable en lecture seule ; les simples permettent de la modifier dans les sous-shells.",
+        "Les guillemets doubles accélèrent le script en évitant une copie de la variable en mémoire ; les guillemets simples servent uniquement aux commentaires.",
+        "Les guillemets doubles transforment la variable en tableau ; les simples la convertissent en nombre pour les calculs."
+      ]
+    },
+    {
+      "question": "Que fait l'en-tête `set -euo pipefail` et quel accident évite-t-il ?",
+      "correct": "-e arrête à la première erreur, -u refuse les variables non définies, pipefail fait échouer un tube ; cela évite un `rm -rf \"$DOSSIER/\"` sur la racine.",
+      "distractors": [
+        "-e active l'écho de chaque commande, -u passe en mode Unicode, pipefail redirige les erreurs vers un fichier de journal.",
+        "-e exporte automatiquement toutes les variables, -u met à jour le shell, pipefail désactive les tubes ; ensemble, ils rendent les scripts compatibles avec sh.",
+        "-e chiffre les variables, -u exécute le script en tant qu'utilisateur courant, pipefail limite la durée des tubes."
+      ]
+    }
+  ]
+}

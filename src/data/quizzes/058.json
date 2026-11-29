@@ -1,0 +1,50 @@
+{
+  "number": 58,
+  "questions": [
+    {
+      "question": "Quel problème de couplage le pattern Observer résout-il ?",
+      "correct": "Le sujet ne connaît qu'une interface minimale : on ajoute une réaction en abonnant un observateur, sans le modifier.",
+      "distractors": [
+        "Il supprime toute dépendance entre modules en remplaçant les appels de méthode par des requêtes HTTP entre les composants.",
+        "Il garantit que toutes les réactions s'exécutent dans une même transaction, ce qui évite les incohérences entre modules.",
+        "Il empêche plusieurs modules de modifier le même objet en même temps, grâce à un verrou posé par le sujet sur ses observateurs."
+      ]
+    },
+    {
+      "question": "Quelles sont les conséquences d'une notification synchrone, et comment les limiter ?",
+      "correct": "Un observateur lent ou en erreur bloque ou fait échouer le sujet, et l'ordre crée des dépendances ; on protège chaque appel, on rend asynchrone ce qui est long.",
+      "distractors": [
+        "Les observateurs reçoivent les notifications dans le désordre à cause du réseau ; on ajoute un horodatage à chaque notification pour les réordonner à l'arrivée.",
+        "La notification synchrone est perdue si aucun observateur n'est abonné ; on la stocke dans une file jusqu'à l'arrivée d'un observateur.",
+        "Les observateurs reçoivent plusieurs fois la même notification ; on les rend idempotents en mémorisant chaque notification déjà reçue."
+      ]
+    },
+    {
+      "question": "Qu'est-ce que le problème de l'observateur oublié, et comment l'éviter en JavaScript ?",
+      "correct": "Le sujet garde une référence vers l'observateur, qui ne peut pas être libéré ; on associe chaque abonnement à un désabonnement, par exemple dans `useEffect`.",
+      "distractors": [
+        "L'observateur oublie de traiter certaines notifications pendant qu'il dort ; on lui ajoute une file d'attente qui rejoue les notifications manquées à son réveil.",
+        "Le sujet oublie un observateur lors d'une notification ; on trie la liste des observateurs avant chaque boucle de notification.",
+        "L'observateur est supprimé par le ramasse-miettes avant d'avoir reçu la notification ; on le garde en variable globale pour l'éviter."
+      ]
+    },
+    {
+      "question": "Qu'apporte le pub/sub par rapport à l'Observer classique, et pourquoi Spring propose-t-il un écouteur lié à la transaction ?",
+      "correct": "Un intermédiaire découple émetteurs et abonnés ; `AFTER_COMMIT` évite de réagir à une opération annulée, mais l'événement en mémoire peut se perdre (d'où l'outbox).",
+      "distractors": [
+        "Le pub/sub garantit la livraison exactement une fois ; l'écouteur transactionnel permet d'annuler la transaction si un abonné échoue.",
+        "Le pub/sub est plus rapide car il évite tout passage par le réseau ; l'écouteur transactionnel exécute les abonnés avant le commit pour gagner du temps sur la réponse.",
+        "Le pub/sub impose un seul abonné par canal ; l'écouteur transactionnel permet d'en ajouter d'autres sans modifier la configuration."
+      ]
+    },
+    {
+      "question": "Quels sont les risques d'un usage excessif des événements ?",
+      "correct": "Un flux invisible, des cascades ou boucles d'événements, des événements trop génériques et des événements détournés pour obtenir une réponse.",
+      "distractors": [
+        "Une consommation mémoire excessive, chaque événement émis étant conservé indéfiniment par la machine virtuelle qui l'a produit, même après traitement.",
+        "Une impossibilité de tester le code, les frameworks de test ne sachant pas simuler l'émission d'un événement.",
+        "Une perte de performance réseau, chaque événement étant diffusé à toutes les machines du centre de données."
+      ]
+    }
+  ]
+}

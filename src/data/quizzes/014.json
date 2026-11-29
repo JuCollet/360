@@ -1,0 +1,50 @@
+{
+  "number": 14,
+  "questions": [
+    {
+      "question": "Pourquoi un index accélère-t-il certaines lectures mais ralentit-il toujours les écritures ?",
+      "correct": "L'index évite de parcourir toute la table, mais c'est une structure séparée que chaque écriture doit aussi mettre à jour.",
+      "distractors": [
+        "L'index garde la table entière en mémoire, ce qui accélère les lectures mais oblige à verrouiller toute la table pendant chaque écriture.",
+        "L'index compresse les données lues, ce qui accélère les lectures mais impose de décompresser et recompresser la table à chaque écriture.",
+        "L'index ne ralentit les écritures que pendant sa création ; ensuite, il est mis à jour en arrière-plan sans aucun coût pour les transactions."
+      ]
+    },
+    {
+      "question": "Une table contient 10 millions de lignes, dont 95 % avec `actif = true`. Pourquoi la base ignore-t-elle l'index sur `actif` pour `WHERE actif = true` ?",
+      "correct": "La requête n'est pas sélective : des millions d'accès aléatoires coûteraient plus qu'un parcours séquentiel de la table.",
+      "distractors": [
+        "Les index ne fonctionnent pas sur les colonnes booléennes, car il n'existe que deux valeurs possibles à trier dans l'arbre.",
+        "L'index n'est utilisé que pour les valeurs minoritaires ; il faudrait réécrire la condition en `WHERE NOT actif = false` pour qu'il serve.",
+        "Le planificateur ignore les index tant que la table n'a pas été analysée au moins une fois depuis la création de l'index."
+      ]
+    },
+    {
+      "question": "Avec un index sur `(client_id, date)`, quelles requêtes peuvent l'utiliser efficacement, et laquelle ne le peut pas ?",
+      "correct": "Un filtre sur `client_id` seul ou avec une condition sur `date` l'utilise ; un filtre sur `date` seul ne le peut pas efficacement.",
+      "distractors": [
+        "Un filtre sur `date` seul l'utilise, car c'est la dernière colonne de l'index ; un filtre sur `client_id` seul exige un index séparé.",
+        "Toutes les combinaisons l'utilisent aussi bien, car la base réordonne les colonnes de l'index selon la requête au moment de l'exécution.",
+        "Seul un filtre sur les deux colonnes à la fois l'utilise ; un filtre sur une seule colonne, quelle qu'elle soit, déclenche un parcours complet."
+      ]
+    },
+    {
+      "question": "Pourquoi `WHERE lower(email) = 'x'` n'utilise-t-il pas un index sur `email`, et comment corriger ?",
+      "correct": "L'index est trié sur les valeurs brutes, pas sur `lower(email)` ; on crée un index sur expression ou on stocke l'e-mail normalisé.",
+      "distractors": [
+        "Les index ignorent les chaînes en minuscules ; il faut écrire la requête avec `upper(email)`, que la base sait associer à l'index existant.",
+        "La fonction `lower` désactive le cache de requêtes ; il suffit d'ajouter un `ANALYZE` sur la table pour que l'index soit de nouveau pris en compte.",
+        "Les index ne s'appliquent qu'aux colonnes numériques ; il faut stocker un hachage numérique de l'e-mail et indexer ce hachage."
+      ]
+    },
+    {
+      "question": "Qu'est-ce qu'un index couvrant et quel avantage apporte-t-il ?",
+      "correct": "Un index qui contient toutes les colonnes demandées : la base répond sans lire la table, au prix d'un index plus gros.",
+      "distractors": [
+        "Un index qui couvre toutes les lignes de la table, y compris les valeurs NULL, ce qui permet de l'utiliser pour les jointures externes sans surcoût.",
+        "Un index partagé entre plusieurs tables, qui évite de dupliquer les clés étrangères et réduit la taille totale de la base sur le disque.",
+        "Un index reconstruit automatiquement chaque nuit, qui couvre ainsi les nouvelles lignes sans ralentir les écritures dans la journée."
+      ]
+    }
+  ]
+}

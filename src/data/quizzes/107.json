@@ -1,0 +1,50 @@
+{
+  "number": 107,
+  "questions": [
+    {
+      "question": "Qu'est-ce que WebAssembly, et en quoi diffère-t-il de JavaScript dans la façon dont le moteur l'exécute ?",
+      "correct": "Un format binaire typé pour une machine à pile, compilé depuis Rust ou C ; validé puis compilé sans formes d'objets ni désoptimisation, d'où des performances prévisibles.",
+      "distractors": [
+        "Une version compressée et minifiée de JavaScript, que le moteur décompresse puis interprète ligne à ligne, ce qui accélère surtout le téléchargement des scripts sur mobile.",
+        "Un langage de script exécuté directement par le processeur, sans aucune validation ni isolation par le navigateur.",
+        "Un format d'images vectorielles que le moteur rend sur la carte graphique, plus rapide que le DOM."
+      ]
+    },
+    {
+      "question": "Sur quels principes repose la sécurité d'un module WebAssembly ?",
+      "correct": "Aucune capacité par défaut, seulement les imports fournis par l'hôte, et une mémoire linéaire vérifiée aux bornes, isolée de l'hôte.",
+      "distractors": [
+        "Le module est signé par l'éditeur et le navigateur vérifie la signature, ce qui empêche tout bogue mémoire.",
+        "Le module s'exécute dans un processus séparé avec les droits de l'utilisateur, et il est protégé par l'antivirus du système qui analyse chaque instruction.",
+        "Le module accède directement au DOM, mais seulement en lecture, ce qui empêche toute modification malveillante."
+      ]
+    },
+    {
+      "question": "Pourquoi un module WebAssembly appelé très souvent depuis JavaScript peut-il être plus lent que du JavaScript pur ?",
+      "correct": "Seuls les nombres traversent directement : chaînes et tableaux sont encodés et copiés, si bien que de nombreux petits appels passent leur temps aux frontières.",
+      "distractors": [
+        "Chaque appel recompile entièrement le module en code machine, ce qui coûte plusieurs millisecondes à chaque passage de frontière entre JavaScript et WebAssembly.",
+        "WebAssembly s'exécute toujours dans un worker séparé, ce qui impose un message asynchrone pour chaque appel.",
+        "WebAssembly est interprété, contrairement à JavaScript qui est compilé à la volée, d'où une lenteur générale."
+      ]
+    },
+    {
+      "question": "Dans quels cas WebAssembly apporte-t-il un vrai gain dans une application web, et dans quels cas n'apporte-t-il rien ?",
+      "correct": "Gain pour le calcul intensif (images, codecs, cryptographie) et pour porter des bibliothèques natives ; aucun gain pour une interface limitée par le DOM ou le réseau.",
+      "distractors": [
+        "Gain pour toute interface React, car le rendu du DOM est plus rapide en WebAssembly ; aucun gain pour le calcul.",
+        "Gain pour les requêtes réseau, qui passent par un protocole binaire plus rapide que fetch ; aucun gain en revanche pour le traitement d'images ou la cryptographie.",
+        "Gain uniquement pour les jeux en 3D ; aucun gain pour toute autre application web, quelle qu'elle soit."
+      ]
+    },
+    {
+      "question": "Qu'apporte WASI, et comment se situe un module WebAssembly par rapport à un conteneur côté serveur ?",
+      "correct": "WASI standardise l'accès au système par capacités ; un module est portable, démarre très vite et reste isolé, un conteneur exécute tout programme Linux : ils sont complémentaires.",
+      "distractors": [
+        "WASI remplace le noyau Linux par un noyau WebAssembly minimal ; un module embarque alors son propre système de fichiers complet, exactement comme une image de conteneur Docker.",
+        "WASI permet d'exécuter WebAssembly dans un conteneur Docker uniquement ; un module est donc toujours plus lent.",
+        "WASI donne au module un accès complet au système hôte ; il remplace les conteneurs pour toutes les applications."
+      ]
+    }
+  ]
+}

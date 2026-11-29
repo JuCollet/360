@@ -1,0 +1,26 @@
+{
+  "number": 108,
+  "title": "Comment fonctionne un LLM",
+  "questions": [
+    {
+      "question": "Quelle est l'opération de base d'un LLM, et comment en découle une réponse de plusieurs paragraphes ?",
+      "answer": "À partir d'une suite de tokens, le modèle calcule une distribution de probabilités sur le token suivant. On choisit un token dans cette distribution, on l'ajoute au texte, et on relance le calcul. Une réponse longue est donc une boucle de centaines de prédictions successives, chacune conditionnée par tout ce qui précède, sans retour en arrière possible sur un token déjà émis."
+    },
+    {
+      "question": "Qu'est-ce qu'un token, et quelles conséquences pratiques le découpage en tokens a-t-il pour un développeur ?",
+      "answer": "Un token est un morceau de texte issu d'un découpage appris, souvent par codage par paires d'octets : mot courant, sous-mot ou octet. Les limites de contexte, les prix et la vitesse s'expriment en tokens, et une même phrase consomme plus de tokens en français ou dans une écriture non latine qu'en anglais. Le modèle ne voit pas les lettres, ce qui rend difficiles le comptage de caractères ou certaines manipulations de chaînes et de nombres."
+    },
+    {
+      "question": "Expliquez le rôle de l'attention et la raison pour laquelle un long contexte coûte cher.",
+      "answer": "L'attention permet à chaque token d'aller chercher l'information pertinente dans les tokens précédents : sa requête est comparée aux clés des autres, et il reçoit un mélange de leurs valeurs pondéré par ces ressemblances. Elle résout ainsi les références et les dépendances lointaines. Comme chaque token se compare à tous les précédents, le calcul croît comme le carré de la longueur, et le cache des clés et des valeurs grossit avec le contexte."
+    },
+    {
+      "question": "Quelle différence y a-t-il entre un modèle de base et un assistant, et comment passe-t-on de l'un à l'autre ?",
+      "answer": "Le modèle de base, issu du préentraînement sur d'immenses corpus, complète du texte de façon plausible mais ne suit pas les instructions. Le post-entraînement le transforme en assistant : réglage par instructions sur des exemples de dialogues, puis apprentissage par renforcement à partir de comparaisons de réponses faites par des humains ou par un modèle guidé par des principes. Cette phase apprend le format de la conversation, le respect du prompt système, la prudence et parfois le raisonnement avant la réponse."
+    },
+    {
+      "question": "Pourquoi un LLM hallucine-t-il, et quelles parades une application peut-elle mettre en place ?",
+      "answer": "Le modèle produit la suite la plus plausible, et quand l'information lui manque ou est mal retenue dans ses paramètres, la suite plausible a la forme d'une bonne réponse sans en avoir le contenu. Ses connaissances sont compressées et s'arrêtent à une date de coupure. Les parades consistent à fournir les faits dans le contexte, par RAG ou par des outils, à demander de citer les sources, à vérifier automatiquement ce qui peut l'être et à garder une validation humaine pour les décisions importantes."
+    }
+  ]
+}

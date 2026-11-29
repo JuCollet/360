@@ -1,0 +1,50 @@
+{
+  "number": 90,
+  "questions": [
+    {
+      "question": "Quelle différence entre un monorepo et un monolithe ?",
+      "correct": "Un monorepo organise le code source (plusieurs projets dans un dépôt) ; un monolithe est une architecture d'exécution (une seule unité déployée).",
+      "distractors": [
+        "Un monorepo impose un seul déploiement pour tous ses projets ; un monolithe, lui, peut être réparti sur plusieurs dépôts indépendants les uns des autres.",
+        "Ce sont deux noms de la même chose, monorepo étant le terme utilisé dans l'écosystème JavaScript.",
+        "Un monorepo contient uniquement des bibliothèques ; un monolithe contient uniquement des applications déployables."
+      ]
+    },
+    {
+      "question": "Comment fonctionne le cache de construction d'un outil comme Turborepo ou Nx ?",
+      "correct": "L'outil calcule une empreinte des entrées de chaque tâche ; si elle a déjà été vue, il restitue ses sorties et journaux sans la relancer.",
+      "distractors": [
+        "L'outil garde en mémoire tous les processus de construction entre deux exécutions, ce qui évite de les relancer et de relire les fichiers sources.",
+        "L'outil compare les dates de modification des fichiers et relance une tâche dès qu'un fichier du dépôt a changé.",
+        "L'outil compile les tâches en un seul binaire, ce qui supprime le besoin de relancer les constructions."
+      ]
+    },
+    {
+      "question": "Pourquoi une entrée non déclarée est-elle dangereuse pour le cache ?",
+      "correct": "Deux exécutions avec des valeurs différentes ont la même empreinte : le cache peut restituer un build de préproduction déployé en production.",
+      "distractors": [
+        "Une entrée non déclarée empêche simplement toute mise en cache de la tâche concernée, ce qui ralentit les constructions sans autre conséquence sur le résultat produit.",
+        "Une entrée non déclarée est chiffrée par l'outil, ce qui rend les journaux illisibles pour les développeurs.",
+        "Une entrée non déclarée fait échouer la tâche à chaque exécution, ce qui bloque immédiatement le pipeline."
+      ]
+    },
+    {
+      "question": "Comment un outil de monorepo détermine-t-il les projets touchés par une demande de fusion ?",
+      "correct": "Il compare à la base de fusion pour lister les fichiers modifiés, en déduit les packages concernés puis ajoute ceux qui en dépendent.",
+      "distractors": [
+        "Il relance toujours tous les projets, la détection des projets touchés étant trop risquée pour être fiable.",
+        "Il interroge les développeurs à chaque demande de fusion pour qu'ils indiquent eux-mêmes la liste des projets qu'ils ont modifiés.",
+        "Il lit les messages de commit, qui doivent mentionner explicitement le nom des projets modifiés."
+      ]
+    },
+    {
+      "question": "Quelles frontières mettre en place entre les packages d'un monorepo, et pourquoi ?",
+      "correct": "Une API publique par package, des directions de dépendance vérifiées, pas de cycles et des propriétaires : sinon le graphe s'enchevêtre.",
+      "distractors": [
+        "Un dépôt Git séparé par package, synchronisé avec le monorepo par une tâche planifiée chaque nuit, pour empêcher techniquement les imports croisés.",
+        "Un langage différent par package, pour empêcher techniquement les imports entre packages voisins.",
+        "Aucune frontière, la facilité d'import étant précisément l'intérêt principal d'un monorepo."
+      ]
+    }
+  ]
+}

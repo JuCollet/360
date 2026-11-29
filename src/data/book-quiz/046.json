@@ -1,0 +1,26 @@
+{
+  "number": 46,
+  "title": "Monolithe, monolithe modulaire, microservices",
+  "questions": [
+    {
+      "question": "Quelle différence fait-on entre découpage logique et découpage physique, et pourquoi est-elle importante dans ce débat ?",
+      "answer": "Le découpage logique sépare le code en parties aux responsabilités claires, avec des frontières respectées ; le découpage physique sépare les unités de déploiement, qui communiquent par le réseau. Beaucoup de bénéfices attendus des microservices (code lisible, évolutions localisées) viennent du découpage logique, qu'un monolithe modulaire offre sans payer le coût du réseau et de l'exploitation."
+    },
+    {
+      "question": "Qu'est-ce qu'un monolithe modulaire et comment empêcher ses frontières de s'éroder ?",
+      "answer": "Une seule unité de déploiement divisée en modules alignés sur le métier, chacun avec une interface publique réduite et ses propres tables, communiquant par cette interface ou par des événements internes. Les frontières doivent être vérifiées automatiquement, par des tests d'architecture, des modules du langage ou un outil comme Spring Modulith, sinon elles disparaissent avec le temps."
+    },
+    {
+      "question": "Pourquoi une opération qui touche plusieurs microservices ne peut-elle pas être une simple transaction, et que fait-on à la place ?",
+      "answer": "Chaque service possède sa propre base, donc aucune transaction ACID ne couvre l'ensemble. On utilise une saga : une suite d'étapes locales enchaînées par des événements (publiés de façon fiable avec l'outbox), chacune ayant une action de compensation en cas d'échec ultérieur. Le système devient cohérent à terme."
+    },
+    {
+      "question": "Qu'est-ce que la loi de Conway et quel lien a-t-elle avec les microservices ?",
+      "answer": "L'architecture d'un système reflète la structure de communication de l'organisation qui le construit. Les microservices sont surtout utiles pour permettre à plusieurs équipes autonomes de livrer indépendamment ; une petite équipe qui maintient de nombreux services en paie les coûts sans en tirer le bénéfice d'autonomie."
+    },
+    {
+      "question": "Qu'est-ce qu'un monolithe distribué, et comment le motif de l'étrangleur aide-t-il à migrer proprement ?",
+      "answer": "Ce sont des services qui partagent une base, s'appellent en chaîne de façon synchrone et doivent être déployés ensemble : ils cumulent les coûts du réseau et le couplage du monolithe. Le motif de l'étrangleur place une façade devant l'ancien système, reconstruit les fonctionnalités une à une dans de nouveaux services et redirige progressivement leurs routes, sans réécriture complète."
+    }
+  ]
+}

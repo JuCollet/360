@@ -1,0 +1,26 @@
+{
+  "number": 115,
+  "title": "Fenêtre de contexte et context engineering",
+  "questions": [
+    {
+      "question": "Pourquoi remplir une grande fenêtre de contexte avec tout ce qui pourrait servir est-il une mauvaise stratégie ?",
+      "answer": "Un contexte plus long coûte plus cher à chaque appel et augmente le temps jusqu'au premier token. Il dégrade aussi la qualité : les informations du milieu sont moins bien exploitées, les passages non pertinents distraient le modèle, les erreurs de l'historique se propagent et les consignes initiales perdent de leur poids. Les tests de recherche d'aiguille, bien réussis, ne mesurent pas le raisonnement sur un contenu dispersé. Le meilleur contexte est le plus petit ensemble pertinent."
+    },
+    {
+      "question": "Pourquoi le contexte d'une boucle agentique grossit-il vite, et comment le limiter dès la conception des outils ?",
+      "answer": "Chaque tour ajoute la demande d'appel et le résultat de l'outil à l'historique, renvoyé en entier au tour suivant, si bien que des lectures de fichiers et des recherches déjà exploitées restent dans le contexte. On limite cela avec des outils qui renvoient peu, résultats paginés, champs utiles, erreurs résumées, sorties tronquées, et en renvoyant des identifiants ou des chemins qui permettent de recharger un contenu à la demande plutôt que le contenu complet."
+    },
+    {
+      "question": "Comment fonctionne la mise en cache du prompt, et qu'est-ce qui peut l'annuler ?",
+      "answer": "Quand deux appels commencent par exactement le même préfixe, le fournisseur réutilise les calculs faits sur ce préfixe ; les tokens lus en cache coûtent une fraction du prix et le premier token arrive plus vite. Le moindre changement dans le préfixe invalide tout ce qui suit : date ou identifiant placés au début, ordre des outils ou des clés JSON instable, modification de l'historique ancien. On met le stable au début et le variable à la fin, et l'on surveille le taux de lecture en cache."
+    },
+    {
+      "question": "Qu'est-ce que la compaction, et que doit conserver le résumé ?",
+      "answer": "Quand le contexte approche d'un seuil, on demande au modèle un résumé structuré de l'état de la tâche et l'on repart d'un contexte neuf avec le prompt système, ce résumé et les derniers échanges. Le résumé conserve ce qui ne se retrouve pas ailleurs : objectif formulé par l'utilisateur, décisions et raisons, contraintes, identifiants et chemins, tentatives échouées, prochaine étape. Il peut abandonner ce qui se recharge, comme le contenu des fichiers."
+    },
+    {
+      "question": "Citer deux façons de sortir de l'information du contexte principal plutôt que de la compresser.",
+      "answer": "Les notes externes : l'agent écrit et relit un fichier de suivi, décisions, choses faites et à faire, qui survit à la compaction et aux redémarrages. Les sous-agents : une tâche d'exploration coûteuse est confiée à un agent qui a son propre contexte, consomme ses tokens puis renvoie un résultat condensé, ce qui garde le contexte principal centré sur la tâche, au prix d'appels supplémentaires et d'une perte d'information."
+    }
+  ]
+}

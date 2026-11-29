@@ -1,125 +1,124 @@
 ---
 import { getCollection, render } from "astro:content";
 import Base from "../../../layouts/Base.astro";
-import { TOUS_LES_COURS, partieDe, urlCours, urlPartie, urlQuiz } from "../../../lib/livre";
-import { typo } from "../../../lib/rehype-typo-francaise.mjs";
+import { ALL_COURSES, partOf, courseUrl, partUrl, quizUrl } from "../../../lib/book";
+import { frenchTypography } from "../../../lib/french-typography.mjs";
 
 export async function getStaticPaths() {
-  const cours = await getCollection("cours");
-  return cours.map((entree) => ({ params: { slug: entree.id }, props: { entree } }));
+  const entries = await getCollection("courses");
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 }
-const { entree } = Astro.props;
-const { Content } = await render(entree);
-const { numero, titre, objectif } = entree.data;
-const partie = partieDe(numero);
-const i = TOUS_LES_COURS.findIndex((c) => c.numero === numero);
-const precedent = TOUS_LES_COURS[i - 1];
-const suivant = TOUS_LES_COURS[i + 1];
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { number, title, goal } = entry.data;
+const part = partOf(number);
+const i = ALL_COURSES.findIndex((c) => c.number === number);
+const course = ALL_COURSES[i];
+const previous = ALL_COURSES[i - 1];
+const next = ALL_COURSES[i + 1];
 ---
-<Base titre={titre} description={objectif} fil={{ texte: `${partie.numero} · ${partie.nom}`, href: urlPartie(partie) }}>
-  <main class="conteneur">
-    <header class="entete">
-      <p class="sur-titre">Cours {numero}</p>
-      <h1 class="titre">{typo(titre)}</h1>
-      <p class="objectif">{typo(objectif)}</p>
+<Base title={title} description={goal} breadcrumb={{ label: `${part.number} · ${part.name}`, href: partUrl(part) }}>
+  <main class="container">
+    <header class="page-header">
+      <p class="eyebrow">Cours {number}</p>
+      <h1 class="title">{frenchTypography(title)}</h1>
+      <p class="goal">{frenchTypography(goal)}</p>
     </header>
 
-    <article class="prose" data-numero={numero}>
+    <article class="prose" data-number={number}>
       <Content />
     </article>
 
-    <section class="validation" aria-labelledby="titre-validation">
-      <h2 id="titre-validation" class="visuellement-cache">Valider ce cours</h2>
-      <p class="statut" id="statut">5 questions à choix multiple. 4 bonnes réponses valident le cours.</p>
-      <a class="bouton plein" id="bouton-quiz" href={urlQuiz(entree)}>Répondre au quiz</a>
+    <section class="quiz-call" aria-labelledby="quiz-call-title">
+      <h2 id="quiz-call-title" class="visually-hidden">Valider ce cours</h2>
+      <p class="status" id="quiz-status">5 questions à choix multiple. 4 bonnes réponses valident le cours.</p>
+      <a class="button full" id="quiz-button" href={quizUrl(course)}>Répondre au quiz</a>
     </section>
 
-    <nav class="voisins" aria-label="Cours voisins">
-      {precedent ? <a href={urlCours(precedent)} class="voisin"><span>← Précédent</span>{precedent.numero}. {precedent.titre}</a> : <span />}
-      {suivant && <a href={urlCours(suivant)} class="voisin droite"><span>Suivant →</span>{suivant.numero}. {suivant.titre}</a>}
+    <nav class="neighbours" aria-label="Cours voisins">
+      {previous ? <a href={courseUrl(previous)} class="neighbour"><span>← Précédent</span>{previous.number}. {previous.title}</a> : <span />}
+      {next && <a href={courseUrl(next)} class="neighbour end"><span>Suivant →</span>{next.number}. {next.title}</a>}
     </nav>
   </main>
 
   <script>
-    import { lire, marquerOuvert, EVENEMENT_MAJ } from "../../../scripts/progression";
-    const numero = Number(document.querySelector<HTMLElement>(".prose")!.dataset.numero);
+    import { readProgress, markOpened, PROGRESS_UPDATED } from "../../../scripts/progress";
+    const courseNumber = Number(document.querySelector<HTMLElement>(".prose")!.dataset.number);
 
-    function afficher() {
-      const valide = lire().valides[numero];
-      if (!valide) return;
-      document.getElementById("statut")!.innerHTML = `<strong class="ok">✓ Cours validé</strong> avec ${valide.score}/5.`;
-      const bouton = document.getElementById("bouton-quiz")!;
-      bouton.textContent = "Refaire le quiz";
-      bouton.classList.add("secondaire");
+    function render() {
+      const completed = readProgress().completed[courseNumber];
+      if (!completed) return;
+      document.getElementById("quiz-status")!.innerHTML = `<strong class="success">✓ Cours validé</strong> avec ${completed.score}/5.`;
+      const button = document.getElementById("quiz-button")!;
+      button.textContent = "Refaire le quiz";
+      button.classList.add("secondary");
     }
 
-    marquerOuvert(numero);
-    afficher();
-    window.addEventListener(EVENEMENT_MAJ, afficher);
+    markOpened(courseNumber);
+    render();
+    window.addEventListener(PROGRESS_UPDATED, render);
   </script>
 
   <style>
-    .entete { padding: 32px 0 8px; }
-    .sur-titre { font: 600 0.78rem var(--sans); text-transform: uppercase; letter-spacing: 0.08em; color: var(--texte-doux); margin: 0 0 10px; }
-    .titre { font: 700 clamp(1.8rem, 7.5vw, 2.5rem)/1.15 var(--serif); margin: 0; overflow-wrap: anywhere; }
-    .objectif { font: 1rem/1.5 var(--sans); color: var(--texte-doux); margin: 12px 0 0; }
+    .page-header { padding: 32px 0 8px; }
+    .eyebrow { font: 600 0.78rem var(--sans); text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin: 0 0 10px; }
+    .title { font: 700 clamp(1.8rem, 7.5vw, 2.5rem)/1.15 var(--serif); margin: 0; overflow-wrap: anywhere; }
+    .goal { font: 1rem/1.5 var(--sans); color: var(--text-muted); margin: 12px 0 0; }
 
-    .validation {
+    .quiz-call {
       margin: 48px 0 0; padding: 20px; border-radius: 16px;
-      background: var(--fond); border: 1px solid var(--trait);
+      background: var(--bg); border: 1px solid var(--border);
     }
-    .validation .statut { margin: 0 0 14px; font-size: 0.95rem; color: var(--texte-doux); }
-    .validation .bouton { border: 0; }
-    .validation .bouton.secondaire { background: var(--fond); color: var(--texte); border: 1px solid var(--trait); }
-    .validation :global(.ok) { color: var(--ok); }
+    .quiz-call .status { margin: 0 0 14px; font-size: 0.95rem; color: var(--text-muted); }
+    .quiz-call .button { border: 0; }
+    .quiz-call .button.secondary { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+    .quiz-call :global(.success) { color: var(--success); }
 
-    .voisins { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 32px; }
-    .voisin {
-      display: grid; gap: 4px; padding: 12px; background: var(--fond); border: 1px solid var(--trait); border-radius: 12px;
+    .neighbours { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 32px; }
+    .neighbour {
+      display: grid; gap: 4px; padding: 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
       text-decoration: none; font-size: 0.88rem; line-height: 1.3;
     }
-    .voisin span { font-size: 0.75rem; color: var(--texte-doux); }
-    .voisin.droite { text-align: right; }
+    .neighbour span { font-size: 0.75rem; color: var(--text-muted); }
+    .neighbour.end { text-align: right; }
 
-    /* Corps du cours */
+    /* Course text */
     .prose { font-family: var(--serif); font-size: 1.1rem; line-height: 1.7; overflow-wrap: break-word; hyphens: auto; }
     .prose :global(p) { margin: 0 0 1.1em; }
-    .prose :global(h2) {
-      font: 700 1.4rem/1.3 var(--serif); margin: 2em 0 0.6em; hyphens: manual;
-    }
+    .prose :global(h2) { font: 700 1.4rem/1.3 var(--serif); margin: 2em 0 0.6em; hyphens: manual; }
     .prose :global(h3) { font: 700 1.15rem/1.35 var(--serif); margin: 1.8em 0 0.5em; }
     .prose :global(strong) { font-weight: 650; }
     .prose :global(ul), .prose :global(ol) { padding-left: 1.3em; margin: 0 0 1.1em; }
     .prose :global(li) { margin: 0.3em 0; }
     .prose :global(blockquote) {
-      margin: 1.2em 0; padding: 0.2em 0 0.2em 1em; border-left: 3px solid var(--trait); color: var(--texte-doux);
+      margin: 1.2em 0; padding: 0.2em 0 0.2em 1em; border-left: 3px solid var(--border); color: var(--text-muted);
     }
     .prose :global(:not(pre) > code) {
-      font-family: var(--code); font-size: 0.84em; background: var(--code-fond);
+      font-family: var(--code); font-size: 0.84em; background: var(--code-bg);
       padding: 0.1em 0.3em; border-radius: 4px; hyphens: none; overflow-wrap: anywhere;
     }
     .prose :global(pre) {
       font-family: var(--code); font-size: 0.82rem; line-height: 1.55;
-      background: var(--code-fond) !important; border: 1px solid var(--trait); border-radius: 10px;
+      background: var(--code-bg) !important; border: 1px solid var(--border);
       padding: 14px 16px; margin: 1.3em -16px; overflow-x: auto; hyphens: none;
       border-left: 0; border-right: 0; border-radius: 0;
     }
     @media (min-width: 720px) {
-      .prose :global(pre) { margin: 1.3em 0; border: 1px solid var(--trait); border-radius: 10px; }
+      .prose :global(pre) { margin: 1.3em 0; border: 1px solid var(--border); border-radius: 10px; }
     }
     .prose :global(pre span) { color: var(--shiki-light); }
     @media (prefers-color-scheme: dark) {
       .prose :global(pre span) { color: var(--shiki-dark); }
     }
-    .prose :global(aside.retenir) {
+    .prose :global(aside.key-takeaways) {
       margin: 2.4em 0 0; padding: 18px 20px; border-radius: 14px;
-      background: var(--fond); border: 1px solid var(--trait);
+      background: var(--bg); border: 1px solid var(--border);
       font-size: 1.02rem; line-height: 1.6;
     }
-    .prose :global(aside.retenir::before) {
+    .prose :global(aside.key-takeaways::before) {
       content: "À retenir"; display: block; margin-bottom: 8px;
-      font: 700 0.78rem var(--sans); text-transform: uppercase; letter-spacing: 0.08em; color: var(--texte-doux);
+      font: 700 0.78rem var(--sans); text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted);
     }
-    .prose :global(aside.retenir p:last-child) { margin-bottom: 0; }
+    .prose :global(aside.key-takeaways p:last-child) { margin-bottom: 0; }
   </style>
 </Base>

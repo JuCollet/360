@@ -1,0 +1,26 @@
+{
+  "number": 4,
+  "title": "UDP et quand le préférer",
+  "questions": [
+    {
+      "question": "Qu'est-ce qu'UDP ajoute à IP, et qu'est-ce qu'il n'offre pas par rapport à TCP ?",
+      "answer": "Il ajoute les ports, pour livrer les données au bon programme, et une somme de contrôle, qui fait jeter un paquet corrompu. Il n'offre ni handshake ni connexion, ni ordre, ni accusé de réception ni retransmission, ni contrôle de flux et de congestion : un paquet perdu est perdu."
+    },
+    {
+      "question": "Pourquoi une visioconférence ou un jeu en ligne préfèrent-ils perdre un paquet plutôt que de le retransmettre ?",
+      "answer": "Parce que leurs données sont périssables : la donnée suivante remplace la précédente. Un paquet retransmis arriverait trop tard pour être utile, et attendre son arrivée figerait le son, l'image ou le jeu pour une information déjà périmée."
+    },
+    {
+      "question": "Pourquoi le DNS utilise-t-il principalement UDP, et que fait le client si la réponse n'arrive pas ?",
+      "answer": "Une requête et sa réponse tiennent chacune dans un paquet ; avec TCP, le handshake ajouterait un aller-retour complet avant même la question et doublerait le temps. Si la réponse n'arrive pas, le client repose la question après un délai, éventuellement à un autre serveur : la fiabilité est gérée par l'application."
+    },
+    {
+      "question": "Si UDP n'offre aucune garantie, comment HTTP/3 peut-il être fiable ? Et pourquoi n'a-t-on pas simplement amélioré TCP ?",
+      "answer": "HTTP/3 repose sur QUIC, qui réimplémente par-dessus UDP la fiabilité, le contrôle de congestion et le chiffrement, avec des flux indépendants et un handshake plus court. TCP est inscrit dans les noyaux des systèmes et inspecté par d'innombrables équipements réseau : le faire évoluer prendrait des décennies, alors que QUIC vit dans l'application et se met à jour facilement."
+    },
+    {
+      "question": "Dans une application interactive, chaque appui d'un participant sur un bouton de réponse doit être pris en compte. TCP ou UDP, et pourquoi ?",
+      "answer": "TCP (par exemple via des WebSockets). Chaque appui est un événement unique qui ne sera pas remplacé par le suivant : en perdre un fausserait le résultat. Sur un réseau local, la latence ajoutée par TCP est de toute façon négligeable."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "number": 98,
+  "title": "SLI, SLO et gestion d'incidents",
+  "questions": [
+    {
+      "question": "Pourquoi 100 % de disponibilité est-il un mauvais objectif ?",
+      "answer": "C'est impossible, car le réseau de l'utilisateur et les dépendances échouent parfois, et la disponibilité de services en série se multiplie ; c'est inutile au-delà d'un certain niveau, car l'utilisateur ne perçoit pas la différence derrière ses propres pannes ; et c'est très coûteux, car chaque neuf demande plus de redondance et de prudence, donc moins de livraisons. On choisit un niveau suffisant et l'on utilise l'écart comme marge."
+    },
+    {
+      "question": "Quelle différence entre SLI, SLO et SLA ?",
+      "answer": "Le SLI est la mesure, en général un rapport d'événements bons sur le total, comme la part de requêtes réussies en moins de 300 millisecondes. Le SLO est la cible interne pour ce SLI sur une fenêtre, par exemple 99,9 % sur 30 jours glissants. Le SLA est un engagement contractuel envers un client, avec des pénalités, fixé plus bas que le SLO pour garder une marge de réaction."
+    },
+    {
+      "question": "Qu'est-ce que le budget d'erreur et comment sert-il à décider ?",
+      "answer": "C'est la part d'échecs tolérée par le SLO sur la fenêtre, par exemple 0,1 % des requêtes pour un objectif de 99,9 %. C'est une ressource qu'on dépense en déploiements et en expérimentations. Une politique écrite et partagée fixe ce qui se passe quand il s'épuise ou se consume trop vite : gel des mises en production non urgentes et priorité aux travaux de fiabilité. L'arbitrage entre vitesse et stabilité repose alors sur des chiffres."
+    },
+    {
+      "question": "Pourquoi alerter sur le taux de consommation du budget avec deux fenêtres, plutôt que sur un seuil d'erreur fixe ?",
+      "answer": "Le taux de consommation rapporte le rythme des erreurs à celui qui épuiserait le budget en fin de fenêtre ; il traduit directement l'impact sur l'objectif. Un taux élevé déclenche un appel immédiat, un taux modéré un ticket. La fenêtre longue garantit que la consommation est significative et évite les alertes sur un pic bref ; la fenêtre courte garantit qu'elle est toujours en cours et permet à l'alerte de s'éteindre rapidement après la correction."
+    },
+    {
+      "question": "Quelles sont les priorités pendant un incident et après celui-ci ?",
+      "answer": "Pendant, rétablir le service avant de comprendre : déclarer l'incident tôt avec une gravité, répartir les rôles (responsable, opérateurs, communication, scribe), utiliser un canal unique, chercher ce qui a changé et appliquer des actions d'atténuation connues comme le retour en arrière, un drapeau, une bascule ou le délestage, en communiquant régulièrement. Après, rédiger un post-mortem sans reproche avec la chronologie, l'impact, les causes contributives et des actions dotées d'un responsable et d'une échéance, puis suivre ces actions."
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "number": 99,
+  "questions": [
+    {
+      "question": "Que mesurent LCP, INP et CLS, et comment évalue-t-on qu'une page est bonne ?",
+      "correct": "LCP : chargement perçu ; INP : réactivité ; CLS : stabilité. Seuils 2,5 s, 200 ms et 0,1 au 75e centile réel.",
+      "distractors": [
+        "LCP : temps de chargement du JavaScript ; INP : nombre de requêtes réseau ; CLS : taille totale de la page. Les seuils sont fixés librement par chaque équipe.",
+        "LCP : latence du serveur ; INP : temps de connexion ; CLS : poids des images. Seuils mesurés en laboratoire sur un ordinateur rapide.",
+        "LCP : délai de clic ; INP : chargement des polices ; CLS : taux d'erreur. Seuils évalués sur la médiane des visites."
+      ]
+    },
+    {
+      "question": "Pourquoi distinguer données de laboratoire et données de terrain ?",
+      "correct": "Le laboratoire est reproductible et sert au diagnostic, le terrain reflète les vrais appareils et réseaux ; un bon score de labo peut cacher une mauvaise expérience mobile.",
+      "distractors": [
+        "Le laboratoire mesure les utilisateurs réels et le terrain les robots d'indexation des moteurs ; seules les données de laboratoire sont donc fiables pour fixer les objectifs.",
+        "Les deux mesurent la même chose ; le terrain est simplement plus coûteux à collecter et donc réservé aux grands sites.",
+        "Le terrain sert à bloquer les régressions en CI, le laboratoire à fixer les objectifs métier de performance."
+      ]
+    },
+    {
+      "question": "Comment diagnostiquer un TTFB élevé ?",
+      "correct": "On le décompose (DNS, TCP, TLS, attente serveur) ; selon ce qui domine, on agit sur la connexion ou on suit Server-Timing et les traces côté serveur.",
+      "distractors": [
+        "On augmente la bande passante du serveur, le TTFB dépendant uniquement du débit disponible entre le client et le serveur, et pas de la latence ni du traitement.",
+        "On compresse davantage le HTML, le TTFB mesurant le temps de téléchargement complet du document principal.",
+        "On réduit le nombre d'images, le TTFB mesurant le temps d'affichage de la première image de la page."
+      ]
+    },
+    {
+      "question": "Quelle politique de cache appliquer aux fichiers à empreinte et au document HTML, et pourquoi ?",
+      "correct": "Fichiers à empreinte : un an `immutable`, car leur nom change ; HTML : durée courte avec revalidation, sinon il pointerait vers d'anciens fichiers.",
+      "distractors": [
+        "Fichiers à empreinte : `no-store` pour toujours avoir la dernière version ; HTML : un an, car il change rarement.",
+        "Les deux : un an `immutable`, le CDN se chargeant d'invalider le cache automatiquement à chaque déploiement.",
+        "Les deux : `no-cache`, pour que le navigateur revalide tout à chaque visite, y compris les fichiers à empreinte, et ne serve jamais de version périmée."
+      ]
+    },
+    {
+      "question": "Quels compromis entre rendu côté client, rendu côté serveur et génération statique ?",
+      "correct": "Client : TTFB rapide mais LCP retardé ; serveur : contenu immédiat mais TTFB plus long et hydratation coûteuse ; statique : HTML prêt depuis le CDN.",
+      "distractors": [
+        "Client : meilleur LCP grâce au cache ; serveur : meilleur INP grâce à l'absence de JavaScript ; statique : réservé aux sites sans JavaScript, sans aucun compromis à faire.",
+        "Les trois donnent les mêmes métriques ; le choix dépend uniquement du framework utilisé par l'équipe.",
+        "Client : réservé au mobile ; serveur : réservé aux ordinateurs ; statique : réservé aux moteurs de recherche."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "number": 105,
+  "questions": [
+    {
+      "question": "Quelles sont les grandes étapes d'un compilateur, et pourquoi l'AST est-il utile au-delà de la compilation ?",
+      "correct": "Analyse lexicale, syntaxique, sémantique, représentation intermédiaire optimisée, génération ; l'AST permet aussi à TypeScript, ESLint ou Prettier d'analyser le code.",
+      "distractors": [
+        "Téléchargement, décompression, exécution puis journalisation des résultats ; l'AST sert uniquement à afficher les erreurs de syntaxe dans l'éditeur et disparaît ensuite.",
+        "Compilation, liaison, chargement, exécution ; l'AST est supprimé après la compilation et ne sert à aucun autre outil.",
+        "Lecture, chiffrement, signature, déploiement ; l'AST sert à vérifier la signature du code avant son exécution."
+      ]
+    },
+    {
+      "question": "Comment un compilateur à la volée peut-il produire un code plus rapide qu'un compilateur anticipé, et quel est le revers ?",
+      "correct": "Il compile d'après le profil réel (types rencontrés, branches prises) et spécialise ; le revers est l'échauffement et la désoptimisation.",
+      "distractors": [
+        "Il a accès à plus de mémoire qu'un compilateur anticipé pendant la compilation ; le revers est l'impossibilité de déboguer le code compilé.",
+        "Il compile tout le programme au démarrage avec plus d'optimisations ; le revers est un binaire plus volumineux.",
+        "Il exécute le code sur la carte graphique ; le revers est une consommation d'énergie plus élevée."
+      ]
+    },
+    {
+      "question": "Pourquoi la forme des objets compte-t-elle pour la performance en JavaScript ?",
+      "correct": "V8 associe une forme à chaque objet et les caches en ligne accélèrent les accès stables ; trop de formes rendent l'accès mégamorphe et lent.",
+      "distractors": [
+        "Les objets ronds sont plus rapides à allouer que les objets carrés, car leur adresse mémoire est alignée sur 64 bits.",
+        "La forme détermine la taille de l'objet en mémoire, et les objets de plus de dix propriétés sont déplacés sur le disque par le moteur V8.",
+        "La forme désigne la façon dont l'objet est affiché dans la console, ce qui ralentit le débogage mais pas l'exécution."
+      ]
+    },
+    {
+      "question": "Qu'est-ce qu'un point de sûreté et comment peut-il allonger une pause ?",
+      "correct": "Un endroit où l'état du fil est connu ; pour arrêter tous les fils, la JVM attend que chacun en atteigne un, et une longue boucle sans point de sûreté retarde tout.",
+      "distractors": [
+        "Une copie de sauvegarde de toute la mémoire, prise avant chaque collecte pour pouvoir revenir en arrière ; sa création bloque tous les fils pendant l'écriture sur disque.",
+        "Une zone mémoire protégée contre le ramasse-miettes ; plus elle est grande, plus la pause est longue à cause de sa vérification.",
+        "Un verrou posé par le compilateur sur chaque méthode ; il allonge la pause quand plusieurs fils attendent le même verrou."
+      ]
+    },
+    {
+      "question": "Quelles précautions l'échauffement impose-t-il pour mesurer un code et pour mettre en service une nouvelle instance ?",
+      "correct": "Mesurer après échauffement, sur plusieurs processus, en consommant le résultat (JMH) ; échauffer avant de servir.",
+      "distractors": [
+        "Mesurer uniquement la première exécution, la plus représentative de la réalité ; démarrer une nouvelle instance directement sous la charge maximale du service.",
+        "Désactiver le compilateur à la volée pendant les mesures ; redémarrer l'instance chaque nuit pour éviter qu'elle se refroidisse.",
+        "Mesurer en production uniquement ; répartir la charge au hasard, l'échauffement n'ayant d'effet que sur les tests."
+      ]
+    }
+  ]
+}

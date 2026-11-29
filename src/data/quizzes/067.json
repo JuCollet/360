@@ -1,0 +1,50 @@
+{
+  "number": 67,
+  "questions": [
+    {
+      "question": "Que dit exactement le théorème CAP, et pourquoi la formule « choisir deux propriétés sur trois » est-elle trompeuse ?",
+      "correct": "Pendant une partition, un système répliqué choisit entre cohérence et disponibilité ; la partition, elle, est subie.",
+      "distractors": [
+        "Tout système distribué ne peut offrir que deux propriétés sur trois en permanence, et les bases « CA » sont les plus courantes en production.",
+        "CAP impose de choisir entre cohérence et latence à chaque requête, même quand le réseau fonctionne parfaitement entre les répliques.",
+        "CAP dit qu'un système ne peut être à la fois cohérent et partitionné, ce qui interdit le sharding pour les bases relationnelles."
+      ]
+    },
+    {
+      "question": "Deux répliques sont séparées par une coupure, et un client écrit sur l'une pendant qu'un autre lit sur l'autre. Quelles sont les options de la seconde réplique ?",
+      "correct": "Répondre avec sa valeur périmée (disponible mais incohérente) ou refuser jusqu'à la fin de la coupure.",
+      "distractors": [
+        "Récupérer l'écriture directement auprès du client qui l'a faite, puisque les clients restent joignables pendant une partition.",
+        "Fusionner automatiquement les deux valeurs grâce aux horloges des machines, ce qui garantit cohérence et disponibilité à la fois.",
+        "Renvoyer une erreur au client qui écrit, ce qui annule l'écriture sur la première réplique et maintient les deux répliques identiques."
+      ]
+    },
+    {
+      "question": "Qu'ajoute PACELC à CAP ?",
+      "correct": "Hors partition, l'arbitrage entre latence et cohérence : attendre toutes les copies ralentit chaque requête.",
+      "distractors": [
+        "PACELC ajoute une quatrième propriété, la persistance, qui impose d'écrire sur disque avant toute réponse au client.",
+        "PACELC prouve que CAP est faux et qu'un système distribué peut rester cohérent et disponible pendant une partition, grâce aux quorums de lecture et d'écriture.",
+        "PACELC ne concerne que les bases à colonnes larges et décrit leur façon de répartir les partitions entre les nœuds."
+      ]
+    },
+    {
+      "question": "Comment fonctionnent les quorums de lecture et d'écriture ?",
+      "correct": "Une écriture est confirmée par W répliques, une lecture en interroge R ; avec W + R > N, on lit une copie à jour.",
+      "distractors": [
+        "Chaque réplique vote pour la valeur qu'elle préfère, et la lecture renvoie la valeur qui a reçu le plus de votes au total.",
+        "On écrit sur toutes les répliques et on lit sur une seule choisie au hasard, ce qui garantit la cohérence sans coût de latence.",
+        "On écrit sur une réplique et on lit sur une autre, et la somme W + R doit rester inférieure à N pour tolérer les pannes."
+      ]
+    },
+    {
+      "question": "Comment décider entre cohérence et disponibilité pour une fonctionnalité donnée ?",
+      "correct": "Selon le coût d'une incohérence : un compteur la tolère, un solde ou un stock limité exige la cohérence.",
+      "distractors": [
+        "Toujours la cohérence, car une incohérence, même temporaire, est une perte de données inacceptable dans tous les métiers.",
+        "Toujours la disponibilité, car les utilisateurs quittent un site indisponible et les incohérences se corrigent toujours d'elles-mêmes.",
+        "Selon le fournisseur cloud, chacun imposant un choix global pour toutes les bases qu'il héberge dans une région."
+      ]
+    }
+  ]
+}

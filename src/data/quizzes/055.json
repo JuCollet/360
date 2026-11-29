@@ -1,0 +1,50 @@
+{
+  "number": 55,
+  "questions": [
+    {
+      "question": "Quel problème une ADR résout-elle, et pourquoi le code ou un wiki ne suffisent-ils pas ?",
+      "correct": "Elle garde le pourquoi d'une décision (contexte, options, conséquences), que le code ne montre pas et que les wikis perdent.",
+      "distractors": [
+        "Elle remplace la documentation technique du code ; le code est trop difficile à lire pour les nouveaux arrivants sans documentation séparée.",
+        "Elle permet de faire valider chaque fusion par un architecte ; le code et les wikis ne permettent pas de bloquer une fusion non approuvée.",
+        "Elle sert à estimer le coût des développements ; ni le code ni les wikis ne contiennent d'estimations de charge fiables."
+      ]
+    },
+    {
+      "question": "Quelles sont les rubriques d'une ADR, et que doit contenir un bon contexte ?",
+      "correct": "Titre, statut, contexte, options, décision, conséquences ; le contexte décrit problème, contraintes et faits chiffrés sans présupposer la solution.",
+      "distractors": [
+        "Titre, auteur, date, extrait du code source et tests ; le contexte décrit la solution retenue et le nom des personnes qui l'ont choisie et validée.",
+        "Résumé, planning, budget, risques ; le contexte décrit l'historique complet du projet depuis sa création.",
+        "Titre, décision, signature ; le contexte n'est pas nécessaire car la décision suffit à comprendre le choix effectué."
+      ]
+    },
+    {
+      "question": "Comment présenter les options pour qu'une ADR soit crédible ?",
+      "correct": "Au moins deux options réelles, dont le statu quo, évaluées sur des critères explicites, sans homme de paille, en reconnaissant les défauts de l'option retenue.",
+      "distractors": [
+        "Une seule option, la bonne, pour éviter de semer le doute chez les lecteurs futurs sur la décision prise.",
+        "Toutes les options possibles, même farfelues, chacune notée sur dix par l'équipe, pour montrer que la recherche a été exhaustive avant de prendre la décision finale.",
+        "Les options proposées par chaque membre de l'équipe, avec le résultat du vote qui a départagé les propositions."
+      ]
+    },
+    {
+      "question": "Que fait-on quand une décision consignée dans une ADR acceptée doit changer ?",
+      "correct": "On ne la modifie pas : on rédige une nouvelle ADR et l'on marque l'ancienne comme remplacée, avec des liens dans les deux sens.",
+      "distractors": [
+        "On modifie directement l'ADR existante pour qu'elle reflète toujours la décision actuelle, l'historique des versions étant conservé dans Git.",
+        "On supprime l'ancienne ADR pour éviter toute confusion, puis on écrit la nouvelle avec le même numéro.",
+        "On ajoute une section « Mise à jour » à la fin de l'ADR existante, sans changer son statut ni son titre."
+      ]
+    },
+    {
+      "question": "Quelles décisions méritent une ADR, et où les conserver ?",
+      "correct": "Les décisions structurantes, coûteuses à inverser ou débattues ; dans le dépôt, numérotées et relues.",
+      "distractors": [
+        "Toutes les décisions, même mineures comme le nom d'une variable ; on les conserve dans un outil de tickets, une par ticket.",
+        "Seulement les décisions imposées par la direction ; on les conserve dans un document partagé hors du dépôt de code, en accès restreint aux managers.",
+        "Les décisions prises après un incident ; on les conserve dans le post-mortem correspondant, sans fichier séparé."
+      ]
+    }
+  ]
+}

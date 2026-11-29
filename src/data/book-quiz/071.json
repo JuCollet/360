@@ -1,0 +1,26 @@
+{
+  "number": 71,
+  "title": "Kafka et le streaming d'événements",
+  "questions": [
+    {
+      "question": "Qu'est-ce qui distingue le journal de Kafka d'une file de messages classique ?",
+      "answer": "Dans une file, un message traité est retiré et ne profite qu'à un consommateur. Dans le journal de Kafka, les enregistrements sont conservés selon une politique de rétention, chacun avec une position, et chaque lecteur retient où il en est. Plusieurs lecteurs peuvent lire les mêmes données à leur rythme, et un nouveau lecteur peut relire tout l'historique."
+    },
+    {
+      "question": "Quel rôle jouent les partitions et la clé de partition ?",
+      "answer": "Un topic est découpé en partitions, réparties sur les brokers ; chacune est un journal ordonné, et c'est l'unité d'ordre et de parallélisme. La clé détermine la partition : tous les enregistrements de même clé vont dans la même partition et sont lus dans l'ordre, ce qui donne un ordre par entité, tandis que les entités différentes sont traitées en parallèle. Il n'y a aucun ordre entre partitions."
+    },
+    {
+      "question": "Un topic a quatre partitions. Le groupe « facturation » compte deux instances, le groupe « emails » en compte six. Comment le travail est-il réparti ?",
+      "answer": "Dans chaque groupe, une partition est lue par un seul consommateur. Les deux instances de facturation lisent deux partitions chacune. Le groupe emails ne peut avoir que quatre consommateurs actifs : deux instances restent inoccupées. Les deux groupes lisent chacun l'intégralité du topic, indépendamment, avec leurs propres positions."
+    },
+    {
+      "question": "Pourquoi valide-t-on habituellement la position après le traitement, et qu'est-ce que cela impose ?",
+      "answer": "Valider après le traitement garantit qu'aucun enregistrement n'est perdu : si le consommateur tombe avant la validation, son remplaçant reprend à l'ancienne position. C'est une livraison au moins une fois, qui peut produire des doublons ; le traitement doit donc être idempotent, par exemple avec une table des messages déjà reçus ou une écriture conditionnelle sur une version."
+    },
+    {
+      "question": "Dans quels cas une file classique est-elle préférable à Kafka ?",
+      "answer": "Quand on veut simplement distribuer des tâches entre quelques workers, sans relecture ni consommateurs multiples, avec des nouveaux essais par message, des délais et une file de messages morts. Kafka n'a pas ces mécanismes nativement, un enregistrement en échec bloque sa partition, et son exploitation est exigeante. Kafka se justifie pour la conservation, la relecture, plusieurs consommateurs indépendants, l'ordre par entité et un débit élevé."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "number": 70,
+  "title": "Le consensus (Raft) en version intuitive",
+  "questions": [
+    {
+      "question": "Qu'est-ce qu'une machine à états répliquée, et quel rôle y joue le consensus ?",
+      "answer": "Plusieurs machines partent du même état et appliquent la même suite d'opérations dans le même ordre ; une fonction déterministe leur donne alors le même état, comme un réducteur qui reçoit les mêmes actions. Le consensus sert à mettre toutes les machines d'accord sur ce journal ordonné, entrée par entrée, malgré les pannes et les messages perdus."
+    },
+    {
+      "question": "Pourquoi un groupe de consensus compte-t-il le plus souvent trois ou cinq machines ?",
+      "answer": "Une décision exige une majorité, et deux majorités se chevauchent toujours, ce qui empêche des décisions contradictoires. Pour tolérer f pannes, il faut 2f + 1 machines : trois tolèrent une panne, cinq en tolèrent deux. Un nombre pair n'apporte rien (quatre machines tolèrent une seule panne, comme trois), et un groupe plus grand ralentit chaque écriture."
+    },
+    {
+      "question": "Comment Raft évite-t-il d'avoir deux leaders, ou un leader qui aurait perdu des entrées validées ?",
+      "answer": "Chaque machine ne vote qu'une fois par mandat, et un candidat doit obtenir une majorité : il ne peut donc y avoir qu'un leader par mandat. Un électeur refuse son vote à un candidat dont le journal est moins à jour que le sien, si bien que le leader élu possède toutes les entrées validées. Un ancien leader qui reçoit un mandat plus élevé redevient suiveur."
+    },
+    {
+      "question": "Pendant une partition, que se passe-t-il pour un ancien leader isolé dans la minorité ?",
+      "answer": "Il peut encore recevoir des requêtes, mais il ne réunit plus de majorité : aucune nouvelle entrée n'est validée et les clients ne reçoivent pas de confirmation. Pendant ce temps, la majorité élit un nouveau leader d'un mandat supérieur. Au retour du réseau, l'ancien leader voit ce mandat, redevient suiveur et ses entrées non validées sont écrasées ; aucune écriture confirmée n'est perdue."
+    },
+    {
+      "question": "Pourquoi lire sur le leader ne suffit-il pas toujours pour obtenir une lecture linéarisable ?",
+      "answer": "Un ancien leader isolé peut se croire encore leader et répondre avec une valeur périmée, alors qu'un nouveau leader a validé des écritures entre-temps. Le leader doit donc confirmer son rôle auprès d'une majorité avant de répondre, ou faire passer la lecture par le journal. Un bail de leader évite cet aller-retour, mais dépend de la fiabilité des horloges locales."
+    }
+  ]
+}

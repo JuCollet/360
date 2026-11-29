@@ -1,0 +1,26 @@
+{
+  "number": 123,
+  "title": "Mettre une app LLM en production",
+  "questions": [
+    {
+      "question": "Comment estimer le coût réel d'une fonctionnalité à base de LLM en production, et qu'oublie souvent le calcul naïf ?",
+      "answer": "On additionne le coût de tous les appels déclenchés par une requête utilisateur, tokens d'entrée et de sortie multipliés par les prix de chaque modèle, puis on multiplie par le nombre de requêtes par utilisateur et par le nombre d'utilisateurs actifs, pour obtenir un coût par utilisateur et par mois comparable au revenu. Le calcul naïf oublie les appels secondaires comme la réécriture de requête, les tours supplémentaires des agents, les nouveaux essais facturés, les tokens de raisonnement étendu et les évaluations automatiques en production. Il montre aussi où agir en priorité, souvent sur l'appel principal et sa taille de contexte."
+    },
+    {
+      "question": "Qu'est-ce que le routage entre modèles et comment le valide-t-on ?",
+      "answer": "C'est le choix, pour chaque requête, du modèle qui la traitera : un petit modèle rapide et bon marché pour les cas simples, un modèle plus capable pour les cas difficiles. Le routeur peut être une règle, un classifieur ou une cascade où le petit modèle répond d'abord et l'on escalade si une vérification échoue. On le valide en mesurant la qualité de chaque catégorie routée sur le jeu d'évaluation, puis en suivant en production la part de requêtes escaladées, le coût moyen et la latence, sachant qu'une cascade fait payer deux appels aux cas escaladés."
+    },
+    {
+      "question": "Quels risques présente un cache sémantique de réponses et comment les limiter ?",
+      "answer": "Il peut servir la réponse d'une question proche en embedding mais différente en sens, servir à un utilisateur une réponse personnalisée produite pour un autre, servir une réponse périmée après un changement de documents, et propager à tous une réponse empoisonnée. On règle le seuil de similarité sur des paires annotées, on inclut dans la clé tout ce qui influence la réponse ou l'on réserve le cache aux contenus publics non personnalisés, on invalide le cache lors de l'ingestion de nouveaux documents, et l'on mesure la qualité des réponses servies depuis le cache."
+    },
+    {
+      "question": "Comment gérer les limites de débit d'un fournisseur et la panne d'un modèle ?",
+      "answer": "Face à un 429, on respecte le délai conseillé avec recul exponentiel et gigue. On anticipe avec une file et un limiteur local qui connaît le budget de tokens par minute, des priorités qui font passer l'interactif avant l'arrière-plan, l'API par lots pour les traitements non urgents, et des quotas par utilisateur. En cas de panne ou de lenteur, une passerelle détecte les erreurs, ouvre un disjoncteur et bascule vers un modèle de secours, d'un autre niveau ou d'un autre fournisseur, qui doit avoir été évalué avec son propre prompt. Un mode dégradé annoncé vaut mieux qu'une bascule silencieuse."
+    },
+    {
+      "question": "Comment se protéger du retrait d'un modèle par son fournisseur ?",
+      "answer": "On épingle une version précise au lieu d'un alias, on tient un registre des modèles utilisés par fonctionnalité avec leurs dates de retrait, et l'on traite chaque migration comme un déploiement : évaluation hors ligne du nouveau modèle sur le jeu d'évaluation, ajustement du prompt versionné, déploiement progressif sur une fraction du trafic en comparant qualité, coût et latence par version, et retour arrière possible par indicateur de fonctionnalité. Un modèle affiné suit le sort de son modèle de base et doit être réentraîné et réévalué."
+    }
+  ]
+}

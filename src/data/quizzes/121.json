@@ -1,0 +1,50 @@
+{
+  "number": 121,
+  "questions": [
+    {
+      "question": "Pourquoi faut-il distinguer un besoin de connaissances d'un besoin de comportement avant de choisir une approche ?",
+      "correct": "Le RAG apporte des connaissances à jour et citables, prompting et fine-tuning agissent sur le comportement ; le fine-tuning apprend mal les faits.",
+      "distractors": [
+        "Le fine-tuning apporte les connaissances et le RAG le comportement ; il faut donc toujours commencer par affiner le modèle avant d'écrire le moindre prompt.",
+        "Les deux besoins se traitent de la même façon ; seul le budget disponible détermine l'approche à retenir.",
+        "Le prompting apporte les connaissances et le RAG le ton ; le fine-tuning ne sert qu'à réduire la latence."
+      ]
+    },
+    {
+      "question": "Dans quels cas le fine-tuning est-il justifié ?",
+      "correct": "Pour un format, un style ou un raisonnement que le prompt n'obtient pas, l'usage d'outils, ou un petit modèle remplaçant un grand, après avoir essayé le reste et mesuré un gain.",
+      "distractors": [
+        "Dès qu'on dispose de documents internes, pour que le modèle connaisse la documentation de l'entreprise.",
+        "Pour toute application en production, le fine-tuning étant indispensable pour respecter le RGPD.",
+        "Pour corriger les hallucinations : une fois affiné sur des documents vérifiés, le modèle ne peut plus produire que des faits exacts, ce qui rend le RAG et la citation des sources inutiles."
+      ]
+    },
+    {
+      "question": "Comment fonctionne LoRA et quels avantages apporte-t-il ?",
+      "correct": "On gèle le modèle et l'on entraîne deux petites matrices de rang faible : moins de 1 % des paramètres, un seul GPU, un adaptateur léger et partageable.",
+      "distractors": [
+        "On réentraîne tous les paramètres du modèle avec un taux d'apprentissage réduit, ce qui garantit une qualité supérieure à celle d'un fine-tuning complet.",
+        "On supprime les couches inutiles du modèle, ce qui réduit sa taille de moitié sans entraînement supplémentaire.",
+        "On ajoute une base vectorielle au modèle, qui remplace ses connaissances par celles des documents fournis."
+      ]
+    },
+    {
+      "question": "Qu'est-ce que la distillation, et à quoi faut-il faire attention ?",
+      "correct": "Un grand modèle produit des réponses sur lesquelles on affine un petit ; il faut vérifier les conditions d'utilisation, évaluer sur des données réelles, et l'élève hérite des erreurs.",
+      "distractors": [
+        "On fusionne les poids de deux modèles de même taille pour en obtenir un meilleur que chacun d'eux ; il faut seulement vérifier que leurs formats de fichier sont bien compatibles entre eux.",
+        "On réduit la précision des poids d'un modèle ; il faut surveiller la perte de qualité au-delà de 8 bits.",
+        "On filtre les données d'entraînement pour en retirer les doublons ; il faut veiller à ne pas supprimer d'exemples utiles."
+      ]
+    },
+    {
+      "question": "Quels risques propres au fine-tuning faut-il surveiller ?",
+      "correct": "Oubli catastrophique, protections de sécurité affaiblies, restitution de données personnelles, empoisonnement des données et coût de maintenance.",
+      "distractors": [
+        "Une hausse automatique du prix par token, et l'impossibilité d'utiliser le modèle affiné avec des outils.",
+        "La perte de la capacité à générer du texte long, et une latence multipliée par dix pour chaque requête.",
+        "L'obligation de publier le modèle affiné en open source, la perte des droits sur les données d'entraînement et une latence d'inférence doublée."
+      ]
+    }
+  ]
+}

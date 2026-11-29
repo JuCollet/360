@@ -1,0 +1,26 @@
+{
+  "number": 81,
+  "title": "Le réseau sous Linux",
+  "questions": [
+    {
+      "question": "Un serveur de développement tourne dans un conteneur avec le port publié, mais il est injoignable depuis l'hôte. Quelle est la cause la plus probable et comment la confirmer ?",
+      "answer": "Le serveur est attaché à 127.0.0.1 à l'intérieur du conteneur, donc n'écoute que sur le bouclage propre au conteneur ; le trafic publié arrive par l'interface réseau du conteneur et ne le trouve pas. On le confirme avec ss -tlnp dans le conteneur (adresse locale 127.0.0.1 au lieu de 0.0.0.0). On corrige en faisant écouter le serveur sur 0.0.0.0 (option host du serveur de développement)."
+    },
+    {
+      "question": "Quelle différence de diagnostic entre « Connection refused » et « Connection timed out » ?",
+      "answer": "Un refus arrive immédiatement : la machine est joignable mais rien n'écoute sur ce port (service arrêté, mauvais port, écoute sur une autre adresse) ou un pare-feu rejette activement. Une expiration arrive après plusieurs secondes : les paquets sont perdus en chemin, typiquement un pare-feu ou un groupe de sécurité qui les ignore (DROP), une machine éteinte ou une mauvaise route. tcpdump montre alors des SYN répétés sans réponse."
+    },
+    {
+      "question": "Que signifient des milliers de connexions en TIME-WAIT, et des dizaines en CLOSE-WAIT qui ne disparaissent pas ?",
+      "answer": "TIME-WAIT concerne le côté qui ferme en premier ; une accumulation signale un client qui ouvre une connexion par requête au lieu de les réutiliser, au risque d'épuiser ses ports éphémères ; le remède est le keep-alive ou un ensemble de connexions. CLOSE-WAIT signifie que l'autre côté a fermé mais que l'application n'a pas fermé son socket : c'est un bogue applicatif (connexion ou réponse non fermée), qui finit par épuiser les descripteurs."
+    },
+    {
+      "question": "Pourquoi dig peut-il donner une réponse correcte alors que l'application résout le nom vers une autre adresse ?",
+      "answer": "Dig interroge directement le serveur DNS et ignore le reste du chemin de résolution. L'application passe par la bibliothèque système, qui suit `/etc/nsswitch.conf` et consulte d'abord `/etc/hosts`, applique les domaines de recherche de `/etc/resolv.conf`, et peut garder ses propres résolutions en cache (la JVM par exemple). getent hosts reproduit le chemin de l'application ; on cherche une entrée oubliée dans `/etc/hosts` ou un cache à vider."
+    },
+    {
+      "question": "Pourquoi un port publié par Docker peut-il rester accessible depuis Internet alors qu'ufw refuse tout en entrée, et comment l'éviter ?",
+      "answer": "Docker publie les ports par des règles de NAT dans netfilter, insérées avant celles qu'ufw génère ; le trafic est redirigé vers le conteneur sans passer par les règles d'ufw. On évite le problème en publiant le port sur l'adresse de bouclage (127.0.0.1:8080:8080) quand il ne sert qu'à un relais local, en ne publiant que le nécessaire et en filtrant en amont (groupe de sécurité du fournisseur, règles dédiées à Docker)."
+    }
+  ]
+}

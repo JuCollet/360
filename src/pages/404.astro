@@ -1,14 +1,14 @@
 ---
 import Base from "../layouts/Base.astro";
 ---
-<Base titre="Page introuvable" fil={{ texte: "Tous les chapitres", href: "/" }}>
-  <main class="conteneur">
-    <h1 class="titre">Page introuvable</h1>
+<Base title="Page introuvable" breadcrumb={{ label: "Tous les chapitres", href: "/" }}>
+  <main class="container not-found">
+    <h1 class="title">Page introuvable</h1>
     <p>Ce cours n’existe pas ou a changé d’adresse.</p>
     <p><a href="/">Revenir aux chapitres</a></p>
   </main>
   <style>
-    main { padding: 48px 16px; }
-    .titre { font: 700 2rem/1.2 var(--serif); margin: 0 0 12px; }
+    .not-found { padding: 48px 16px; }
+    .title { font: 700 2rem/1.2 var(--serif); margin: 0 0 12px; }
   </style>
 </Base>

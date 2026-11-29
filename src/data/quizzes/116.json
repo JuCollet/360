@@ -1,0 +1,50 @@
+{
+  "number": 116,
+  "questions": [
+    {
+      "question": "En quoi un prompt d'application diffère-t-il d'un prompt de conversation, et qu'implique l'idée qu'il est une spécification ?",
+      "correct": "Il tourne des milliers de fois sur des entrées imprévues, lu par du code : rôle, tâche, format et cas limites explicites.",
+      "distractors": [
+        "Il est plus court qu'un prompt de conversation, car le modèle connaît déjà l'application qui l'appelle ; une spécification se résume donc à une seule phrase.",
+        "Il est réécrit par l'utilisateur à chaque appel ; une spécification signifie qu'il est validé par un juriste avant sa mise en ligne.",
+        "Il est envoyé une seule fois au démarrage de l'application ; le modèle le mémorise ensuite pour toutes les requêtes suivantes."
+      ]
+    },
+    {
+      "question": "Pourquoi donner la raison d'une consigne, et pourquoi éviter les règles en majuscules répétées ?",
+      "correct": "Une consigne motivée se généralise à des cas non prévus ; les règles criées et répétées sont surappliquées au détriment des autres.",
+      "distractors": [
+        "La raison d'une consigne permet au modèle de l'ignorer quand il la juge inutile ; les majuscules sont mal tokenisées et coûtent plus cher.",
+        "Les modèles refusent les consignes sans justification ; les majuscules sont filtrées par le fournisseur pour des raisons de sécurité.",
+        "La raison sert seulement à documenter le prompt pour les développeurs ; les majuscules sont ignorées par tous les modèles récents."
+      ]
+    },
+    {
+      "question": "Quels sont les trois niveaux de garantie pour obtenir une sortie en JSON, et pourquoi valider quand même côté code ?",
+      "correct": "Exemple dans le prompt, outil imposé ou sortie structurée ; le schéma ne garantit pas des valeurs justes.",
+      "distractors": [
+        "Le demander poliment, le demander en majuscules, puis le demander deux fois ; on valide car le modèle oublie parfois les accolades.",
+        "Utiliser une température nulle, un modèle plus grand ou un prompt rédigé en anglais ; on valide quand même, car le JSON produit par les modèles n'est jamais standard.",
+        "Compresser la sortie, la chiffrer et la signer ; on valide pour vérifier la signature du fournisseur avant de lire les valeurs."
+      ]
+    },
+    {
+      "question": "Quels choix de conception d'un schéma de sortie réduisent les erreurs et les inventions ?",
+      "correct": "Énumérations avec « autre », champs nullables, justification avant la décision, champs bien nommés.",
+      "distractors": [
+        "Uniquement des champs texte libres, pour laisser au modèle la liberté de répondre sans contrainte de format.",
+        "Tous les champs obligatoires, pour forcer le modèle à toujours fournir une valeur, même quand l'information manque dans l'entrée qu'il reçoit.",
+        "Le champ de décision placé en premier, pour que le modèle tranche avant de se laisser influencer par sa justification."
+      ]
+    },
+    {
+      "question": "Quand faut-il utiliser le raisonnement étendu, et quand l'éviter ?",
+      "correct": "Pour les tâches à plusieurs étapes (maths, code, planification) ; on l'évite pour les tâches simples, où il coûte et ralentit sans gain.",
+      "distractors": [
+        "Pour toutes les tâches, car le raisonnement étendu améliore toujours la qualité sans coût supplémentaire.",
+        "Uniquement pour la classification, car c'est la seule tâche où le modèle a vraiment besoin de réfléchir avant de répondre à l'utilisateur.",
+        "Jamais en production, car les tokens de réflexion contiennent des données de l'entraînement du modèle."
+      ]
+    }
+  ]
+}
