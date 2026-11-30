@@ -7,7 +7,7 @@ interface Props {
   breadcrumb?: { label: string; href: string };
   home?: boolean;
 }
-const { title, description = "Approfondir l'IT en 125 sessions pour les développeurs front-end de niveau intermédiaire, chacune validée par un quiz.", breadcrumb, home = false } = Astro.props;
+const { title, description = "Approfondir l'IT en 125 sessions pour les développeurs front-end de niveau intermédiaire à avancé, chacune validée par un quiz.", breadcrumb, home = false } = Astro.props;
 const fullTitle = home ? "360° · Approfondir l'IT quand on est développeur front-end" : `${title} · 360°`;
 ---
 <!doctype html>
