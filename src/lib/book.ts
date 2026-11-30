@@ -1,5 +1,6 @@
 import parts from "../data/parts.json";
 import publication from "../data/publication.json";
+import levels from "../data/levels.json";
 
 export type CourseSummary = { number: number; slug: string; title: string; goal: string; publishedAt: string };
 export type Part = { number: string; name: string; slug: string; introduction: string; publishedAt: string; courses: CourseSummary[] };
@@ -32,3 +33,8 @@ export function isNew(publishedAt: string) {
 
 /** A part that was already published but contains at least one new course. */
 export const hasNewCourses = (p: Part) => !isNew(p.publishedAt) && p.courses.some((c) => isNew(c.publishedAt));
+
+export type Level = "intermediate" | "advanced";
+const ADVANCED = new Set<number>(levels.advanced);
+export const levelOf = (courseNumber: number): Level => (ADVANCED.has(courseNumber) ? "advanced" : "intermediate");
+export const LEVEL_LABELS: Record<Level, string> = { intermediate: "Intermédiaire", advanced: "Avancé" };

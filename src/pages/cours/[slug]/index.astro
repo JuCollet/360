@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
 import Base from "../../../layouts/Base.astro";
-import { ALL_COURSES, partOf, courseUrl, partUrl, quizUrl } from "../../../lib/book";
+import { ALL_COURSES, partOf, courseUrl, partUrl, quizUrl, levelOf, LEVEL_LABELS } from "../../../lib/book";
 import { frenchTypography } from "../../../lib/french-typography.mjs";
 
 export async function getStaticPaths() {
@@ -20,7 +20,7 @@ const next = ALL_COURSES[i + 1];
 <Base title={title} description={goal} breadcrumb={{ label: `${part.number} · ${part.name}`, href: partUrl(part) }}>
   <main class="container">
     <header class="page-header">
-      <p class="eyebrow">Cours {number}</p>
+      <p class="eyebrow">Cours {number} · {LEVEL_LABELS[levelOf(number)]}</p>
       <h1 class="title">{frenchTypography(title)}</h1>
       <p class="goal">{frenchTypography(goal)}</p>
     </header>
