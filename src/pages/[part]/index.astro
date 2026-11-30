@@ -86,8 +86,9 @@ const { part } = Astro.props as { part: Part };
     .goal { font: 0.88rem/1.45 var(--sans); color: var(--text-muted); }
     .level {
       justify-self: start; margin-top: 4px; padding: 3px 8px; border-radius: 99px;
-      font: 600 0.7rem/1.2 var(--sans); background: var(--text); color: var(--bg);
+      font: 600 0.7rem/1.2 var(--sans); border: 1px solid var(--border); color: var(--text-muted);
     }
+    .level.advanced { background: var(--text); border-color: var(--text); color: var(--bg); }
     @media (hover: hover) { .course:hover .course-title { text-decoration: underline; } }
   </style>
 </Base>
