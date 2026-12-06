@@ -30,6 +30,15 @@ const nextBook = !next && book.next ? bookById(book.next) : null;
       <slot />
     </article>
 
+    <div id="glossary-popup" class="glossary-popup" role="dialog" aria-labelledby="glossary-popup-term" tabindex="-1" hidden>
+      <div class="gp-head">
+        <strong class="gp-term" id="glossary-popup-term"></strong>
+        <button type="button" class="gp-close" aria-label="Fermer la définition">×</button>
+      </div>
+      <p class="gp-definition"></p>
+      <a class="gp-link" href="#">Voir dans le glossaire</a>
+    </div>
+
     <section class="quiz-call" aria-labelledby="quiz-call-title">
       <h2 id="quiz-call-title" class="visually-hidden">Valider ce cours</h2>
       <p class="status" id="quiz-status">5 questions à choix multiple. 4 bonnes réponses valident le cours.</p>
@@ -48,6 +57,10 @@ const nextBook = !next && book.next ? bookById(book.next) : null;
       {next && <a href={next.url} class="neighbour end"><span>Suivant →</span>{next.number}. {next.title}</a>}
     </nav>
   </main>
+
+  <script>
+    import "../scripts/glossary-popup";
+  </script>
 
   <script>
     import { readProgress, markOpened, PROGRESS_UPDATED } from "../scripts/progress";
@@ -146,5 +159,41 @@ const nextBook = !next && book.next ? bookById(book.next) : null;
     .prose :global(th) { font-weight: 650; border-bottom-width: 2px; white-space: nowrap; }
     .prose :global(td code) { overflow-wrap: normal; white-space: nowrap; }
 
+    /* Glossary terms linked in the text, and their popup */
+    .prose :global(button.term) {
+      display: inline; margin: 0; padding: 0; border: 0; border-radius: 2px; background: none;
+      font: inherit; letter-spacing: inherit; color: inherit; text-align: inherit; cursor: pointer;
+      text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: 0.22em;
+      -webkit-appearance: none; appearance: none; hyphens: inherit;
+    }
+    .prose :global(button.term[aria-expanded="true"]) { background: var(--bg-subtle); text-decoration-style: solid; }
+    .prose :global(button.term:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+    @media (hover: hover) { .prose :global(button.term:hover) { text-decoration-style: solid; } }
+
+    .glossary-popup {
+      position: absolute; z-index: 30; width: min(22rem, calc(100vw - 16px));
+      padding: 14px 16px; border-radius: 14px; background: var(--bg); color: var(--text);
+      border: 1px solid var(--border); box-shadow: 0 8px 28px rgb(0 0 0 / 0.18);
+      font: 0.95rem/1.5 var(--sans);
+    }
+    .glossary-popup[hidden] { display: none; }
+    .glossary-popup:focus { outline: none; }
+    .glossary-popup:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .gp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .gp-term { font: 700 1.05rem/1.35 var(--serif); overflow-wrap: anywhere; }
+    .gp-close {
+      flex: none; width: 44px; height: 44px; margin: -10px -12px -10px 0; border: 0; border-radius: 10px;
+      background: none; color: var(--text-muted); font-size: 1.6rem; line-height: 1; cursor: pointer;
+    }
+    .gp-close:focus-visible, .gp-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .gp-definition { margin: 6px 0 12px; color: var(--text-muted); }
+    .gp-link { font-weight: 600; }
+    @media (max-width: 719px) {
+      .glossary-popup {
+        position: fixed; left: 0; right: 0; bottom: 0; top: auto; width: auto; max-height: 60vh; overflow-y: auto;
+        border-width: 1px 0 0; border-radius: 16px 16px 0 0; box-shadow: 0 -8px 28px rgb(0 0 0 / 0.18);
+        padding: 16px 16px max(16px, env(safe-area-inset-bottom));
+      }
+    }
   </style>
 </Base>
