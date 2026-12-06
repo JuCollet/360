@@ -5,7 +5,7 @@
       "id": "360",
       "layout": "legacy",
       "title": "Le tour de l’IT",
-      "path": "/360/",
+      "path": "/it/",
       "notionDataSource": "b6a02643-b23a-4f46-a910-ea486c25a5ef",
       "description": "Réseau, bases de données, sécurité, architecture, cloud, IA : 125 cours pour approfondir tout ce qui entoure le front-end.",
       "next": "java"
