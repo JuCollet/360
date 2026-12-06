@@ -8,7 +8,7 @@ FROM node:26.13.1-slim AS build
 WORKDIR /site
 COPY package.json package-lock.json ./
 RUN npm ci
-COPY astro.config.mjs tsconfig.json ./
+COPY astro.config.mjs tsconfig.json books.json ./
 COPY public public
 COPY src src
 RUN npm run build
