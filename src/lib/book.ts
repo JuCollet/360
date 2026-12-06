@@ -8,20 +8,9 @@ export type Part = { number: string; name: string; slug: string; introduction: s
 export const PARTS = parts as Part[];
 export const ALL_COURSES = PARTS.flatMap((p) => p.courses);
 
-// Public URLs stay in French: they are part of the content.
-export const partUrl = (p: Part) => `/${p.slug}/`;
-export const courseUrl = (c: { slug: string }) => `/cours/${c.slug}/`;
-export const quizUrl = (c: { slug: string }) => `/cours/${c.slug}/quiz/`;
+// Public URLs are built in library.ts, from the English slugs of src/data/slugs.json.
 
 export const partOf = (courseNumber: number) => PARTS.find((p) => p.courses.some((c) => c.number === courseNumber))!;
-
-/** Lightweight index embedded in pages for the client-side progress script. */
-export const COURSE_INDEX = ALL_COURSES.map((c) => ({
-  n: c.number,
-  t: c.title,
-  u: courseUrl(c),
-  p: partOf(c.number).number,
-}));
 
 /** Content is "new" when published after the launch and less than 60 days ago (at build time). */
 const NEW_FOR_DAYS = 60;

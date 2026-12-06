@@ -27,7 +27,7 @@ for (const t of terms) {
 }
 const lessonsByNumber = new Map(book.lessons.map((l) => [l.number, l]));
 ---
-<Base title={`Glossaire · ${book.title}`} description={`Les termes techniques et les sigles du parcours « ${book.title} ».`} breadcrumb={{ label: book.title, href: book.path }} glossary={book.layout === "legacy" ? "/glossaire/" : `${book.path}glossaire/`}>
+<Base title={`Glossaire · ${book.title}`} description={`Les termes techniques et les sigles du parcours « ${book.title} ».`} breadcrumb={{ label: book.title, href: book.path }} glossary={book.glossaryUrl}>
   <main class="container">
     <header class="page-header">
       <h1 class="title">Glossaire</h1>

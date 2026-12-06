@@ -1,0 +1,30 @@
+---
+// A lesson: /it/network/001-osi-and-tcp-ip-models/. The Markdown files keep their French names:
+// they are matched to the lessons by book and number.
+import { getCollection, render } from "astro:content";
+import LessonPage from "../../../../components/LessonPage.astro";
+import { BOOKS, bookById } from "../../../../lib/library";
+import { levelOf, LEVEL_LABELS } from "../../../../lib/book";
+
+export async function getStaticPaths() {
+  const entries = [
+    ...(await getCollection("courses")).map((entry) => ({ entry, bookId: "360" })),
+    ...(await getCollection("chapters")).map((entry) => ({ entry, bookId: entry.data.book })),
+  ];
+  return entries.map(({ entry, bookId }) => {
+    const book = bookById(bookId);
+    const lesson = book.lessons.find((l) => l.number === entry.data.number);
+    if (!lesson) throw new Error(`${entry.id}: lesson ${entry.data.number} is missing from the book "${bookId}"`);
+    const part = book.parts.find((p) => p.url === lesson.partUrl)!;
+    return { params: { book: book.segment, part: part.slug, lesson: lesson.slug }, props: { entry, book, lesson } };
+  });
+}
+const { entry, book, lesson } = Astro.props;
+const { Content } = await render(entry);
+const eyebrow = book.layout === "legacy"
+  ? `Cours ${lesson.number} · ${LEVEL_LABELS[levelOf(lesson.number)]}`
+  : `Cours ${lesson.number} · ${book.title}`;
+---
+<LessonPage book={book} lesson={lesson} eyebrow={eyebrow} glossaryUrl={book.glossaryUrl}>
+  <Content />
+</LessonPage>

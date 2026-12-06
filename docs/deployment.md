@@ -30,6 +30,20 @@ npm --prefix api run dev      # API on :8787
 npm run dev                   # site on :4321, /api is proxied to the API
 ```
 
+## Addresses and redirects
+
+Every book has the same addresses, built from `src/data/slugs.json` (`src/lib/slugs.mjs`,
+`src/lib/library.ts`): `/<book>/<chapter>/` for a chapter, `/<book>/<chapter>/<NNN-lesson>/` for a
+lesson (3 digits in `/it/`, 2 in `/java/` and `/spring-boot/`), `…/quiz/` for its quiz and
+`/<book>/glossary/` for the glossary. The Markdown files keep their French names; they are matched to
+the lessons by number. Progress keys ("12", "java:12") do not depend on addresses.
+
+`npm run build` also runs `scripts/legacy-redirects.mjs`, which writes `legacy-redirects.conf` (not
+committed): a `map` of every former French address (`/reseau/`, `/cours/<slug>/`, `/glossaire/`,
+`/java/<slug>/`…, with and without the trailing slash) to its English address. nginx includes it
+(`nginx.conf`, `Dockerfile`) and answers with a 301 and a relative `Location`. The script fails if a
+destination is missing from `dist/`. `/360` and `/springboot` keep their own redirects.
+
 ## Updating the book content
 
 ```bash
@@ -37,6 +51,9 @@ python3 ../livre-360/outils/export_notion.py --livre tous   # run from ../livre-
 npm run import       # reads ../livre-360 (or BOOK_DIR): lessons, parts, glossaries of every book
 npm run quiz:check   # checks that every lesson has its quiz (docs/quizzes.md)
 ```
+
+The import stops, listing what to add, when a new part or lesson has no English slug in
+`src/data/slugs.json`: add it there (lowercase words joined by hyphens, no number prefix) and run it again.
 
 A course or part missing from `src/data/publication.json` is added with today's date and shows a
 "Nouveau" badge for 60 days. A new course without a quiz shows "quiz bientôt disponible" and

@@ -1,0 +1,19 @@
+---
+// Contents of a book (/it/, /java/, /spring-boot/): its parts as tiles.
+import BookHome from "../../components/BookHome.astro";
+import { isNew, hasNewCourses, PARTS } from "../../lib/book";
+import { BOOKS } from "../../lib/library";
+
+export function getStaticPaths() {
+  return BOOKS.map((book) => ({ params: { book: book.segment }, props: { book } }));
+}
+const { book } = Astro.props;
+// Only the 360 book tracks the publication date of each part.
+const badges = book.layout === "legacy"
+  ? PARTS.map((p) => [
+      ...(isNew(p.publishedAt) ? ["Nouveau"] : []),
+      ...(hasNewCourses(p) ? ["Nouveaux cours"] : []),
+    ])
+  : [];
+---
+<BookHome book={book} partBadges={badges} glossaryUrl={book.glossaryUrl} />

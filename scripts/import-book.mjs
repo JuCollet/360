@@ -12,6 +12,8 @@
 //   src/data/glossaries/<id>.json          the book glossary, duplicates merged, sorted
 //   src/data/library.json                  parts and chapters of every such book
 // And for all books: src/data/publication.json, first-publication dates ("New" badges).
+// English URL slugs live in src/data/slugs.json and are never generated: a new part or lesson
+// needs its entry there, and the import stops (listing what to add) until it has one.
 // Multiple-choice quizzes (src/data/quizzes/) are never touched by this script.
 import fs from "node:fs";
 import path from "node:path";
@@ -28,6 +30,19 @@ const write = (p, content) => {
 const slugify = (s) =>
   s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
     .replace(/&/g, " et ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const slugs = JSON.parse(fs.readFileSync(path.join(ROOT, "src/data/slugs.json"), "utf8")).books;
+/** Stops the import when a part or a lesson has no English slug in src/data/slugs.json. */
+function requireSlugs(bookId, partSlugs, lessonNumbers) {
+  const known = slugs[bookId] ?? { parts: {}, lessons: {} };
+  const missing = [
+    ...partSlugs.filter((s) => !known.parts[s]).map((s) => `books.${bookId}.parts: "${s}"`),
+    ...lessonNumbers.filter((n) => !known.lessons[String(n)]).map((n) => `books.${bookId}.lessons: "${n}"`),
+  ];
+  if (missing.length) {
+    console.error(`src/data/slugs.json lacks an English slug for:\n  ${missing.join("\n  ")}\nAdd them (lowercase words joined by hyphens, no number prefix), then run the import again.`);
+    process.exit(1);
+  }
+}
 const pad = (n, width = 3) => String(n).padStart(width, "0");
 const yaml = (s) => JSON.stringify(s); // JSON is a valid subset of YAML
 const books = JSON.parse(fs.readFileSync(path.join(ROOT, "books.json"), "utf8")).books;
@@ -95,6 +110,7 @@ for (const p of book.parties) dateFor("parts", p.numero);
 for (const c of courses) dateFor("courses", String(c.number));
 
 // Parts
+requireSlugs("360", book.parties.map((p) => slugify(p.nom)), courses.map((c) => c.number));
 write("src/data/parts.json", book.parties.map((p) => ({
   number: p.numero,
   name: p.nom,
@@ -152,6 +168,7 @@ for (const config of books.filter((b) => b.layout === "book")) {
   }
   const numbers = chapters.map((c) => c.number);
   if (numbers.some((n, i) => n !== i + 1)) throw new Error(`${config.id}: chapter numbers are not 1..${numbers.length}`);
+  requireSlugs(config.id, config.parts.map(slugify), numbers);
   write(`src/data/glossaries/${config.id}.json`, [...terms.values()].sort((a, b) => collator.compare(a.term, b.term)));
   library.push({
     id: config.id,

@@ -1,0 +1,12 @@
+---
+// A part of a book: /it/network/, /java/ecosystem/
+import PartPage from "../../../components/PartPage.astro";
+import { BOOKS } from "../../../lib/library";
+
+export function getStaticPaths() {
+  return BOOKS.flatMap((book) =>
+    book.parts.map((part) => ({ params: { book: book.segment, part: part.slug }, props: { book, part } })));
+}
+const { book, part } = Astro.props;
+---
+<PartPage book={book} part={part} glossaryUrl={book.glossaryUrl} />

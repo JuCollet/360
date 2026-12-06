@@ -66,7 +66,7 @@ export function loadGlossaries(root) {
     const owners = new Map();
     for (const e of entries) for (const v of e.variants) owners.set(v, (owners.get(v) ?? 0) + 1);
     for (const e of entries) e.variants = e.variants.filter((v) => owners.get(v) === 1);
-    books[book.id] = { glossaryUrl: legacy ? "/glossaire/" : `${book.path}glossaire/`, entries };
+    books[book.id] = { glossaryUrl: `${book.path}glossary/`, entries };
   }
   return books;
 }

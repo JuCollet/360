@@ -1,6 +1,0 @@
----
-import GlossaryPage from "../components/GlossaryPage.astro";
-import glossary from "../data/glossary.json";
-import { LEGACY } from "../lib/library";
----
-<GlossaryPage book={LEGACY} terms={glossary.map((t) => ({ term: t.term, definition: t.definition, lessons: t.courses }))} />

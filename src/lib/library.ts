@@ -1,12 +1,16 @@
 // Every book of the site, described by books.json, behind one model: a book is a list of parts,
 // each made of lessons. Every book uses the same words: lessons are "cours", parts are "chapitres"
 // numbered in roman numerals.
-// The 360 book keeps its historical URLs (/<part>/, /cours/<slug>/) and progress keys ("12");
-// other books live under their path (/java/<slug>/) and use book-scoped keys ("java:12").
+// Every book has the same URLs, built from the English slugs of src/data/slugs.json:
+// <book path><part>/ for a part, <book path><part>/<NNN-lesson>/ for a lesson (+ quiz/),
+// <book path>glossary/ for the glossary.
+// The 360 book keeps its progress keys ("12"); other books use book-scoped keys ("java:12").
 import config from "../../books.json";
 import library from "../data/library.json";
 import publication from "../data/publication.json";
-import { PARTS, courseUrl, partUrl, quizUrl } from "./book";
+import slugs from "../data/slugs.json";
+import { PARTS } from "./book";
+import { slugTools } from "./slugs.mjs";
 
 export type BookConfig = {
   id: string;
@@ -20,12 +24,17 @@ export type BookConfig = {
   next: string | null;
 };
 
+const { partSlug, lessonSegment } = slugTools(slugs);
+
 export type Lesson = {
   book: string;
   /** Progress key: "12" in the 360 book, "java:12" elsewhere. */
   key: string;
   number: number;
+  /** URL segment, numbered prefix included: "001-osi-and-tcp-ip-models". */
   slug: string;
+  /** French slug of the Markdown file and of the former URLs (redirected). */
+  legacySlug: string;
   title: string;
   goal: string;
   publishedAt: string;
@@ -39,12 +48,18 @@ export type BookPart = {
   /** Roman numeral shown as "Chapitre IV". */
   number: string;
   name: string;
+  /** English URL slug of the chapter. */
   slug: string;
+  /** French slug of the former URLs (redirected). */
+  legacySlug: string;
   url: string;
   introduction?: string;
   lessons: Lesson[];
 };
 export type Book = BookConfig & {
+  /** First path segment of the book: "it", "java"… */
+  segment: string;
+  glossaryUrl: string;
   publishedAt: string;
   parts: BookPart[];
   lessons: Lesson[];
@@ -55,53 +70,63 @@ const ROMAN: [number, string][] = [[1000, "M"], [900, "CM"], [500, "D"], [400, "
 const toRoman = (n: number) => ROMAN.reduce((out, [value, digits]) => { while (n >= value) { out += digits; n -= value; } return out; }, "");
 type LibraryBook = { id: string; publishedAt: string; parts: { name: string; slug: string; chapters: { number: number; slug: string; title: string; goal: string; publishedAt: string }[] }[] };
 
+type RawPart = {
+  name: string;
+  slug: string;
+  introduction?: string;
+  lessons: { number: number; slug: string; title: string; goal: string; publishedAt: string }[];
+};
+
+/** The same model for every book, whatever the shape of its source data. */
+function assemble(c: BookConfig, publishedAt: string, raw: RawPart[], partLabel: (i: number) => string, key: (n: number) => string): Book {
+  const parts: BookPart[] = raw.map((p, i) => {
+    const slug = partSlug(c.id, p.slug);
+    const url = `${c.path}${slug}/`;
+    return {
+      number: partLabel(i),
+      name: p.name,
+      slug,
+      legacySlug: p.slug,
+      url,
+      introduction: p.introduction,
+      lessons: p.lessons.map((l) => {
+        const segment = lessonSegment(c.id, l.number, l.title);
+        return {
+          book: c.id,
+          key: key(l.number),
+          number: l.number,
+          slug: segment,
+          legacySlug: l.slug,
+          title: l.title,
+          goal: l.goal,
+          publishedAt: l.publishedAt,
+          url: `${url}${segment}/`,
+          quizUrl: `${url}${segment}/quiz/`,
+          partName: `${partLabel(i)} · ${p.name}`,
+          partUrl: url,
+        };
+      }),
+    };
+  });
+  const names = parts.flatMap((p) => p.lessons.map((l) => l.slug.replace(/^\d+-/, "")));
+  if (new Set(names).size !== names.length) throw new Error(`src/data/slugs.json: two lessons of "${c.id}" share a slug`);
+  return { ...c, segment: c.path.replaceAll("/", ""), glossaryUrl: `${c.path}glossary/`, publishedAt, parts, lessons: parts.flatMap((p) => p.lessons) };
+}
+
 function buildBook(c: BookConfig): Book {
   if (c.layout === "legacy") {
-    const parts: BookPart[] = PARTS.map((p) => ({
-      number: p.number,
+    return assemble(c, publication.launch, PARTS.map((p) => ({
       name: p.name,
       slug: p.slug,
-      url: partUrl(p),
       introduction: p.introduction,
-      lessons: p.courses.map((course) => ({
-        book: c.id,
-        key: String(course.number),
-        number: course.number,
-        slug: course.slug,
-        title: course.title,
-        goal: course.goal,
-        publishedAt: course.publishedAt,
-        url: courseUrl(course),
-        quizUrl: quizUrl(course),
-        partName: `${p.number} · ${p.name}`,
-        partUrl: partUrl(p),
-      })),
-    }));
-    return { ...c, publishedAt: publication.launch, parts, lessons: parts.flatMap((p) => p.lessons) };
+      lessons: p.courses,
+    })), (i) => PARTS[i].number, (n) => String(n));
   }
   if (c.path !== `/${c.id}/`) throw new Error(`books.json: the path of "${c.id}" must be /${c.id}/`);
   const data = (library as LibraryBook[]).find((b) => b.id === c.id);
   if (!data) throw new Error(`Book "${c.id}" is missing from src/data/library.json: run npm run import`);
-  const parts: BookPart[] = data.parts.map((p, i) => ({
-    number: toRoman(i + 1),
-    name: p.name,
-    slug: p.slug,
-    url: `${c.path}${p.slug}/`,
-    lessons: p.chapters.map((ch) => ({
-      book: c.id,
-      key: `${c.id}:${ch.number}`,
-      number: ch.number,
-      slug: ch.slug,
-      title: ch.title,
-      goal: ch.goal,
-      publishedAt: ch.publishedAt,
-      url: `${c.path}${ch.slug}/`,
-      quizUrl: `${c.path}${ch.slug}/quiz/`,
-      partName: `${toRoman(i + 1)} · ${p.name}`,
-      partUrl: `${c.path}${p.slug}/`,
-    })),
-  }));
-  return { ...c, publishedAt: data.publishedAt, parts, lessons: parts.flatMap((p) => p.lessons) };
+  return assemble(c, data.publishedAt, data.parts.map((p) => ({ name: p.name, slug: p.slug, lessons: p.chapters })),
+    (i) => toRoman(i + 1), (n) => `${c.id}:${n}`);
 }
 
 export const BOOKS: Book[] = (config.books as BookConfig[]).map(buildBook);

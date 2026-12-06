@@ -1,0 +1,26 @@
+---
+// The quiz of a lesson: /it/network/001-osi-and-tcp-ip-models/quiz/
+import QuizPage from "../../../../components/QuizPage.astro";
+import { BOOKS } from "../../../../lib/library";
+
+// Quiz files: src/data/quizzes/NNN.json (360 book) and src/data/quizzes/<book>/NN.json (others).
+const bookQuizzes = import.meta.glob("../../../../data/book-quiz/**/*.json", { eager: true, import: "default" });
+const quizzes = import.meta.glob("../../../../data/quizzes/**/*.json", { eager: true, import: "default" });
+
+export function getStaticPaths() {
+  return BOOKS.flatMap((book) =>
+    book.parts.flatMap((part) =>
+      part.lessons.map((lesson) => ({ params: { book: book.segment, part: part.slug, lesson: lesson.slug }, props: { book, lesson } }))));
+}
+const { book, lesson } = Astro.props;
+const file = book.layout === "legacy"
+  ? `${String(lesson.number).padStart(3, "0")}.json`
+  : `${book.id}/${String(lesson.number).padStart(2, "0")}.json`;
+---
+<QuizPage
+  book={book}
+  lesson={lesson}
+  bookQuiz={bookQuizzes[`../../../../data/book-quiz/${file}`] as any}
+  quiz={quizzes[`../../../../data/quizzes/${file}`] as any}
+  glossaryUrl={book.glossaryUrl}
+/>

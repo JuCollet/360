@@ -1,0 +1,16 @@
+---
+// Glossary of a book: /it/glossary/, /java/glossary/
+import GlossaryPage from "../../components/GlossaryPage.astro";
+import { BOOKS } from "../../lib/library";
+import glossary360 from "../../data/glossary.json";
+
+const glossaries = import.meta.glob("../../data/glossaries/*.json", { eager: true, import: "default" });
+
+export function getStaticPaths() {
+  return BOOKS.map((book) => ({ params: { book: book.segment }, props: { book } }));
+}
+type Entry = { term: string; definition: string; courses?: number[]; chapters?: number[] };
+const { book } = Astro.props;
+const terms = (book.layout === "legacy" ? glossary360 : glossaries[`../../data/glossaries/${book.id}.json`]) as Entry[];
+---
+<GlossaryPage book={book} terms={terms.map((t) => ({ term: t.term, definition: t.definition, lessons: t.courses ?? t.chapters ?? [] }))} />
