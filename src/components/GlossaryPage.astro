@@ -2,6 +2,7 @@
 // Glossary page of a book: terms sorted and grouped by letter, with links to the lessons using them.
 import Base from "../layouts/Base.astro";
 import { frenchTypography } from "../lib/french-typography.mjs";
+import { termSlugs } from "../lib/glossary-slug.mjs";
 import type { Book } from "../lib/library";
 
 interface Props {
@@ -9,6 +10,8 @@ interface Props {
   terms: { term: string; definition: string; lessons: number[] }[];
 }
 const { book, terms: unsorted } = Astro.props;
+const slugList = termSlugs(unsorted.map((t) => t.term)); // same order as the glossary file, as in the build plugin
+const slugs = new Map(unsorted.map((t, i) => [t, slugList[i]]));
 
 const withoutAccents = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "");
 const firstLetter = (term: string) => {
@@ -44,7 +47,7 @@ const lessonsByNumber = new Map(book.lessons.map((l) => [l.number, l]));
         <h2 class="letter">{letter}</h2>
         <dl>
           {list.map((t) => (
-            <div class="term" data-search={withoutAccents(`${t.term} ${t.definition}`).toLowerCase()}>
+            <div class="term" id={slugs.get(t)} data-search={withoutAccents(`${t.term} ${t.definition}`).toLowerCase()}>
               <dt>{t.term}</dt>
               <dd>
                 {frenchTypography(t.definition)}
@@ -99,7 +102,8 @@ const lessonsByNumber = new Map(book.lessons.map((l) => [l.number, l]));
     .group[hidden], .term[hidden], #no-match[hidden] { display: none; }
     .letter { font: 700 1.5rem var(--serif); margin: 28px 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
     dl { margin: 0; }
-    .term { padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .term { padding: 12px 0; border-bottom: 1px solid var(--border); scroll-margin-top: 240px; }
+    .term:target { background: var(--bg-subtle); box-shadow: -8px 0 0 var(--bg-subtle), 8px 0 0 var(--bg-subtle); }
     dt { font: 700 1.05rem var(--serif); }
     dd { margin: 4px 0 0; font: 0.92rem/1.5 var(--sans); color: var(--text-muted); }
     .refs { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-left: 6px; vertical-align: middle; }

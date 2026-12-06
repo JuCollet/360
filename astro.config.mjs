@@ -1,5 +1,6 @@
 import { defineConfig } from "astro/config";
 import rehypeFrenchTypography from "./src/lib/french-typography.mjs";
+import rehypeGlossaryLinks, { loadGlossaries } from "./src/lib/glossary-links.mjs";
 
 export default defineConfig({
   site: "https://360.julco.dev",
@@ -15,6 +16,7 @@ export default defineConfig({
       defaultColor: false,
       wrap: false,
     },
-    rehypePlugins: [rehypeFrenchTypography],
+    // The glossary plugin runs after the typography one; it reads each book glossary at build time.
+    rehypePlugins: [rehypeFrenchTypography, [rehypeGlossaryLinks, { books: loadGlossaries(new URL("./", import.meta.url)) }]],
   },
 });
