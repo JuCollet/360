@@ -2,8 +2,8 @@
   "number": 31,
   "questions": [
     {
-      "question": "Une méthode d'un service WebFlux appelle `depotProduits.save(produit)` puis renvoie `Mono.empty()`. Le produit n'est jamais enregistré. Pourquoi ?",
-      "correct": "Un `Mono` est paresseux : sans abonnement, `save` ne s'exécute pas ; on l'intègre à la chaîne, `return depotProduits.save(produit).then();`.",
+      "question": "Une méthode d'un service WebFlux appelle `produitRepository.save(produit)` puis renvoie `Mono.empty()`. Le produit n'est jamais enregistré. Pourquoi ?",
+      "correct": "Un `Mono` est paresseux : sans abonnement, `save` ne s'exécute pas ; on l'intègre à la chaîne, `return produitRepository.save(produit).then();`.",
       "distractors": [
         "Parce que `Mono.empty()` annule toutes les opérations lancées dans la méthode, comme un `rollback` explicite de la transaction réactive en cours.",
         "Parce que R2DBC n'enregistre les données qu'au redémarrage de l'application, et que le produit apparaîtra donc après le prochain déploiement.",
