@@ -1,0 +1,26 @@
+{
+  "number": 12,
+  "title": "Identité et égalité",
+  "questions": [
+    {
+      "question": "Pourquoi `==` semble-t-il parfois fonctionner pour comparer deux `String` ou deux `Integer`, et pourquoi faut-il pourtant utiliser `equals` ?",
+      "answer": "`==` compare des références. Les chaînes littérales sont partagées par la JVM, et les `Integer` de -128 à 127 sont mis en cache : dans ces cas, les deux variables désignent par hasard le même objet. Dès qu'une chaîne est calculée ou reçue, ou qu'un nombre sort de cet intervalle, ce sont des objets distincts et `==` renvoie faux. `equals` compare le contenu et fonctionne dans tous les cas."
+    },
+    {
+      "question": "Pourquoi doit-on redéfinir `hashCode` quand on redéfinit `equals` ?",
+      "answer": "Les tables de hachage comme `HashMap` et `HashSet` rangent les éléments selon leur code de hachage et ne comparent avec `equals` que les éléments d'un même compartiment. Si deux objets égaux avaient des codes différents, la recherche irait dans le mauvais compartiment et ne trouverait pas l'élément. Le contrat impose donc que deux objets égaux aient le même code de hachage."
+    },
+    {
+      "question": "Pourquoi un objet utilisé comme clé d'un `HashMap` ne doit-il pas être modifié ?",
+      "answer": "Il est rangé dans un compartiment calculé à partir de son code de hachage au moment de l'insertion. Si un champ utilisé dans ce calcul change, son code change, mais l'objet reste dans l'ancien compartiment : une recherche ira chercher dans le nouveau et ne le trouvera plus. Les objets immuables, comme les records, évitent ce problème."
+    },
+    {
+      "question": "Que renvoient `new BigDecimal(\"2.0\").equals(new BigDecimal(\"2.00\"))` et `compareTo` sur les mêmes valeurs, et quelle conséquence pratique cela a-t-il ?",
+      "answer": "`equals` renvoie faux, car il compare aussi l'échelle, le nombre de décimales ; `compareTo` renvoie 0, car il ne compare que la valeur numérique. Pour tester l'égalité de deux montants, il faut utiliser `compareTo(...) == 0` ou normaliser l'échelle. Un `HashSet` et un `TreeSet` peuvent aussi contenir un nombre différent d'éléments pour les mêmes valeurs."
+    },
+    {
+      "question": "Comment trier une liste de commandes par date décroissante, puis par numéro, et pourquoi éviter une soustraction dans un comparateur ?",
+      "answer": "Avec un `Comparator` composé, par exemple `Comparator.comparing(Commande::date).reversed().thenComparing(Commande::numero)`, passé à `sort`. Une soustraction comme `a.age() - b.age()` peut déborder pour de grandes valeurs entières et produire un ordre faux ; on utilise `Integer.compare` ou `Comparator.comparingInt`."
+    }
+  ]
+}

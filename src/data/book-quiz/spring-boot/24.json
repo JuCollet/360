@@ -1,0 +1,26 @@
+{
+  "number": 24,
+  "title": "Spring Security",
+  "questions": [
+    {
+      "question": "Pourquoi dit-on que Spring Security agit avant Spring MVC, et quelle conséquence cela a-t-il pour la gestion des erreurs ?",
+      "answer": "Spring Security s'insère dans la chaîne de filtres de servlet grâce à un `DelegatingFilterProxy` qui délègue au `FilterChainProxy`, avant que la requête n'atteigne le `DispatcherServlet`. Les refus d'accès sont donc produits par les filtres, notamment l'`ExceptionTranslationFilter`, et un `@RestControllerAdvice` ne les intercepte pas. On personnalise ces réponses avec un `AuthenticationEntryPoint` et un `AccessDeniedHandler`."
+    },
+    {
+      "question": "Que contient une `Authentication` et comment est-elle accessible pendant le traitement d'une requête ?",
+      "answer": "Elle contient le principal, c'est-à-dire l'identité, les credentials, effacés après vérification, et les autorités accordées. Elle est rangée dans un `SecurityContext` accessible par `SecurityContextHolder`, qui le stocke par défaut dans une variable `ThreadLocal`. Le contexte n'est donc pas visible depuis un autre thread, par exemple dans une tâche asynchrone, sans mécanisme de propagation."
+    },
+    {
+      "question": "Pourquoi l'ordre des règles dans `authorizeHttpRequests` est-il important ?",
+      "answer": "Les règles sont évaluées dans l'ordre et la première qui correspond à la requête décide. Une règle large placée en premier, comme une autorisation sur `/api/**`, rendrait inopérantes les règles plus spécifiques qui la suivent. On écrit donc les règles des plus spécifiques aux plus générales et l'on termine par `anyRequest()`."
+    },
+    {
+      "question": "Pourquoi utiliser un `DelegatingPasswordEncoder` plutôt qu'un encodeur BCrypt seul ?",
+      "answer": "Il préfixe chaque hachage par l'identifiant de son algorithme, comme `{bcrypt}`, ce qui permet de faire cohabiter plusieurs algorithmes. On peut ainsi vérifier d'anciens hachages tout en hachant les nouveaux mots de passe avec l'algorithme recommandé, et migrer progressivement. Dans tous les cas, le mot de passe n'est jamais stocké en clair ni chiffré de façon réversible."
+    },
+    {
+      "question": "Quelle différence y a-t-il entre une réponse 401 et une réponse 403, et comment le front doit-il réagir à chacune ?",
+      "answer": "401 signifie que la requête n'est pas authentifiée, faute d'identité valide ou parce que le jeton a expiré ; 403 signifie que l'utilisateur est authentifié mais n'a pas le droit d'agir. Sur un 401, le front tente de renouveler la session ou le jeton, puis redirige vers la connexion. Sur un 403, il affiche un message d'accès refusé sans relancer de connexion, qui ne changerait rien."
+    }
+  ]
+}

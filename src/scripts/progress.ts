@@ -5,6 +5,9 @@ const LEGACY_STORAGE_KEY = "360:progression:v1";
 export const PROGRESS_UPDATED = "360:progress-updated";
 export const ACCOUNT_CHANGED = "360:account-changed";
 
+// Keys of completed and opened: the course number in the 360 book ("12"), "book:number" in the
+// other books ("java:12"). last is the last 360 course opened; other books start from their most
+// recently opened chapter.
 export type Progress = {
   completed: Record<string, { score: number; at: string }>;
   opened: Record<string, string>;
@@ -52,38 +55,58 @@ function store(p: Progress) {
   window.dispatchEvent(new CustomEvent(PROGRESS_UPDATED));
 }
 
-export function markOpened(courseNumber: number) {
+const legacyNumber = (key: string) => (/^\d+$/.test(key) ? Number(key) : null);
+
+export function markOpened(key: string) {
   const p = readProgress();
   const now = new Date().toISOString();
-  p.opened[courseNumber] ??= now;
-  p.last = courseNumber;
-  p.lastAt = now;
+  p.opened[key] ??= now;
+  if (legacyNumber(key) != null) {
+    p.last = legacyNumber(key);
+    p.lastAt = now;
+  }
   store(p);
   void push();
 }
 
 /** Records a quiz attempt; keeps the best score of an already completed course. */
-export function recordQuiz(courseNumber: number, score: number, passed: boolean) {
+export function recordQuiz(key: string, score: number, passed: boolean) {
   const p = readProgress();
-  const previous = p.completed[courseNumber];
-  if (passed && (!previous || score > previous.score)) p.completed[courseNumber] = { score, at: new Date().toISOString() };
-  p.last = courseNumber;
-  p.lastAt = new Date().toISOString();
+  const previous = p.completed[key];
+  if (passed && (!previous || score > previous.score)) p.completed[key] = { score, at: new Date().toISOString() };
+  if (legacyNumber(key) != null) {
+    p.last = legacyNumber(key);
+    p.lastAt = new Date().toISOString();
+  }
   store(p);
   void push();
 }
 
-export const isCompleted = (p: Progress, courseNumber: number) => Boolean(p.completed[courseNumber]);
-export const hasStarted = (p: Progress) => Object.keys(p.completed).length > 0 || Object.keys(p.opened).length > 0;
+export const isCompleted = (p: Progress, key: string) => Boolean(p.completed[key]);
 
-export type CourseIndexEntry = { n: number; t: string; u: string; p: string };
+/** Index of one book, embedded in pages: key, number, title, URL of each lesson. */
+export type CourseIndexEntry = { k: string; n: number; t: string; u: string };
 
-/** First course not completed after the last opened one, wrapping around to the beginning. */
+/** Whether the user has opened or completed at least one lesson of this book. */
+export const hasStarted = (p: Progress, index: CourseIndexEntry[]) => index.some((c) => p.completed[c.k] || p.opened[c.k]);
+
+/** The lesson the user was last on in this book: the last 360 course, or the most recently opened chapter. */
+function lastLesson(p: Progress, index: CourseIndexEntry[]) {
+  const legacy = index.findIndex((c) => p.last != null && c.k === String(p.last));
+  if (legacy >= 0) return legacy;
+  let best = -1;
+  index.forEach((c, i) => {
+    if (p.opened[c.k] && (best < 0 || p.opened[c.k] > p.opened[index[best].k])) best = i;
+  });
+  return Math.max(0, best);
+}
+
+/** First lesson not completed after the last opened one, wrapping around to the beginning. */
 export function nextCourse(p: Progress, index: CourseIndexEntry[]): CourseIndexEntry | null {
-  const start = p.last == null ? 0 : Math.max(0, index.findIndex((c) => c.n === p.last));
+  const start = lastLesson(p, index);
   for (let i = 0; i < index.length; i++) {
     const c = index[(start + i) % index.length];
-    if (!isCompleted(p, c.n)) return c;
+    if (!isCompleted(p, c.k)) return c;
   }
   return null;
 }

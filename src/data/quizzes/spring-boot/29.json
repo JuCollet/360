@@ -1,0 +1,50 @@
+{
+  "number": 29,
+  "questions": [
+    {
+      "question": "Pourquoi un client `socket.io` ne peut-il pas se connecter à un endpoint WebSocket déclaré dans Spring, et quel est l'équivalent Spring des services qu'apporte `socket.io` ?",
+      "correct": "`socket.io` a son propre protocole, inconnu d'un serveur WebSocket standard ; côté Spring, STOMP sur WebSocket, avec `@stomp/stompjs`.",
+      "distractors": [
+        "Parce que Spring n'accepte que les connexions WebSocket chiffrées ; l'équivalent de `socket.io` côté Spring est Server-Sent Events, plus simple.",
+        "Parce que `socket.io` est réservé à Node.js côté serveur et côté client ; l'équivalent Spring est un endpoint REST interrogé chaque seconde.",
+        "Parce que Spring exige une authentification avant toute connexion ; l'équivalent de `socket.io` est le module Spring WebFlux et ses flux."
+      ]
+    },
+    {
+      "question": "Dans un `TextWebSocketHandler` qui diffuse des mises à jour à toutes les sessions, quels problèmes de concurrence faut-il traiter ?",
+      "correct": "Registre de sessions concurrent et nettoyé, et envois sérialisés par session avec un `ConcurrentWebSocketSessionDecorator`.",
+      "distractors": [
+        "Aucun : chaque session a son propre handler créé pour elle, et les envois sont automatiquement mis en file par le serveur Tomcat.",
+        "Il faut un handler par thread, créé dans un `ThreadLocal`, pour que chaque thread de Tomcat dispose de sa propre liste de sessions.",
+        "Il faut synchroniser toute la méthode de diffusion avec `synchronized`, ce qui suffit même si une session lente bloque toutes les autres."
+      ]
+    },
+    {
+      "question": "Quel est le rôle des préfixes `/app`, `/topic` et `/user` dans une configuration STOMP de Spring ?",
+      "correct": "`/app` vers les `@MessageMapping`, `/topic` diffusé par le broker aux abonnés, `/user` pour les messages propres à un utilisateur.",
+      "distractors": [
+        "`/app` pour les fichiers statiques, `/topic` pour les requêtes REST et `/user` pour la page de profil servie par le contrôleur web.",
+        "`/app` diffuse à tous les abonnés, `/topic` vers les `@MessageMapping`, et `/user` réservé aux administrateurs authentifiés.",
+        "Ce sont des conventions sans effet, que Spring ignore ; seule la configuration du broker externe décide où vont les messages."
+      ]
+    },
+    {
+      "question": "Comment authentifier un client WebSocket avec un JWT, sachant que l'API `WebSocket` du navigateur ne permet pas d'ajouter d'en-tête, et pourquoi vérifier l'origine ?",
+      "correct": "Jeton dans les en-têtes de la trame `CONNECT`, validé par un `ChannelInterceptor` ; l'`Origin` se vérifie car CORS ne protège pas WebSocket.",
+      "distractors": [
+        "On place le jeton dans le corps du premier message texte, validé par Tomcat ; l'origine se vérifie pour réduire la consommation de bande passante.",
+        "On n'authentifie pas les connexions WebSocket, protégées par le chiffrement TLS ; l'origine sert seulement à choisir la langue des messages.",
+        "On ajoute le jeton dans un en-tête personnalisé grâce à une option du constructeur `WebSocket` ; l'origine est déjà vérifiée par CORS."
+      ]
+    },
+    {
+      "question": "L'application passe de une à trois instances. Pourquoi certaines notifications n'arrivent-elles plus, et comment y remédier ?",
+      "correct": "Le broker simple garde les abonnements par instance ; on relaie vers un broker STOMP externe, ou on diffuse via Kafka ou Redis.",
+      "distractors": [
+        "Parce que le répartiteur de charge coupe les WebSocket toutes les minutes ; on y remédie en augmentant le délai d'inactivité du répartiteur.",
+        "Parce que trois instances dépassent la limite de connexions WebSocket du navigateur ; on y remédie en n'ouvrant qu'une connexion par onglet.",
+        "Parce que les sessions sont dupliquées sur chaque instance, qui envoient chacune la notification ; on y remédie en dédoublonnant côté front."
+      ]
+    }
+  ]
+}

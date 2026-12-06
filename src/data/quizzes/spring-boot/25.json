@@ -1,0 +1,50 @@
+{
+  "number": 25,
+  "questions": [
+    {
+      "question": "Quels sont les quatre rôles d'OAuth 2.0, et lequel joue l'API Spring Boot dans le scénario d'une SPA connectée à Keycloak ?",
+      "correct": "Resource owner, client (la SPA), authorization server (Keycloak) et resource server : l'API, qui se contente de valider le jeton.",
+      "distractors": [
+        "Utilisateur, navigateur, base de données et API ; l'API Spring Boot joue l'authorization server, car c'est elle qui délivre les jetons à la SPA.",
+        "Client, serveur, proxy et passerelle ; l'API Spring Boot joue le client, car elle demande à Keycloak l'autorisation pour chaque requête reçue.",
+        "Resource owner, client, authorization server et resource server ; l'API joue le client, car elle réalise elle-même le flux de connexion."
+      ]
+    },
+    {
+      "question": "Pourquoi l'API peut-elle vérifier un JWT sans appeler le fournisseur d'identité à chaque requête ?",
+      "correct": "Le JWT est signé par le fournisseur ; l'API vérifie la signature avec sa clé publique, lue une fois dans le JWKS et mise en cache.",
+      "distractors": [
+        "Parce que le JWT est chiffré avec un mot de passe partagé entre l'API et le fournisseur, stocké dans `application.yml` et changé chaque mois.",
+        "Parce que l'API garde en mémoire la liste de tous les jetons délivrés, envoyée par le fournisseur au démarrage puis complétée chaque minute.",
+        "Parce que le navigateur vérifie le jeton avant de l'envoyer, et que l'API fait confiance à toute requête portant un en-tête `Authorization`."
+      ]
+    },
+    {
+      "question": "Pourquoi la vérification de l'audience est-elle indispensable ?",
+      "correct": "Un fournisseur signe pour de nombreuses applications avec la même clé : sans contrôle de `aud`, un jeton d'une autre passerait.",
+      "distractors": [
+        "Parce que sans audience, le jeton n'a pas de date d'expiration et reste valable indéfiniment, même après la déconnexion de l'utilisateur.",
+        "Parce que l'audience contient le mot de passe haché de l'utilisateur, que l'API doit comparer à celui de sa base à chaque requête.",
+        "Parce que l'audience indique la langue de l'utilisateur, nécessaire pour traduire les messages d'erreur renvoyés par l'API."
+      ]
+    },
+    {
+      "question": "Comment transformer les rôles Keycloak d'un jeton en autorités utilisables avec `hasRole` ?",
+      "correct": "Un convertisseur lit `realm_access.roles`, ignoré par défaut, et crée des autorités `ROLE_` confiées à un `JwtAuthenticationConverter`.",
+      "distractors": [
+        "Il n'y a rien à faire : Spring Security lit automatiquement `realm_access.roles` et ajoute le préfixe `ROLE_` à chaque rôle trouvé dans le jeton.",
+        "On remplace `hasRole` par `hasScope`, car les rôles Keycloak sont toujours copiés dans le claim `scope` et lus par le convertisseur standard.",
+        "On interroge l'API d'administration de Keycloak à chaque requête pour récupérer les rôles de l'utilisateur à partir de son identifiant."
+      ]
+    },
+    {
+      "question": "Qu'apporte le patron BFF à une SPA, et quel en est le prix ?",
+      "correct": "Le BFF garde les jetons côté serveur et ne donne au navigateur qu'un cookie `HttpOnly` ; en retour, CSRF à gérer et un composant de plus.",
+      "distractors": [
+        "Il stocke les jetons dans le `localStorage` pour les rendre accessibles hors ligne ; le prix est une exposition accrue au XSS sur toutes les pages.",
+        "Il remplace Keycloak par une authentification maison plus simple ; le prix est de devoir hacher soi-même les mots de passe des utilisateurs.",
+        "Il fusionne le front et l'API dans le même jar ; le prix est de devoir redéployer le serveur à chaque modification du style de l'interface."
+      ]
+    }
+  ]
+}

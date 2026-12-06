@@ -1,0 +1,26 @@
+{
+  "number": 20,
+  "title": "Migrations avec Flyway ou Liquibase",
+  "questions": [
+    {
+      "question": "Pourquoi ne pas utiliser `spring.jpa.hibernate.ddl-auto=update` en production, et quelle valeur choisir avec Flyway ?",
+      "answer": "`update` ne fait qu'ajouter des éléments, sans supprimer ni renommer, ne migre pas les données, ne laisse aucune trace des changements et peut entrer en conflit entre instances. Avec Flyway, le schéma est géré uniquement par les migrations, et on choisit `validate` pour qu'Hibernate vérifie au démarrage que les entités correspondent au schéma."
+    },
+    {
+      "question": "Une erreur de type de colonne est découverte dans `V2__ajout_telephone_client.sql`, déjà déployée en recette et en production. Que faire, et pourquoi ?",
+      "answer": "On écrit une nouvelle migration, par exemple `V8__correction_type_telephone.sql`, qui corrige le schéma. Modifier `V2` changerait sa somme de contrôle, et Flyway refuserait de démarrer sur les bases où elle est déjà appliquée ; de plus, la modification ne serait jamais exécutée sur ces bases, et les environnements divergeraient."
+    },
+    {
+      "question": "Que se passe-t-il quand trois instances de l'application démarrent en même temps avec de nouvelles migrations, et quand préférer exécuter les migrations dans une étape séparée ?",
+      "answer": "Flyway prend un verrou sur la base : une instance applique les migrations pendant que les autres attendent, puis celles-ci constatent qu'il ne reste rien à faire. On préfère une étape séparée quand les migrations peuvent être longues et retarder la disponibilité, ou quand on veut que l'application tourne avec un compte de base sans droit de modifier le schéma."
+    },
+    {
+      "question": "Décrire les étapes permettant de renommer la colonne `adresse` en `adresse_livraison` sans interrompre le service.",
+      "answer": "Ajouter la nouvelle colonne nullable ; déployer un code qui écrit dans les deux colonnes et lit la nouvelle avec repli sur l'ancienne ; recopier les données existantes par lots ; poser la contrainte `NOT NULL`, de préférence via une contrainte `CHECK` `NOT VALID` puis validée ; déployer un code qui n'utilise plus l'ancienne colonne ; enfin la supprimer dans une dernière migration."
+    },
+    {
+      "question": "Quelles différences principales distinguent Flyway et Liquibase ?",
+      "answer": "Flyway exécute dans l'ordre des fichiers SQL versionnés, écrits pour la base cible, avec une prise en main très simple ; l'annulation automatique y est réservée à l'édition commerciale. Liquibase décrit des changesets dans des changelogs en YAML, XML ou SQL annoté, traduit les changements abstraits pour plusieurs bases, gère le rollback et les préconditions, au prix d'une syntaxe plus riche à apprendre."
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "number": 24,
+  "questions": [
+    {
+      "question": "Pourquoi dit-on que Spring Security agit avant Spring MVC, et quelle conséquence cela a-t-il pour la gestion des erreurs ?",
+      "correct": "Ses filtres précèdent le `DispatcherServlet` : un `@RestControllerAdvice` ne voit pas leurs refus, gérés par `AuthenticationEntryPoint`.",
+      "distractors": [
+        "Parce qu'il démarre avant Spring MVC au lancement ; ses erreurs sont donc écrites dans les journaux de démarrage et jamais renvoyées au client.",
+        "Parce qu'il s'exécute dans le navigateur avant l'envoi de la requête ; ses erreurs sont gérées par le code JavaScript du front.",
+        "Parce qu'il compile avant les contrôleurs ; ses erreurs apparaissent à la compilation et non à l'exécution, ce qui évite les 401."
+      ]
+    },
+    {
+      "question": "Que contient une `Authentication` et comment est-elle accessible pendant le traitement d'une requête ?",
+      "correct": "Le principal, les credentials effacés après vérification et les autorités ; elle se trouve dans le `SecurityContextHolder`, un `ThreadLocal`.",
+      "distractors": [
+        "Le mot de passe en clair et le jeton de session ; elle est lue à chaque appel dans la base des utilisateurs par une requête SQL dédiée.",
+        "Le nom de l'utilisateur seulement ; elle est stockée dans un cookie que chaque méthode lit en recevant la `HttpServletRequest` en paramètre.",
+        "La liste des routes autorisées ; elle est partagée entre tous les threads dans un champ statique, visible aussi depuis les tâches asynchrones."
+      ]
+    },
+    {
+      "question": "Pourquoi l'ordre des règles dans `authorizeHttpRequests` est-il important ?",
+      "correct": "La première règle qui correspond décide : on va des plus spécifiques aux plus générales, puis `anyRequest()`.",
+      "distractors": [
+        "Parce que Spring applique toutes les règles et retient la dernière : une règle générale doit donc toujours être écrite à la fin pour gagner.",
+        "Parce que les règles sont évaluées en parallèle et que l'ordre détermine le nombre de threads utilisés pour vérifier chaque requête.",
+        "Parce que l'ordre détermine l'ordre d'affichage des routes dans Swagger UI, sans aucun effet sur l'autorisation des requêtes."
+      ]
+    },
+    {
+      "question": "Pourquoi utiliser un `DelegatingPasswordEncoder` plutôt qu'un encodeur BCrypt seul ?",
+      "correct": "Il préfixe chaque hachage par son algorithme, comme `{bcrypt}` : anciens et nouveaux cohabitent, et l'on migre progressivement.",
+      "distractors": [
+        "Parce qu'il chiffre les mots de passe de façon réversible, ce qui permet de les renvoyer à l'utilisateur qui les a oubliés.",
+        "Parce qu'il délègue le hachage à la base de données, plus rapide que la JVM pour calculer un BCrypt sur un grand nombre de comptes.",
+        "Parce qu'il hache chaque mot de passe avec tous les algorithmes connus à la fois, ce qui rend le stockage beaucoup plus sûr."
+      ]
+    },
+    {
+      "question": "Quelle différence y a-t-il entre une réponse 401 et une réponse 403, et comment le front doit-il réagir à chacune ?",
+      "correct": "401 : pas d'identité valide, on renouvelle la session puis on redirige vers la connexion ; 403 : sans droit, on affiche un refus.",
+      "distractors": [
+        "401 : l'utilisateur n'a pas le droit d'agir, on affiche un refus ; 403 : le jeton a expiré, on redirige vers la page de connexion.",
+        "Les deux signifient que le jeton a expiré ; le front doit dans les deux cas rediriger vers la connexion après avoir vidé le stockage local.",
+        "401 : le serveur est indisponible, on réessaie plus tard ; 403 : la requête est mal formée, on corrige les données du formulaire."
+      ]
+    }
+  ]
+}

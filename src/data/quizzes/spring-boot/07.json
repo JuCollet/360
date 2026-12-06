@@ -1,0 +1,50 @@
+{
+  "number": 7,
+  "questions": [
+    {
+      "question": "Qu'est-ce que le modèle « un thread par requête », et que changent les threads virtuels ?",
+      "correct": "Un thread du pool par requête, même en attente, d'où une limite ; un thread virtuel libère le thread système en bloquant.",
+      "distractors": [
+        "Un seul thread traite toutes les requêtes à tour de rôle, comme Node.js ; les threads virtuels en ajoutent un par cœur.",
+        "Chaque requête crée un processus distinct ; les threads virtuels permettent de partager la mémoire entre ces processus.",
+        "Chaque requête reçoit un thread détruit à la fin ; les threads virtuels imposent de réécrire le code bloquant en réactif."
+      ]
+    },
+    {
+      "question": "Quel est le rôle du `DispatcherServlet`, et à quels composants délègue-t-il ?",
+      "correct": "Le contrôleur frontal : il délègue au `HandlerMapping`, au `HandlerAdapter`, aux convertisseurs et aux résolveurs.",
+      "distractors": [
+        "C'est un filtre de sécurité placé devant l'application ; il délègue à Spring Security et à la base des utilisateurs.",
+        "C'est le serveur HTTP lui-même, qui remplace Tomcat ; il délègue directement aux services métier sans contrôleur.",
+        "C'est un répartiteur de charge entre plusieurs instances ; il délègue les requêtes au nœud le moins chargé du cluster."
+      ]
+    },
+    {
+      "question": "Un client reçoit un 415 en envoyant une commande en POST. Que s'est-il probablement passé côté serveur ?",
+      "correct": "Sans `Content-Type: application/json`, aucun convertisseur ne lit le `@RequestBody` : il faut ajouter l'en-tête dans le `fetch`.",
+      "distractors": [
+        "Le corps JSON contenait un champ inconnu, que Jackson refuse toujours ; il faut retirer ce champ côté front avant l'envoi.",
+        "La méthode POST n'est pas autorisée sur cette route ; il faut ajouter `@PostMapping` sur la méthode du contrôleur concerné.",
+        "Le serveur a dépassé son délai de traitement ; il faut augmenter le délai d'attente de Tomcat dans `application.yml`."
+      ]
+    },
+    {
+      "question": "Faut-il implémenter un filtre ou un intercepteur pour, d'une part, ajouter un identifiant de corrélation à toutes les requêtes et, d'autre part, refuser l'appel des méthodes portant une annotation maison `@ReserveAuxPartenaires` ?",
+      "correct": "Un filtre pour la corrélation, qui vaut pour toute requête ; un intercepteur pour l'annotation, visible dans `preHandle`.",
+      "distractors": [
+        "Un intercepteur pour les deux, car un filtre ne peut ni lire les en-têtes ni modifier la réponse.",
+        "Un filtre pour les deux, car il voit l'annotation de la méthode appelée grâce à l'URL de la requête qu'il reçoit.",
+        "Un intercepteur pour la corrélation, qui s'exécute avant tout ; un filtre pour l'annotation, qui lit les métadonnées des contrôleurs."
+      ]
+    },
+    {
+      "question": "Pourquoi une exception levée dans un filtre n'est-elle pas traitée par un `@ExceptionHandler` ?",
+      "correct": "Les `@ExceptionHandler` ne voient que ce qui survient dans le `DispatcherServlet`, or le filtre passe avant ; il doit gérer ses erreurs lui-même.",
+      "distractors": [
+        "Parce que les filtres s'exécutent dans un autre thread que le contrôleur, et que les exceptions ne traversent jamais les threads.",
+        "Parce que les exceptions des filtres sont silencieusement ignorées par Tomcat, qui renvoie alors une réponse 200 vide.",
+        "Parce qu'un `@ExceptionHandler` ne traite que les exceptions vérifiées, alors que celles d'un filtre sont non vérifiées."
+      ]
+    }
+  ]
+}

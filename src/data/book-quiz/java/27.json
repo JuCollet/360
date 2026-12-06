@@ -1,0 +1,26 @@
+{
+  "number": 27,
+  "title": "Lire du Java legacy",
+  "questions": [
+    {
+      "question": "Pourquoi tant de classes Java anciennes ont-elles un constructeur sans argument et un setter pour chaque champ ?",
+      "answer": "Ce sont les conventions JavaBeans. Les frameworks, sérialiseurs et outils de l'époque créaient les objets avec le constructeur sans argument puis remplissaient les propriétés en appelant les setters par réflexion, en déduisant leur nom des propriétés. L'injection de dépendances par XML passait aussi par les setters. Ces classes sont donc mutables par nécessité technique, pas par choix de conception."
+    },
+    {
+      "question": "Qu'est-ce qu'un modèle anémique et quel problème pose-t-il ?",
+      "answer": "C'est un modèle où les objets métier ne contiennent que des données et des accesseurs, sans comportement, et où des classes de service manipulent ces données de l'extérieur. Les règles métier sont dispersées dans les services, et les setters permettent de placer un objet dans un état incohérent. On préfère des objets qui portent leurs opérations et protègent leurs invariants."
+    },
+    {
+      "question": "Quels indices permettent de dater un code d'avant Java 5 ou Java 8 ?",
+      "answer": "Des types bruts comme `List` sans paramètre et des casts explicites, l'absence d'opérateur diamant, des classes anonymes à la place de lambdas, des boucles avec index et des `Iterator` explicites, et l'usage de `Date`, `Calendar`, `StringBuffer`, `Vector`, `Hashtable` ou `Enumeration`. Des imports `javax.persistence` ou `javax.servlet` situent le code avant Jakarta EE 9 et Spring Boot 3."
+    },
+    {
+      "question": "Décrire une méthode pour moderniser une classe ancienne sans introduire de régression.",
+      "answer": "Écrire d'abord des tests de caractérisation qui figent le comportement actuel ; utiliser les refactorisations et inspections de l'IDE plutôt que des modifications manuelles ; procéder par petites étapes, une transformation par commit, sans mélanger refactorisation et changement de comportement ; garder temporairement les anciennes signatures qui délèguent aux nouvelles pour migrer les appelants. On applique la règle du boy-scout dans la zone où l'on travaille."
+    },
+    {
+      "question": "Dans quels cas vaut-il mieux ne pas moderniser du code ancien ?",
+      "answer": "Quand le code est stable, fonctionne en production et n'est jamais modifié : le risque de régression n'est compensé par aucun bénéfice. Une réécriture complète est particulièrement dangereuse car elle perd les corrections de cas particuliers accumulées. On concentre les efforts là où l'on travaille, là où les bugs se concentrent ou là où l'ancien code bloque une évolution."
+    }
+  ]
+}

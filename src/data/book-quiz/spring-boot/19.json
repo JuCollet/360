@@ -1,0 +1,26 @@
+{
+  "number": 19,
+  "title": "@Transactional en détail",
+  "questions": [
+    {
+      "question": "Pourquoi place-t-on `@Transactional` sur la couche service plutôt que sur le contrôleur ou sur le repository ?",
+      "answer": "Le service porte le cas d'utilisation et sait quelles écritures forment un tout. Sur le repository, chaque appel aurait sa propre transaction et un échec partiel laisserait des données incohérentes. Sur le contrôleur, la transaction engloberait la sérialisation et la gestion HTTP, et occuperait une connexion plus longtemps que nécessaire."
+    },
+    {
+      "question": "Une méthode `@Transactional` lève une `PaiementRefuseException` qui hérite de `Exception`. La transaction est-elle annulée ? Et si la méthode attrape une `RuntimeException` levée par un autre bean transactionnel puis continue ?",
+      "answer": "Non, une exception vérifiée provoque un commit par défaut ; il faut `rollbackFor = PaiementRefuseException.class`. Dans le second cas, l'autre bean, qui participe à la même transaction, l'a marquée rollback-only : le commit final échoue avec une `UnexpectedRollbackException`, bien que l'exception ait été attrapée."
+    },
+    {
+      "question": "Dans quel cas utiliser la propagation `REQUIRES_NEW`, et quel risque présente-t-elle ?",
+      "answer": "Quand une écriture doit être validée indépendamment de la transaction appelante, par exemple un journal d'audit qui doit conserver une tentative même si l'opération principale est annulée. La transaction appelante est suspendue mais garde sa connexion, et la nouvelle en prend une autre : sous charge, cela peut épuiser le pool de connexions. La méthode doit aussi être sur un autre bean pour traverser le proxy."
+    },
+    {
+      "question": "Le niveau `READ COMMITTED` de PostgreSQL empêche-t-il deux requêtes concurrentes de décrémenter le même stock de façon incorrecte ? Quelles solutions existent ?",
+      "answer": "Non, il empêche les lectures sales mais pas la mise à jour perdue : deux transactions peuvent lire la même valeur et écrire chacune leur résultat. On utilise un verrou optimiste avec `@Version`, qui détecte le conflit et lève une exception transformée en 409, ou un verrou pessimiste `PESSIMISTIC_WRITE` qui produit un `SELECT ... FOR UPDATE` et fait attendre la seconde transaction. On peut aussi monter le niveau d'isolation et rejouer les transactions en échec de sérialisation."
+    },
+    {
+      "question": "Pourquoi ne pas envoyer l'e-mail de confirmation de commande à l'intérieur de la méthode transactionnelle, et que faire à la place ?",
+      "answer": "L'appel réseau prolonge la transaction et occupe une connexion, et l'e-mail peut partir alors que la transaction est ensuite annulée. On publie un événement et on l'envoie dans un écouteur `@TransactionalEventListener(phase = AFTER_COMMIT)`, appelé seulement après la validation. Pour ne rien perdre en cas d'arrêt de l'application, on écrit le message dans une table outbox dans la même transaction et un traitement séparé l'envoie."
+    }
+  ]
+}

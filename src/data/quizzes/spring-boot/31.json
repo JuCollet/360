@@ -1,0 +1,50 @@
+{
+  "number": 31,
+  "questions": [
+    {
+      "question": "Une méthode d'un service WebFlux appelle `depotProduits.save(produit)` puis renvoie `Mono.empty()`. Le produit n'est jamais enregistré. Pourquoi ?",
+      "correct": "Un `Mono` est paresseux : sans abonnement, `save` ne s'exécute pas ; on l'intègre à la chaîne, `return depotProduits.save(produit).then();`.",
+      "distractors": [
+        "Parce que `Mono.empty()` annule toutes les opérations lancées dans la méthode, comme un `rollback` explicite de la transaction réactive en cours.",
+        "Parce que R2DBC n'enregistre les données qu'au redémarrage de l'application, et que le produit apparaîtra donc après le prochain déploiement.",
+        "Parce que `save` s'exécute dans un autre thread qui n'a pas fini avant le retour ; il faut ajouter `Thread.sleep` pour attendre l'écriture."
+      ]
+    },
+    {
+      "question": "Quels opérateurs Reactor correspondent à `mergeMap`, `forkJoin` et `catchError` de RxJS, et quel piège présente `Mono.zip` ?",
+      "correct": "`flatMap`, `Mono.zip` et `onErrorResume` ; `Mono.zip` se termine vide, sans erreur, si l'un des `Mono` est vide.",
+      "distractors": [
+        "`map`, `Flux.concat` et `doOnError` ; le piège de `Mono.zip` est qu'il exécute les `Mono` l'un après l'autre au lieu de les lancer en parallèle.",
+        "`switchMap`, `Mono.when` et `retry` ; le piège de `Mono.zip` est qu'il lève une `NullPointerException` dès que l'un des `Mono` renvoie `null`.",
+        "`concatMap`, `Flux.merge` et `onErrorContinue` ; le piège de `Mono.zip` est qu'il bloque le thread courant jusqu'à la fin de tous les `Mono`."
+      ]
+    },
+    {
+      "question": "Qu'est-ce que la contre-pression, et en quoi distingue-t-elle Reactor des Observables RxJS ?",
+      "correct": "L'abonné indique combien d'éléments il peut recevoir, et le producteur s'y tient ; RxJS ne l'a pas, Reactor l'intègre.",
+      "distractors": [
+        "C'est la pression exercée par les requêtes sur le pool de threads ; Reactor la mesure dans ses métriques alors que RxJS ne la mesure pas.",
+        "C'est un mécanisme qui renvoie les erreurs du consommateur au producteur ; RxJS le fait par `catchError`, Reactor par un canal séparé.",
+        "C'est la capacité à rejouer un flux depuis le début ; RxJS l'offre avec `shareReplay`, et Reactor l'a supprimée pour économiser la mémoire."
+      ]
+    },
+    {
+      "question": "Pourquoi ne faut-il jamais bloquer dans une application WebFlux, et comment intégrer une bibliothèque bloquante ?",
+      "correct": "Quelques threads servent toutes les connexions : bloquer en fige beaucoup ; on isole avec `subscribeOn(Schedulers.boundedElastic())`.",
+      "distractors": [
+        "Parce que WebFlux lève une exception dès qu'un appel dure plus de cent millisecondes ; on intègre la bibliothèque en appelant `block()` dans la chaîne.",
+        "Parce que le blocage désactive la contre-pression pour toute l'application ; on intègre la bibliothèque en la lançant dans un thread créé avec `new Thread`.",
+        "Parce que WebFlux s'exécute dans le navigateur, où le blocage gèle l'interface ; on intègre la bibliothèque côté serveur dans un microservice séparé."
+      ]
+    },
+    {
+      "question": "Pour une application de gestion avec JPA et des API REST, pourquoi Spring MVC avec threads virtuels est-il généralement préférable à WebFlux ?",
+      "correct": "Capacité comparable, code impératif lisible, JPA, transactions et sécurité conservés ; WebFlux imposerait R2DBC et plus d'efforts.",
+      "distractors": [
+        "Parce que WebFlux ne sait pas exposer d'API REST, réservé aux WebSocket et aux flux d'événements envoyés par le serveur vers le navigateur.",
+        "Parce que les threads virtuels rendent les requêtes JPA plus rapides que leur équivalent R2DBC, quel que soit le volume de données lu.",
+        "Parce que WebFlux est déprécié depuis Spring Boot 4 et sera retiré dans la prochaine version majeure du framework."
+      ]
+    }
+  ]
+}

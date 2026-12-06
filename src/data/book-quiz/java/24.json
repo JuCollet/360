@@ -1,0 +1,26 @@
+{
+  "number": 24,
+  "title": "Tests avec JUnit, AssertJ et Mockito",
+  "questions": [
+    {
+      "question": "Pourquoi une classe de test nommée `VerificationPanier` risque-t-elle de ne jamais être exécutée par `mvn test` ?",
+      "answer": "Surefire, qui exécute les tests sous Maven, ne retient par défaut que les classes dont le nom commence par `Test` ou se termine par `Test`, `Tests` ou `TestCase`. Une classe qui ne suit pas cette convention est ignorée sans erreur. On la renomme `PanierTest` ou une variante conforme, ou on modifie la configuration du plugin."
+    },
+    {
+      "question": "En quoi le cycle de vie d'une classe de test JUnit diffère-t-il d'un bloc `describe` de Vitest, et quelle conséquence cela a-t-il sur `@BeforeAll` ?",
+      "answer": "JUnit crée une nouvelle instance de la classe pour chaque méthode de test, donc les champs sont réinitialisés et aucun état ne fuit d'un test à l'autre, alors que les variables d'un `describe` sont partagées. Une méthode `@BeforeAll` s'exécute avant toute instance et doit donc être `static`."
+    },
+    {
+      "question": "Quelle différence y a-t-il entre `isEqualTo` et `usingRecursiveComparison().isEqualTo` dans AssertJ ?",
+      "answer": "`isEqualTo` utilise la méthode `equals` de l'objet, donc dépend de sa redéfinition. `usingRecursiveComparison` compare les objets champ par champ, récursivement, même si `equals` n'est pas redéfinie, et permet d'ignorer certains champs comme un identifiant ou une date de création générés. C'est l'équivalent le plus proche de `toEqual` en Vitest."
+    },
+    {
+      "question": "Pourquoi préférer un fake écrit à la main à un mock Mockito pour un port comme un dépôt de commandes ?",
+      "answer": "Un mock vérifie des interactions et lie le test à l'implémentation : il casse à chaque réorganisation interne même si le comportement est inchangé. Un fake, comme un dépôt en mémoire, est une implémentation réelle et simple qui permet de vérifier l'état obtenu ; les tests sont plus lisibles, plus robustes et le fake se réutilise. Les mocks restent utiles quand l'interaction elle-même est le comportement attendu."
+    },
+    {
+      "question": "Comment teste-t-on en Java un code qui dépend de l'heure courante, et pourquoi pas comme avec `vi.useFakeTimers` ?",
+      "answer": "On injecte une `Clock` dans la classe, qui l'utilise au lieu d'appeler directement `Instant.now()`, et le test lui fournit une horloge figée avec `Clock.fixed` ou une horloge modifiable écrite à la main. Java ne permet pas de remplacer simplement une horloge globale comme Vitest le fait ; l'injection rend la dépendance au temps explicite et le test déterministe."
+    }
+  ]
+}

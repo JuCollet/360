@@ -1,0 +1,26 @@
+{
+  "number": 28,
+  "title": "Événements et messaging",
+  "questions": [
+    {
+      "question": "Un écouteur `@EventListener` lève une exception. Que se passe-t-il pour le service qui a publié l'événement, et pourquoi ?",
+      "answer": "Par défaut, les écouteurs sont appelés de façon synchrone dans le thread et la transaction de l'éditeur. L'exception remonte donc jusqu'à `publishEvent`, puis jusqu'au service, et sa transaction est annulée. Pour isoler un traitement secondaire, on le rend asynchrone avec `@Async` ou on le diffère avec `@TransactionalEventListener`."
+    },
+    {
+      "question": "Pourquoi un écouteur `@TransactionalEventListener` en phase `AFTER_COMMIT` ne suffit-il pas à garantir qu'un traitement aura lieu, et que propose Spring Modulith ?",
+      "answer": "L'événement n'existe qu'en mémoire : si l'application s'arrête après la validation et avant la fin de l'écouteur, ou si l'écouteur échoue, le traitement est perdu sans trace. Le registre de publication de Spring Modulith enregistre l'événement en base dans la même transaction que les données, le marque comme terminé quand l'écouteur réussit, et permet de republier les publications incomplètes au redémarrage ou périodiquement."
+    },
+    {
+      "question": "Pourquoi les consommateurs de messages doivent-ils être idempotents, et comment l'obtenir ?",
+      "answer": "La garantie courante est « au moins une fois » : un message peut être relivré si le consommateur s'arrête après l'avoir traité mais avant de l'acquitter, ou si l'outbox le republie. On vérifie donc si l'opération a déjà été faite, par exemple en cherchant un colis existant pour la commande ou en enregistrant l'identifiant du message, avec une contrainte d'unicité en base comme protection finale."
+    },
+    {
+      "question": "Dans Kafka, comment garantir que les messages d'une même commande sont traités dans l'ordre, tout en répartissant la charge entre trois instances d'un consommateur ?",
+      "answer": "On publie tous les messages d'une commande avec la même clé, par exemple son identifiant, ce qui les place dans la même partition. Les trois instances appartiennent au même groupe de consommateurs : chaque partition est lue par une seule instance, ce qui préserve l'ordre par partition tout en répartissant les partitions entre les instances."
+    },
+    {
+      "question": "Expliquer le motif outbox et le problème qu'il résout.",
+      "answer": "Publier un message après la validation laisse une fenêtre où une panne ou un broker indisponible fait perdre le message, alors que les données sont enregistrées. Avec l'outbox, on insère le message dans une table de la base, dans la même transaction que les données métier ; un relais lit ensuite cette table, publie vers le broker et marque les lignes envoyées. La publication devient fiable, au prix de doublons possibles, absorbés par des consommateurs idempotents."
+    }
+  ]
+}

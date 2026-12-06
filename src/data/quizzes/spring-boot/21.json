@@ -1,0 +1,50 @@
+{
+  "number": 21,
+  "questions": [
+    {
+      "question": "Citer trois situations où JPA n'est pas l'outil le plus adapté, en expliquant pourquoi.",
+      "correct": "Rapports et agrégations sans entités gérées, requêtes avancées que JPQL n'exprime pas, et traitements en masse qui saturent le contexte.",
+      "distractors": [
+        "Les lectures par identifiant, trop lentes avec JPA ; les tables de moins de dix colonnes ; et toute requête qui utilise une clause `WHERE`.",
+        "Les insertions simples, que JPA ne sait pas faire ; les relations entre entités, mieux gérées en SQL ; et les transactions, ignorées par Hibernate.",
+        "Les applications web, réservées à `JdbcClient` ; les tests, qui ne peuvent pas démarrer Hibernate ; et les bases PostgreSQL, mal supportées."
+      ]
+    },
+    {
+      "question": "Comment lire en flux un résultat de plusieurs centaines de milliers de lignes avec `JdbcClient` sur PostgreSQL, et quelles précautions prendre ?",
+      "correct": "Avec `stream()`, dans une transaction et avec une fetch size ; le flux tient connexion et curseur : on le ferme en `try`-with-resources.",
+      "distractors": [
+        "Avec `list()`, que le pilote découpe automatiquement en paquets de mille lignes ; aucune précaution n'est nécessaire hors de la mémoire.",
+        "Avec `stream()` hors transaction, pour ne pas bloquer de connexion ; le pilote PostgreSQL charge alors les lignes au fur et à mesure de la lecture.",
+        "Avec plusieurs requêtes `LIMIT`/`OFFSET` en parallèle sur des threads virtuels, puis en fusionnant les listes obtenues en mémoire."
+      ]
+    },
+    {
+      "question": "Qu'apporte jOOQ par rapport à `JdbcClient`, et en quoi ressemble-t-il à Kysely ?",
+      "correct": "Des classes générées depuis le schéma et une API calquée sur SQL : les erreurs de colonne deviennent des erreurs de compilation. Comme Kysely, un query builder typé.",
+      "distractors": [
+        "Un ORM complet avec contexte de persistance et chargement différé, comme Kysely, qui gère aussi le dirty checking des objets côté Node.js.",
+        "Une couche de cache devant la base, qui évite les requêtes répétées ; Kysely fait de même pour les requêtes envoyées depuis le navigateur.",
+        "Une validation des requêtes SQL à l'exécution, plus stricte que `JdbcClient` ; comme Kysely, il ne génère aucun type à partir du schéma."
+      ]
+    },
+    {
+      "question": "Dans une méthode `@Transactional`, on modifie le stock d'un produit chargé par JPA, puis on lit les produits en rupture avec `JdbcClient`. Le produit modifié apparaît-il avec son nouveau stock ? Pourquoi ?",
+      "correct": "Pas forcément : Hibernate retarde l'écriture au flush et n'en déclenche pas avant une requête `JdbcClient` ; on appelle `flush()` d'abord.",
+      "distractors": [
+        "Oui, toujours : Hibernate écrit chaque modification en base dès l'affectation, et `JdbcClient` partage la même connexion transactionnelle.",
+        "Non, jamais : `JdbcClient` utilise une autre connexion et une autre transaction, qui ne voient les données qu'après le commit de la première.",
+        "Oui, car `JdbcClient` interroge d'abord le contexte de persistance d'Hibernate avant d'envoyer la requête SQL à la base de données."
+      ]
+    },
+    {
+      "question": "Qu'est-ce qu'un CQRS léger dans une application Spring, et pourquoi placer chaque technologie derrière un port ?",
+      "correct": "Écritures par les entités JPA, lectures en SQL direct vers des DTO, même schéma ; derrière un port, la technologie devient un simple détail.",
+      "distractors": [
+        "Deux bases séparées synchronisées par messages, l'une pour écrire et l'autre pour lire ; le port sert à choisir la base selon la charge du moment.",
+        "Un découpage en microservices de lecture et d'écriture déployés à part ; le port est l'URL publique par laquelle chaque service est appelé.",
+        "L'usage exclusif de jOOQ pour tout, lectures comme écritures ; le port sert à générer les classes Java à partir du schéma de la base."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "number": 2,
+  "title": "Conteneur IoC et injection de dépendances",
+  "questions": [
+    {
+      "question": "Qu'est-ce que l'inversion de contrôle, et quel rôle y joue l'`ApplicationContext` ?",
+      "answer": "Au lieu qu'une classe crée elle-même ses collaborateurs, elle déclare ce dont elle a besoin et un acteur extérieur les lui fournit. Dans Spring, cet acteur est l'`ApplicationContext` : il enregistre les définitions de beans, résout le graphe des dépendances, crée les beans dans le bon ordre et les injecte là où ils sont demandés."
+    },
+    {
+      "question": "Pourquoi préfère-t-on l'injection par constructeur à l'injection par champ ?",
+      "answer": "L'objet est complet dès sa construction, les dépendances peuvent être `final`, elles sont visibles dans la signature et un trop grand nombre signale une classe trop chargée. Surtout, la classe peut être instanciée dans un test en appelant son constructeur, sans Spring ni réflexion. L'injection par champ cache les dépendances et empêche `final`."
+    },
+    {
+      "question": "Deux beans implémentent `Notificateur`. Quelles sont les façons de lever l'ambiguïté ?",
+      "answer": "Marquer l'implémentation par défaut avec `@Primary` ; désigner le bean voulu au point d'injection avec `@Qualifier` et son nom ; ou demander toutes les implémentations avec une `List<Notificateur>` ou une `Map<String, Notificateur>` indexée par nom de bean, pour les utiliser toutes ou choisir à l'exécution."
+    },
+    {
+      "question": "Quand utilise-t-on `@Configuration` et `@Bean` plutôt qu'un stéréotype ?",
+      "answer": "Pour déclarer comme bean un objet dont on ne contrôle pas la classe, comme une classe de bibliothèque ou du JDK, ou quand la construction demande une logique particulière. On peut aussi s'en servir pour garder des classes métier sans annotation Spring, comme dans une architecture ports et adapters stricte."
+    },
+    {
+      "question": "Que signifie une erreur indiquant qu'un constructeur « required a bean of type ... that could not be found », et quelles en sont les causes fréquentes ?",
+      "answer": "C'est une `NoSuchBeanDefinitionException` : le conteneur ne trouve aucun bean du type demandé. Causes fréquentes : annotation de stéréotype oubliée sur l'implémentation, classe placée hors du paquet de la classe principale et donc non scannée, ou auto-configuration non déclenchée parce qu'une dépendance ou une propriété manque."
+    }
+  ]
+}

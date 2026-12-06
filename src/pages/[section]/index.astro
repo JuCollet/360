@@ -1,0 +1,21 @@
+---
+// One path segment: a part of the 360 book (/reseau/) or the contents of another book (/java/).
+import PartPage from "../../components/PartPage.astro";
+import BookHome from "../../components/BookHome.astro";
+import { LEGACY, OTHER_BOOKS, type Book, type BookPart } from "../../lib/library";
+
+type Props = { book: Book; part?: BookPart };
+
+export function getStaticPaths() {
+  return [
+    ...LEGACY.parts.map((part) => ({ params: { section: part.slug }, props: { book: LEGACY, part } })),
+    ...OTHER_BOOKS.map((book) => ({ params: { section: book.id }, props: { book } })),
+  ];
+}
+const { book, part } = Astro.props as Props;
+---
+{part ? (
+  <PartPage book={book} part={part} glossaryUrl="/glossaire/" />
+) : (
+  <BookHome book={book} glossaryUrl={`${book.path}glossaire/`} />
+)}

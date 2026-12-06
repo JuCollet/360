@@ -1,0 +1,26 @@
+{
+  "number": 27,
+  "title": "Tâches asynchrones et planifiées",
+  "questions": [
+    {
+      "question": "Pourquoi une méthode annotée `@Async` appelée depuis une autre méthode de la même classe s'exécute-t-elle de façon synchrone, et comment l'éviter ?",
+      "answer": "L'asynchronisme est apporté par le proxy qui enveloppe le bean ; un appel interne passe par `this` et contourne ce proxy, donc l'intercepteur ne soumet rien à l'exécuteur. On place la méthode asynchrone dans un autre bean, injecté dans l'appelant. La méthode doit en outre être publique et la classe non finale."
+    },
+    {
+      "question": "Une méthode `@Async` qui renvoie `void` lève une exception. Que se passe-t-il, et que faire si l'on veut réagir à ces échecs ?",
+      "answer": "L'appelant est déjà reparti et aucun futur ne transporte l'erreur ; Spring la journalise simplement. Pour la traiter, on implémente `AsyncConfigurer` et on fournit un `AsyncUncaughtExceptionHandler`, qui peut incrémenter une métrique ou enregistrer l'échec. Si l'appelant doit connaître le résultat, on renvoie plutôt un `CompletableFuture`, complété en erreur."
+    },
+    {
+      "question": "Pourquoi une méthode asynchrone ne voit-elle ni la transaction ni l'utilisateur connecté de l'appelant, et quelles solutions existent ?",
+      "answer": "Ces contextes sont stockés dans des `ThreadLocal` liés au thread de l'appelant, absents du thread de l'exécuteur. La méthode ouvre sa propre transaction si besoin et doit être déclenchée après la validation des données, par exemple via `@TransactionalEventListener`. Le contexte de sécurité et le MDC se recopient avec un `TaskDecorator` qui les nettoie ensuite, ou se remplacent par des paramètres explicites."
+    },
+    {
+      "question": "Quelle différence y a-t-il entre `fixedRate` et `fixedDelay`, et quel est le piège principal des expressions `cron` de Spring ?",
+      "answer": "`fixedRate` mesure la période de début à début, `fixedDelay` attend un délai après la fin de l'exécution précédente, ce qui convient mieux aux traitements de durée variable. Les expressions Spring ont six champs, la seconde en premier, contre cinq en crontab : une expression copiée peut être refusée ou, pire, valide mais décalée, comme `* 0 * * * *` qui s'exécute à chaque seconde de la minute 0. On précise aussi le fuseau avec `zone`."
+    },
+    {
+      "question": "L'application est déployée en trois instances. Que devient une tâche `@Scheduled` quotidienne, et comment la faire exécuter une seule fois ?",
+      "answer": "Chaque instance a son ordonnanceur, donc la tâche s'exécute trois fois. On peut poser un verrou partagé en base avec ShedLock, répartir le travail entre instances avec `FOR UPDATE SKIP LOCKED`, ou déplacer la planification dans un `CronJob` Kubernetes. Dans tous les cas, la tâche doit être idempotente, car une double exécution reste possible."
+    }
+  ]
+}

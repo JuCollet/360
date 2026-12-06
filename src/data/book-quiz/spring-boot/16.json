@@ -1,0 +1,26 @@
+{
+  "number": 16,
+  "title": "JPA et Hibernate",
+  "questions": [
+    {
+      "question": "Quelle est la différence entre JPA et Hibernate ?",
+      "answer": "JPA, aujourd'hui Jakarta Persistence, est une spécification : des interfaces et des annotations du paquetage `jakarta.persistence` et la description de leur comportement. Hibernate est une implémentation de cette spécification, celle que Spring Boot utilise par défaut (Hibernate 7 avec Spring Boot 4). On écrit du code JPA standard et l'on ne recourt aux API propres à Hibernate que pour des besoins précis."
+    },
+    {
+      "question": "Pourquoi la stratégie `SEQUENCE` est-elle souvent préférable à `IDENTITY` avec Hibernate ?",
+      "answer": "Avec `IDENTITY`, l'identifiant n'est connu qu'après l'`INSERT`, qu'Hibernate doit donc exécuter immédiatement lors de `persist`, ce qui empêche de regrouper les insertions par lots. Avec `SEQUENCE`, l'identifiant est obtenu avant l'insertion, et un `allocationSize` de 50 permet de réserver plusieurs identifiants par appel à la séquence, ce qui réduit les allers-retours. La séquence doit être créée avec le même pas."
+    },
+    {
+      "question": "Pourquoi une entité JPA ne peut-elle pas être un record, et pourquoi son constructeur sans argument est-il protégé ?",
+      "answer": "JPA exige une classe non finale, avec un constructeur sans argument, dont l'état est modifiable : Hibernate instancie l'objet vide puis remplit ses champs, et crée des sous-classes proxies pour le chargement différé. Un record est final, immuable et n'a pas de constructeur sans argument. Le constructeur sans argument est protégé pour satisfaire JPA tout en empêchant le code applicatif de créer une entité incomplète."
+    },
+    {
+      "question": "Une méthode transactionnelle charge une commande avec `find`, modifie son statut et se termine sans appeler aucune méthode d'enregistrement. Que se passe-t-il ?",
+      "answer": "La commande est gérée par le contexte de persistance. Au flush, déclenché par le commit, Hibernate compare son état à la copie prise au chargement (dirty checking) et génère un `UPDATE`, avec vérification de la version si l'entité porte `@Version`. La modification est donc bien enregistrée. Si la commande avait été détachée, la modification n'aurait eu aucun effet en base."
+    },
+    {
+      "question": "Pourquoi désactiver `spring.jpa.open-in-view` ?",
+      "answer": "Ce réglage garde l'`EntityManager` ouvert pendant toute la requête HTTP pour permettre le chargement différé hors des transactions. Il masque les requêtes déclenchées depuis le contrôleur ou la sérialisation, notamment les problèmes N+1, et peut garder une connexion du pool jusqu'à la fin de la requête. Le désactiver oblige à charger dans le service tout ce dont la réponse a besoin et à renvoyer des DTO."
+    }
+  ]
+}

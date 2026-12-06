@@ -1,0 +1,50 @@
+{
+  "number": 11,
+  "questions": [
+    {
+      "question": "Que se passe-t-il quand une exception non gérée sort d'un contrôleur dans une application Spring Boot sans configuration particulière ?",
+      "correct": "Le serveur renvoie vers `/error`, où le `BasicErrorController` produit un JSON minimal ou une page HTML, sans message ni trace.",
+      "distractors": [
+        "L'application s'arrête et Kubernetes la redémarre ; le client reçoit une connexion coupée sans aucune réponse HTTP.",
+        "Spring renvoie une réponse 200 avec un corps vide, et l'exception est seulement écrite dans les journaux du serveur.",
+        "Spring renvoie la trace complète de l'exception en JSON, ce qui est le comportement recommandé en production pour le débogage."
+      ]
+    },
+    {
+      "question": "Pourquoi préférer un `@RestControllerAdvice` à des `ResponseStatusException` levées dans chaque contrôleur ?",
+      "correct": "Il centralise la politique d'erreur : chaque exception traduite une seule fois, dans un format unique pour le front.",
+      "distractors": [
+        "Parce que `ResponseStatusException` a été retirée de Spring 6 et ne compile plus avec les versions récentes de Spring Boot.",
+        "Parce qu'un `@RestControllerAdvice` empêche les exceptions d'être levées, ce qui rend le code plus rapide.",
+        "Parce que les contrôleurs n'ont pas le droit de lever d'exception, Spring les ignorant silencieusement dans ce cas."
+      ]
+    },
+    {
+      "question": "Quels sont les membres standard d'un `ProblemDetail` selon la RFC 9457, et comment y ajouter des informations propres à l'application ?",
+      "correct": "`type`, `title`, `status`, `detail` et `instance` ; on ajoute des extensions avec `setProperty`, placées au premier niveau du JSON.",
+      "distractors": [
+        "`code`, `message`, `stack` et `timestamp` ; on ajoute des informations en héritant de `ProblemDetail` pour chaque type d'erreur.",
+        "`error`, `path` et `status` seulement ; aucune extension n'est permise, il faut renvoyer un second objet dans un en-tête HTTP.",
+        "`type` et `status` seulement ; les informations propres à l'application vont dans un champ `data` imbriqué que le front décode."
+      ]
+    },
+    {
+      "question": "Comment renvoyer au front la liste des champs invalides pour qu'un formulaire react-hook-form les affiche ?",
+      "correct": "On redéfinit `handleMethodArgumentNotValid` : un `ProblemDetail` 400 liste les champs, et le front appelle `setError`.",
+      "distractors": [
+        "On renvoie une page HTML avec les erreurs en rouge, que react-hook-form insère automatiquement sous chaque champ concerné.",
+        "On renvoie un 500 avec la trace de validation, que react-hook-form analyse pour retrouver le nom des champs en erreur.",
+        "On renvoie un 200 avec un booléen `valide`, et le front revalide tous les champs avec Zod pour retrouver ceux qui sont faux."
+      ]
+    },
+    {
+      "question": "Pourquoi les exceptions du domaine ne devraient-elles pas porter `@ResponseStatus`, et qui choisit alors le code HTTP ?",
+      "correct": "Le domaine ne dépend pas de son exposition et peut être appelé hors HTTP ; le gestionnaire global les traduit en 404, 409 ou 422.",
+      "distractors": [
+        "Parce que `@ResponseStatus` ralentit la levée de l'exception ; c'est alors le client front qui déduit le code du message.",
+        "Parce que `@ResponseStatus` ne fonctionne que sur les contrôleurs ; c'est alors Tomcat qui choisit le code selon le nom de l'exception.",
+        "Parce que le domaine doit toujours renvoyer 500 ; c'est alors le répartiteur de charge qui choisit le code HTTP final."
+      ]
+    }
+  ]
+}

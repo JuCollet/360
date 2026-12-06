@@ -1,0 +1,50 @@
+{
+  "number": 35,
+  "questions": [
+    {
+      "question": "Pourquoi commencer par lancer le projet plutôt que par lire le code, et quels éléments faut-il rassembler pour y parvenir ?",
+      "correct": "Un projet qui tourne permet de vérifier ses hypothèses ; il faut la bonne version de Java, Docker Compose, le profil local et les variables.",
+      "distractors": [
+        "Parce que le code d'un projet Spring est illisible sans l'exécuter ; il suffit de lancer `mvn spring-boot:run`, qui télécharge tout ce qu'il faut.",
+        "Parce que lire le code est interdit avant d'avoir signé l'accord de confidentialité ; il faut demander l'accès à la production pour le lancer.",
+        "Parce que le lancement génère la documentation du projet ; il faut uniquement le fichier `application.yml` de production pour y parvenir."
+      ]
+    },
+    {
+      "question": "Quels indices du fichier de build et du code permettent de dater un projet Spring ?",
+      "correct": "Versions de Boot et de Java ; `javax.persistence`, `WebSecurityConfigurerAdapter`, `@MockBean` ou `@MockitoBean`, et l'usage de `RestTemplate`.",
+      "distractors": [
+        "La date du dernier commit et le nombre de contributeurs, seuls indices fiables, car le code Spring ne change pas d'une version à l'autre.",
+        "La présence d'un fichier `README.md` et sa longueur, les projets récents ayant une documentation plus courte que les anciens projets.",
+        "L'usage de `@Autowired` sur les champs, qui signale Spring Boot 4, et celui de l'injection par constructeur, qui signale Spring Boot 1."
+      ]
+    },
+    {
+      "question": "Dans une architecture hexagonale, par où commencer la lecture, et pourquoi ?",
+      "correct": "Par les ports entrants, qui listent ce que fait l'application ; ils mènent aux services, puis aux ports sortants et à leurs adapters.",
+      "distractors": [
+        "Par les adapters sortants, qui contiennent les règles métier les plus importantes, puis remonter vers les contrôleurs qui les appellent.",
+        "Par les entités JPA, qui décrivent toute l'application, puis lire les migrations Flyway pour comprendre l'ordre de création des fonctionnalités.",
+        "Par les fichiers de configuration Spring, qui listent tous les cas d'utilisation, puis lire les tests de bout en bout pour vérifier la liste."
+      ]
+    },
+    {
+      "question": "Que révèle une requête suivie de bout en bout avec le débogueur que la lecture statique du code ne montre pas ?",
+      "correct": "Filtres de sécurité, `DispatcherServlet` et proxies de transaction ou de cache ; avec les journaux SQL, les vraies requêtes, dont un N+1.",
+      "distractors": [
+        "Le code source des bibliothèques, que la lecture statique ne permet pas de voir, et les mots de passe en clair stockés dans la base.",
+        "Les fautes de frappe dans les noms de variables, que le compilateur laisse passer et que seul le débogueur signale en rouge.",
+        "Le temps de compilation de chaque classe, qui révèle les classes trop longues à découper avant toute première contribution."
+      ]
+    },
+    {
+      "question": "Comment faire une première contribution sûre sur un projet qu'on découvre ?",
+      "correct": "Un test qui échoue d'abord, puis le correctif ; conventions respectées, refactoring à part, migrations compatibles et demande de fusion courte.",
+      "distractors": [
+        "Commencer par reformater tout le projet selon ses préférences, pour mieux le lire, puis corriger le bogue dans la même demande de fusion.",
+        "Corriger directement en production pour vérifier l'effet réel, puis reporter la modification dans le dépôt une fois qu'elle fonctionne.",
+        "Réécrire le module concerné avec les dernières pratiques, sans test, car un code moderne est plus sûr que l'ancien par construction."
+      ]
+    }
+  ]
+}

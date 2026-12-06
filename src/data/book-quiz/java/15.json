@@ -1,0 +1,26 @@
+{
+  "number": 15,
+  "title": "Collections Framework",
+  "questions": [
+    {
+      "question": "Pourquoi `LinkedHashMap` est-elle un équivalent plus fidèle de la `Map` JavaScript que `HashMap` ?",
+      "answer": "La `Map` JavaScript garantit un parcours dans l'ordre d'insertion. `HashMap` ne garantit aucun ordre, qui peut même changer quand la table grandit. `LinkedHashMap` ajoute un chaînage qui conserve l'ordre d'insertion, avec des performances comparables à celles de `HashMap`."
+    },
+    {
+      "question": "Quelle différence y a-t-il entre `List.copyOf(liste)` et `Collections.unmodifiableList(liste)` ?",
+      "answer": "`List.copyOf` crée une copie immuable, indépendante de la liste d'origine : les modifications ultérieures de celle-ci ne la concernent pas. `Collections.unmodifiableList` crée une vue qui interdit la modification à travers elle mais reste branchée sur la liste d'origine et reflète ses changements. Dans les deux cas, une tentative de modification lève une `UnsupportedOperationException`, à l'exécution seulement."
+    },
+    {
+      "question": "Comment compter les occurrences de chaque référence produit d'une liste avec l'API moderne de `Map` ?",
+      "answer": "On parcourt la liste et on appelle `compteurs.merge(reference, 1, Integer::sum)` pour chaque élément. `merge` insère la valeur 1 si la clé est absente, sinon combine l'ancienne valeur et 1 avec la fonction fournie. On évite ainsi la séquence `get`, test de `null`, `put`."
+    },
+    {
+      "question": "Pourquoi la suppression d'un élément dans une boucle `for` améliorée lève-t-elle une `ConcurrentModificationException`, et comment l'éviter ?",
+      "answer": "Les itérateurs sont *fail-fast* : ils détectent qu'une collection a été modifiée autrement que par eux pendant le parcours, même dans un seul fil d'exécution. On utilise `removeIf` avec un prédicat, la méthode `remove` de l'itérateur explicite, ou on construit une nouvelle collection filtrée."
+    },
+    {
+      "question": "Qu'apportent les collections séquencées de Java 21 ?",
+      "answer": "Les interfaces `SequencedCollection`, `SequencedSet` et `SequencedMap` offrent une API commune à toutes les collections qui ont un ordre défini : `getFirst`, `getLast`, `addFirst`, `addLast`, `removeFirst`, `removeLast` et `reversed`, qui renvoie une vue inversée sans copie. Avant, chaque type avait sa propre manière d'accéder au premier ou au dernier élément."
+    }
+  ]
+}

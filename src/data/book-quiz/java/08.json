@@ -1,0 +1,26 @@
+{
+  "number": 8,
+  "title": "Records, enums et immutabilité",
+  "questions": [
+    {
+      "question": "Que génère le compilateur pour la déclaration `record Adresse(String rue, String codePostal, String ville) {}` ?",
+      "answer": "Un champ privé et final par composant, un constructeur canonique qui reçoit tous les composants, un accesseur par composant nommé comme lui, sans préfixe `get`, comme `ville()`, et les méthodes `equals` et `hashCode`, qui comparent les valeurs des composants, ainsi que `toString`. Le record est implicitement final et ne peut hériter d'aucune classe."
+    },
+    {
+      "question": "À quoi sert un constructeur compact, et qu'est-ce qu'un objet valeur ?",
+      "answer": "Le constructeur compact d'un record permet de valider et de normaliser les composants sans répéter leur liste ni écrire les affectations, que le compilateur ajoute. Un objet valeur est un petit type métier, souvent un record, comme `Email` ou `Montant`, qui remplace une chaîne ou un nombre brut : il est valide par construction et le typage empêche de le confondre avec une autre valeur."
+    },
+    {
+      "question": "En quoi une enum Java diffère-t-elle d'une union de chaînes littérales en TypeScript ?",
+      "answer": "Une enum Java est une vraie classe dont chaque constante est un objet unique. Elle peut avoir des champs, un constructeur et des méthodes, ce qui permet d'attacher données et comportement à chaque constante, comme un libellé ou des règles de transition. Une union TypeScript n'est qu'un ensemble de chaînes sans comportement. Comme une union, l'enum permet un `switch` exhaustif vérifié par le compilateur."
+    },
+    {
+      "question": "Pourquoi ne faut-il pas enregistrer la valeur de `ordinal()` d'une enum en base de données ?",
+      "answer": "`ordinal()` renvoie la position de la constante dans la déclaration. Si l'on ajoute une constante au milieu ou que l'on change l'ordre, toutes les positions se décalent, et les valeurs déjà enregistrées désignent alors d'autres constantes. On persiste plutôt le nom de la constante, stable même si l'ordre change."
+    },
+    {
+      "question": "Un record `Commande(String numero, List<Ligne> lignes)` est-il réellement immuable ? Comment le rendre immuable ?",
+      "answer": "Non, son immuabilité est superficielle : le champ `lignes` est final, mais la liste peut être modifiable, et l'appelant qui a gardé une référence vers elle peut encore la changer. On fait une copie défensive dans le constructeur compact avec `lignes = List.copyOf(lignes)`, qui crée une liste immuable indépendante de l'originale."
+    }
+  ]
+}

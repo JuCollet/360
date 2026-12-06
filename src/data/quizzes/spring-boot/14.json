@@ -1,0 +1,50 @@
+{
+  "number": 14,
+  "questions": [
+    {
+      "question": "Pourquoi choisir `RestClient` plutôt que `RestTemplate` ou `WebClient` dans une nouvelle application Spring MVC ?",
+      "correct": "`RestTemplate` est en voie d'abandon et `WebClient` est réactif ; `RestClient` est synchrone, moderne et s'intègre à Spring MVC.",
+      "distractors": [
+        "`RestClient` est le seul à savoir envoyer du JSON, `RestTemplate` et `WebClient` étant limités au XML et aux formulaires encodés en URL.",
+        "`RestClient` est réactif comme `WebClient` mais plus rapide, et `RestTemplate` ne fonctionne plus du tout depuis Spring Boot 3.",
+        "`RestClient` ne bloque jamais le thread appelant, même dans une application Spring MVC, ce que `RestTemplate` et `WebClient` ne savent pas faire."
+      ]
+    },
+    {
+      "question": "Pourquoi injecter le `RestClient.Builder` de Spring Boot plutôt que d'appeler `RestClient.create()` ?",
+      "correct": "Le builder auto-configuré apporte les convertisseurs JSON, la bibliothèque HTTP et l'instrumentation Micrometer ; `create()` en est privé.",
+      "distractors": [
+        "Parce que `RestClient.create()` est réservé aux tests et lève une exception quand il est appelé dans une application en cours d'exécution.",
+        "Parce que le builder est un singleton partagé : toute personnalisation faite pour un client s'applique automatiquement à tous les autres.",
+        "Parce que le builder chiffre automatiquement toutes les requêtes sortantes, alors que `create()` envoie toujours les données en clair."
+      ]
+    },
+    {
+      "question": "Quelle différence de comportement y a-t-il entre `fetch` et `RestClient` face à une réponse 404, et comment la gérer dans un adapter ?",
+      "correct": "`fetch` résout sa promesse, `RestClient` lève `HttpClientErrorException.NotFound` ; l'adapter l'attrape pour renvoyer un `Optional.empty()`.",
+      "distractors": [
+        "Les deux lèvent une exception sur un 404 ; l'adapter doit laisser l'exception remonter jusqu'au contrôleur, qui renverra lui aussi un 404.",
+        "`RestClient` renvoie `null` sur un 404 alors que `fetch` lève une erreur ; l'adapter doit tester `null` après chaque appel au service distant.",
+        "`fetch` réessaie automatiquement un 404 et `RestClient` non ; l'adapter doit donc ajouter trois nouvelles tentatives avant d'abandonner."
+      ]
+    },
+    {
+      "question": "Pourquoi faut-il toujours définir des délais sur un client HTTP, et lesquels ?",
+      "correct": "Sans délai, un service muet bloque les threads un à un jusqu'à la panne en cascade ; on fixe un délai de connexion et un délai de lecture.",
+      "distractors": [
+        "Parce que sans délai, le client réessaie sans fin et surcharge le service distant ; on fixe un nombre maximal de tentatives par minute.",
+        "Parce que la spécification HTTP impose un délai explicite sur chaque requête ; on fixe un délai global unique de trente secondes pour tous les appels.",
+        "Parce que sans délai, les réponses sont mises en cache indéfiniment par le client ; on fixe une durée de vie du cache et un délai d'expiration."
+      ]
+    },
+    {
+      "question": "Dans quels cas peut-on retenter automatiquement un appel sortant, et quel rôle joue un disjoncteur ?",
+      "correct": "Seulement pour une opération idempotente, avec peu de tentatives espacées ; le disjoncteur coupe les appels après trop d'échecs, puis teste le retour.",
+      "distractors": [
+        "Pour tout appel, y compris un paiement, avec des tentatives immédiates ; le disjoncteur redémarre l'application quand le service distant tombe.",
+        "Seulement pour les appels POST, qui sont idempotents par définition ; le disjoncteur répartit les appels entre plusieurs instances du service.",
+        "Jamais, car une nouvelle tentative duplique toujours l'effet ; le disjoncteur remplace les nouvelles tentatives en mettant les appels en file d'attente."
+      ]
+    }
+  ]
+}

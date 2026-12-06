@@ -1,0 +1,50 @@
+{
+  "number": 3,
+  "questions": [
+    {
+      "question": "Pourquoi un bean singleton ne doit-il pas stocker dans un champ des données propres à une requête ?",
+      "correct": "La même instance sert toutes les requêtes en parallèle : le champ mélange leurs données ; on garde des variables locales.",
+      "distractors": [
+        "Parce que Spring recrée le singleton à chaque requête, ce qui efface le champ avant que la réponse ne soit envoyée.",
+        "Parce que les champs d'un singleton sont en lecture seule : toute écriture après le démarrage lève une exception au moment de l'appel.",
+        "Parce que le champ serait sérialisé dans la session HTTP, ce qui alourdit les cookies au point de dépasser la taille maximale."
+      ]
+    },
+    {
+      "question": "Un bean prototype est injecté par constructeur dans un singleton. Combien d'instances du prototype le singleton utilise-t-il, et comment changer cela ?",
+      "correct": "Une seule, créée avec le singleton et gardée ensuite ; pour une nouvelle instance à chaque usage, on injecte un `ObjectProvider<T>`.",
+      "distractors": [
+        "Une nouvelle à chaque appel de méthode, car Spring intercepte automatiquement tout accès au champ ; il n'y a rien à changer.",
+        "Aucune : Spring refuse d'injecter un prototype dans un singleton et lève une exception au démarrage du contexte applicatif.",
+        "Une par thread, gardée dans un `ThreadLocal` ; pour en avoir une par appel, on annote le champ avec `@RequestScope`."
+      ]
+    },
+    {
+      "question": "Comment peut-on injecter un bean de scope request dans un singleton créé au démarrage ?",
+      "correct": "Un proxy de scope retrouve, à chaque appel, l'instance de la requête en cours et lui délègue ; `@RequestScope` l'active.",
+      "distractors": [
+        "On ne peut pas : il faut transformer le singleton en bean de scope request pour qu'il soit recréé à chaque requête.",
+        "Spring crée une requête fictive au démarrage et injecte son instance, qui est ensuite partagée par toutes les vraies requêtes.",
+        "On injecte le bean par champ avec `@Autowired(required = false)`, et Spring le remplit à l'arrivée de chaque requête."
+      ]
+    },
+    {
+      "question": "Décrire les étapes du cycle de vie d'un singleton et l'analogie avec React.",
+      "correct": "Constructeur, injection, `@PostConstruct`, proxy éventuel, usage, puis `@PreDestroy` à l'arrêt : comme le corps et le nettoyage d'un `useEffect`.",
+      "distractors": [
+        "`@PreDestroy`, constructeur puis `@PostConstruct` à chaque requête ; c'est l'équivalent d'un composant React qui se rend à chaque état.",
+        "Le constructeur est appelé à chaque injection et `@PostConstruct` à chaque appel ; l'analogie est le `render` d'un composant de classe.",
+        "Constructeur, puis `@PreDestroy` juste après l'injection pour libérer la mémoire ; l'analogie est un `useMemo` sans dépendances."
+      ]
+    },
+    {
+      "question": "Quels sont les avantages et inconvénients de l'initialisation paresseuse ?",
+      "correct": "Démarrage plus rapide, mais première requête plus lente et erreurs de configuration découvertes tard ; en production, on préfère l'immédiat.",
+      "distractors": [
+        "Elle réduit la consommation mémoire de moitié, mais interdit l'injection par constructeur ; elle est recommandée en production.",
+        "Elle rend chaque requête plus rapide en préchargeant les beans, mais rallonge fortement le démarrage de l'application.",
+        "Elle détecte les erreurs de configuration plus tôt, au moment de la compilation, mais ne fonctionne pas avec les beans de scope request."
+      ]
+    }
+  ]
+}

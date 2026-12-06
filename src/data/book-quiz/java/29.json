@@ -1,0 +1,26 @@
+{
+  "number": 29,
+  "title": "Qualité de code",
+  "questions": [
+    {
+      "question": "Quels outils Java correspondent à Prettier, à ESLint et à `strictNullChecks` ?",
+      "answer": "Prettier correspond à Spotless avec google-java-format ou palantir-java-format. Le rôle d'ESLint est réparti entre Checkstyle pour les conventions et SpotBugs, Error Prone et PMD pour les bugs probables, avec SonarQube pour une vue d'ensemble. `strictNullChecks` correspond à NullAway, plugin d'Error Prone qui vérifie les annotations JSpecify à la compilation."
+    },
+    {
+      "question": "Quelle différence de fonctionnement y a-t-il entre SpotBugs, Error Prone et PMD ?",
+      "answer": "SpotBugs analyse le bytecode compilé après la compilation. Error Prone s'insère dans le compilateur `javac` et signale les problèmes pendant la compilation, comme des erreurs de type, souvent avec une correction proposée. PMD analyse le code source selon des règles configurables et détecte aussi le code dupliqué avec CPD."
+    },
+    {
+      "question": "Qu'est-ce qu'une quality gate et pourquoi l'appliquer au code nouveau ?",
+      "answer": "C'est un ensemble de conditions mesurées par SonarQube, comme l'absence de nouveaux bugs ou un seuil de couverture, qui décide si le build est accepté. L'appliquer au code nouveau évite de bloquer l'équipe à cause de l'historique tout en exigeant que chaque modification soit propre, ce qui améliore progressivement l'ensemble."
+    },
+    {
+      "question": "Comment ArchUnit aide-t-il à préserver une architecture ports et adapters ?",
+      "answer": "Il permet d'écrire les règles d'architecture sous forme de tests JUnit, par exemple interdire aux classes du paquet domaine de dépendre de l'infrastructure, de Spring ou de JPA. Le test échoue dès qu'un import viole la règle en désignant la classe fautive. La décision d'architecture devient exécutable au lieu de rester dans un document."
+    },
+    {
+      "question": "Comment introduire ces outils sur un projet existant volumineux ?",
+      "answer": "Progressivement : reformater tout le code en un commit isolé ignoré par `git blame`, activer les règles d'abord en avertissement puis les durcir paquet par paquet, limiter NullAway aux paquets annotés, régler Sonar sur le code nouveau et désactiver les règles qui ne produisent que du bruit. Les outils automatisent le mécanique et laissent à la revue de code les questions de fond."
+    }
+  ]
+}

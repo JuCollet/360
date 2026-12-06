@@ -1,0 +1,26 @@
+{
+  "number": 14,
+  "title": "Appeler d'autres services",
+  "questions": [
+    {
+      "question": "Pourquoi choisir `RestClient` plutôt que `RestTemplate` ou `WebClient` dans une nouvelle application Spring MVC ?",
+      "answer": "`RestTemplate` est historique et en voie d'abandon, Spring recommandant d'en migrer vers `RestClient`. `WebClient` est réactif ; l'utiliser dans une application Spring MVC en bloquant chaque appel cumule les contraintes sans en tirer de bénéfice. `RestClient` est synchrone, s'intègre naturellement à Spring MVC et offre une API fluide moderne."
+    },
+    {
+      "question": "Pourquoi injecter le `RestClient.Builder` de Spring Boot plutôt que d'appeler `RestClient.create()` ?",
+      "answer": "Le builder auto-configuré utilise les convertisseurs JSON et le `ObjectMapper` de l'application, choisit la bibliothèque HTTP disponible et instrumente les appels avec Micrometer (métriques, propagation des traces). Il est en portée prototype, donc personnalisable par client sans effet de bord. `RestClient.create()` produit un client privé de cette configuration."
+    },
+    {
+      "question": "Quelle différence de comportement y a-t-il entre `fetch` et `RestClient` face à une réponse 404, et comment la gérer dans un adapter ?",
+      "answer": "`fetch` résout normalement sa promesse et laisse le code tester `response.ok`, alors que `RestClient` lève une `HttpClientErrorException.NotFound`, sous-classe de `RestClientResponseException`. Dans l'adapter, on l'attrape pour renvoyer un `Optional.empty()`, ou on utilise `onStatus` pour définir un autre comportement, et on traduit les autres erreurs en exception du domaine."
+    },
+    {
+      "question": "Pourquoi faut-il toujours définir des délais sur un client HTTP, et lesquels ?",
+      "answer": "Sans délai, un service tiers qui ne répond plus bloque les threads de l'application les uns après les autres, jusqu'à la rendre indisponible : c'est une panne en cascade. On fixe un délai de connexion court pour établir la connexion et un délai de lecture adapté au service pour attendre la réponse."
+    },
+    {
+      "question": "Dans quels cas peut-on retenter automatiquement un appel sortant, et quel rôle joue un disjoncteur ?",
+      "answer": "Seulement pour une opération idempotente, comme une lecture, ou protégée par une clé d'idempotence ; sinon on risque de dupliquer un effet, comme un paiement. On limite le nombre de tentatives et on les espace avec un backoff exponentiel. Le disjoncteur, après trop d'échecs, fait échouer immédiatement les appels pendant un temps pour protéger le service et répondre vite, puis teste son rétablissement."
+    }
+  ]
+}

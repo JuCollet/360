@@ -1,0 +1,26 @@
+{
+  "number": 23,
+  "title": "Organiser un projet Spring",
+  "questions": [
+    {
+      "question": "Pourquoi le rangement par fonctionnalité protège-t-il mieux les frontières que le rangement par couche ?",
+      "answer": "Par couche, les classes d'une fonctionnalité sont réparties dans plusieurs paquets et doivent être publiques pour se parler, si bien que n'importe quelle classe peut appeler n'importe quelle autre. Par fonctionnalité, tout ce qui concerne un domaine est dans le même paquet et peut rester package-private ; seule l'API destinée aux autres est publique, et le compilateur interdit le reste."
+    },
+    {
+      "question": "Quel problème pose la combinaison du rangement par fonctionnalité et de l'hexagone, et comment le résoudre ?",
+      "answer": "Les ports et adapters d'une fonctionnalité sont placés dans des sous-paquets, qui sont des paquets distincts pour Java ; les classes doivent donc redevenir publiques pour se voir, et la protection de la visibilité de paquet disparaît. On rétablit les frontières par des tests, avec ArchUnit ou Spring Modulith, ou par le build, en découpant en modules Maven ou Gradle."
+    },
+    {
+      "question": "Comment Spring Modulith identifie-t-il les modules et décide-t-il de ce qui est exposé ?",
+      "answer": "Chaque sous-paquet direct du paquet de la classe `@SpringBootApplication` est un module applicatif. Les types publics de son paquet racine forment son API ; ses sous-paquets sont internes, sauf s'ils sont exposés comme interface nommée avec `@NamedInterface`. `ApplicationModules.of(...).verify()` signale les accès à des types internes, les cycles et les dépendances non autorisées."
+    },
+    {
+      "question": "À quoi sert le registre de publication d'événements de Spring Modulith ?",
+      "answer": "Il enregistre chaque publication d'événement dans une table, dans la même transaction que l'écriture métier, puis la marque comme terminée quand l'écouteur a réussi. Si l'application s'arrête avant le traitement, la publication reste incomplète et peut être relancée. C'est le patron outbox transactionnelle, qui garantit une livraison au moins une fois et impose des écouteurs idempotents."
+    },
+    {
+      "question": "Pourquoi le monolithe modulaire est-il souvent préférable aux microservices pour démarrer ?",
+      "answer": "Il garde un seul déploiement, des transactions locales et un débogage simple, tout en offrant des modules aux frontières explicites. Les microservices ajoutent appels réseau faillibles, cohérence à terme, supervision et déploiement de nombreux services, et un mauvais découpage produit un monolithe distribué. Des modules bien isolés pourront être extraits plus tard si un besoin mesurable apparaît."
+    }
+  ]
+}

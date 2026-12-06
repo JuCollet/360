@@ -1,0 +1,35 @@
+---
+// A part of a book: introduction, progress and its lessons.
+import Base from "../layouts/Base.astro";
+import LessonList from "./LessonList.astro";
+import BookProgress from "./BookProgress.astro";
+import { frenchTypography } from "../lib/french-typography.mjs";
+import type { Book, BookPart } from "../lib/library";
+
+interface Props {
+  book: Book;
+  part: BookPart;
+  glossaryUrl: string;
+}
+const { book, part, glossaryUrl } = Astro.props;
+---
+<Base title={part.name} description={part.introduction ?? book.description} breadcrumb={{ label: book.title, href: book.path }} glossary={glossaryUrl}>
+  <header class="page-header">
+    <div class="container">
+      <p class="eyebrow">{`Chapitre ${part.number} · ${part.lessons.length} cours`}</p>
+      <h1 class="title">{part.name}</h1>
+      {part.introduction && <p class="introduction">{frenchTypography(part.introduction)}</p>}
+      <BookProgress book={book} lessons={part.lessons} />
+    </div>
+  </header>
+  <main class="container">
+    <LessonList book={book} lessons={part.lessons} />
+  </main>
+</Base>
+
+<style>
+  .page-header { padding: 32px 0 12px; }
+  .eyebrow { font: 600 0.78rem var(--sans); text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 8px; color: var(--text-muted); }
+  .title { font: 700 clamp(1.9rem, 8vw, 2.6rem)/1.15 var(--serif); margin: 0; }
+  .introduction { font: 1rem/1.55 var(--sans); color: var(--text-muted); margin: 14px 0 0; }
+</style>

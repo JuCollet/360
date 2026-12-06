@@ -1,0 +1,26 @@
+{
+  "number": 29,
+  "title": "WebSocket",
+  "questions": [
+    {
+      "question": "Pourquoi un client `socket.io` ne peut-il pas se connecter à un endpoint WebSocket déclaré dans Spring, et quel est l'équivalent Spring des services qu'apporte `socket.io` ?",
+      "answer": "`socket.io` utilise son propre protocole, transporté par WebSocket ou par HTTP, avec ses propres trames ; un serveur WebSocket standard ne le comprend pas. Côté Spring, STOMP au-dessus de WebSocket apporte des destinations, des abonnements et des messages vers un utilisateur, et le client `@stomp/stompjs` gère la reconnexion."
+    },
+    {
+      "question": "Dans un `TextWebSocketHandler` qui diffuse des mises à jour à toutes les sessions, quels problèmes de concurrence faut-il traiter ?",
+      "answer": "Le handler est un singleton : le registre des sessions doit être une structure concurrente, nettoyée à chaque fermeture. Une `WebSocketSession` n'accepte pas d'envois simultanés depuis plusieurs threads ; on l'enveloppe dans un `ConcurrentWebSocketSessionDecorator`, qui sérialise les envois et ferme les sessions trop lentes au-delà d'un délai ou d'une taille de tampon."
+    },
+    {
+      "question": "Quel est le rôle des préfixes `/app`, `/topic` et `/user` dans une configuration STOMP de Spring ?",
+      "answer": "Les messages envoyés vers `/app/...` sont dirigés vers les méthodes `@MessageMapping` de l'application. Les destinations `/topic/...` sont gérées par le broker, qui diffuse à tous les abonnés. Le préfixe `/user` permet à un client de s'abonner à ses propres messages, envoyés côté serveur avec `convertAndSendToUser`."
+    },
+    {
+      "question": "Comment authentifier un client WebSocket avec un JWT, sachant que l'API `WebSocket` du navigateur ne permet pas d'ajouter d'en-tête, et pourquoi vérifier l'origine ?",
+      "answer": "Avec STOMP, on transmet le jeton dans les en-têtes de la trame `CONNECT` et on le valide dans un `ChannelInterceptor` du canal entrant, qui associe l'utilisateur à la session. Un cookie de session ou un jeton court en paramètre sont d'autres options. La vérification de l'en-tête `Origin` empêche un site tiers d'ouvrir une connexion au nom d'un utilisateur connecté, car CORS ne s'applique pas à WebSocket."
+    },
+    {
+      "question": "L'application passe de une à trois instances. Pourquoi certaines notifications n'arrivent-elles plus, et comment y remédier ?",
+      "answer": "Le broker simple garde les abonnements en mémoire, par instance : un message publié sur une instance n'atteint pas les clients connectés aux autres. On configure un relais vers un broker externe compatible STOMP, comme RabbitMQ, ou on diffuse les événements à toutes les instances par un système partagé comme Kafka ou Redis, chaque instance poussant ensuite à ses propres clients."
+    }
+  ]
+}

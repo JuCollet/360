@@ -39,3 +39,15 @@ test("normalizes valid progress", () => {
   assert.deepEqual(Object.keys(r.completed), ["62"]);
   assert.equal(r.last, 62);
 });
+
+test("accepts book-scoped keys and keeps 360 keys bare", () => {
+  const r = parseProgress({
+    completed: { "12": { score: 4, at: "2026-12-01" }, "java:05": { score: 5, at: "2026-12-02" } },
+    opened: { "spring-boot:1": "2026-12-03" },
+  });
+  assert.deepEqual(Object.keys(r.completed).sort(), ["12", "java:5"]);
+  assert.deepEqual(Object.keys(r.opened), ["spring-boot:1"]);
+  assert.throws(() => parseProgress({ opened: { "360:12": "2026-12-01" } }));
+  assert.throws(() => parseProgress({ opened: { "Java:1": "2026-12-01" } }));
+  assert.throws(() => parseProgress({ opened: { "java:0": "2026-12-01" } }));
+});

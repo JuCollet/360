@@ -1,0 +1,2506 @@
+[
+  {
+    "term": "-Werror",
+    "definition": "Option du compilateur javac qui transforme les avertissements en erreurs.",
+    "chapters": [
+      29
+    ]
+  },
+  {
+    "term": "-Xlint",
+    "definition": "Option du compilateur javac qui active des catégories d'avertissements supplémentaires.",
+    "chapters": [
+      29
+    ]
+  },
+  {
+    "term": "@Builder",
+    "definition": "Annotation Lombok qui génère une classe de construction fluide pour créer un objet champ par champ.",
+    "chapters": [
+      26
+    ]
+  },
+  {
+    "term": "@Data",
+    "definition": "Annotation Lombok qui combine getters, setters, toString, equals, hashCode et constructeur des champs obligatoires.",
+    "chapters": [
+      26
+    ]
+  },
+  {
+    "term": "@Nullable",
+    "definition": "Annotation qui indique qu'un type peut valoir null, dans une portée où les types sont non nuls par défaut.",
+    "chapters": [
+      10
+    ]
+  },
+  {
+    "term": "@NullMarked",
+    "definition": "Annotation JSpecify qui rend tous les types d'un paquet ou d'une classe non nuls par défaut.",
+    "chapters": [
+      10
+    ]
+  },
+  {
+    "term": "@Override",
+    "definition": "Annotation qui demande au compilateur de vérifier qu'une méthode redéfinit ou implémente bien une méthode existante.",
+    "chapters": [
+      7
+    ]
+  },
+  {
+    "term": "@RequiredArgsConstructor",
+    "definition": "Annotation Lombok qui génère un constructeur recevant les champs final et ceux marqués @NonNull.",
+    "chapters": [
+      26
+    ]
+  },
+  {
+    "term": "@SneakyThrows",
+    "definition": "Annotation Lombok qui permet de lever une exception vérifiée sans la déclarer, à éviter.",
+    "chapters": [
+      26
+    ]
+  },
+  {
+    "term": "@Value",
+    "definition": "Annotation Lombok qui rend une classe immuable et génère getters, constructeur complet, equals, hashCode et toString.",
+    "chapters": [
+      26
+    ]
+  },
+  {
+    "term": "Accesseur",
+    "definition": "Méthode qui renvoie la valeur d'un champ privé, nommée getX selon la convention JavaBeans ou x selon celle des records.",
+    "chapters": [
+      6
+    ]
+  },
+  {
+    "term": "Adapter",
+    "definition": "Implémentation d'un port qui le réalise avec une technologie précise, comme une base de données, un service externe ou un envoi de courriels.",
+    "chapters": [
+      7
+    ]
+  },
+  {
+    "term": "Annotation",
+    "definition": "Métadonnée attachée à un élément du code, qui n'a d'effet que si un programme la lit.",
+    "chapters": [
+      14
+    ]
+  },
+  {
+    "term": "Appender",
+    "definition": "Composant de Logback qui écrit les événements de journalisation vers une destination, comme la console ou un fichier.",
+    "chapters": [
+      25
+    ]
+  },
+  {
+    "term": "Architecture ports et adapters",
+    "definition": "Organisation où le cœur d'une application définit des interfaces, les ports, réalisées par des adapters techniques interchangeables ; aussi appelée architecture hexagonale.",
+    "chapters": [
+      7
+    ]
+  },
+  {
+    "term": "ArchUnit",
+    "definition": "Bibliothèque qui exprime des règles d'architecture sous forme de tests JUnit vérifiant les dépendances entre paquets.",
+    "chapters": [
+      29
+    ]
+  },
+  {
+    "term": "ArgumentCaptor",
+    "definition": "Outil de Mockito qui capture l'argument réellement passé à une méthode simulée pour l'examiner ensuite.",
+    "chapters": [
+      24
+    ]
+  },
+  {
+    "term": "ArrayDeque",
+    "definition": "Implémentation de Deque fondée sur un tableau circulaire, utilisée comme pile ou comme file.",
+    "chapters": [
+      15
+    ]
+  },
+  {
+    "term": "ArrayList",
+    "definition": "Liste fondée sur un tableau redimensionnable, avec accès par index en temps constant.",
+    "chapters": [
+      15
+    ]
+  },
+  {
+    "term": "Arrondi bancaire",
+    "definition": "Mode d'arrondi HALF_EVEN qui arrondit un 5 vers le chiffre pair voisin pour éviter un biais dans les cumuls.",
+    "chapters": [
+      19
+    ]
+  },
+  {
+    "term": "artifactId",
+    "definition": "Coordonnée qui donne le nom d'une bibliothèque ou d'un projet dans l'écosystème Maven.",
+    "chapters": [
+      3
+    ]
+  },
+  {
+    "term": "AssertJ",
+    "definition": "Bibliothèque d'assertions fluides pour Java, dont le point d'entrée est assertThat.",
+    "chapters": [
+      24
+    ]
+  },
+  {
+    "term": "Autoboxing",
+    "definition": "Conversion automatique par le compilateur entre un type primitif et sa classe enveloppe, comme entre int et Integer.",
+    "chapters": [
+      5
+    ]
+  },
+  {
+    "term": "AutoCloseable",
+    "definition": "Interface des ressources qui possèdent une méthode close, utilisables dans un bloc try-with-resources.",
+    "chapters": [
+      11
+    ]
+  },
+  {
+    "term": "Bean Validation",
+    "definition": "Spécification de validation des objets par annotations, comme NotBlank ou Email.",
+    "chapters": [
+      14
+    ]
+  },
+  {
+    "term": "BiFunction",
+    "definition": "Interface fonctionnelle qui reçoit deux arguments et renvoie un résultat, par sa méthode apply.",
+    "chapters": [
+      16
+    ]
+  },
+  {
+    "term": "BigDecimal",
+    "definition": "Type de la bibliothèque standard qui représente un nombre décimal exact de précision arbitraire.",
+    "chapters": [
+      19
+    ]
+  },
+  {
+    "term": "Bloc de texte",
+    "definition": "Chaîne sur plusieurs lignes délimitée par trois guillemets, dont l'indentation commune est retirée automatiquement.",
+    "chapters": [
+      13
+    ]
+  },
+  {
+    "term": "BlockingQueue",
+    "definition": "File d'attente dont les opérations d'ajout et de retrait bloquent quand elle est pleine ou vide, base du modèle producteur-consommateur.",
+    "chapters": [
+      23
+    ]
+  },
+  {
+    "term": "BOM (Bill of Materials)",
+    "definition": "POM spécial qui fixe une liste de versions de bibliothèques compatibles, importé pour déclarer ces dépendances sans version.",
+    "chapters": [
+      3
+    ]
+  },
+  {
+    "term": "Borne",
+    "definition": "Contrainte posée sur un paramètre de type avec extends, qui exige qu'il soit un sous-type d'une classe ou d'interfaces données.",
+    "chapters": [
+      9
+    ]
+  },
+  {
+    "term": "Boucle d'événements",
+    "definition": "Mécanisme de JavaScript qui exécute les tâches l'une après l'autre sur un seul thread, en planifiant des callbacks à la fin des attentes.",
+    "chapters": [
+      20
+    ]
+  },
+  {
+    "term": "Buffer direct",
+    "definition": "Zone mémoire allouée hors du tas, souvent par les bibliothèques réseau, non comptée dans la limite fixée par -Xmx.",
+    "chapters": [
+      28
+    ]
+  },
+  {
+    "term": "Builder",
+    "definition": "Patron de conception qui construit un objet par appels successifs avant de produire l'instance finale.",
+    "chapters": [
+      26
+    ]
+  },
+  {
+    "term": "Bytecode",
+    "definition": "Jeu d'instructions intermédiaire produit par le compilateur Java et exécuté par la JVM, indépendant du processeur.",
+    "chapters": [
+      1
+    ]
+  },
+  {
+    "term": "Callable",
+    "definition": "Interface fonctionnelle décrivant une tâche qui renvoie une valeur et peut lever une exception vérifiée.",
+    "chapters": [
+      21
+    ]
+  },
+  {
+    "term": "CAS (Compare-And-Swap)",
+    "definition": "Instruction atomique du processeur qui modifie une valeur seulement si elle est encore égale à la valeur attendue.",
+    "chapters": [
+      23
+    ]
+  },
+  {
+    "term": "Cause",
+    "definition": "Exception d'origine attachée à une autre exception qui l'enveloppe, affichée dans la section Caused by de la trace.",
+    "chapters": [
+      11
+    ]
+  },
+  {
+    "term": "Cgroups (control groups)",
+    "definition": "Mécanisme du noyau Linux qui limite les ressources d'un conteneur, lu par la JVM pour se dimensionner.",
+    "chapters": [
+      28
+    ]
+  },
+  {
+    "term": "Champ",
+    "definition": "Variable déclarée dans une classe, qui porte l'état de chaque objet ou, si elle est statique, de la classe.",
+    "chapters": [
+      6
+    ]
+  },
+  {
+    "term": "Chargeur de classes",
+    "definition": "Composant de la JVM qui localise et charge le fichier compilé d'une classe la première fois qu'elle est utilisée.",
+    "chapters": [
+      1
+    ]
+  },
+  {
+    "term": "Checkstyle",
+    "definition": "Outil qui vérifie le respect de conventions de style et de nommage dans le code source Java.",
+    "chapters": [
+      29
+    ]
+  },
+  {
+    "term": "Class",
+    "definition": "Objet qui représente une classe à l'exécution et donne accès à ses champs, méthodes, constructeurs et annotations.",
+    "chapters": [
+      14
+    ]
+  },
+  {
+    "term": "ClassCastException",
+    "definition": "Exception levée quand on convertit un objet vers un type qu'il n'a pas réellement.",
+    "chapters": [
+      5
+    ]
+  },
+  {
+    "term": "Classe abstraite",
+    "definition": "Classe non instanciable qui peut contenir état, constructeurs et méthodes, dont des méthodes abstraites à implémenter par les sous-classes.",
+    "chapters": [
+      7
+    ]
+  },
+  {
+    "term": "Classe anonyme",
+    "definition": "Classe sans nom déclarée et instanciée en une expression, forme legacy des lambdas avant Java 8.",
+    "chapters": [
+      16,
+      27
+    ]
+  },
+  {
+    "term": "Classe de base fragile",
+    "definition": "Problème où une modification d'une classe parente casse involontairement le comportement de ses sous-classes.",
+    "chapters": [
+      7
+    ]
+  },
+  {
+    "term": "Classe enveloppe",
+    "definition": "Classe qui représente un type primitif sous forme d'objet, comme Integer pour int ou Double pour double.",
+    "chapters": [
+      5
+    ]
+  },
+  {
+    "term": "Classe imbriquée statique",
+    "definition": "Classe déclarée dans une autre pour des raisons d'organisation, sans lien avec une instance de la classe englobante.",
+    "chapters": [
+      6
+    ]
+  },
+  {
+    "term": "Classe interne",
+    "definition": "Classe imbriquée non statique, liée à une instance de la classe englobante dont elle garde une référence.",
+    "chapters": [
+      6
+    ]
+  },
+  {
+    "term": "Classe scellée",
+    "definition": "Classe ou interface qui déclare la liste fermée de ses sous-types autorisés, finalisée en Java 17.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "term": "Classe utilitaire",
+    "definition": "Classe qui ne contient que des méthodes statiques et un constructeur privé, en remplacement des fonctions libres.",
+    "chapters": [
+      6
+    ]
+  },
+  {
+    "term": "ClassNotFoundException",
+    "definition": "Exception levée quand le code charge une classe par son nom et qu'elle est absente du classpath.",
+    "chapters": [
+      4
+    ]
+  },
+  {
+    "term": "Classpath",
+    "definition": "Liste ordonnée de répertoires et d'archives JAR dans laquelle la JVM cherche les classes et les ressources.",
+    "chapters": [
+      4
+    ]
+  },
+  {
+    "term": "Clock",
+    "definition": "Horloge abstraite passée aux méthodes now de java.time, que l'on injecte pour rendre le temps contrôlable dans les tests.",
+    "chapters": [
+      18
+    ]
+  },
+  {
+    "term": "Code de hachage",
+    "definition": "Entier calculé par hashCode à partir d'un objet, utilisé pour le ranger et le retrouver rapidement dans une table de hachage.",
+    "chapters": [
+      12
+    ]
+  },
+  {
+    "term": "Collator",
+    "definition": "Comparateur de chaînes qui respecte les règles de tri d'une langue, accents et casse compris.",
+    "chapters": [
+      19
+    ]
+  },
+  {
+    "term": "Collecteur",
+    "definition": "Recette d'accumulation passée à collect, fournie par la classe Collectors, qui transforme un stream en collection, table ou valeur.",
+    "chapters": [
+      17
+    ]
+  },
+  {
+    "term": "Collecteur aval",
+    "definition": "Collecteur appliqué à chaque groupe produit par groupingBy ou partitioningBy.",
+    "chapters": [
+      17
+    ]
+  },
+  {
+    "term": "Collection immuable",
+    "definition": "Collection dont le contenu ne peut plus changer, créée par List.of ou List.copyOf.",
+    "chapters": [
+      15
+    ]
+  },
+  {
+    "term": "Collection séquencée",
+    "definition": "Collection dotée d'un ordre défini, qui offre depuis Java 21 les méthodes getFirst, getLast et reversed.",
+    "chapters": [
+      13,
+      15
+    ]
+  },
+  {
+    "term": "Collections Framework",
+    "definition": "Ensemble des interfaces et implémentations de collections de la bibliothèque standard Java.",
+    "chapters": [
+      15
+    ]
+  },
+  {
+    "term": "Coloration des fonctions",
+    "definition": "Contrainte selon laquelle une fonction asynchrone impose son style à toutes les fonctions qui l'appellent, comme async en JavaScript.",
+    "chapters": [
+      22
+    ]
+  },
+  {
+    "term": "Comparable",
+    "definition": "Interface d'une classe qui possède un ordre naturel, défini par sa méthode compareTo.",
+    "chapters": [
+      12
+    ]
+  },
+  {
+    "term": "Comparator",
+    "definition": "Objet qui définit un ordre entre des objets indépendamment de leur classe, composable avec comparing, thenComparing et reversed.",
+    "chapters": [
+      12
+    ]
+  },
+  {
+    "term": "compileOnly",
+    "definition": "Configuration Gradle d'une dépendance nécessaire à la compilation mais absente de l'artefact livré.",
+    "chapters": [
+      26
+    ]
+  },
+  {
+    "term": "CompletableFuture",
+    "definition": "Résultat asynchrone qu'on peut compléter, transformer et combiner, équivalent Java d'une Promise.",
+    "chapters": [
+      21
+    ]
+  },
+  {
+    "term": "CompletionException",
+    "definition": "Exception non vérifiée qui enveloppe l'erreur d'origine dans un enchaînement de CompletableFuture ou lors d'un join.",
+    "chapters": [
+      21
+    ]
+  },
+  {
+    "term": "CompletionStage",
+    "definition": "Interface qui définit les opérations d'enchaînement d'un calcul asynchrone, comme thenApply ou thenCompose.",
+    "chapters": [
+      21
+    ]
+  },
+  {
+    "term": "Composition",
+    "definition": "Réutilisation du code d'un objet en le recevant en champ et en lui déléguant le travail, plutôt qu'en héritant de sa classe.",
+    "chapters": [
+      7
+    ]
+  },
+  {
+    "term": "Concurrence structurée",
+    "definition": "Principe qui confine la durée de vie des sous-tâches concurrentes à un bloc de code, avec annulation et propagation des erreurs vers le parent.",
+    "chapters": [
+      22
+    ]
+  },
+  {
+    "term": "ConcurrentHashMap",
+    "definition": "Table d'association sûre en concurrence, dont les méthodes comme computeIfAbsent et merge sont atomiques pour une clé.",
+    "chapters": [
+      23
+    ]
+  },
+  {
+    "term": "ConcurrentModificationException",
+    "definition": "Exception levée par un itérateur qui détecte une modification de la collection pendant le parcours.",
+    "chapters": [
+      15
+    ]
+  },
+  {
+    "term": "Condition de course",
+    "definition": "Bug dont le résultat dépend de l'ordre imprévisible dans lequel plusieurs threads accèdent à un état partagé.",
+    "chapters": [
+      20
+    ]
+  },
+  {
+    "term": "Confinement au thread",
+    "definition": "Garantie qu'une donnée n'est accessible qu'à un seul thread, comme une variable locale stockée dans sa pile.",
+    "chapters": [
+      20
+    ]
+  },
+  {
+    "term": "Constructeur",
+    "definition": "Bloc portant le nom de la classe, exécuté à la création d'un objet pour initialiser et valider son état.",
+    "chapters": [
+      6
+    ]
+  },
+  {
+    "term": "Constructeur canonique",
+    "definition": "Constructeur d'un record qui reçoit tous ses composants, généré automatiquement par le compilateur.",
+    "chapters": [
+      8
+    ]
+  },
+  {
+    "term": "Constructeur compact",
+    "definition": "Forme de constructeur d'un record qui valide et normalise les composants sans répéter leur liste ni leurs affectations.",
+    "chapters": [
+      8
+    ]
+  },
+  {
+    "term": "Consumer",
+    "definition": "Interface fonctionnelle qui reçoit un argument et ne renvoie rien, par sa méthode accept.",
+    "chapters": [
+      16
+    ]
+  },
+  {
+    "term": "Contrat d'equals",
+    "definition": "Règles que doit respecter equals : réflexivité, symétrie, transitivité, cohérence, et faux pour null.",
+    "chapters": [
+      12
+    ]
+  },
+  {
+    "term": "Copie défensive",
+    "definition": "Copie d'un objet modifiable reçu ou renvoyé par une classe, pour qu'un code extérieur ne puisse pas altérer son état.",
+    "chapters": [
+      8
+    ]
+  },
+  {
+    "term": "CountDownLatch",
+    "definition": "Compte à rebours à usage unique qui bloque des threads jusqu'à ce qu'un nombre donné d'événements soit signalé.",
+    "chapters": [
+      23
+    ]
+  },
+  {
+    "term": "Court-circuit",
+    "definition": "Arrêt anticipé d'un pipeline dès que le résultat est connu, comme avec findFirst ou anyMatch.",
+    "chapters": [
+      17
+    ]
+  },
+  {
+    "term": "Couverture de code",
+    "definition": "Mesure de la proportion du code exécutée par les tests, indicateur des zones jamais testées.",
+    "chapters": [
+      24
+    ]
+  },
+  {
+    "term": "Covariance",
+    "definition": "Règle selon laquelle un conteneur de sous-types est considéré comme un conteneur du type parent, comme les tableaux Java.",
+    "chapters": [
+      9
+    ]
+  },
+  {
+    "term": "Cycle de vie Maven",
+    "definition": "Suite ordonnée de phases d'un build Maven, comme compile, test, package et install, dont chacune exécute les précédentes.",
+    "chapters": [
+      3
+    ]
+  },
+  {
+    "term": "DAO (Data Access Object)",
+    "definition": "Classe qui regroupe les opérations d'accès à une table ou une entité, ancêtre du port de persistance.",
+    "chapters": [
+      27
+    ]
+  },
+  {
+    "term": "DateTimeFormatter",
+    "definition": "Formateur immuable et sûr entre fils d'exécution qui convertit les types java.time en chaînes et inversement.",
+    "chapters": [
+      18
+    ]
+  },
+  {
+    "term": "Débordement",
+    "definition": "Dépassement de la capacité d'un type entier, qui fait repartir la valeur à l'autre extrémité de l'intervalle sans erreur.",
+    "chapters": [
+      5
+    ]
+  },
+  {
+    "term": "Décorateur",
+    "definition": "Fonction TypeScript appliquée à une classe ou à un membre, exécutée pour le modifier ou l'envelopper.",
+    "chapters": [
+      14
+    ]
+  },
+  {
+    "term": "Delombok",
+    "definition": "Outil de Lombok qui produit le code source Java équivalent, sans annotations Lombok.",
+    "chapters": [
+      26
+    ]
+  },
+  {
+    "term": "Démontage",
+    "definition": "Opération par laquelle la JVM détache un virtual thread de son thread porteur pendant une attente, en conservant sa pile dans le tas.",
+    "chapters": [
+      22
+    ]
+  },
+  {
+    "term": "Dépendance transitive",
+    "definition": "Bibliothèque dont le projet dépend indirectement, parce qu'une de ses dépendances en a besoin.",
+    "chapters": [
+      3
+    ]
+  },
+  {
+    "term": "Deque (Double-ended queue)",
+    "definition": "File à deux bouts, utilisable comme pile ou comme file.",
+    "chapters": [
+      15
+    ]
+  },
+  {
+    "term": "Dette technique",
+    "definition": "Estimation du travail nécessaire pour corriger les défauts de qualité relevés dans un code.",
+    "chapters": [
+      29
+    ]
+  },
+  {
+    "term": "Doublure de test",
+    "definition": "Objet qui remplace une dépendance réelle pendant un test, comme un mock, un stub ou un fake.",
+    "chapters": [
+      24
+    ]
+  },
+  {
+    "term": "Duration",
+    "definition": "Quantité de temps physique exacte, exprimée en secondes et nanosecondes.",
+    "chapters": [
+      18
+    ]
+  },
+  {
+    "term": "Échelle",
+    "definition": "Nombre de chiffres après la virgule d'un BigDecimal.",
+    "chapters": [
+      19
+    ]
+  },
+  {
+    "term": "Effacement de type",
+    "definition": "Suppression des paramètres de type des génériques à la compilation, qui les rend inconnus à l'exécution.",
+    "chapters": [
+      9
+    ]
+  },
+  {
+    "term": "Effectivement final",
+    "definition": "Se dit d'une variable locale jamais réaffectée, condition pour qu'une lambda puisse la capturer.",
+    "chapters": [
+      6
+    ]
+  },
+  {
+    "term": "Effectivement finale",
+    "definition": "Se dit d'une variable locale jamais réaffectée après son initialisation, seule capturable par une lambda.",
+    "chapters": [
+      16
+    ]
+  },
+  {
+    "term": "Égalité",
+    "definition": "Équivalence logique de deux objets selon leur contenu, testée par equals.",
+    "chapters": [
+      12
+    ]
+  },
+  {
+    "term": "Encoder",
+    "definition": "Composant de Logback qui transforme un événement en texte ou en JSON selon un format donné.",
+    "chapters": [
+      25
+    ]
+  },
+  {
+    "term": "Entité JPA (Java Persistence API)",
+    "definition": "Classe associée à une table de base de données, gérée par un framework de persistance.",
+    "chapters": [
+      26
+    ]
+  },
+  {
+    "term": "Enum",
+    "definition": "Type qui déclare un ensemble fermé de constantes uniques, pouvant porter des champs et des méthodes.",
+    "chapters": [
+      8
+    ]
+  },
+  {
+    "term": "EnumMap",
+    "definition": "Table associative spécialisée et très efficace dont les clés sont les constantes d'une enum.",
+    "chapters": [
+      8
+    ]
+  },
+  {
+    "term": "EnumSet",
+    "definition": "Ensemble spécialisé et très efficace de constantes d'une enum.",
+    "chapters": [
+      8
+    ]
+  },
+  {
+    "term": "Épinglage",
+    "definition": "Situation où un virtual thread ne peut pas être démonté pendant une opération bloquante et immobilise son thread porteur.",
+    "chapters": [
+      22
+    ]
+  },
+  {
+    "term": "equals",
+    "definition": "Méthode qui définit l'égalité logique entre deux objets, héritée d'Object où elle compare les références.",
+    "chapters": [
+      12
+    ]
+  },
+  {
+    "term": "Error",
+    "definition": "Branche de Throwable qui représente des problèmes graves de la JVM, comme le manque de mémoire, qu'on n'attrape pas.",
+    "chapters": [
+      11
+    ]
+  },
+  {
+    "term": "Error Prone",
+    "definition": "Plugin du compilateur javac, développé par Google, qui détecte des erreurs probables pendant la compilation.",
+    "chapters": [
+      29
+    ]
+  },
+  {
+    "term": "Exception non vérifiée",
+    "definition": "Exception héritant de RuntimeException, qui peut être levée sans être déclarée ni attrapée.",
+    "chapters": [
+      11
+    ]
+  },
+  {
+    "term": "Exception supprimée",
+    "definition": "Exception survenue pendant la fermeture d'une ressource, attachée à l'exception principale au lieu de la remplacer.",
+    "chapters": [
+      11
+    ]
+  },
+  {
+    "term": "Exception vérifiée",
+    "definition": "Exception que le compilateur oblige à attraper ou à déclarer avec throws dans la signature.",
+    "chapters": [
+      11
+    ]
+  },
+  {
+    "term": "ExecutionException",
+    "definition": "Exception vérifiée levée par Future.get lorsque la tâche a échoué, la cause réelle étant dans getCause.",
+    "chapters": [
+      21
+    ]
+  },
+  {
+    "term": "ExecutorService",
+    "definition": "Service qui exécute des tâches soumises sur un ensemble de threads qu'il gère, et qu'on arrête explicitement.",
+    "chapters": [
+      21
+    ]
+  },
+  {
+    "term": "Exhaustivité",
+    "definition": "Propriété d'un switch qui traite tous les cas possibles, vérifiée par le compilateur.",
+    "chapters": [
+      13
+    ]
+  },
+  {
+    "term": "Expression régulière",
+    "definition": "Motif de recherche textuel, compilé en Java dans un Pattern et appliqué par un Matcher.",
+    "chapters": [
+      19
+    ]
+  },
+  {
+    "term": "Expression switch",
+    "definition": "Forme de switch à flèches qui produit une valeur, sans passage implicite au cas suivant, et qui doit être exhaustive.",
+    "chapters": [
+      13
+    ]
+  },
+  {
+    "term": "Façade de journalisation",
+    "definition": "API commune appelée par le code, qui délègue le travail réel à une implémentation choisie par l'application.",
+    "chapters": [
+      25
+    ]
+  },
+  {
+    "term": "Fail-fast",
+    "definition": "Comportement d'un itérateur qui échoue dès qu'il détecte une modification concurrente, au lieu de produire un résultat incohérent.",
+    "chapters": [
+      15
+    ]
+  },
+  {
+    "term": "Fake",
+    "definition": "Implémentation simplifiée mais fonctionnelle d'une dépendance, comme un dépôt en mémoire, écrite pour les tests.",
+    "chapters": [
+      24
+    ]
+  },
+  {
+    "term": "Fat JAR",
+    "definition": "Archive JAR qui contient une application et toutes ses dépendances, lançable seule avec java -jar.",
+    "chapters": [
+      1
+    ]
+  },
+  {
+    "term": "Fichier source compact",
+    "definition": "Fichier Java sans déclaration de classe explicite, avec une méthode main d'instance, finalisé en Java 25.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "term": "Fil virtuel",
+    "definition": "Fil d'exécution très léger géré par la JVM, introduit en Java 21, qui permet d'exécuter un très grand nombre de tâches concurrentes.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "term": "final",
+    "definition": "Mot-clé qui interdit la réaffectation d'une variable ou d'un champ, l'héritage d'une classe ou la redéfinition d'une méthode.",
+    "chapters": [
+      6
+    ]
+  },
+  {
+    "term": "flatMap",
+    "definition": "Opération intermédiaire qui remplace chaque élément par un stream et aplatit le résultat.",
+    "chapters": [
+      17
+    ]
+  },
+  {
+    "term": "Fonctionnalité en préversion",
+    "definition": "Nouveauté complète du langage ou du JDK dont l'API peut encore changer, à activer avec l'option --enable-preview.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "term": "ForkJoinPool commun",
+    "definition": "Pool de threads partagé par toute la JVM, utilisé par défaut par les méthodes asynchrones de CompletableFuture et par les streams parallèles.",
+    "chapters": [
+      21
+    ]
+  },
+  {
+    "term": "Function",
+    "definition": "Interface fonctionnelle qui transforme un argument en résultat, par sa méthode apply.",
+    "chapters": [
+      16
+    ]
+  },
+  {
+    "term": "Future",
+    "definition": "Poignée sur le résultat d'une tâche soumise, qu'on obtient par un appel bloquant à get.",
+    "chapters": [
+      21
+    ]
+  },
+  {
+    "term": "G1 (Garbage First)",
+    "definition": "Ramasse-miettes par défaut de la JVM, qui découpe le tas en régions et vise un objectif de durée de pause.",
+    "chapters": [
+      28
+    ]
+  },
+  {
+    "term": "Garde",
+    "definition": "Condition ajoutée à un cas de switch avec when, qui restreint le motif.",
+    "chapters": [
+      13
+    ]
+  },
+  {
+    "term": "Gatherer",
+    "definition": "Opération intermédiaire personnalisable, branchée avec gather depuis Java 24, capable de fenêtres et de cumuls.",
+    "chapters": [
+      17
+    ]
+  },
+  {
+    "term": "Goal",
+    "definition": "Tâche élémentaire d'un plugin Maven, rattachée à une phase du cycle de vie ou appelée directement.",
+    "chapters": [
+      3
+    ]
+  },
+  {
+    "term": "google-java-format",
+    "definition": "Formateur automatique qui applique le guide de style Java de Google, presque sans réglage.",
+    "chapters": [
+      29
+    ]
+  },
+  {
+    "term": "GraalVM Native Image",
+    "definition": "Outil qui compile une application Java en exécutable natif avant son exécution, pour un démarrage quasi instantané.",
+    "chapters": [
+      1
+    ]
+  },
+  {
+    "term": "Gradle",
+    "definition": "Outil de build qui décrit le projet par du code Kotlin ou Groovy et l'exécute sous forme de tâches incrémentales.",
+    "chapters": [
+      3
+    ]
+  },
+  {
+    "term": "groupId",
+    "definition": "Coordonnée qui désigne l'organisation d'une bibliothèque, souvent un nom de domaine inversé.",
+    "chapters": [
+      3
+    ]
+  },
+  {
+    "term": "groupingBy",
+    "definition": "Collecteur qui regroupe les éléments dans une table selon une clé calculée.",
+    "chapters": [
+      17
+    ]
+  },
+  {
+    "term": "Happens-before",
+    "definition": "Relation du modèle mémoire qui garantit qu'une action voit les effets d'une autre action et de tout ce qui la précédait.",
+    "chapters": [
+      20
+    ]
+  },
+  {
+    "term": "hashCode",
+    "definition": "Méthode qui renvoie le code de hachage d'un objet, et qui doit être identique pour deux objets égaux.",
+    "chapters": [
+      12
+    ]
+  },
+  {
+    "term": "HashMap",
+    "definition": "Table associative qui range ses clés selon leur code de hachage et les compare avec equals.",
+    "chapters": [
+      12,
+      15
+    ]
+  },
+  {
+    "term": "Heap dump",
+    "definition": "Fichier contenant un instantané de tous les objets vivants du tas et de leurs références.",
+    "chapters": [
+      28
+    ]
+  },
+  {
+    "term": "Heure d'été",
+    "definition": "Décalage saisonnier de l'heure légale, qui crée chaque année un jour de 23 heures et un jour de 25 heures.",
+    "chapters": [
+      18
+    ]
+  },
+  {
+    "term": "HotSpot",
+    "definition": "Implémentation de référence de la JVM, avec son interpréteur et ses compilateurs JIT.",
+    "chapters": [
+      1
+    ]
+  },
+  {
+    "term": "Hypothèse générationnelle",
+    "definition": "Constat selon lequel la plupart des objets meurent jeunes, qui justifie de séparer jeune et vieille génération.",
+    "chapters": [
+      28
+    ]
+  },
+  {
+    "term": "Identifiant de corrélation",
+    "definition": "Valeur unique attachée à toutes les lignes de journal d'une même requête pour les retrouver ensemble.",
+    "chapters": [
+      25
+    ]
+  },
+  {
+    "term": "Identité",
+    "definition": "Fait que deux références désignent le même objet en mémoire, testé par l'opérateur ==.",
+    "chapters": [
+      12
+    ]
+  },
+  {
+    "term": "IllegalArgumentException",
+    "definition": "Exception standard signalant qu'un argument reçu par une méthode est invalide.",
+    "chapters": [
+      11
+    ]
+  },
+  {
+    "term": "IllegalStateException",
+    "definition": "Exception standard signalant que l'objet n'est pas dans un état qui permet l'opération demandée.",
+    "chapters": [
+      11
+    ]
+  },
+  {
+    "term": "Immuabilité",
+    "definition": "Propriété d'un objet dont l'état ne peut plus changer après sa construction.",
+    "chapters": [
+      8
+    ]
+  },
+  {
+    "term": "Import statique",
+    "definition": "Import qui rend directement accessible une méthode ou une constante statique d'une classe.",
+    "chapters": [
+      4
+    ]
+  },
+  {
+    "term": "InaccessibleObjectException",
+    "definition": "Exception levée quand un code tente par réflexion d'accéder à un élément d'un module qui ne l'ouvre pas.",
+    "chapters": [
+      4
+    ]
+  },
+  {
+    "term": "Instant",
+    "definition": "Point précis sur la ligne du temps, indépendant de tout fuseau, exprimé en UTC.",
+    "chapters": [
+      18
+    ]
+  },
+  {
+    "term": "IntelliJ IDEA",
+    "definition": "Environnement de développement de JetBrains, référence pour le développement Java.",
+    "chapters": [
+      4
+    ]
+  },
+  {
+    "term": "Interblocage",
+    "definition": "Situation où plusieurs threads attendent chacun un verrou détenu par un autre, sans qu'aucun ne puisse jamais avancer.",
+    "chapters": [
+      23
+    ]
+  },
+  {
+    "term": "Interface",
+    "definition": "Contrat qui déclare des méthodes qu'une classe s'engage à implémenter.",
+    "chapters": [
+      7
+    ]
+  },
+  {
+    "term": "Interface de constantes",
+    "definition": "Interface sans méthode servant seulement à partager des constantes, considérée comme un détournement de l'héritage.",
+    "chapters": [
+      27
+    ]
+  },
+  {
+    "term": "Interface fonctionnelle",
+    "definition": "Interface qui déclare exactement une méthode abstraite et peut donc être implémentée par une lambda.",
+    "chapters": [
+      16
+    ]
+  },
+  {
+    "term": "Interruption",
+    "definition": "Demande d'arrêt coopérative adressée à un thread, signalée par un indicateur et par InterruptedException dans les méthodes bloquantes.",
+    "chapters": [
+      20
+    ]
+  },
+  {
+    "term": "IntStream",
+    "definition": "Stream spécialisé pour les valeurs int, avec des opérations comme sum, average et range.",
+    "chapters": [
+      17
+    ]
+  },
+  {
+    "term": "Invariance",
+    "definition": "Règle selon laquelle un type générique paramétré par un sous-type n'est pas un sous-type du même générique paramétré par le parent.",
+    "chapters": [
+      9
+    ]
+  },
+  {
+    "term": "ISO 8601",
+    "definition": "Norme internationale de représentation textuelle des dates, heures et durées, comme 2026-12-05T09:30:00Z.",
+    "chapters": [
+      18
+    ]
+  },
+  {
+    "term": "JaCoCo (Java Code Coverage)",
+    "definition": "Outil qui mesure la couverture de code en instrumentant le bytecode pendant l'exécution des tests.",
+    "chapters": [
+      24
+    ]
+  },
+  {
+    "term": "Jakarta EE",
+    "definition": "Nom actuel des spécifications Java côté serveur, anciennement Java EE, dont les paquets sont passés de javax à jakarta.",
+    "chapters": [
+      2,
+      27
+    ]
+  },
+  {
+    "term": "JAR (Java ARchive)",
+    "definition": "Archive ZIP contenant des classes compilées, des ressources et un manifeste.",
+    "chapters": [
+      1
+    ]
+  },
+  {
+    "term": "Java EE (Java Enterprise Edition)",
+    "definition": "Ancien nom de l'ensemble des spécifications Java côté serveur, devenu Jakarta EE.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "term": "JavaBeans",
+    "definition": "Convention historique qui expose les propriétés d'un objet par des méthodes getX et setX et un constructeur sans paramètre.",
+    "chapters": [
+      6,
+      27
+    ]
+  },
+  {
+    "term": "Javadoc",
+    "definition": "Format de commentaires de documentation et outil qui en génère une documentation HTML.",
+    "chapters": [
+      29
+    ]
+  },
+  {
+    "term": "jcmd",
+    "definition": "Outil du JDK qui envoie des commandes de diagnostic à une JVM en cours d'exécution.",
+    "chapters": [
+      28
+    ]
+  },
+  {
+    "term": "JDK (Java Development Kit)",
+    "definition": "Ensemble des outils nécessaires pour compiler, exécuter, documenter et diagnostiquer des programmes Java.",
+    "chapters": [
+      1
+    ]
+  },
+  {
+    "term": "Jeton de type",
+    "definition": "Objet Class ou TypeReference transmis à une bibliothèque pour lui donner le type réel effacé par la compilation.",
+    "chapters": [
+      9
+    ]
+  },
+  {
+    "term": "JFR (JDK Flight Recorder)",
+    "definition": "Enregistreur d'événements intégré à la JVM, utilisé notamment pour détecter les épinglages de virtual threads.",
+    "chapters": [
+      22,
+      28
+    ]
+  },
+  {
+    "term": "JIT (Just-In-Time)",
+    "definition": "Compilation en code machine natif, pendant l'exécution, des portions de code les plus utilisées.",
+    "chapters": [
+      1
+    ]
+  },
+  {
+    "term": "jlink",
+    "definition": "Outil du JDK qui construit un environnement d'exécution réduit aux modules nécessaires à une application.",
+    "chapters": [
+      1
+    ]
+  },
+  {
+    "term": "JMM (Java Memory Model)",
+    "definition": "Partie de la spécification de Java qui définit quelles écritures un thread est garanti de voir.",
+    "chapters": [
+      20
+    ]
+  },
+  {
+    "term": "JPMS (Java Platform Module System)",
+    "definition": "Système de modules introduit en Java 9, qui déclare les dépendances et les paquets exposés de chaque module.",
+    "chapters": [
+      4
+    ]
+  },
+  {
+    "term": "JRE (Java Runtime Environment)",
+    "definition": "Ancien paquet contenant seulement de quoi exécuter des programmes Java, plus distribué séparément depuis Java 11.",
+    "chapters": [
+      1
+    ]
+  },
+  {
+    "term": "jshell",
+    "definition": "Console interactive de Java, qui évalue des expressions et des instructions au fil de la saisie.",
+    "chapters": [
+      1
+    ]
+  },
+  {
+    "term": "JSpecify",
+    "definition": "Standard commun d'annotations de nullabilité pour Java, publié en version 1.0 en 2024 et adopté notamment par Spring 7.",
+    "chapters": [
+      10
+    ]
+  },
+  {
+    "term": "JUL (java.util.logging)",
+    "definition": "Système de journalisation intégré au JDK, peu utilisé directement dans les applications modernes.",
+    "chapters": [
+      25
+    ]
+  },
+  {
+    "term": "JUnit Jupiter",
+    "definition": "API de programmation des tests introduite par JUnit 5 et conservée par JUnit 6, avec ses annotations comme @Test et @Nested.",
+    "chapters": [
+      24
+    ]
+  },
+  {
+    "term": "JVM (Java Virtual Machine)",
+    "definition": "Programme qui charge, vérifie et exécute le bytecode Java, et gère la mémoire et les fils d'exécution.",
+    "chapters": [
+      1
+    ]
+  },
+  {
+    "term": "Lambda",
+    "definition": "Expression concise qui implémente la méthode abstraite d'une interface fonctionnelle.",
+    "chapters": [
+      16
+    ]
+  },
+  {
+    "term": "LinkedHashMap",
+    "definition": "Table associative qui conserve l'ordre d'insertion de ses clés.",
+    "chapters": [
+      15
+    ]
+  },
+  {
+    "term": "LocalDate",
+    "definition": "Date de calendrier sans heure ni fuseau, comme une date de naissance ou d'échéance.",
+    "chapters": [
+      18
+    ]
+  },
+  {
+    "term": "LocalDateTime",
+    "definition": "Date et heure sans fuseau, qui ne désigne aucun instant précis.",
+    "chapters": [
+      18
+    ]
+  },
+  {
+    "term": "Locale",
+    "definition": "Objet qui désigne une langue et une région et détermine le formatage des nombres, des dates et des textes.",
+    "chapters": [
+      19
+    ]
+  },
+  {
+    "term": "Log4j 2",
+    "definition": "Implémentation de journalisation de la fondation Apache, alternative à Logback, concernée par la faille Log4Shell en 2021.",
+    "chapters": [
+      25
+    ]
+  },
+  {
+    "term": "Log4Shell",
+    "definition": "Vulnérabilité critique de Log4j 2 découverte en 2021, qui permettait l'exécution de code à distance via un message journalisé.",
+    "chapters": [
+      25
+    ]
+  },
+  {
+    "term": "Logback",
+    "definition": "Implémentation de journalisation native de SLF4J, utilisée par défaut par Spring Boot.",
+    "chapters": [
+      25
+    ]
+  },
+  {
+    "term": "Logger",
+    "definition": "Objet nommé, en général d'après la classe, par lequel le code émet ses messages de journal.",
+    "chapters": [
+      25
+    ]
+  },
+  {
+    "term": "Loi de Little",
+    "definition": "Relation selon laquelle le nombre de requêtes en cours est égal au débit multiplié par la durée moyenne d'une requête.",
+    "chapters": [
+      22
+    ]
+  },
+  {
+    "term": "Lombok",
+    "definition": "Bibliothèque qui génère du code répétitif pendant la compilation à partir d'annotations.",
+    "chapters": [
+      26
+    ]
+  },
+  {
+    "term": "lombok.config",
+    "definition": "Fichier de configuration qui ajuste le comportement des annotations Lombok pour un projet ou un paquet.",
+    "chapters": [
+      26
+    ]
+  },
+  {
+    "term": "LongAdder",
+    "definition": "Compteur optimisé pour les fortes contentions, qui répartit les incréments sur plusieurs cellules additionnées à la lecture.",
+    "chapters": [
+      23
+    ]
+  },
+  {
+    "term": "LTS (Long-Term Support)",
+    "definition": "Version maintenue et corrigée pendant plusieurs années, publiée tous les deux ans pour Java depuis Java 17.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "term": "MathContext",
+    "definition": "Paramètre de calcul qui fixe le nombre de chiffres significatifs et le mode d'arrondi d'une opération sur BigDecimal.",
+    "chapters": [
+      19
+    ]
+  },
+  {
+    "term": "Maven",
+    "definition": "Outil de build déclaratif qui décrit le projet dans un fichier pom.xml et l'exécute selon un cycle de vie fixe.",
+    "chapters": [
+      3
+    ]
+  },
+  {
+    "term": "Maven Central",
+    "definition": "Dépôt public principal des bibliothèques Java, équivalent du registre npm.",
+    "chapters": [
+      3
+    ]
+  },
+  {
+    "term": "MaxRAMPercentage",
+    "definition": "Option qui fixe la taille maximale du tas en pourcentage de la mémoire disponible, adaptée aux conteneurs.",
+    "chapters": [
+      28
+    ]
+  },
+  {
+    "term": "MDC (Mapped Diagnostic Context)",
+    "definition": "Table clé-valeur associée au thread courant dont les valeurs sont ajoutées à chaque ligne de journal.",
+    "chapters": [
+      25
+    ]
+  },
+  {
+    "term": "Message paramétré",
+    "definition": "Message contenant des accolades remplacées par des arguments, formaté seulement si le niveau est actif.",
+    "chapters": [
+      25
+    ]
+  },
+  {
+    "term": "Méta-annotation",
+    "definition": "Annotation posée sur la déclaration d'une autre annotation, comme Retention, Target ou une annotation de framework.",
+    "chapters": [
+      14
+    ]
+  },
+  {
+    "term": "Métaspace",
+    "definition": "Zone de mémoire hors tas qui contient les métadonnées des classes chargées.",
+    "chapters": [
+      28
+    ]
+  },
+  {
+    "term": "Méthode de fabrique",
+    "definition": "Méthode statique au nom explicite qui crée et renvoie une instance, en alternative à un constructeur.",
+    "chapters": [
+      6
+    ]
+  },
+  {
+    "term": "Méthode générique",
+    "definition": "Méthode qui déclare ses propres paramètres de type avant son type de retour.",
+    "chapters": [
+      9
+    ]
+  },
+  {
+    "term": "Méthode par défaut",
+    "definition": "Méthode d'interface dotée d'une implémentation, que les classes peuvent garder ou redéfinir.",
+    "chapters": [
+      7
+    ]
+  },
+  {
+    "term": "Mock",
+    "definition": "Doublure dont on programme les réponses et dont on vérifie les appels reçus.",
+    "chapters": [
+      24
+    ]
+  },
+  {
+    "term": "Mockito",
+    "definition": "Bibliothèque Java qui crée des mocks à l'exécution et vérifie leurs interactions.",
+    "chapters": [
+      24
+    ]
+  },
+  {
+    "term": "Modèle anémique",
+    "definition": "Modèle où les objets métier ne portent que des données, leur logique étant placée dans des classes de service.",
+    "chapters": [
+      27
+    ]
+  },
+  {
+    "term": "module-info.java",
+    "definition": "Fichier qui déclare un module Java, ses dépendances avec requires et ses paquets exposés avec exports.",
+    "chapters": [
+      4
+    ]
+  },
+  {
+    "term": "Moniteur",
+    "definition": "Verrou intrinsèque associé à chaque objet Java, pris par synchronized.",
+    "chapters": [
+      23
+    ]
+  },
+  {
+    "term": "Montée en température",
+    "definition": "Période après le démarrage pendant laquelle la JVM compile et optimise le code, et où les performances augmentent progressivement.",
+    "chapters": [
+      1
+    ]
+  },
+  {
+    "term": "Niveau de journalisation",
+    "definition": "Gravité d'un message, de TRACE à ERROR, comparée au seuil configuré pour décider de son affichage.",
+    "chapters": [
+      25
+    ]
+  },
+  {
+    "term": "NoClassDefFoundError",
+    "definition": "Erreur levée quand une classe disponible à la compilation est introuvable ou n'a pas pu être initialisée à l'exécution.",
+    "chapters": [
+      4
+    ]
+  },
+  {
+    "term": "NoSuchMethodError",
+    "definition": "Erreur levée quand une méthode attendue n'existe pas dans la version de la classe chargée, souvent après un conflit de versions.",
+    "chapters": [
+      4
+    ]
+  },
+  {
+    "term": "NullAway",
+    "definition": "Analyseur statique branché sur le compilateur qui vérifie les annotations de nullabilité et fait échouer le build en cas d'erreur.",
+    "chapters": [
+      10,
+      29
+    ]
+  },
+  {
+    "term": "NullPointerException",
+    "definition": "Exception levée quand on appelle une méthode ou lit un champ sur une référence nulle.",
+    "chapters": [
+      10
+    ]
+  },
+  {
+    "term": "NumberFormat",
+    "definition": "Classe de formatage des nombres, montants et pourcentages selon une Locale, équivalente à Intl.NumberFormat.",
+    "chapters": [
+      19
+    ]
+  },
+  {
+    "term": "Object",
+    "definition": "Classe racine dont héritent toutes les classes Java, qui fournit notamment toString, equals et hashCode.",
+    "chapters": [
+      6
+    ]
+  },
+  {
+    "term": "Objects.equals",
+    "definition": "Méthode qui compare deux références avec equals en tolérant les valeurs nulles.",
+    "chapters": [
+      12
+    ]
+  },
+  {
+    "term": "Objet nul",
+    "definition": "Objet neutre qui implémente un type sans rien faire, utilisé à la place d'une référence nulle.",
+    "chapters": [
+      10
+    ]
+  },
+  {
+    "term": "Objet valeur",
+    "definition": "Petit type métier défini par ses valeurs et valide par construction, comme une adresse électronique ou un montant.",
+    "chapters": [
+      8
+    ]
+  },
+  {
+    "term": "Obsession des primitifs",
+    "definition": "Travers qui consiste à représenter des concepts métier par des chaînes ou des nombres bruts plutôt que par des types dédiés.",
+    "chapters": [
+      8
+    ]
+  },
+  {
+    "term": "OffsetDateTime",
+    "definition": "Date et heure accompagnées d'un décalage fixe par rapport à UTC.",
+    "chapters": [
+      18
+    ]
+  },
+  {
+    "term": "OOMKilled",
+    "definition": "Statut d'un conteneur arrêté par le noyau parce qu'il a dépassé sa limite mémoire.",
+    "chapters": [
+      28
+    ]
+  },
+  {
+    "term": "OpenJDK",
+    "definition": "Projet open source qui développe l'implémentation de référence de Java, base de toutes les distributions courantes.",
+    "chapters": [
+      1
+    ]
+  },
+  {
+    "term": "Opérateur diamant",
+    "definition": "Notation <> qui laisse le compilateur déduire les paramètres de type d'un constructeur générique.",
+    "chapters": [
+      5
+    ]
+  },
+  {
+    "term": "Opération intermédiaire",
+    "definition": "Étape d'un pipeline qui renvoie un nouveau stream et ne s'exécute qu'à l'appel d'une opération terminale.",
+    "chapters": [
+      17
+    ]
+  },
+  {
+    "term": "Opération terminale",
+    "definition": "Étape finale d'un pipeline qui déclenche son exécution et produit un résultat ou un effet.",
+    "chapters": [
+      17
+    ]
+  },
+  {
+    "term": "Optional",
+    "definition": "Conteneur qui contient au plus une valeur, utilisé comme type de retour pour rendre une absence explicite.",
+    "chapters": [
+      10
+    ]
+  },
+  {
+    "term": "ordinal",
+    "definition": "Méthode d'une enum qui renvoie la position d'une constante dans sa déclaration, à ne jamais persister.",
+    "chapters": [
+      8
+    ]
+  },
+  {
+    "term": "Ordre naturel",
+    "definition": "Ordre par défaut d'une classe défini par Comparable, comme l'ordre alphabétique des chaînes.",
+    "chapters": [
+      12
+    ]
+  },
+  {
+    "term": "orElseGet",
+    "definition": "Méthode d'Optional qui calcule une valeur par défaut seulement si l'Optional est vide.",
+    "chapters": [
+      10
+    ]
+  },
+  {
+    "term": "orElseThrow",
+    "definition": "Méthode d'Optional qui renvoie la valeur ou lève une exception si l'Optional est vide.",
+    "chapters": [
+      10
+    ]
+  },
+  {
+    "term": "OutOfMemoryError",
+    "definition": "Erreur levée quand la JVM ne peut pas satisfaire une allocation, dont le message indique la zone épuisée.",
+    "chapters": [
+      28
+    ]
+  },
+  {
+    "term": "Package-private",
+    "definition": "Visibilité par défaut d'un élément Java sans modificateur, limitée au paquet qui le contient.",
+    "chapters": [
+      4
+    ]
+  },
+  {
+    "term": "Paire de substitution",
+    "definition": "Couple de deux unités UTF-16 qui encode un caractère hors du plan multilingue de base, comme la plupart des emojis.",
+    "chapters": [
+      19
+    ]
+  },
+  {
+    "term": "Paquet",
+    "definition": "Espace de noms qui regroupe des classes, dont le nom correspond au chemin de leurs fichiers.",
+    "chapters": [
+      4
+    ]
+  },
+  {
+    "term": "Paramètre de type",
+    "definition": "Nom générique, comme T, remplacé par un type concret lors de l'utilisation d'une classe ou d'une méthode générique.",
+    "chapters": [
+      9
+    ]
+  },
+  {
+    "term": "Paresse",
+    "definition": "Propriété d'un stream dont les opérations ne s'exécutent qu'au moment où un résultat est demandé.",
+    "chapters": [
+      17
+    ]
+  },
+  {
+    "term": "partitioningBy",
+    "definition": "Collecteur qui sépare les éléments en deux groupes, true et false, selon un prédicat.",
+    "chapters": [
+      17
+    ]
+  },
+  {
+    "term": "Pattern",
+    "definition": "Modèle qui décrit la forme d'une ligne de journal texte, avec des marqueurs pour la date, le niveau ou le message.",
+    "chapters": [
+      25
+    ]
+  },
+  {
+    "term": "Pattern matching",
+    "definition": "Mécanisme qui teste la forme ou le type d'une valeur et en extrait des composants dans la même expression.",
+    "chapters": [
+      2,
+      13
+    ]
+  },
+  {
+    "term": "PECS (Producer Extends, Consumer Super)",
+    "definition": "Règle d'usage des wildcards : extends pour une source qu'on lit, super pour une destination où l'on écrit.",
+    "chapters": [
+      9
+    ]
+  },
+  {
+    "term": "Period",
+    "definition": "Quantité de temps de calendrier, exprimée en années, mois et jours.",
+    "chapters": [
+      18
+    ]
+  },
+  {
+    "term": "Pile",
+    "definition": "Zone mémoire propre à chaque thread qui contient les cadres d'appel, les variables locales et les références.",
+    "chapters": [
+      28
+    ]
+  },
+  {
+    "term": "PMD",
+    "definition": "Analyseur de code source à base de règles, qui inclut un détecteur de code dupliqué.",
+    "chapters": [
+      29
+    ]
+  },
+  {
+    "term": "Point de code",
+    "definition": "Numéro unique attribué par Unicode à un caractère, indépendamment de son encodage.",
+    "chapters": [
+      19
+    ]
+  },
+  {
+    "term": "POJO (Plain Old Java Object)",
+    "definition": "Classe Java ordinaire, sans dépendance à un framework.",
+    "chapters": [
+      27
+    ]
+  },
+  {
+    "term": "Polymorphisme",
+    "definition": "Capacité d'un même appel de méthode à exécuter l'implémentation correspondant à la classe réelle de l'objet.",
+    "chapters": [
+      7
+    ]
+  },
+  {
+    "term": "POM (Project Object Model)",
+    "definition": "Fichier pom.xml qui décrit un projet Maven : coordonnées, dépendances, plugins et configuration.",
+    "chapters": [
+      3
+    ]
+  },
+  {
+    "term": "Pool de threads",
+    "definition": "Ensemble de threads réutilisés pour exécuter une file de tâches, afin d'éviter le coût de création et de limiter leur nombre.",
+    "chapters": [
+      21
+    ]
+  },
+  {
+    "term": "Port",
+    "definition": "Interface définie par le cœur d'une application selon ses besoins, pour communiquer avec l'extérieur sans dépendre d'une technologie.",
+    "chapters": [
+      7
+    ]
+  },
+  {
+    "term": "Portée",
+    "definition": "Indication des contextes où une dépendance est disponible, comme compile, test, runtime ou provided.",
+    "chapters": [
+      3
+    ]
+  },
+  {
+    "term": "Predicate",
+    "definition": "Interface fonctionnelle qui teste un argument et renvoie un booléen, par sa méthode test.",
+    "chapters": [
+      16
+    ]
+  },
+  {
+    "term": "Préversion",
+    "definition": "Fonctionnalité livrée dans le JDK pour recueillir des retours, activée avec --enable-preview et susceptible de changer.",
+    "chapters": [
+      22
+    ]
+  },
+  {
+    "term": "Processeur d'annotations",
+    "definition": "Programme branché sur le compilateur qui lit les annotations et génère du code pendant la compilation.",
+    "chapters": [
+      14
+    ]
+  },
+  {
+    "term": "Programmation orientée données",
+    "definition": "Style qui modélise des données simples et immuables, souvent des records scellés, et écrit les traitements à part avec des switch à motifs.",
+    "chapters": [
+      13
+    ]
+  },
+  {
+    "term": "Programmation réactive",
+    "definition": "Style de programmation fondé sur des flux asynchrones non bloquants, comme Mono et Flux dans Project Reactor.",
+    "chapters": [
+      22
+    ]
+  },
+  {
+    "term": "provided",
+    "definition": "Portée Maven d'une dépendance fournie à la compilation mais non embarquée dans l'artefact.",
+    "chapters": [
+      26
+    ]
+  },
+  {
+    "term": "Proxy",
+    "definition": "Objet intercalé devant un autre, avec la même interface, qui ajoute un traitement avant et après chaque appel.",
+    "chapters": [
+      14
+    ]
+  },
+  {
+    "term": "Quality gate",
+    "definition": "Ensemble de conditions de qualité qui décident si un build est accepté par SonarQube.",
+    "chapters": [
+      29
+    ]
+  },
+  {
+    "term": "ReadWriteLock",
+    "definition": "Verrou qui autorise plusieurs lecteurs simultanés ou un seul écrivain.",
+    "chapters": [
+      23
+    ]
+  },
+  {
+    "term": "Record",
+    "definition": "Classe de données immuable déclarée en une ligne, dont le compilateur génère le constructeur, les accesseurs, equals, hashCode et toString.",
+    "chapters": [
+      2,
+      26
+    ]
+  },
+  {
+    "term": "Record pattern",
+    "definition": "Motif qui teste qu'une valeur est un record donné et le décompose en variables pour ses composants.",
+    "chapters": [
+      13
+    ]
+  },
+  {
+    "term": "Réentrance",
+    "definition": "Propriété d'un verrou qu'un thread qui le détient déjà peut acquérir de nouveau sans se bloquer.",
+    "chapters": [
+      23
+    ]
+  },
+  {
+    "term": "ReentrantLock",
+    "definition": "Verrou explicite réentrant qui ajoute à synchronized la tentative sans attente, les délais et l'équité.",
+    "chapters": [
+      23
+    ]
+  },
+  {
+    "term": "Référence de méthode",
+    "definition": "Notation avec",
+    "chapters": [
+      16
+    ]
+  },
+  {
+    "term": "ReflectiveOperationException",
+    "definition": "Exception vérifiée parente des erreurs liées à la réflexion, comme une méthode introuvable.",
+    "chapters": [
+      14
+    ]
+  },
+  {
+    "term": "Réflexion",
+    "definition": "Capacité d'un programme à examiner et manipuler ses classes, méthodes, champs et annotations pendant l'exécution.",
+    "chapters": [
+      14
+    ]
+  },
+  {
+    "term": "Règle du boy-scout",
+    "definition": "Principe consistant à laisser le code un peu plus propre qu'on ne l'a trouvé, dans la zone où l'on travaille.",
+    "chapters": [
+      27
+    ]
+  },
+  {
+    "term": "Ressource",
+    "definition": "Fichier non compilé, comme une configuration ou une traduction, copié dans le classpath et lu par son chemin dans celui-ci.",
+    "chapters": [
+      4
+    ]
+  },
+  {
+    "term": "Rétention",
+    "definition": "Durée de vie d'une annotation, limitée au code source, conservée dans le bytecode ou disponible à l'exécution.",
+    "chapters": [
+      14
+    ]
+  },
+  {
+    "term": "RoundingMode",
+    "definition": "Enum qui définit la règle d'arrondi d'un BigDecimal, comme HALF_UP ou HALF_EVEN.",
+    "chapters": [
+      19
+    ]
+  },
+  {
+    "term": "Runnable",
+    "definition": "Interface fonctionnelle décrivant une tâche sans valeur de retour, exécutable par un thread.",
+    "chapters": [
+      20
+    ]
+  },
+  {
+    "term": "RuntimeException",
+    "definition": "Classe parente de toutes les exceptions non vérifiées.",
+    "chapters": [
+      11
+    ]
+  },
+  {
+    "term": "SAM (Single Abstract Method)",
+    "definition": "Désignation d'une interface à méthode abstraite unique, synonyme d'interface fonctionnelle.",
+    "chapters": [
+      16
+    ]
+  },
+  {
+    "term": "Scoped value",
+    "definition": "Valeur partagée de façon immuable et limitée dans le temps avec les méthodes appelées, alternative aux variables locales à un fil d'exécution.",
+    "chapters": [
+      2,
+      22
+    ]
+  },
+  {
+    "term": "Section critique",
+    "definition": "Portion de code accédant à un état partagé qui doit être exécutée par un seul thread à la fois, comme un tout indivisible.",
+    "chapters": [
+      23
+    ]
+  },
+  {
+    "term": "Semaphore",
+    "definition": "Outil de coordination qui gère un nombre fixe de permis pour limiter les accès simultanés à une ressource.",
+    "chapters": [
+      23
+    ]
+  },
+  {
+    "term": "Serveur d'applications",
+    "definition": "Serveur qui héberge des applications Java déployées sous forme d'archives et leur fournit des services comme les transactions.",
+    "chapters": [
+      27
+    ]
+  },
+  {
+    "term": "shutdown",
+    "definition": "Méthode qui ferme un executor aux nouvelles tâches tout en laissant finir celles déjà soumises.",
+    "chapters": [
+      21
+    ]
+  },
+  {
+    "term": "Singleton",
+    "definition": "Patron garantissant qu'une classe n'a qu'une seule instance, accessible globalement.",
+    "chapters": [
+      27
+    ]
+  },
+  {
+    "term": "SLF4J (Simple Logging Facade for Java)",
+    "definition": "Façade de journalisation standard de fait de l'écosystème Java.",
+    "chapters": [
+      25
+    ]
+  },
+  {
+    "term": "SNAPSHOT",
+    "definition": "Suffixe d'une version Maven en cours de développement, susceptible d'être republiée.",
+    "chapters": [
+      3
+    ]
+  },
+  {
+    "term": "SonarQube",
+    "definition": "Plateforme d'analyse continue qui suit bugs, vulnérabilités, duplication, dette technique et couverture.",
+    "chapters": [
+      29
+    ]
+  },
+  {
+    "term": "SpotBugs",
+    "definition": "Outil d'analyse du bytecode qui détecte des bugs probables, successeur de FindBugs.",
+    "chapters": [
+      29
+    ]
+  },
+  {
+    "term": "Spotless",
+    "definition": "Plugin Maven et Gradle qui applique un formateur et vérifie que le code le respecte.",
+    "chapters": [
+      29
+    ]
+  },
+  {
+    "term": "static",
+    "definition": "Mot-clé qui rattache un champ ou une méthode à la classe elle-même plutôt qu'à chaque instance.",
+    "chapters": [
+      6
+    ]
+  },
+  {
+    "term": "Stream",
+    "definition": "Séquence d'éléments sur laquelle on décrit un traitement en pipeline, consommable une seule fois.",
+    "chapters": [
+      17
+    ]
+  },
+  {
+    "term": "strictNullChecks",
+    "definition": "Option de TypeScript qui exclut null et undefined des types tant qu'ils ne sont pas explicitement autorisés.",
+    "chapters": [
+      10
+    ]
+  },
+  {
+    "term": "StringBuilder",
+    "definition": "Tampon de caractères modifiable qui construit efficacement une chaîne par ajouts successifs.",
+    "chapters": [
+      19
+    ]
+  },
+  {
+    "term": "StructuredTaskScope",
+    "definition": "API en préversion qui met en œuvre la concurrence structurée en démarrant des sous-tâches dans un bloc délimité.",
+    "chapters": [
+      22
+    ]
+  },
+  {
+    "term": "Stub",
+    "definition": "Doublure qui se contente de renvoyer des réponses préprogrammées, sans vérification des appels.",
+    "chapters": [
+      24
+    ]
+  },
+  {
+    "term": "Supplier",
+    "definition": "Interface fonctionnelle sans argument qui fournit une valeur, par sa méthode get.",
+    "chapters": [
+      16
+    ]
+  },
+  {
+    "term": "Surcharge",
+    "definition": "Déclaration de plusieurs méthodes de même nom avec des paramètres différents, choisies par le compilateur selon le type des arguments.",
+    "chapters": [
+      5
+    ]
+  },
+  {
+    "term": "Surefire",
+    "definition": "Plugin Maven qui exécute les tests unitaires pendant la phase test.",
+    "chapters": [
+      24
+    ]
+  },
+  {
+    "term": "synchronized",
+    "definition": "Mot-clé qui protège une méthode ou un bloc par le moniteur d'un objet, en garantissant exclusion mutuelle et visibilité.",
+    "chapters": [
+      23
+    ]
+  },
+  {
+    "term": "Tas",
+    "definition": "Zone mémoire partagée par tous les threads où vivent les objets, gérée par le ramasse-miettes.",
+    "chapters": [
+      28
+    ]
+  },
+  {
+    "term": "Template Method",
+    "definition": "Patron où une méthode fixe un algorithme et délègue certaines étapes à des méthodes abstraites que les sous-classes implémentent.",
+    "chapters": [
+      7
+    ]
+  },
+  {
+    "term": "Temporal",
+    "definition": "Proposition du TC39 qui apporte à JavaScript une API de dates moderne, au découpage proche de java.time.",
+    "chapters": [
+      18
+    ]
+  },
+  {
+    "term": "Temps constant amorti",
+    "definition": "Coût moyen constant d'une opération, malgré des opérations ponctuellement coûteuses comme un agrandissement.",
+    "chapters": [
+      15
+    ]
+  },
+  {
+    "term": "Test de caractérisation",
+    "definition": "Test qui fige le comportement actuel d'un code existant avant de le modifier.",
+    "chapters": [
+      27
+    ]
+  },
+  {
+    "term": "Test paramétré",
+    "definition": "Test exécuté plusieurs fois avec des jeux de données différents, déclaré avec @ParameterizedTest.",
+    "chapters": [
+      24
+    ]
+  },
+  {
+    "term": "Testcontainers",
+    "definition": "Bibliothèque qui démarre des services réels éphémères, comme une base de données, dans des conteneurs Docker pendant les tests.",
+    "chapters": [
+      24
+    ]
+  },
+  {
+    "term": "thenApply",
+    "definition": "Méthode qui transforme la valeur d'un CompletableFuture avec une fonction ordinaire, comme map.",
+    "chapters": [
+      21
+    ]
+  },
+  {
+    "term": "thenCompose",
+    "definition": "Méthode qui enchaîne une étape renvoyant elle-même un CompletableFuture et aplatit le résultat, comme flatMap.",
+    "chapters": [
+      21
+    ]
+  },
+  {
+    "term": "Thread",
+    "definition": "Fil d'exécution indépendant qui exécute du code en parallèle des autres threads de la JVM, en partageant le même tas.",
+    "chapters": [
+      20
+    ]
+  },
+  {
+    "term": "Thread démon",
+    "definition": "Thread qui n'empêche pas l'arrêt de la JVM lorsque tous les threads non démons sont terminés.",
+    "chapters": [
+      20
+    ]
+  },
+  {
+    "term": "Thread dump",
+    "definition": "Instantané de tous les threads d'une JVM avec leur état et leur pile d'appels, utilisé pour diagnostiquer une application figée.",
+    "chapters": [
+      20
+    ]
+  },
+  {
+    "term": "Thread plateforme",
+    "definition": "Thread Java qui correspond un pour un à un thread du système d'exploitation.",
+    "chapters": [
+      22
+    ]
+  },
+  {
+    "term": "Thread porteur",
+    "definition": "Thread plateforme sur lequel la JVM monte un virtual thread pour l'exécuter.",
+    "chapters": [
+      22
+    ]
+  },
+  {
+    "term": "ThreadLocal",
+    "definition": "Variable dont chaque thread possède sa propre valeur, utilisée pour transporter un contexte sans le passer en paramètre.",
+    "chapters": [
+      20
+    ]
+  },
+  {
+    "term": "ThreadPoolExecutor",
+    "definition": "Implémentation configurable d'un pool de threads, avec taille, file d'attente et politique de rejet explicites.",
+    "chapters": [
+      21
+    ]
+  },
+  {
+    "term": "Throwable",
+    "definition": "Classe racine de tout ce qui peut être levé en Java, divisée en Error et Exception.",
+    "chapters": [
+      11
+    ]
+  },
+  {
+    "term": "toMap",
+    "definition": "Collecteur qui construit une table à partir d'une fonction de clé et d'une fonction de valeur, en échouant sur une clé dupliquée sans fonction de fusion.",
+    "chapters": [
+      17
+    ]
+  },
+  {
+    "term": "Toolchain",
+    "definition": "Configuration de Gradle ou Maven qui désigne la version du JDK utilisée pour compiler et tester.",
+    "chapters": [
+      3
+    ]
+  },
+  {
+    "term": "toString",
+    "definition": "Méthode qui produit une représentation textuelle d'un objet, utilisée notamment dans les journaux.",
+    "chapters": [
+      12
+    ]
+  },
+  {
+    "term": "Trace d'appels",
+    "definition": "Liste des méthodes en cours d'exécution au moment où une exception a été créée.",
+    "chapters": [
+      11
+    ]
+  },
+  {
+    "term": "TreeMap",
+    "definition": "Table associative qui maintient ses clés triées, avec des opérations en O(log n).",
+    "chapters": [
+      15
+    ]
+  },
+  {
+    "term": "try-with-resources",
+    "definition": "Forme du bloc try qui ferme automatiquement les ressources déclarées entre ses parenthèses.",
+    "chapters": [
+      11
+    ]
+  },
+  {
+    "term": "Typage nominal",
+    "definition": "Système de types où un type n'est compatible avec un autre que s'il le déclare explicitement.",
+    "chapters": [
+      5
+    ]
+  },
+  {
+    "term": "Typage par la cible",
+    "definition": "Mécanisme par lequel le compilateur déduit le type d'une lambda du type attendu à l'endroit où elle apparaît.",
+    "chapters": [
+      16
+    ]
+  },
+  {
+    "term": "Typage structurel",
+    "definition": "Système de types où deux types sont compatibles dès qu'ils ont la même forme.",
+    "chapters": [
+      5
+    ]
+  },
+  {
+    "term": "Type algébrique",
+    "definition": "Type défini comme un ensemble fermé de variantes, chacune avec ses propres données, comme une interface scellée implémentée par des records.",
+    "chapters": [
+      7
+    ]
+  },
+  {
+    "term": "Type brut",
+    "definition": "Usage d'un type générique sans paramètre, comme List, hérité d'avant Java 5 et qui désactive la vérification des types.",
+    "chapters": [
+      9,
+      27
+    ]
+  },
+  {
+    "term": "Type marqué",
+    "definition": "Technique TypeScript qui ajoute une propriété fictive à un type pour l'empêcher d'être confondu avec un autre de même forme.",
+    "chapters": [
+      5
+    ]
+  },
+  {
+    "term": "Type primitif",
+    "definition": "Type de valeur simple stockée directement, comme int, long, double ou boolean, qui ne peut pas valoir null.",
+    "chapters": [
+      5
+    ]
+  },
+  {
+    "term": "Type référence",
+    "definition": "Type dont les variables contiennent une référence vers un objet, et qui peut valoir null.",
+    "chapters": [
+      5
+    ]
+  },
+  {
+    "term": "Type scellé",
+    "definition": "Classe ou interface déclarée sealed qui liste avec permits les seuls sous-types autorisés.",
+    "chapters": [
+      7
+    ]
+  },
+  {
+    "term": "TypeReference",
+    "definition": "Classe de Jackson qui capture un type générique complet, comme une liste de commandes, malgré l'effacement.",
+    "chapters": [
+      9
+    ]
+  },
+  {
+    "term": "UnaryOperator",
+    "definition": "Spécialisation de Function dont l'argument et le résultat sont du même type.",
+    "chapters": [
+      16
+    ]
+  },
+  {
+    "term": "UncheckedIOException",
+    "definition": "Exception non vérifiée du JDK qui enveloppe une IOException, notamment pour l'utiliser dans une lambda.",
+    "chapters": [
+      11
+    ]
+  },
+  {
+    "term": "UTC (Temps universel coordonné)",
+    "definition": "Référence horaire mondiale sans heure d'été, à partir de laquelle on exprime les décalages des fuseaux.",
+    "chapters": [
+      18
+    ]
+  },
+  {
+    "term": "UTF-16 (Unicode Transformation Format 16 bits)",
+    "definition": "Encodage d'Unicode en unités de 16 bits, utilisé par les chaînes Java et JavaScript.",
+    "chapters": [
+      19
+    ]
+  },
+  {
+    "term": "var",
+    "definition": "Mot-clé de Java 10 qui laisse le compilateur déduire le type statique d'une variable locale.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "term": "Variable de motif",
+    "definition": "Variable déclarée par un motif, comme dans instanceof Carte carte, disponible là où le test est vrai.",
+    "chapters": [
+      13
+    ]
+  },
+  {
+    "term": "Variable sans nom",
+    "definition": "Caractère _ utilisé depuis Java 22 à la place d'une variable ou d'un composant qu'on n'utilise pas.",
+    "chapters": [
+      13
+    ]
+  },
+  {
+    "term": "Verrouillage optimiste",
+    "definition": "Technique qui détecte les modifications concurrentes au moment de l'écriture, par exemple grâce à un numéro de version, plutôt que de verrouiller à l'avance.",
+    "chapters": [
+      23
+    ]
+  },
+  {
+    "term": "Virtual thread",
+    "definition": "Thread léger géré par la JVM, démonté de son porteur pendant les attentes, qui permet d'en exécuter des millions.",
+    "chapters": [
+      22
+    ]
+  },
+  {
+    "term": "Visibilité",
+    "definition": "Propriété selon laquelle une écriture faite par un thread est effectivement vue par les autres threads.",
+    "chapters": [
+      20
+    ]
+  },
+  {
+    "term": "volatile",
+    "definition": "Modificateur de champ qui garantit la visibilité immédiate de ses écritures pour tous les threads, sans rendre les opérations composées atomiques.",
+    "chapters": [
+      20
+    ]
+  },
+  {
+    "term": "Vue non modifiable",
+    "definition": "Collection qui interdit les modifications à travers elle tout en reflétant les changements de la collection sous-jacente.",
+    "chapters": [
+      8,
+      15
+    ]
+  },
+  {
+    "term": "Vue Structure",
+    "definition": "Panneau d'IntelliJ qui liste les membres d'une classe, y compris ceux générés par Lombok.",
+    "chapters": [
+      26
+    ]
+  },
+  {
+    "term": "Web Worker",
+    "definition": "Thread JavaScript à mémoire isolée qui communique avec le thread principal par copie de messages.",
+    "chapters": [
+      20
+    ]
+  },
+  {
+    "term": "web.xml",
+    "definition": "Fichier de configuration des applications web Java décrivant servlets, filtres et paramètres de déploiement.",
+    "chapters": [
+      27
+    ]
+  },
+  {
+    "term": "WebFlux",
+    "definition": "Module réactif de Spring qui traite les requêtes avec quelques threads et des entrées-sorties non bloquantes.",
+    "chapters": [
+      22
+    ]
+  },
+  {
+    "term": "Wildcard",
+    "definition": "Paramètre de type inconnu noté ?, éventuellement borné par extends ou super, qui assouplit l'invariance des génériques.",
+    "chapters": [
+      9
+    ]
+  },
+  {
+    "term": "Wrapper",
+    "definition": "Script versionné avec le projet qui exécute une version précise de Maven ou de Gradle.",
+    "chapters": [
+      3
+    ]
+  },
+  {
+    "term": "yield",
+    "definition": "Mot-clé qui produit la valeur d'un cas de switch écrit sous forme de bloc.",
+    "chapters": [
+      13
+    ]
+  },
+  {
+    "term": "ZGC",
+    "definition": "Ramasse-miettes à très faibles pauses, disponible en mode générationnel depuis Java 21.",
+    "chapters": [
+      28
+    ]
+  },
+  {
+    "term": "ZonedDateTime",
+    "definition": "Date et heure situées dans un fuseau géographique dont elles appliquent les règles, heure d'été comprise.",
+    "chapters": [
+      18
+    ]
+  },
+  {
+    "term": "ZoneId",
+    "definition": "Identifiant d'un fuseau horaire de la base IANA, comme Europe/Brussels.",
+    "chapters": [
+      18
+    ]
+  }
+]

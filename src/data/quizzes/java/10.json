@@ -1,0 +1,50 @@
+{
+  "number": 10,
+  "questions": [
+    {
+      "question": "Comment écrire en Java l'équivalent de `client?.adresse?.ville ?? \"Inconnue\"` ?",
+      "correct": "`Optional.ofNullable(client).map(Client::adresse).map(Adresse::ville).orElse(\"Inconnue\")`.",
+      "distractors": [
+        "`client?.adresse()?.ville() ?: \"Inconnue\"`, l'opérateur Elvis étant disponible en Java depuis les records.",
+        "`Optional.of(client).get().adresse().ville().orElse(\"Inconnue\")`, `get()` gérant les valeurs nulles.",
+        "`Objects.requireNonNull(client).adresse().ville()`, qui renvoie `\"Inconnue\"` quand une valeur manque."
+      ]
+    },
+    {
+      "question": "Quelle différence y a-t-il entre `orElse` et `orElseGet`, et pourquoi faut-il éviter `get()` ?",
+      "correct": "`orElse` évalue toujours son argument, `orElseGet` seulement si l'`Optional` est vide ; à `get()`, on préfère `orElseThrow()`.",
+      "distractors": [
+        "`orElse` ne calcule la valeur que si nécessaire, `orElseGet` toujours ; `get()` est à éviter car il renvoie `null` sur un `Optional` vide.",
+        "Les deux sont identiques, `orElseGet` étant l'ancien nom ; `get()` est à éviter car il copie la valeur au lieu de la renvoyer.",
+        "`orElse` accepte une valeur nulle, `orElseGet` non ; `get()` est à éviter car il est plus lent que `orElse` sur un `Optional` plein."
+      ]
+    },
+    {
+      "question": "Où utiliser `Optional`, et où ne pas l'utiliser ?",
+      "correct": "En type de retour d'une méthode qui peut ne rien trouver ; pas en champ, ni en paramètre, ni pour une collection, qui reste vide.",
+      "distractors": [
+        "Pour tous les champs d'une entité, afin d'éviter les `null` ; pas en type de retour, où il faut renvoyer `null` pour signaler l'absence.",
+        "En paramètre de méthode, pour rendre un argument facultatif ; pas en type de retour, que les frameworks ne savent pas sérialiser.",
+        "Pour les collections, afin de distinguer liste vide et liste absente ; pas pour les valeurs simples, où `null` est plus clair."
+      ]
+    },
+    {
+      "question": "Que fait l'annotation `@NullMarked` de JSpecify, et quel outil faut-il pour en tirer parti ?",
+      "correct": "Tous les types sont non nuls par défaut sauf ceux annotés `@Nullable` ; l'IDE et NullAway l'exploitent, pas l'exécution.",
+      "distractors": [
+        "Elle fait lever une `NullPointerException` dès qu'une méthode reçoit `null` ; elle fonctionne seule, la JVM appliquant la règle.",
+        "Elle remplace automatiquement les `null` par des `Optional` vides à la compilation ; elle nécessite le plugin Lombok.",
+        "Elle marque une classe dont tous les champs peuvent valoir `null` ; elle sert surtout à Jackson pour ignorer les champs nuls."
+      ]
+    },
+    {
+      "question": "Citer trois pratiques de conception qui réduisent les risques de `NullPointerException`.",
+      "correct": "Valider avec `Objects.requireNonNull` en constructeur, renvoyer des collections vides, pas `null`, et `Optional` aux recherches.",
+      "distractors": [
+        "Entourer chaque appel de méthode d'un `try/catch` sur `NullPointerException`, initialiser tous les champs à `null`, et éviter les constructeurs.",
+        "Renvoyer `null` plutôt qu'une collection vide, déclarer tous les champs `Optional`, et désactiver les vérifications de l'IDE.",
+        "Utiliser `==` plutôt qu'`equals`, préférer les types enveloppes aux primitifs, et ne jamais valider les paramètres reçus."
+      ]
+    }
+  ]
+}

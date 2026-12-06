@@ -1,0 +1,50 @@
+{
+  "number": 22,
+  "questions": [
+    {
+      "question": "Quel défaut de l'organisation classique contrôleur, service, repository l'architecture hexagonale corrige-t-elle ?",
+      "correct": "Le métier y manipule entités, DTO et clients techniques, donc dépend de l'infrastructure ; l'hexagone isole le domaine par des ports.",
+      "distractors": [
+        "Le trop grand nombre de classes, l'hexagone fusionnant contrôleur, service et repository en une seule classe par fonctionnalité métier.",
+        "La lenteur des appels entre couches, l'hexagone remplaçant les appels de méthodes par des événements asynchrones entre composants.",
+        "L'absence de base de données, l'hexagone imposant une base distincte par couche pour isoler les données de chaque responsabilité."
+      ]
+    },
+    {
+      "question": "Quelle est la différence entre un port entrant et un port sortant, et qui implémente chacun ?",
+      "correct": "Entrant : cas d'utilisation implémenté par un service ; sortant : besoin du cœur implémenté par un adapter, comme un client HTTP.",
+      "distractors": [
+        "Le port entrant reçoit les requêtes HTTP et le sortant envoie les réponses ; les deux sont implémentés par le même contrôleur REST.",
+        "Le port entrant lit la base et le port sortant y écrit ; les deux sont implémentés par Spring Data à partir de leurs signatures.",
+        "Le port entrant est déclaré par l'adapter et implémenté par le domaine ; le sortant est déclaré et implémenté par le contrôleur."
+      ]
+    },
+    {
+      "question": "Pourquoi déclarer le service applicatif par une méthode `@Bean` plutôt qu'avec `@Service`, et quel est le coût de ce choix ?",
+      "correct": "Le cœur reste sans annotation Spring et le câblage est explicite ; le coût est une méthode de configuration à maintenir par service.",
+      "distractors": [
+        "Parce que `@Service` crée un nouveau bean à chaque injection ; le coût de `@Bean` est un démarrage beaucoup plus lent de l'application.",
+        "Parce que `@Bean` rend le service transactionnel automatiquement ; le coût est de ne plus pouvoir l'injecter dans les contrôleurs REST.",
+        "Parce que `@Service` est déprécié depuis Spring 6 ; le coût de `@Bean` est d'avoir à écrire des tests d'intégration pour chaque service."
+      ]
+    },
+    {
+      "question": "Où placer `@Transactional` dans une architecture hexagonale, et quelle précaution prendre quand le cas d'utilisation appelle un service externe ?",
+      "correct": "Sur le service applicatif, unité de travail du cas d'utilisation ; un appel externe dans la transaction peut être irréversible : on le sort.",
+      "distractors": [
+        "Sur chaque adapter sortant, pour que chaque appel de port ait sa transaction ; l'appel externe doit alors être fait avant d'ouvrir la première.",
+        "Sur les classes du domaine, qui portent les règles métier ; l'appel externe y est inclus pour être annulé automatiquement en cas d'échec.",
+        "Sur le contrôleur, seul à connaître la requête entière ; l'appel externe est sans risque car la transaction HTTP l'annule en cas d'erreur."
+      ]
+    },
+    {
+      "question": "Comment ArchUnit aide-t-il à préserver une architecture hexagonale, et quelle règle est la plus importante ?",
+      "correct": "Il teste les règles de dépendance à chaque build ; la règle clé : le `domain` ne dépend ni des adapters, ni de Spring, ni de JPA.",
+      "distractors": [
+        "Il réorganise les paquets à la compilation ; la règle clé impose que chaque adapter ait exactement le même nom que le port qu'il implémente.",
+        "Il surveille l'application en production ; la règle clé interdit aux contrôleurs d'appeler plus de trois services pendant une même requête.",
+        "Il génère les adapters à partir des ports ; la règle clé impose que le domaine dépende de Spring pour bénéficier de l'injection."
+      ]
+    }
+  ]
+}

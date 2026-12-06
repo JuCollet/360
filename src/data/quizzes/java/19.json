@@ -1,0 +1,50 @@
+{
+  "number": 19,
+  "questions": [
+    {
+      "question": "Pourquoi `\"192.168.1.1\".split(\".\")` renvoie-t-il un tableau vide, et comment obtenir les quatre nombres ?",
+      "correct": "`split` lit une expression régulière où `.` vaut tout caractère : on échappe le point ou on utilise `Pattern.quote`.",
+      "distractors": [
+        "`split` ne reconnaît que les espaces comme séparateurs ; il faut d'abord remplacer les points par des espaces.",
+        "`split` renvoie un tableau vide pour les chaînes numériques ; il faut d'abord convertir l'adresse avec `Integer.parseInt`.",
+        "`split` exige au moins deux caractères comme séparateur ; il faut écrire `split(\"..\")` pour découper sur un point."
+      ]
+    },
+    {
+      "question": "Pourquoi la chaîne `\"Top 👍\"` a-t-elle une longueur de 6, et comment compter ses caractères ?",
+      "correct": "`length()` compte les unités UTF-16 et l'emoji en occupe deux ; on compte les points de code avec `codePoints().count()`, ce qui donne 5.",
+      "distractors": [
+        "Java ajoute un caractère invisible de fin de chaîne ; on compte les caractères avec `length() - 1`.",
+        "L'emoji est stocké en UTF-8 sur deux octets ; on compte les caractères avec `getBytes().length / 2`.",
+        "L'espace compte double dans une chaîne ; on compte les caractères avec `trim().length()`, ce qui donne 5."
+      ]
+    },
+    {
+      "question": "Pourquoi faut-il écrire `new BigDecimal(\"0.1\")` et non `new BigDecimal(0.1)` ?",
+      "correct": "`0.1` devient un `double` inexact, que le constructeur capture tel quel ; la chaîne donne la valeur exacte.",
+      "distractors": [
+        "Parce que le constructeur prenant un `double` arrondit à deux décimales, ce qui fausse les calculs au-delà du centime.",
+        "Parce que le constructeur prenant un `double` est réservé aux nombres entiers et lève une exception sur `0.1`.",
+        "Parce que la chaîne est plus rapide à analyser qu'un `double`, ce qui compte dans les boucles de calcul."
+      ]
+    },
+    {
+      "question": "Que se passe-t-il avec `new BigDecimal(\"100\").divide(new BigDecimal(\"3\"))`, et comment l'écrire correctement ?",
+      "correct": "Le quotient est infini, `divide` lève une `ArithmeticException` ; on précise une échelle et un `RoundingMode`.",
+      "distractors": [
+        "Le résultat est tronqué à `33` comme une division entière ; il faut convertir en `double` pour obtenir les décimales.",
+        "Le résultat est arrondi automatiquement à `33.33` ; il n'y a rien à préciser, l'arrondi bancaire est appliqué par défaut.",
+        "La division boucle indéfiniment ; il faut appeler `setScale` sur le dividende avant de diviser pour l'éviter."
+      ]
+    },
+    {
+      "question": "Pourquoi `new BigDecimal(\"2.0\").equals(new BigDecimal(\"2.00\"))` renvoie-t-il `false`, et quelle conséquence cela a-t-il ?",
+      "correct": "`equals` compare aussi l'échelle ; on compare donc avec `compareTo(...) == 0`, et un `HashSet` garde les deux valeurs là où un `TreeSet` n'en garde qu'une.",
+      "distractors": [
+        "Parce que les deux objets ont des références différentes ; il suffit de comparer avec `==` pour obtenir `true`.",
+        "Parce que `\"2.00\"` est converti en `2.0000001` ; il faut arrondir les deux valeurs avant d'appeler `equals`.",
+        "Parce que `equals` compare les chaînes d'origine ; `HashSet` et `TreeSet` gardent tous deux les deux valeurs."
+      ]
+    }
+  ]
+}

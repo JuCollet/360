@@ -1,0 +1,26 @@
+{
+  "number": 33,
+  "title": "Actuator et Micrometer",
+  "questions": [
+    {
+      "question": "Quelle est la différence entre les sondes liveness et readiness, et pourquoi ne faut-il pas inclure la base de données dans la liveness ?",
+      "answer": "La liveness indique si le processus est dans un état irrécupérable, et son échec provoque un redémarrage ; la readiness indique si l'instance peut recevoir du trafic, et son échec la retire seulement de la répartition de charge. Si la base tombe et que la liveness la vérifie, toutes les instances redémarrent en boucle sans que cela répare la base, ce qui aggrave l'incident."
+    },
+    {
+      "question": "Pourquoi ne faut-il pas exposer tous les endpoints Actuator publiquement, et quelles mesures prendre ?",
+      "answer": "Des endpoints comme `env`, `beans`, `mappings` ou `loggers` révèlent la configuration, la structure interne et permettent même de modifier le comportement de l'application. On n'expose que les endpoints utiles, on les place sur un port de management accessible seulement depuis le réseau interne, et on les protège par une chaîne de filtres dédiée, en laissant la santé ouverte aux sondes."
+    },
+    {
+      "question": "Qu'est-ce que la cardinalité d'une métrique, et pourquoi un tag `idCommande` est-il une erreur ?",
+      "answer": "Chaque combinaison distincte de valeurs de tags crée une série temporelle. Un tag dont les valeurs sont illimitées, comme un identifiant de commande, crée une série par commande, ce qui fait exploser la mémoire de l'application et le stockage de Prometheus. Les identifiants vont dans les journaux et les traces ; les tags restent limités à quelques valeurs, comme un canal ou un statut."
+    },
+    {
+      "question": "Comment une trace peut-elle relier un clic dans le front, l'API Spring et l'appel au transporteur ?",
+      "answer": "L'instrumentation du front ajoute un en-tête W3C `traceparent` aux appels `fetch`, autorisé par la configuration CORS. Spring lit cet en-tête, crée des spans enfants pour la requête et les appels à la base, et le `RestClient` construit par Boot le propage à son tour vers le transporteur. Tous les spans partagent le même identifiant de trace, qui apparaît aussi dans les journaux."
+    },
+    {
+      "question": "Quels indicateurs composent un tableau de bord minimal pour un service Spring en production ?",
+      "answer": "Le débit de requêtes, le taux d'erreurs serveur et la latence aux percentiles élevés par route, selon la méthode RED, complétés par la saturation : connexions en attente du pool HikariCP, mémoire du tas et pauses du ramasse-miettes. On y ajoute quelques indicateurs métier. Les alertes portent d'abord sur les erreurs et la latence, ce que ressent l'utilisateur."
+    }
+  ]
+}

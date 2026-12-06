@@ -1,0 +1,534 @@
+[
+  {
+    "id": "java",
+    "publishedAt": "2026-12-05",
+    "parts": [
+      {
+        "name": "L'écosystème",
+        "slug": "l-ecosysteme",
+        "chapters": [
+          {
+            "number": 1,
+            "slug": "01-jdk-jvm-et-bytecode",
+            "title": "JDK, JVM et bytecode",
+            "goal": "Comprendre le chemin du code Java, de javac au bytecode exécuté par la JVM, et ce que ça change par rapport à Node.",
+            "publishedAt": "2026-12-05"
+          },
+          {
+            "number": 2,
+            "slug": "02-les-versions-de-java",
+            "title": "Les versions de Java",
+            "goal": "Situer Java 8, 17, 21 et 25, le rythme des LTS, et reconnaître du code legacy au premier coup d'œil.",
+            "publishedAt": "2026-12-05"
+          },
+          {
+            "number": 3,
+            "slug": "03-maven-et-gradle",
+            "title": "Maven et Gradle",
+            "goal": "Lire et modifier un pom.xml ou un build.gradle comme on le fait d'un package.json : dépendances, scopes, BOM, plugins, cycle de build.",
+            "publishedAt": "2026-12-05"
+          },
+          {
+            "number": 4,
+            "slug": "04-structure-d-un-projet-java",
+            "title": "Structure d'un projet Java",
+            "goal": "S'y retrouver dans les packages, le classpath et les modules, et prendre en main IntelliJ.",
+            "publishedAt": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "name": "Le langage vu depuis TypeScript",
+        "slug": "le-langage-vu-depuis-typescript",
+        "chapters": [
+          {
+            "number": 5,
+            "slug": "05-typage-nominal-contre-typage-structurel",
+            "title": "Typage nominal contre typage structurel",
+            "goal": "Comprendre pourquoi deux types identiques en forme ne sont pas interchangeables en Java, et ce que ça implique au quotidien.",
+            "publishedAt": "2026-12-05"
+          },
+          {
+            "number": 6,
+            "slug": "06-classes-et-objets",
+            "title": "Classes et objets",
+            "goal": "Écrire des classes Java : constructeurs, visibilité, static, final, et comparer avec les classes TypeScript.",
+            "publishedAt": "2026-12-05"
+          },
+          {
+            "number": 7,
+            "slug": "07-interfaces-classes-abstraites-et-heritage",
+            "title": "Interfaces, classes abstraites et héritage",
+            "goal": "Choisir entre interface, classe abstraite et héritage, et utiliser les méthodes default et les classes sealed.",
+            "publishedAt": "2026-12-05"
+          },
+          {
+            "number": 8,
+            "slug": "08-records-enums-et-immutabilite",
+            "title": "Records, enums et immutabilité",
+            "goal": "Modéliser des données immuables avec les records et des enums riches, l'équivalent des types et unions TypeScript.",
+            "publishedAt": "2026-12-05"
+          },
+          {
+            "number": 9,
+            "slug": "09-generics",
+            "title": "Generics",
+            "goal": "Écrire et lire des génériques Java, comprendre l'effacement de type et les wildcards ? extends et ? super.",
+            "publishedAt": "2026-12-05"
+          },
+          {
+            "number": 10,
+            "slug": "10-null-optional-et-null-safety",
+            "title": "null, Optional et null-safety",
+            "goal": "Gérer l'absence de valeur sans strictNullChecks : Optional, annotations JSpecify et bonnes pratiques.",
+            "publishedAt": "2026-12-05"
+          },
+          {
+            "number": 11,
+            "slug": "11-exceptions",
+            "title": "Exceptions",
+            "goal": "Distinguer exceptions checked et unchecked, utiliser try-with-resources et savoir quoi lever et quand.",
+            "publishedAt": "2026-12-05"
+          },
+          {
+            "number": 12,
+            "slug": "12-identite-et-egalite",
+            "title": "Identité et égalité",
+            "goal": "Maîtriser == contre equals, hashCode, toString et Comparable, et éviter les bugs classiques qui en découlent.",
+            "publishedAt": "2026-12-05"
+          },
+          {
+            "number": 13,
+            "slug": "13-java-moderne",
+            "title": "Java moderne",
+            "goal": "Utiliser switch expressions, pattern matching, record patterns, text blocks et var pour écrire du Java concis.",
+            "publishedAt": "2026-12-05"
+          },
+          {
+            "number": 14,
+            "slug": "14-annotations-et-reflexion",
+            "title": "Annotations et réflexion",
+            "goal": "Comprendre comment fonctionnent les annotations et la réflexion, la base de toute la magie de Spring.",
+            "publishedAt": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "name": "Collections et style fonctionnel",
+        "slug": "collections-et-style-fonctionnel",
+        "chapters": [
+          {
+            "number": 15,
+            "slug": "15-collections-framework",
+            "title": "Collections Framework",
+            "goal": "Choisir entre List, Set et Map et leurs implémentations, et utiliser les collections immuables.",
+            "publishedAt": "2026-12-05"
+          },
+          {
+            "number": 16,
+            "slug": "16-lambdas-et-interfaces-fonctionnelles",
+            "title": "Lambdas et interfaces fonctionnelles",
+            "goal": "Écrire des lambdas et des références de méthodes, et comprendre Function, Supplier, Consumer et Predicate.",
+            "publishedAt": "2026-12-05"
+          },
+          {
+            "number": 17,
+            "slug": "17-streams-api",
+            "title": "Streams API",
+            "goal": "Transformer des données avec map, filter, reduce et les collectors, et éviter les pièges des streams.",
+            "publishedAt": "2026-12-05"
+          },
+          {
+            "number": 18,
+            "slug": "18-dates-et-heures-avec-java-time",
+            "title": "Dates et heures avec java.time",
+            "goal": "Manipuler dates, heures, fuseaux et durées avec java.time, et reconnaître l'ancienne API Date.",
+            "publishedAt": "2026-12-05"
+          },
+          {
+            "number": 19,
+            "slug": "19-strings-formatage-et-bigdecimal",
+            "title": "Strings, formatage et BigDecimal",
+            "goal": "Travailler efficacement avec les chaînes et manipuler des montants avec BigDecimal plutôt qu'avec double.",
+            "publishedAt": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "name": "Concurrence",
+        "slug": "concurrence",
+        "chapters": [
+          {
+            "number": 20,
+            "slug": "20-threads-et-modele-memoire",
+            "title": "Threads et modèle mémoire",
+            "goal": "Comprendre le modèle multi-thread de Java, opposé à l'event loop de JavaScript, et ses risques.",
+            "publishedAt": "2026-12-05"
+          },
+          {
+            "number": 21,
+            "slug": "21-executorservice-et-completablefuture",
+            "title": "ExecutorService et CompletableFuture",
+            "goal": "Lancer et composer des traitements asynchrones avec CompletableFuture, la Promise de Java.",
+            "publishedAt": "2026-12-05"
+          },
+          {
+            "number": 22,
+            "slug": "22-virtual-threads-et-structured-concurrency",
+            "title": "Virtual threads et structured concurrency",
+            "goal": "Comprendre ce que changent les virtual threads de Java 21 et quand les utiliser.",
+            "publishedAt": "2026-12-05"
+          },
+          {
+            "number": 23,
+            "slug": "23-synchronisation",
+            "title": "Synchronisation",
+            "goal": "Protéger un état partagé avec synchronized, les locks, les atomics et les collections concurrentes.",
+            "publishedAt": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "name": "Outillage et qualité",
+        "slug": "outillage-et-qualite",
+        "chapters": [
+          {
+            "number": 24,
+            "slug": "24-tests-avec-junit-assertj-et-mockito",
+            "title": "Tests avec JUnit, AssertJ et Mockito",
+            "goal": "Écrire des tests unitaires Java en transposant ses habitudes Vitest.",
+            "publishedAt": "2026-12-05"
+          },
+          {
+            "number": 25,
+            "slug": "25-logging-avec-slf4j-et-logback",
+            "title": "Logging avec SLF4J et Logback",
+            "goal": "Logger correctement en Java : niveaux, paramètres, configuration et bonnes pratiques.",
+            "publishedAt": "2026-12-05"
+          },
+          {
+            "number": 26,
+            "slug": "26-lombok",
+            "title": "Lombok",
+            "goal": "Savoir ce que Lombok génère, le lire dans du code existant, et peser le pour et le contre face aux records.",
+            "publishedAt": "2026-12-05"
+          },
+          {
+            "number": 27,
+            "slug": "27-lire-du-java-legacy",
+            "title": "Lire du Java legacy",
+            "goal": "Comprendre les conventions d'avant Java 8 (JavaBeans, getters et setters, code verbeux) pour travailler sur du code existant.",
+            "publishedAt": "2026-12-05"
+          },
+          {
+            "number": 28,
+            "slug": "28-la-memoire-en-pratique",
+            "title": "La mémoire en pratique",
+            "goal": "Comprendre heap et stack, diagnostiquer une OutOfMemoryError et régler une JVM dans un conteneur.",
+            "publishedAt": "2026-12-05"
+          },
+          {
+            "number": 29,
+            "slug": "29-qualite-de-code",
+            "title": "Qualité de code",
+            "goal": "Utiliser Sonar, SpotBugs, Checkstyle et la Javadoc comme on utilise ESLint et Prettier côté front.",
+            "publishedAt": "2026-12-05"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "spring-boot",
+    "publishedAt": "2026-12-05",
+    "parts": [
+      {
+        "name": "Les fondations",
+        "slug": "les-fondations",
+        "chapters": [
+          {
+            "number": 1,
+            "slug": "01-spring-framework-spring-boot-et-l-ecosysteme",
+            "title": "Spring Framework, Spring Boot et l'écosystème",
+            "goal": "Situer Spring Framework, Spring Boot et les projets Spring, leurs versions et le passage à Jakarta.",
+            "publishedAt": "2026-12-05"
+          },
+          {
+            "number": 2,
+            "slug": "02-conteneur-ioc-et-injection-de-dependances",
+            "title": "Conteneur IoC et injection de dépendances",
+            "goal": "Comprendre les beans, @Component, @Bean et l'injection par constructeur, le cœur de Spring.",
+            "publishedAt": "2026-12-05"
+          },
+          {
+            "number": 3,
+            "slug": "03-scopes-et-cycle-de-vie-des-beans",
+            "title": "Scopes et cycle de vie des beans",
+            "goal": "Savoir quand un bean est créé, combien d'instances existent et comment intervenir dans son cycle de vie.",
+            "publishedAt": "2026-12-05"
+          },
+          {
+            "number": 4,
+            "slug": "04-l-auto-configuration-demystifiee",
+            "title": "L'auto-configuration démystifiée",
+            "goal": "Comprendre comment les starters et @Conditional décident de ce que Spring Boot configure tout seul.",
+            "publishedAt": "2026-12-05"
+          },
+          {
+            "number": 5,
+            "slug": "05-configuration-et-profils",
+            "title": "Configuration et profils",
+            "goal": "Configurer une application avec application.yml, les profils, @ConfigurationProperties et les variables d'environnement.",
+            "publishedAt": "2026-12-05"
+          },
+          {
+            "number": 6,
+            "slug": "06-proxies-et-aop",
+            "title": "Proxies et AOP",
+            "goal": "Comprendre les proxies Spring et pourquoi certaines annotations ne marchent pas sur un appel interne.",
+            "publishedAt": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "name": "Construire une API web",
+        "slug": "construire-une-api-web",
+        "chapters": [
+          {
+            "number": 7,
+            "slug": "07-spring-mvc-de-l-interieur",
+            "title": "Spring MVC de l'intérieur",
+            "goal": "Suivre une requête HTTP dans Spring MVC, du DispatcherServlet aux filtres et intercepteurs.",
+            "publishedAt": "2026-12-05"
+          },
+          {
+            "number": 8,
+            "slug": "08-controllers-rest",
+            "title": "Controllers REST",
+            "goal": "Écrire des endpoints REST : mappings, paramètres, body et ResponseEntity.",
+            "publishedAt": "2026-12-05"
+          },
+          {
+            "number": 9,
+            "slug": "09-json-avec-jackson-dto-contre-entites",
+            "title": "JSON avec Jackson, DTO contre entités",
+            "goal": "Contrôler la sérialisation JSON et séparer le contrat d'API du modèle de données.",
+            "publishedAt": "2026-12-05"
+          },
+          {
+            "number": 10,
+            "slug": "10-validation",
+            "title": "Validation",
+            "goal": "Valider les entrées avec Bean Validation, comme on le fait avec react-hook-form et un schéma côté front.",
+            "publishedAt": "2026-12-05"
+          },
+          {
+            "number": 11,
+            "slug": "11-gestion-des-erreurs",
+            "title": "Gestion des erreurs",
+            "goal": "Centraliser les erreurs avec @ControllerAdvice et renvoyer des ProblemDetail (RFC 9457) exploitables par le front.",
+            "publishedAt": "2026-12-05"
+          },
+          {
+            "number": 12,
+            "slug": "12-openapi-avec-springdoc",
+            "title": "OpenAPI avec springdoc",
+            "goal": "Documenter l'API et générer les types TypeScript du front à partir du contrat OpenAPI.",
+            "publishedAt": "2026-12-05"
+          },
+          {
+            "number": 13,
+            "slug": "13-versionnement-d-api-et-cors",
+            "title": "Versionnement d'API et CORS",
+            "goal": "Utiliser le versionnement d'API natif de Spring Framework 7 et configurer CORS correctement.",
+            "publishedAt": "2026-12-05"
+          },
+          {
+            "number": 14,
+            "slug": "14-appeler-d-autres-services",
+            "title": "Appeler d'autres services",
+            "goal": "Appeler des API externes avec RestClient et les HTTP interfaces, avec timeouts et résilience.",
+            "publishedAt": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "name": "Les données",
+        "slug": "les-donnees",
+        "chapters": [
+          {
+            "number": 15,
+            "slug": "15-jdbc-datasource-et-pool-de-connexions",
+            "title": "JDBC, DataSource et pool de connexions",
+            "goal": "Comprendre la couche la plus basse d'accès aux données et le rôle du pool HikariCP.",
+            "publishedAt": "2026-12-05"
+          },
+          {
+            "number": 16,
+            "slug": "16-jpa-et-hibernate",
+            "title": "JPA et Hibernate",
+            "goal": "Mapper des entités et comprendre le persistence context et le dirty checking.",
+            "publishedAt": "2026-12-05"
+          },
+          {
+            "number": 17,
+            "slug": "17-relations-jpa-et-chargement",
+            "title": "Relations JPA et chargement",
+            "goal": "Modéliser les relations, choisir entre lazy et eager, et détecter et corriger le N+1.",
+            "publishedAt": "2026-12-05"
+          },
+          {
+            "number": 18,
+            "slug": "18-spring-data-jpa",
+            "title": "Spring Data JPA",
+            "goal": "Écrire des repositories avec query methods, @Query, projections et pagination.",
+            "publishedAt": "2026-12-05"
+          },
+          {
+            "number": 19,
+            "slug": "19-transactional-en-detail",
+            "title": "@Transactional en détail",
+            "goal": "Maîtriser la propagation, l'isolation et les règles de rollback des transactions Spring.",
+            "publishedAt": "2026-12-05"
+          },
+          {
+            "number": 20,
+            "slug": "20-migrations-avec-flyway-ou-liquibase",
+            "title": "Migrations avec Flyway ou Liquibase",
+            "goal": "Faire évoluer un schéma de base de manière versionnée et reproductible.",
+            "publishedAt": "2026-12-05"
+          },
+          {
+            "number": 21,
+            "slug": "21-sortir-de-jpa",
+            "title": "Sortir de JPA",
+            "goal": "Savoir quand préférer JdbcClient ou jOOQ à JPA, et comment les utiliser.",
+            "publishedAt": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "name": "Architecture",
+        "slug": "architecture",
+        "chapters": [
+          {
+            "number": 22,
+            "slug": "22-ports-et-adapters-avec-spring-boot",
+            "title": "Ports et adapters avec Spring Boot",
+            "goal": "Construire une application Spring en architecture hexagonale : un domaine sans Spring, des ports définis par des interfaces, des adapters web et JPA, le câblage, les tests et le contrôle des dépendances avec ArchUnit.",
+            "publishedAt": "2026-12-05"
+          },
+          {
+            "number": 23,
+            "slug": "23-organiser-un-projet-spring",
+            "title": "Organiser un projet Spring",
+            "goal": "Choisir entre un rangement par couche et par fonctionnalité, découper une application en modules Maven ou Gradle, et vérifier les frontières avec Spring Modulith.",
+            "publishedAt": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "name": "La sécurité",
+        "slug": "la-securite",
+        "chapters": [
+          {
+            "number": 24,
+            "slug": "24-spring-security",
+            "title": "Spring Security",
+            "goal": "Comprendre la chaîne de filtres de sécurité, l'authentification et l'autorisation.",
+            "publishedAt": "2026-12-05"
+          },
+          {
+            "number": 25,
+            "slug": "25-resource-server-oauth2-et-jwt",
+            "title": "Resource server OAuth2 et JWT",
+            "goal": "Protéger une API appelée par un front React avec des jetons JWT émis par un fournisseur d'identité.",
+            "publishedAt": "2026-12-05"
+          },
+          {
+            "number": 26,
+            "slug": "26-securite-par-methode-csrf-et-cors",
+            "title": "Sécurité par méthode, CSRF et CORS",
+            "goal": "Appliquer des règles d'accès fines avec @PreAuthorize et régler CSRF et CORS selon le type de client.",
+            "publishedAt": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "name": "Au-delà du CRUD",
+        "slug": "au-dela-du-crud",
+        "chapters": [
+          {
+            "number": 27,
+            "slug": "27-taches-asynchrones-et-planifiees",
+            "title": "Tâches asynchrones et planifiées",
+            "goal": "Exécuter du travail en arrière-plan avec @Async, @Scheduled et les virtual threads.",
+            "publishedAt": "2026-12-05"
+          },
+          {
+            "number": 28,
+            "slug": "28-evenements-et-messaging",
+            "title": "Événements et messaging",
+            "goal": "Découpler avec les événements applicatifs et comprendre l'intégration de Kafka et RabbitMQ.",
+            "publishedAt": "2026-12-05"
+          },
+          {
+            "number": 29,
+            "slug": "29-websocket",
+            "title": "WebSocket",
+            "goal": "Construire une communication temps réel entre un front et un backend Spring.",
+            "publishedAt": "2026-12-05"
+          },
+          {
+            "number": 30,
+            "slug": "30-cache-avec-cacheable",
+            "title": "Cache avec @Cacheable",
+            "goal": "Mettre en cache des résultats côté serveur et gérer leur invalidation.",
+            "publishedAt": "2026-12-05"
+          },
+          {
+            "number": 31,
+            "slug": "31-webflux-et-le-reactif",
+            "title": "WebFlux et le réactif",
+            "goal": "Comprendre la programmation réactive avec WebFlux, quand elle vaut le coup et pourquoi souvent non.",
+            "publishedAt": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "name": "Tests et production",
+        "slug": "tests-et-production",
+        "chapters": [
+          {
+            "number": 32,
+            "slug": "32-tester-une-application-spring",
+            "title": "Tester une application Spring",
+            "goal": "Choisir entre tests de tranche, @SpringBootTest, MockMvc et Testcontainers selon ce qu'on veut vérifier.",
+            "publishedAt": "2026-12-05"
+          },
+          {
+            "number": 33,
+            "slug": "33-actuator-et-micrometer",
+            "title": "Actuator et Micrometer",
+            "goal": "Exposer la santé, les métriques et les traces d'une application Spring en production.",
+            "publishedAt": "2026-12-05"
+          },
+          {
+            "number": 34,
+            "slug": "34-packaging-et-deploiement",
+            "title": "Packaging et déploiement",
+            "goal": "Construire un jar et une image Docker, déployer sur Kubernetes et maîtriser démarrage et mémoire.",
+            "publishedAt": "2026-12-05"
+          },
+          {
+            "number": 35,
+            "slug": "35-s-orienter-dans-un-projet-spring-existant",
+            "title": "S'orienter dans un projet Spring existant",
+            "goal": "Avoir une méthode pour lire rapidement une codebase Spring inconnue et y contribuer.",
+            "publishedAt": "2026-12-05"
+          }
+        ]
+      }
+    ]
+  }
+]

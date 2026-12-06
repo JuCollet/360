@@ -1,0 +1,26 @@
+{
+  "number": 22,
+  "title": "Virtual threads et structured concurrency",
+  "questions": [
+    {
+      "question": "Pourquoi un serveur à un thread par requête plafonne-t-il alors que son processeur est presque inactif ?",
+      "answer": "Chaque requête occupe un thread plateforme pendant toute sa durée, y compris pendant les attentes de la base ou des services distants. Ces threads sont coûteux et limités à quelques milliers, donc le nombre de requêtes simultanées plafonne. D'après la loi de Little, il faut d'autant plus de threads que les requêtes sont longues, même si elles ne consomment presque pas de processeur."
+    },
+    {
+      "question": "Que se passe-t-il quand un virtual thread effectue une lecture réseau bloquante ?",
+      "answer": "La JVM le démonte de son thread porteur en copiant sa pile dans le tas, et le porteur est libéré pour exécuter d'autres virtual threads. Quand les données arrivent, le virtual thread est remonté, éventuellement sur un autre porteur, et reprend à la ligne suivante. Le code reste bloquant en apparence, mais l'attente ne coûte presque rien."
+    },
+    {
+      "question": "Pourquoi ne met-on pas les virtual threads dans un pool, et comment limite-t-on alors le nombre d'appels simultanés vers un service fragile ?",
+      "answer": "Un pool sert à réutiliser des ressources coûteuses, or un virtual thread ne coûte presque rien : on en crée un par tâche. Un pool réintroduirait la limite qu'on cherche à supprimer. Pour limiter la concurrence vers une ressource, on utilise un `Semaphore` avec un nombre de permis égal à la limite voulue, acquis avant l'appel et libéré dans un `finally`."
+    },
+    {
+      "question": "Dans quel cas les virtual threads n'apportent-ils aucun gain ?",
+      "answer": "Pour les tâches de calcul intensif, qui occupent le processeur sans jamais attendre : un virtual thread qui calcule occupe son porteur en permanence, et le nombre de cœurs reste la limite. Ils n'accélèrent pas non plus une requête isolée et ne font pas disparaître les limites en aval, comme la taille du pool de connexions à la base."
+    },
+    {
+      "question": "Quels problèmes la concurrence structurée résout-elle par rapport à des `CompletableFuture` lancés séparément ?",
+      "answer": "Avec des tâches lancées séparément, rien n'oblige à attendre leur fin, une sous-tâche continue même quand une autre a échoué, et l'annulation doit être gérée à la main. La concurrence structurée confine la durée de vie des sous-tâches à un bloc : toutes sont terminées à sa sortie, un échec annule les autres et remonte au parent. L'API `StructuredTaskScope` est encore en préversion en Java 25 et peut évoluer."
+    }
+  ]
+}

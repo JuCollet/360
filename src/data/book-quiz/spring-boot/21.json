@@ -1,0 +1,26 @@
+{
+  "number": 21,
+  "title": "Sortir de JPA",
+  "questions": [
+    {
+      "question": "Citer trois situations où JPA n'est pas l'outil le plus adapté, en expliquant pourquoi.",
+      "answer": "Les rapports et agrégations, qui n'ont pas besoin d'entités gérées et veulent des sommes ou des regroupements en DTO ; les requêtes avancées comme les CTE ou les fonctions de fenêtrage, que JPQL n'exprime pas toujours ; les traitements en masse, où charger et écrire chaque entité remplit le contexte de persistance et multiplie les allers-retours. On peut aussi citer les exports volumineux et les schémas imposés."
+    },
+    {
+      "question": "Comment lire en flux un résultat de plusieurs centaines de milliers de lignes avec `JdbcClient` sur PostgreSQL, et quelles précautions prendre ?",
+      "answer": "On termine la requête par `stream()` au lieu de `list()`. Avec PostgreSQL, le pilote ne lit par paquets que dans une transaction et avec une fetch size définie, réglée par exemple sur le `JdbcTemplate` sous-jacent. Le flux tient une connexion et un curseur ouverts : on le ferme toujours avec un `try`-with-resources et on évite les traitements longs pendant sa lecture."
+    },
+    {
+      "question": "Qu'apporte jOOQ par rapport à `JdbcClient`, et en quoi ressemble-t-il à Kysely ?",
+      "answer": "JOOQ génère des classes Java à partir du schéma, idéalement depuis les migrations, et offre une API qui reproduit la grammaire SQL : un nom de colonne erroné ou un type incompatible devient une erreur de compilation, alors qu'avec `JdbcClient` le SQL est une chaîne vérifiée seulement à l'exécution. Comme Kysely, c'est un query builder typé à partir de types générés depuis la base, et non un ORM."
+    },
+    {
+      "question": "Dans une méthode `@Transactional`, on modifie le stock d'un produit chargé par JPA, puis on lit les produits en rupture avec `JdbcClient`. Le produit modifié apparaît-il avec son nouveau stock ? Pourquoi ?",
+      "answer": "Pas forcément : les deux outils partagent la même connexion et la même transaction, mais Hibernate retarde l'écriture de la modification jusqu'au flush, et il ne déclenche pas de flush automatique avant une requête exécutée par `JdbcClient`, qu'il ignore. Il faut appeler `entityManager.flush()` avant la requête SQL."
+    },
+    {
+      "question": "Qu'est-ce qu'un CQRS léger dans une application Spring, et pourquoi placer chaque technologie derrière un port ?",
+      "answer": "Les opérations qui modifient l'état passent par les entités JPA, qui protègent les invariants, tandis que les lectures destinées aux écrans et aux rapports interrogent directement la base en SQL vers des DTO dédiés, sur le même schéma. Derrière un port du domaine, la technologie, JPA, `JdbcClient` ou jOOQ, devient un détail d'adapter qu'on peut remplacer sans toucher au métier."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "number": 13,
+  "title": "Versionnement d'API et CORS",
+  "questions": [
+    {
+      "question": "Pourquoi une API consommée par une application web peut-elle avoir besoin d'être versionnée, alors que le front est redéployé en même temps que le serveur ?",
+      "answer": "Le redéploiement ne met pas à jour instantanément tous les clients : des onglets restent ouverts sur l'ancien bundle, des applications mobiles restent installées pendant des mois, des partenaires migrent à leur rythme. Le serveur ne tourne qu'en une version, il doit donc continuer à servir les anciens clients pendant une période de transition."
+    },
+    {
+      "question": "Donner deux exemples de changements compatibles et deux exemples de changements cassants.",
+      "answer": "Compatibles : ajouter une opération, ajouter un champ dans une réponse, ajouter un paramètre optionnel. Cassants : supprimer ou renommer un champ, changer son type, rendre obligatoire un champ de requête, ajouter une valeur d'énumération traitée de façon exhaustive par les clients."
+    },
+    {
+      "question": "Avec le versionnement intégré de Spring Framework 7, que signifient `version = \"1.0\"`, `version = \"2.0+\"` et l'absence de version sur un mapping ?",
+      "answer": "`\"1.0\"` ne correspond qu'à la version 1.0 ; `\"2.0+\"` correspond à la 2.0 et à toutes les versions supportées supérieures, jusqu'à ce qu'un mapping plus précis prenne le relais ; un mapping sans version correspond à toutes les versions mais cède la place à tout mapping versionné qui convient. Spring retient la plus haute version inférieure ou égale à celle demandée."
+    },
+    {
+      "question": "Pourquoi un POST JSON vers une API d'une autre origine déclenche-t-il une requête OPTIONS, et que doit répondre le serveur ?",
+      "answer": "Le type de contenu `application/json` sort du cadre des requêtes simples, donc le navigateur envoie d'abord une requête préliminaire OPTIONS avec l'origine, la méthode et les en-têtes envisagés. Le serveur doit répondre avec `Access-Control-Allow-Origin` correspondant, ainsi que les méthodes et en-têtes autorisés, et `Access-Control-Allow-Credentials: true` si des cookies sont envoyés ; sinon la vraie requête n'est pas émise."
+    },
+    {
+      "question": "Une configuration `addCorsMappings` fonctionne en local, mais toutes les requêtes préliminaires échouent en 401 dès que Spring Security est ajouté. Pourquoi, et comment corriger ?",
+      "answer": "Les filtres de Spring Security s'exécutent avant Spring MVC et exigent une authentification que la requête OPTIONS ne porte jamais. Il faut activer CORS dans la configuration de sécurité avec `http.cors(...)` et fournir un bean `CorsConfigurationSource`, pour que le filtre CORS traite la requête préliminaire avant l'authentification."
+    }
+  ]
+}

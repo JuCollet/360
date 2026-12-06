@@ -1,0 +1,50 @@
+{
+  "number": 11,
+  "questions": [
+    {
+      "question": "Quelle est la différence entre une exception vérifiée et une exception non vérifiée ?",
+      "correct": "Une vérifiée, comme `IOException`, doit être attrapée ou déclarée avec `throws` ; une non vérifiée hérite de `RuntimeException`.",
+      "distractors": [
+        "Une exception vérifiée a été testée par JUnit ; une non vérifiée n'a pas de test associé et provoque un avertissement du compilateur.",
+        "Une exception vérifiée hérite de `RuntimeException` et doit être déclarée ; une non vérifiée hérite d'`Error` et arrête la JVM.",
+        "Une exception vérifiée est attrapée automatiquement par la JVM ; une non vérifiée doit toujours être attrapée par le développeur."
+      ]
+    },
+    {
+      "question": "Pourquoi la pratique moderne privilégie-t-elle les exceptions non vérifiées ?",
+      "correct": "Les vérifiées imposent `throws` sur toute la chaîne, poussent aux `catch` vides et s'accordent mal avec les lambdas.",
+      "distractors": [
+        "Les non vérifiées sont plus rapides à lever, car la JVM ne construit pas de trace d'appels pour elles, ce qui allège les journaux.",
+        "Les vérifiées ont été dépréciées en Java 17 et seront retirées ; les frameworks ne les reconnaissent plus depuis cette version.",
+        "Les non vérifiées sont toujours attrapées par Spring, ce qui garantit qu'aucune erreur n'atteint jamais l'utilisateur final."
+      ]
+    },
+    {
+      "question": "Que fait try-with-resources, et quelle condition doit remplir une ressource pour l'utiliser ?",
+      "correct": "Il ferme automatiquement les ressources à la fin du bloc, dans l'ordre inverse, même en cas d'exception ; la ressource doit implémenter `AutoCloseable`.",
+      "distractors": [
+        "Il réessaie le bloc tant que la ressource n'est pas disponible ; la ressource doit être annotée `@Retryable`.",
+        "Il ouvre les ressources en parallèle pour gagner du temps ; la ressource doit être déclarée `static final`.",
+        "Il ferme les ressources seulement si aucune exception n'est levée ; la ressource doit hériter de `Thread`."
+      ]
+    },
+    {
+      "question": "Pourquoi faut-il passer l'exception d'origine en paramètre quand on lève une nouvelle exception dans un `catch` ?",
+      "correct": "Pour la garder comme cause : la trace affiche « Caused by » avec l'erreur réelle et l'endroit où elle est survenue.",
+      "distractors": [
+        "Pour que la JVM relance automatiquement l'opération qui a échoué, en réutilisant les paramètres de l'exception d'origine.",
+        "Pour que le compilateur accepte le `throw` : une exception levée dans un `catch` sans cause provoque une erreur de compilation.",
+        "Pour libérer la mémoire de l'exception d'origine, qui sinon reste retenue jusqu'à l'arrêt de l'application."
+      ]
+    },
+    {
+      "question": "Citer trois mauvaises pratiques dans la gestion des exceptions.",
+      "correct": "Un `catch` vide, attraper `Exception` trop large, journaliser puis relancer, perdre la cause, piloter le flux par exceptions.",
+      "distractors": [
+        "Utiliser try-with-resources, conserver la cause en enveloppant une exception et préférer les exceptions non vérifiées.",
+        "Lever `IllegalArgumentException` pour un paramètre invalide, documenter les exceptions et laisser remonter les erreurs imprévues.",
+        "Attraper une exception précise, la convertir en `UncheckedIOException` et la journaliser une seule fois au niveau le plus haut."
+      ]
+    }
+  ]
+}

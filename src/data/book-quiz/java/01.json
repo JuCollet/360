@@ -1,0 +1,26 @@
+{
+  "number": 1,
+  "title": "JDK, JVM et bytecode",
+  "questions": [
+    {
+      "question": "Que produit le compilateur `javac`, et pourquoi ce résultat n'est-il pas directement exécutable par le processeur ?",
+      "answer": "`javac` produit des fichiers `.class` contenant du bytecode, un jeu d'instructions destiné à la machine virtuelle Java et non à un processeur réel. C'est la JVM qui charge ce bytecode, le vérifie, l'interprète puis le compile en code machine natif. Ce format intermédiaire permet au même fichier compilé de tourner sur n'importe quelle plateforme disposant d'une JVM."
+    },
+    {
+      "question": "Qu'est-ce que la montée en température d'une application Java, et pourquoi existe-t-elle ?",
+      "answer": "Au démarrage, le bytecode est interprété, ce qui est lent. La JVM observe quelles méthodes sont souvent appelées et les compile en code natif optimisé avec son compilateur JIT, en s'appuyant sur ce qu'elle a observé. L'application devient donc de plus en plus rapide pendant ses premières minutes. C'est sans importance pour un serveur qui tourne longtemps, mais pénalisant pour un outil lancé très souvent ou une fonction serverless, d'où des solutions comme le cache de démarrage ou GraalVM Native Image."
+    },
+    {
+      "question": "Quelle est la différence entre le JDK et le JRE aujourd'hui, et comment choisir une distribution de Java ?",
+      "answer": "Le JDK contient les outils de développement et l'environnement d'exécution ; le JRE, qui ne contenait que l'exécution, n'est plus distribué séparément depuis Java 11, et `jlink` permet de construire un environnement réduit pour le déploiement. Les distributions comme Temurin ou Corretto sont construites à partir du même code OpenJDK et sont pratiquement interchangeables : on choisit surtout la version de Java, et on vérifie les conditions de licence de l'Oracle JDK."
+    },
+    {
+      "question": "Qu'est-ce qu'un JAR, et en quoi diffère-t-il d'un paquet npm ?",
+      "answer": "Un JAR est une archive ZIP contenant des classes compilées, des ressources et un manifeste qui peut désigner la classe principale à lancer. Un paquet npm contient du JavaScript, donc du code source, alors qu'un JAR contient du bytecode : pour lire le code d'origine, l'IDE télécharge une archive de sources ou décompile les classes. Un fat JAR embarque en plus toutes les dépendances de l'application."
+    },
+    {
+      "question": "Quelle différence fondamentale existe entre les types TypeScript et les types Java au moment de l'exécution ?",
+      "answer": "Les types TypeScript sont entièrement effacés : le JavaScript exécuté n'en garde aucune trace, et une assertion de type erronée passe sans erreur. En Java, les classes et les signatures sont conservées dans le bytecode : un objet connaît sa classe, la JVM vérifie les types, une conversion incorrecte lève une `ClassCastException`, et la réflexion peut inspecter les types. Seuls les paramètres des génériques sont effacés."
+    }
+  ]
+}

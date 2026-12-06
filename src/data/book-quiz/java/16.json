@@ -1,0 +1,26 @@
+{
+  "number": 16,
+  "title": "Lambdas et interfaces fonctionnelles",
+  "questions": [
+    {
+      "question": "Pourquoi `var doubler = x -> x * 2;` ne compile-t-il pas en Java, alors que l'équivalent est valide en TypeScript ?",
+      "answer": "Une lambda n'a pas de type propre en Java : elle implémente une interface fonctionnelle déterminée par le contexte, selon le principe du typage par la cible. Avec `var`, il n'y a aucun type cible, donc le compilateur ne sait pas quelle interface implémenter ni quel est le type de `x`. Il faut déclarer le type, par exemple `IntUnaryOperator doubler = x -> x * 2;`."
+    },
+    {
+      "question": "Qu'est-ce qu'une interface fonctionnelle, et à quoi sert `@FunctionalInterface` ?",
+      "answer": "C'est une interface qui déclare exactement une méthode abstraite ; elle peut avoir des méthodes `default` et `static` en plus. Toute interface de ce type peut recevoir une lambda ou une référence de méthode. L'annotation `@FunctionalInterface` est facultative : elle documente l'intention et provoque une erreur de compilation si l'interface ne respecte plus la règle."
+    },
+    {
+      "question": "Quelle est la différence entre les références `codesPromo::contains` et `String::toUpperCase` ?",
+      "answer": "`codesPromo::contains` est une référence à une méthode d'une instance précise : l'objet `codesPromo` est fixé à la création, et l'argument de la lambda devient le paramètre de `contains`. `String::toUpperCase` est une référence à une méthode d'instance d'un objet quelconque : le premier argument de la lambda devient l'objet sur lequel la méthode est appelée, soit `s -> s.toUpperCase()`."
+    },
+    {
+      "question": "Pourquoi le code `int total = 0; lignes.forEach(l -> total += l.prix());` ne compile-t-il pas, et que faire à la place ?",
+      "answer": "Une lambda ne peut utiliser que des variables locales effectivement finales, car Java capture leur valeur et non la variable elle-même, la lambda pouvant survivre à la méthode ou s'exécuter sur un autre fil. Ici `total` est réaffectée. On utilise une boucle `for` classique ou une réduction de stream, par exemple `map(Ligne::prix).reduce(BigDecimal.ZERO, BigDecimal::add)`, puisque `prix()` renvoie un `BigDecimal`."
+    },
+    {
+      "question": "Comment appeler, dans une lambda passée à `map`, une méthode qui déclare `throws IOException` ?",
+      "answer": "Les méthodes des interfaces standard ne déclarent aucune exception vérifiée, donc l'appel direct ne compile pas. On attrape l'exception dans la lambda et on la relance non vérifiée, typiquement `throw new UncheckedIOException(e)`, idéalement dans une méthode privée appelée par référence. Pour ses propres API, on peut aussi définir une interface fonctionnelle dont la méthode déclare l'exception."
+    }
+  ]
+}

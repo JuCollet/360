@@ -1,0 +1,26 @@
+{
+  "number": 22,
+  "title": "Ports et adapters avec Spring Boot",
+  "questions": [
+    {
+      "question": "Quel défaut de l'organisation classique contrôleur, service, repository l'architecture hexagonale corrige-t-elle ?",
+      "answer": "Dans l'organisation classique, le service métier manipule directement les entités JPA, les DTO HTTP ou les clients techniques, si bien que les règles métier dépendent de la persistance et du transport. Les tester exige une infrastructure et changer de technologie touche le métier. L'architecture hexagonale isole le domaine, qui ne dépend de rien de technique, et inverse les dépendances par des ports."
+    },
+    {
+      "question": "Quelle est la différence entre un port entrant et un port sortant, et qui implémente chacun ?",
+      "answer": "Un port entrant décrit un cas d'utilisation offert par l'application, comme `PasserCommandeUseCase` ; il est implémenté par un service applicatif et appelé par un adapter entrant, comme un contrôleur. Un port sortant décrit un besoin de l'application envers l'extérieur, comme `PaiementPort` ; il est déclaré par le cœur et implémenté par un adapter sortant, comme un client HTTP."
+    },
+    {
+      "question": "Pourquoi déclarer le service applicatif par une méthode `@Bean` plutôt qu'avec `@Service`, et quel est le coût de ce choix ?",
+      "answer": "Une méthode `@Bean` dans une classe de configuration garde le cœur sans annotation Spring, rend le câblage explicite en un seul endroit et permet de compiler le domaine sans Spring. Le coût est une méthode de configuration à écrire et maintenir pour chaque service, là où un stéréotype suffit. Les deux approches fonctionnent ; la cohérence au sein du projet compte davantage."
+    },
+    {
+      "question": "Où placer `@Transactional` dans une architecture hexagonale, et quelle précaution prendre quand le cas d'utilisation appelle un service externe ?",
+      "answer": "Sur le service applicatif, car un cas d'utilisation forme une unité de travail cohérente, alors que des transactions sur les adapters ne couvriraient qu'un appel de port à la fois. Un appel HTTP externe dans la transaction occupe une connexion et peut produire un effet irréversible, comme un débit, suivi d'un échec du commit. On sépare alors les étapes ou on publie un événement traité après le commit."
+    },
+    {
+      "question": "Comment ArchUnit aide-t-il à préserver une architecture hexagonale, et quelle règle est la plus importante ?",
+      "answer": "ArchUnit analyse le bytecode et exprime les règles de dépendance sous forme de tests exécutés à chaque build, ce qui empêche qu'un import maladroit les enfreigne. La règle essentielle interdit au paquet `domain` de dépendre des paquets `application`, `adapter` ou `config`, ainsi que de Spring et de JPA. On y ajoute par exemple l'interdiction pour les adapters entrants de dépendre des adapters sortants."
+    }
+  ]
+}

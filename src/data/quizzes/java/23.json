@@ -1,0 +1,50 @@
+{
+  "number": 23,
+  "questions": [
+    {
+      "question": "Quelles sont les deux garanties qu'apporte un bloc `synchronized`, et pourquoi faut-il aussi synchroniser les lectures ?",
+      "correct": "L'exclusion mutuelle et la visibilité des écritures pour qui acquiert le verrou ; une lecture hors du verrou n'a pas de happens-before et peut voir une valeur périmée.",
+      "distractors": [
+        "L'atomicité et la priorité du thread qui détient le verrou ; les lectures doivent être synchronisées pour être plus rapides.",
+        "L'exclusion mutuelle et l'ordre de démarrage des threads ; les lectures n'ont pas besoin d'être synchronisées.",
+        "La visibilité et la libération automatique de la mémoire ; synchroniser les lectures évite les fuites mémoire."
+      ]
+    },
+    {
+      "question": "Pourquoi `if (!map.containsKey(cle)) map.put(cle, valeur)` est-il incorrect sur une `ConcurrentHashMap`, et que faut-il écrire ?",
+      "correct": "Chaque appel est sûr, pas la séquence : deux threads peuvent insérer ; il faut `putIfAbsent` ou `computeIfAbsent`.",
+      "distractors": [
+        "Parce que `containsKey` n'existe pas sur une `ConcurrentHashMap` ; il faut écrire `map.get(cle) == null` à la place.",
+        "Parce que `put` lève une exception sur une clé déjà présente ; il faut entourer l'appel d'un `try/catch`.",
+        "Parce que la séquence est correcte mais lente ; il faut la remplacer par `map.putAll` pour l'accélérer."
+      ]
+    },
+    {
+      "question": "Comment fonctionne une mise à jour avec `compareAndSet`, et pourquoi la fonction passée à `updateAndGet` doit-elle être sans effet de bord ?",
+      "correct": "On n'écrit que si l'ancienne valeur n'a pas changé, sinon on recommence : la fonction peut donc tourner plusieurs fois.",
+      "distractors": [
+        "Elle verrouille la variable jusqu'à la fin du calcul ; la fonction doit être sans effet de bord pour ne pas garder le verrou.",
+        "Elle compare deux variables puis les échange ; la fonction doit être sans effet de bord car elle s'exécute dans un autre thread.",
+        "Elle écrit toujours la nouvelle valeur puis vérifie l'ancienne ; un effet de bord serait annulé en cas de conflit."
+      ]
+    },
+    {
+      "question": "Comment un interblocage se produit-il lors de virements croisés entre deux comptes, et comment l'éviter ?",
+      "correct": "Chaque virement détient un verrou et attend l'autre indéfiniment ; on impose un ordre global d'acquisition, par exemple par identifiant, ou `tryLock` avec délai.",
+      "distractors": [
+        "Les deux virements modifient le même solde en même temps ; on l'évite en déclarant les soldes `volatile`.",
+        "La JVM détecte le conflit et annule un virement au hasard ; on l'évite en relançant le virement annulé.",
+        "Les verrous expirent avant la fin du virement ; on l'évite en augmentant la durée de vie des verrous."
+      ]
+    },
+    {
+      "question": "Pourquoi un `synchronized` ne suffit-il pas à empêcher deux réservations concurrentes du dernier article dans une application déployée en plusieurs instances ?",
+      "correct": "Il ne coordonne qu'une JVM ; la concurrence se gère en base : version, verrou pessimiste ou mise à jour conditionnelle.",
+      "distractors": [
+        "Parce que `synchronized` ne fonctionne pas avec les virtual threads, utilisés par défaut dans les applications déployées.",
+        "Parce que `synchronized` est ignoré en production, la JVM désactivant les verrous pour gagner en performance.",
+        "Parce que `synchronized` protège seulement les lectures ; il faut lui ajouter `volatile` pour protéger les écritures."
+      ]
+    }
+  ]
+}

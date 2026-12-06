@@ -1,0 +1,50 @@
+{
+  "number": 6,
+  "questions": [
+    {
+      "question": "Comment remplace-t-on en Java les paramètres optionnels et les valeurs par défaut d'un constructeur TypeScript ?",
+      "correct": "Par des constructeurs surchargés qui appellent le complet avec `this(...)`, ou par des fabriques statiques ou un Builder.",
+      "distractors": [
+        "Par des paramètres annotés `@Optional`, que le compilateur remplace par `null` quand l'appelant ne les fournit pas.",
+        "Par la syntaxe `int quantite = 1` dans la signature du constructeur, ajoutée à Java en même temps que les records.",
+        "Par un seul constructeur qui reçoit une `Map<String, Object>` de paramètres, la seule façon idiomatique de nommer les arguments."
+      ]
+    },
+    {
+      "question": "Qu'est-ce qu'une méthode statique, et pourquoi en rencontre-t-on autant en Java ?",
+      "correct": "Une méthode appelée sans instance, comme `Math.max` ; faute de fonctions libres, elle sert d'utilitaire ou de fabrique.",
+      "distractors": [
+        "Une méthode dont le résultat est mis en cache après le premier appel ; on en voit beaucoup car Java les optimise mieux que les autres.",
+        "Une méthode qui ne peut pas être redéfinie, comme `final` ; on en voit beaucoup car elle est imposée par les frameworks d'injection.",
+        "Une méthode liée à une instance unique de la classe ; on en voit beaucoup car Java n'autorise qu'un objet par classe sans singleton."
+      ]
+    },
+    {
+      "question": "Un champ `List<Ligne> lignes` est déclaré `final`. Peut-on ajouter un élément à cette liste ? Pourquoi ?",
+      "correct": "Oui : `final` empêche seulement de réaffecter le champ, comme `const`, sans rendre la liste immuable ; il faut par exemple `List.copyOf`.",
+      "distractors": [
+        "Non : `final` rend le champ et la liste qu'il désigne immuables, et tout ajout lève une `UnsupportedOperationException`.",
+        "Non : `final` interdit tout appel de méthode sur le champ, si bien que `add` provoque une erreur de compilation.",
+        "Oui, mais une seule fois : `final` autorise exactement une modification de la liste après sa création, puis la fige."
+      ]
+    },
+    {
+      "question": "Quelle différence y a-t-il entre le `private` de TypeScript et celui de Java ?",
+      "correct": "Celui de TypeScript disparaît à la compilation ; celui de Java reste dans le bytecode et la JVM l'applique.",
+      "distractors": [
+        "Celui de TypeScript est appliqué par le moteur JavaScript ; celui de Java n'est qu'une convention que le compilateur ignore.",
+        "Aucune : dans les deux langages, `private` est effacé à la compilation et ne protège que contre les erreurs dans l'éditeur.",
+        "Celui de Java rend aussi le champ invisible à la réflexion, alors que celui de TypeScript peut être contourné par un cast."
+      ]
+    },
+    {
+      "question": "Pourquoi déclare-t-on en général une classe imbriquée avec `static` ?",
+      "correct": "Sans `static`, elle garde une référence cachée vers l'instance englobante et peut la retenir en mémoire.",
+      "distractors": [
+        "Sans `static`, la classe imbriquée est recréée à chaque appel de méthode, ce qui ralentit fortement le programme.",
+        "Avec `static`, la classe imbriquée peut accéder aux champs privés de chaque instance englobante, ce qu'une classe interne ne peut pas faire.",
+        "Avec `static`, la classe imbriquée devient un singleton partagé, ce qui évite de créer plusieurs objets du même type."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "number": 6,
+  "questions": [
+    {
+      "question": "Comment une annotation comme `@Transactional`, qui ne contient aucun code, peut-elle ouvrir une transaction ?",
+      "correct": "Un proxy du même type est injecté ; son intercepteur ouvre la transaction, appelle la vraie méthode, puis valide ou annule.",
+      "distractors": [
+        "Le compilateur Java lit l'annotation et insère le code d'ouverture et de validation de la transaction dans le bytecode de la méthode.",
+        "La base de données détecte l'annotation dans la requête SQL envoyée et ouvre elle-même la transaction.",
+        "L'annotation hérite d'une classe abstraite qui contient le code de la transaction, exécuté par la JVM à chaque appel."
+      ]
+    },
+    {
+      "question": "Quelle est la différence entre un proxy dynamique du JDK et une sous-classe générée, et lequel Spring Boot utilise-t-il par défaut ?",
+      "correct": "Le proxy JDK n'imite qu'une interface, la sous-classe CGLIB hérite de la cible ; Boot prend la sous-classe par défaut.",
+      "distractors": [
+        "Le proxy JDK est une sous-classe et CGLIB implémente des interfaces ; Spring Boot utilise le proxy JDK, plus rapide à créer.",
+        "Les deux sont identiques depuis Java 17 ; Spring Boot choisit au hasard au démarrage selon la mémoire disponible.",
+        "Le proxy JDK fonctionne à la compilation et la sous-classe à l'exécution ; Spring Boot n'utilise que le proxy JDK."
+      ]
+    },
+    {
+      "question": "Expliquer le piège de l'auto-invocation à l'aide d'un exemple, et la solution recommandée.",
+      "correct": "`facturerLot` appelle `this.facturer()`, annotée `@Transactional` : le proxy est évité ; on extrait `facturer` dans un autre bean.",
+      "distractors": [
+        "Une méthode `@Transactional` qui s'appelle récursivement ouvre une transaction par niveau ; on limite la récursion à dix appels.",
+        "Deux beans qui s'appellent mutuellement bloquent le démarrage ; on résout le cycle en rendant l'un des deux `static`.",
+        "`facturerLot` appelle `this.facturer()` et la transaction est ouverte deux fois ; on retire l'annotation de `facturerLot`."
+      ]
+    },
+    {
+      "question": "Définir aspect, pointcut, join point et advice, et donner l'équivalent front-end d'un advice `@Around`.",
+      "correct": "Aspect : préoccupation transverse ; join point : exécution de méthode ; pointcut : sélection ; advice : code exécuté. `@Around` ≈ middleware Express.",
+      "distractors": [
+        "L'aspect est un bean, le pointcut une annotation, le join point une requête HTTP et l'advice une réponse ; `@Around` équivaut à un `useEffect`.",
+        "L'aspect est une classe de test, le pointcut une assertion, le join point un mock et l'advice un rapport ; `@Around` équivaut à `beforeEach`.",
+        "L'aspect est un fichier CSS, le pointcut un sélecteur, le join point un élément et l'advice un style ; `@Around` équivaut à `::before`."
+      ]
+    },
+    {
+      "question": "Pourquoi une annotation `@Transactional` est-elle sans effet sur une méthode `private`, et pourquoi un service ne devrait-il pas être un record ?",
+      "correct": "La sous-classe générée ne peut pas redéfinir une méthode privée ; et un record est `final`, donc Spring ne pourrait pas en créer le proxy.",
+      "distractors": [
+        "Parce que Spring ne lit les annotations que sur les méthodes publiques documentées ; et un record ne peut pas avoir de constructeur.",
+        "Parce que les méthodes privées sont toujours exécutées hors transaction pour la performance ; et les records ne sont pas des beans.",
+        "Parce que le proxy JDK ignore les méthodes privées des interfaces ; et un record ne peut pas implémenter d'interface."
+      ]
+    }
+  ]
+}

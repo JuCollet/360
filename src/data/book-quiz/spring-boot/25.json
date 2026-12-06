@@ -1,0 +1,26 @@
+{
+  "number": 25,
+  "title": "Resource server OAuth2 et JWT",
+  "questions": [
+    {
+      "question": "Quels sont les quatre rôles d'OAuth 2.0, et lequel joue l'API Spring Boot dans le scénario d'une SPA connectée à Keycloak ?",
+      "answer": "Le resource owner est l'utilisateur, le client est l'application qui demande l'accès, ici la SPA, l'authorization server authentifie et délivre les jetons, ici Keycloak, et le resource server protège les ressources en vérifiant les jetons. L'API Spring Boot est le resource server : elle ne voit pas le flux de connexion et se contente de valider le jeton d'accès reçu."
+    },
+    {
+      "question": "Pourquoi l'API peut-elle vérifier un JWT sans appeler le fournisseur d'identité à chaque requête ?",
+      "answer": "Le JWT est signé avec la clé privée du fournisseur, et l'API vérifie la signature avec la clé publique correspondante, obtenue une fois dans le JWKS publié par le fournisseur et mise en cache. Les claims comme l'émetteur et l'expiration sont lus dans le jeton lui-même. La vérification est donc locale, contrairement à celle d'un jeton opaque qui exige une introspection."
+    },
+    {
+      "question": "Pourquoi la vérification de l'audience est-elle indispensable ?",
+      "answer": "Le même fournisseur émet des jetons pour de nombreuses applications, tous signés avec la même clé et le même émetteur. Sans vérification du claim `aud`, l'API accepterait un jeton émis pour une autre application, que celle-ci ou un attaquant pourrait réutiliser. On l'active avec la propriété `audiences` ou un validateur ajouté au `JwtDecoder`."
+    },
+    {
+      "question": "Comment transformer les rôles Keycloak d'un jeton en autorités utilisables avec `hasRole` ?",
+      "answer": "Keycloak place les rôles du realm dans le claim imbriqué `realm_access.roles`, que le convertisseur par défaut ignore, puisqu'il ne traite que les scopes. On écrit un convertisseur qui lit ce claim et crée des autorités préfixées par `ROLE_`, en conservant éventuellement les scopes, puis on le confie à un `JwtAuthenticationConverter` déclaré dans la configuration `oauth2ResourceServer`."
+    },
+    {
+      "question": "Qu'apporte le patron BFF à une SPA, et quel en est le prix ?",
+      "answer": "Le BFF est un client OAuth2 confidentiel côté serveur qui réalise le flux de connexion avec `oauth2Login`, conserve les jetons et ne remet au navigateur qu'un cookie de session `HttpOnly`. Aucun jeton n'est alors accessible à du JavaScript malveillant. En contrepartie, l'authentification repose de nouveau sur un cookie, ce qui impose une protection CSRF, et il faut déployer et maintenir un composant supplémentaire."
+    }
+  ]
+}

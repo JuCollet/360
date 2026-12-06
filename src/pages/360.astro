@@ -1,0 +1,12 @@
+---
+// Contents of the 360 book: its 13 parts as tiles, in the home page style.
+import BookHome from "../components/BookHome.astro";
+import { PARTS, isNew, hasNewCourses } from "../lib/book";
+import { LEGACY } from "../lib/library";
+
+const badges = PARTS.map((p) => [
+  ...(isNew(p.publishedAt) ? ["Nouveau"] : []),
+  ...(hasNewCourses(p) ? ["Nouveaux cours"] : []),
+]);
+---
+<BookHome book={LEGACY} partBadges={badges} glossaryUrl="/glossaire/" />

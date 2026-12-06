@@ -1,0 +1,26 @@
+{
+  "number": 35,
+  "title": "S'orienter dans un projet Spring existant",
+  "questions": [
+    {
+      "question": "Pourquoi commencer par lancer le projet plutôt que par lire le code, et quels éléments faut-il rassembler pour y parvenir ?",
+      "answer": "Un projet qui tourne permet de vérifier ses hypothèses, d'utiliser Actuator, Swagger UI et le débogueur. Il faut la bonne version de Java, les services externes décrits par le fichier Docker Compose, le profil prévu pour le poste local et les variables d'environnement sans valeur par défaut. Les erreurs de démarrage et le rapport d'auto-configuration obtenu avec `--debug` renseignent déjà sur la configuration."
+    },
+    {
+      "question": "Quels indices du fichier de build et du code permettent de dater un projet Spring ?",
+      "answer": "La version du parent ou du plugin Spring Boot et celle de Java. Des imports `javax.persistence` signalent Spring Boot 2 ou antérieur, une classe qui étend `WebSecurityConfigurerAdapter` une configuration Spring Security 5, `@MockBean` et `spring-boot-starter-web` Spring Boot 3, `@MockitoBean`, `spring-boot-starter-webmvc` et les starters de test dédiés Spring Boot 4. Un usage massif de `RestTemplate` indique aussi du code ancien."
+    },
+    {
+      "question": "Dans une architecture hexagonale, par où commencer la lecture, et pourquoi ?",
+      "answer": "Par les ports entrants, les interfaces de cas d'utilisation, qui listent ce que fait l'application indépendamment des technologies. Chacun mène à un service applicatif, qui révèle les ports sortants nécessaires ; on cherche ensuite les adapters qui les implémentent. Sans oublier les entrées non HTTP comme les tâches planifiées et les écouteurs de messages."
+    },
+    {
+      "question": "Que révèle une requête suivie de bout en bout avec le débogueur que la lecture statique du code ne montre pas ?",
+      "answer": "La pile d'appels montre la chaîne de filtres de sécurité, le `DispatcherServlet`, la résolution des arguments et les proxies CGLIB qui appliquent transactions, cache et contrôles d'accès. Avec la journalisation SQL et celle des transactions, on voit les requêtes réellement exécutées, leurs paramètres et les limites des transactions, ce qui révèle par exemple un N+1."
+    },
+    {
+      "question": "Comment faire une première contribution sûre sur un projet qu'on découvre ?",
+      "answer": "On écrit d'abord un test qui reproduit le bogue ou décrit le comportement voulu et on vérifie qu'il échoue, puis on modifie le code jusqu'à ce qu'il passe sans casser les autres tests. On respecte les conventions existantes, on sépare tout refactoring dans une autre demande de fusion, on garde les migrations compatibles avec la version en production, et l'on rédige une demande de fusion courte qui explique le problème, la solution, la vérification et les doutes."
+    }
+  ]
+}

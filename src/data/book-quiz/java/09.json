@@ -1,0 +1,26 @@
+{
+  "number": 9,
+  "title": "Generics",
+  "questions": [
+    {
+      "question": "Qu'est-ce que l'effacement de type, et quelles conséquences a-t-il ? En citer au moins deux.",
+      "answer": "Le compilateur vérifie les paramètres des génériques puis les efface : à l'exécution, une `List<String>` et une `List<Integer>` sont la même classe. Conséquences : on ne peut pas écrire `new T()` ni créer un tableau de `T`, on ne peut pas tester `instanceof List<String>`, deux surcharges qui ne diffèrent que par le paramètre de type sont refusées, et les bibliothèques qui ont besoin du type réel le reçoivent sous forme de `Class<T>` ou de `TypeReference`."
+    },
+    {
+      "question": "Pourquoi une `List<Integer>` n'est-elle pas acceptée là où une `List<Number>` est attendue ?",
+      "answer": "Parce que les génériques Java sont invariants. Si c'était permis, la méthode pourrait ajouter un `Double` dans la liste, qui est en réalité une liste d'entiers, et l'erreur apparaîtrait plus tard, loin de sa cause. TypeScript accepte cette conversion pour les tableaux, au prix de cette faille ; les tableaux Java sont covariants mais vérifient à l'exécution avec une `ArrayStoreException`."
+    },
+    {
+      "question": "Que signifie la règle PECS ? Donner un exemple.",
+      "answer": "Producer Extends, Consumer Super. Un paramètre qui produit des valeurs que la méthode lit se déclare avec `? extends T`, comme `somme(List<? extends Number>)`, qui accepte des listes d'`Integer` ou de `Double`. Un paramètre qui consomme les valeurs que la méthode y écrit se déclare avec `? super T`, comme une liste où l'on ajoute des `Integer` et qui peut être une `List<Number>` ou une `List<Object>`. `Collections.copy(List<? super T>, List<? extends T>)` combine les deux."
+    },
+    {
+      "question": "Pourquoi ne peut-on pas écrire `List<int>`, et quelle conséquence cela a-t-il ?",
+      "answer": "Les paramètres de type n'acceptent que des types références, pas des types primitifs. On écrit `List<Integer>`, et l'autoboxing convertit entre `int` et `Integer`. Chaque `Integer` étant un objet distinct, de grands volumes de nombres coûtent plus cher en mémoire et en temps ; l'API Stream propose donc des versions spécialisées comme `IntStream` qui manipulent directement des primitifs."
+    },
+    {
+      "question": "Comment lire la signature `<R> Stream<R> map(Function<? super T, ? extends R> f)` ?",
+      "answer": "`map` est une méthode générique qui produit un `Stream<R>`. La fonction reçoit les éléments du stream, elle les consomme, d'où `? super T` : une fonction acceptant un parent de `T` convient. Elle renvoie un résultat, elle le produit, d'où `? extends R` : elle peut renvoyer un sous-type de `R`. Ces wildcards rendent l'API plus souple ; à l'usage, on passe simplement une lambda."
+    }
+  ]
+}

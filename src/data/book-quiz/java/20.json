@@ -1,0 +1,26 @@
+{
+  "number": 20,
+  "title": "Threads et modèle mémoire",
+  "questions": [
+    {
+      "question": "Pourquoi `compteur++` exécuté par deux threads sans protection donne-t-il un total faux, alors que le même code est correct dans une boucle d'événements JavaScript ?",
+      "answer": "`compteur++` se décompose en lecture, addition et écriture. En Java, deux threads peuvent lire la même valeur avant que l'un d'eux n'écrive, et une incrémentation est perdue. En JavaScript, un seul thread exécute le code et rien ne l'interrompt entre deux instructions sans `await`, donc l'opération ne peut pas être entrelacée avec une autre."
+    },
+    {
+      "question": "Quelle est la différence entre appeler `start()` et `run()` sur un `Thread` ?",
+      "answer": "`start()` crée un nouveau fil d'exécution qui appellera `run()` en parallèle du thread courant. `run()` appelé directement exécute simplement la méthode dans le thread courant, sans aucune concurrence. Le code semble fonctionner, mais rien ne s'exécute en parallèle."
+    },
+    {
+      "question": "Qu'est-ce que la relation happens-before, et comment `volatile` l'utilise-t-il ?",
+      "answer": "C'est la règle du modèle mémoire de Java qui garantit qu'une action B voit les effets d'une action A et de tout ce qui la précédait. Sans elle, une écriture d'un thread peut rester invisible pour un autre à cause des caches et des réordonnancements. L'écriture d'un champ `volatile` se produit avant toute lecture ultérieure de ce champ, ce qui rend la valeur visible ; en revanche `volatile` ne rend pas atomiques les opérations composées."
+    },
+    {
+      "question": "Pourquoi un champ modifiable dans un service Spring singleton est-il dangereux, et comment l'éviter ?",
+      "answer": "Une seule instance du service est utilisée par toutes les requêtes, donc par plusieurs threads en même temps. Un champ modifiable devient un état partagé qu'une requête peut écraser pendant qu'une autre l'utilise, avec des résultats mélangés entre utilisateurs. On garde le service sans état : les données circulent par paramètres et variables locales, confinées au thread, et les champs se limitent à des dépendances finales et sûres."
+    },
+    {
+      "question": "Comment doit-on réagir à une `InterruptedException`, et pourquoi ?",
+      "answer": "On la propage en la déclarant avec `throws`, ou on la capture, on restaure l'indicateur avec `Thread.currentThread().interrupt()` et on termine proprement. L'interruption est le mécanisme coopératif de demande d'arrêt d'un thread ; un `catch` vide efface la demande et empêche l'arrêt propre de la tâche ou de l'application."
+    }
+  ]
+}

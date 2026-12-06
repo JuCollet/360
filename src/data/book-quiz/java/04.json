@@ -1,0 +1,26 @@
+{
+  "number": 4,
+  "title": "Structure d'un projet Java",
+  "questions": [
+    {
+      "question": "Quelles règles relient le nom d'une classe, son paquet et l'emplacement de son fichier ?",
+      "answer": "Le paquet déclaré en tête du fichier doit correspondre au chemin du fichier sous `src/main/java`, par exemple `be/exemple/catalogue/produit` pour `be.exemple.catalogue.produit`. Un fichier contient au plus une classe publique de premier niveau, et il porte exactement son nom. Les imports désignent ensuite une classe par son nom complet, pas par un chemin relatif."
+    },
+    {
+      "question": "Qu'est-ce que la visibilité package-private, et comment peut-elle servir à organiser un projet ?",
+      "answer": "C'est la visibilité par défaut, sans modificateur : l'élément n'est visible que dans son propre paquet, pas même dans les sous-paquets. En rangeant le code par fonctionnalité, on rend public seulement le point d'entrée d'un paquet et on garde les classes internes en package-private, ce qui empêche le reste du projet d'en dépendre, un peu comme un `index.ts` qui ne réexporte qu'une partie d'un dossier, mais vérifié par le compilateur."
+    },
+    {
+      "question": "Qu'est-ce que le classpath, et pourquoi lit-on un fichier de configuration avec `getResourceAsStream` plutôt qu'avec un chemin sur le disque ?",
+      "answer": "Le classpath est la liste ordonnée de répertoires et d'archives où la JVM cherche les classes, construite par l'outil de build à partir des dépendances. Les fichiers de `src/main/resources` y sont copiés. Une fois l'application empaquetée dans un JAR, ils ne sont plus des fichiers sur le disque ; les lire par leur chemin dans le classpath fonctionne aussi bien depuis l'IDE que depuis l'archive."
+    },
+    {
+      "question": "Quelle différence y a-t-il entre `ClassNotFoundException`, `NoClassDefFoundError` et `NoSuchMethodError` ?",
+      "answer": "`ClassNotFoundException` survient quand le code charge une classe par son nom, par exemple par réflexion, et qu'elle est absente du classpath. `NoClassDefFoundError` indique qu'une classe présente à la compilation manque à l'exécution, ou que son initialisation a échoué. `NoSuchMethodError` signale que la classe est là mais dans une version qui n'a pas la méthode attendue, le symptôme typique d'un conflit de versions."
+    },
+    {
+      "question": "Les applications Java utilisent-elles en général les modules de Java 9, et dans quelle situation les rencontre-t-on quand même ?",
+      "answer": "La plupart des applications, dont les applications Spring Boot, restent sur le classpath sans fichier `module-info.java`. Le JDK, lui, est modularisé, ce qui permet `jlink`. On rencontre les modules quand une bibliothèque ancienne tente d'accéder par réflexion aux classes internes du JDK : depuis Java 16 et 17, cet accès est bloqué et provoque une `InaccessibleObjectException`. On met à jour la bibliothèque, ou on utilise `--add-opens` en contournement temporaire."
+    }
+  ]
+}

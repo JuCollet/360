@@ -1,0 +1,26 @@
+{
+  "number": 10,
+  "title": "Validation",
+  "questions": [
+    {
+      "question": "Pourquoi faut-il valider côté serveur alors que le formulaire React valide déjà les données avec Zod ?",
+      "answer": "La validation côté client améliore l'expérience mais ne protège rien : n'importe qui peut appeler l'API directement, modifier une requête ou utiliser une ancienne version du front. Le serveur ne peut faire aucune hypothèse sur ce qu'il reçoit et doit vérifier lui-même toutes les données avant de les traiter."
+    },
+    {
+      "question": "Quelle est la différence entre `@NotNull`, `@NotEmpty` et `@NotBlank`, et pourquoi `@Size(min = 5)` seul ne suffit-il pas à rendre un champ obligatoire ?",
+      "answer": "`@NotNull` refuse seulement `null` ; `@NotEmpty` refuse aussi une chaîne ou une collection vide ; `@NotBlank` refuse en plus une chaîne composée uniquement d'espaces et ne s'applique qu'aux chaînes. La plupart des contraintes, dont `@Size`, considèrent `null` comme valide : un champ absent passerait, d'où la nécessité de les combiner avec une contrainte de présence."
+    },
+    {
+      "question": "Une commande contient une liste de lignes, et les contraintes posées sur `LigneDemande` ne sont jamais vérifiées. Pourquoi, et comment corriger ?",
+      "answer": "La validation ne descend pas automatiquement dans les objets imbriqués. Il faut annoter la liste ou ses éléments avec `@Valid`, par exemple `List<@Valid LigneDemande> lignes`, pour déclencher la validation en cascade. Les erreurs sont alors rapportées avec un chemin comme `lignes[0].quantite`."
+    },
+    {
+      "question": "Comment s'assurer qu'une date de fin suit une date de début, et comment rattacher l'erreur au bon champ du formulaire ?",
+      "answer": "On écrit une contrainte de classe, une annotation ciblant `ElementType.TYPE` associée à un `ConstraintValidator` qui reçoit l'objet entier et compare les deux dates. Pour rattacher l'erreur au champ `fin`, le validateur désactive la violation par défaut et en construit une avec `addPropertyNode(\"fin\")`."
+    },
+    {
+      "question": "Le stock disponible d'un produit doit-il être vérifié par une contrainte Bean Validation sur le DTO de commande ?",
+      "answer": "Non. Bean Validation vérifie la forme des données à partir de la seule requête. Le stock dépend de l'état du système et peut changer entre la validation et l'enregistrement : c'est une règle métier, qui appartient au service ou au modèle du domaine et se traduit par une exception métier, par exemple une réponse 409."
+    }
+  ]
+}

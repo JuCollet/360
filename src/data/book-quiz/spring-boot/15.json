@@ -1,0 +1,26 @@
+{
+  "number": 15,
+  "title": "JDBC, DataSource et pool de connexions",
+  "questions": [
+    {
+      "question": "Pourquoi faut-il toujours passer les valeurs par des paramètres d'un `PreparedStatement` plutôt que de les concaténer dans le texte SQL ?",
+      "answer": "Avec une requête préparée, le texte SQL et les valeurs sont transmis séparément à la base, qui ne peut donc jamais interpréter une valeur comme du SQL : c'est la protection contre l'injection SQL. La concaténation permet à une valeur malveillante de modifier la requête. C'est le même principe que le `$1` de node-postgres ; seuls les noms de colonnes ou le sens d'un tri, qui ne peuvent pas être paramétrés, se valident par liste blanche."
+    },
+    {
+      "question": "Quel problème résout un pool de connexions, et que se passe-t-il quand il est épuisé ?",
+      "answer": "Ouvrir une connexion PostgreSQL est coûteux (TCP, TLS, authentification, processus côté serveur). Le pool garde des connexions ouvertes et les prête aux threads, `close()` les lui rendant. Quand toutes sont empruntées, le thread suivant attend ; au-delà de `connection-timeout`, il reçoit une exception, traduite par Spring en `CannotGetJdbcConnectionException`."
+    },
+    {
+      "question": "Comment dimensionner le pool d'une application déployée en plusieurs instances ?",
+      "answer": "On part d'une petite taille, proche de la capacité de traitement parallèle de la base (la formule indicative de HikariCP donne deux fois le nombre de cœurs plus le nombre de disques) ou du débit multiplié par la durée d'utilisation d'une connexion. On multiplie ensuite par le nombre d'instances, y compris pendant un déploiement ou un autoscaling, et on vérifie que le total reste sous `max_connections` avec une marge pour les autres clients."
+    },
+    {
+      "question": "Pourquoi les threads virtuels rendent-ils le pool de connexions plus critique, et comment y répondre ?",
+      "answer": "Sans la limite des 200 threads de plateforme, des milliers de requêtes peuvent s'exécuter en même temps et toutes réclamer une connexion au même petit pool, qui devient le goulot d'étranglement. Agrandir le pool à l'échelle des threads surchargerait la base. On garde des transactions courtes, un délai d'attente de connexion raisonnable, et on limite si besoin la concurrence des opérations coûteuses."
+    },
+    {
+      "question": "Quel est l'intérêt de la traduction des exceptions SQL en `DataAccessException` ?",
+      "answer": "Les `SQLException` sont vérifiées et leur sens dépend de codes propres à chaque base. Spring les traduit en une hiérarchie d'exceptions non vérifiées, commune à JDBC, JPA et jOOQ, comme `DuplicateKeyException` ou `DataIntegrityViolationException`. Le code peut ainsi réagir à une situation précise, par exemple un e-mail déjà utilisé, sans dépendre de PostgreSQL."
+    }
+  ]
+}

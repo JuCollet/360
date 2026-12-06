@@ -1,0 +1,50 @@
+{
+  "number": 1,
+  "questions": [
+    {
+      "question": "Quelle est la différence entre Spring Framework et Spring Boot ?",
+      "correct": "Le Framework fournit le conteneur IoC et les modules ; Boot est une couche au-dessus qui le configure automatiquement.",
+      "distractors": [
+        "Spring Boot est un framework concurrent, plus récent, qui remplace le conteneur de Spring Framework par son propre moteur d'injection.",
+        "Spring Framework sert aux applications web et Spring Boot aux traitements par lots, chacun avec son propre conteneur.",
+        "Spring Boot est la version payante de Spring Framework, qui ajoute un serveur embarqué et un support commercial."
+      ]
+    },
+    {
+      "question": "Pourquoi les dépendances d'un projet Spring Boot n'ont-elles généralement pas de numéro de version dans le `pom.xml` ?",
+      "correct": "Le parent importe le BOM de Spring Boot, qui fixe des versions testées ensemble ; changer Boot met tout à jour d'un coup.",
+      "distractors": [
+        "Maven choisit automatiquement la dernière version publiée de chaque dépendance à chaque build, ce qui évite de les maintenir.",
+        "Les versions sont lues dans un fichier `package-lock.json` généré par Spring Initializr à la création du projet.",
+        "Spring Boot embarque toutes les bibliothèques dans son propre jar : les dépendances déclarées ne servent qu'à l'autocomplétion de l'IDE."
+      ]
+    },
+    {
+      "question": "Quelles annotations `@SpringBootApplication` combine-t-elle, et pourquoi la position de la classe principale compte-t-elle ?",
+      "correct": "`@SpringBootConfiguration`, `@EnableAutoConfiguration` et `@ComponentScan` ; le scan part de son paquet et descend dans les sous-paquets.",
+      "distractors": [
+        "`@Configuration`, `@EnableWebMvc` et `@EnableTransactionManagement` ; la classe doit être à la racine pour être lancée par Maven.",
+        "`@Component`, `@Autowired` et `@Bean` ; la position n'a pas d'importance, car Spring scanne tout le classpath, bibliothèques comprises.",
+        "`@SpringBootConfiguration` et `@ComponentScan` ; le scan part du paquet racine du projet et remonte vers les paquets parents."
+      ]
+    },
+    {
+      "question": "Qu'est-ce qui a rendu la migration de Boot 2 vers Boot 3 difficile, et comment reconnaître du code écrit pour Boot 2 ?",
+      "correct": "Boot 3 exige Java 17 et Jakarta EE, passé de `javax.*` à `jakarta.*` ; un import `javax.persistence` ou `javax.servlet` trahit Boot 2.",
+      "distractors": [
+        "Boot 3 a abandonné Maven au profit de Gradle ; un fichier `pom.xml` à la racine du projet trahit du code écrit pour Boot 2.",
+        "Boot 3 a supprimé l'injection par constructeur ; la présence de constructeurs avec paramètres dans les services trahit du code pour Boot 2.",
+        "Boot 3 exige Kotlin pour les nouveaux projets ; un projet entièrement écrit en Java est donc forcément resté sur Boot 2."
+      ]
+    },
+    {
+      "question": "Qu'apporte DevTools, et en quoi diffère-t-il du HMR de Vite ?",
+      "correct": "Il redémarre vite l'application quand le code compilé change ; contrairement au HMR, tout le contexte est reconstruit et l'état en mémoire est perdu.",
+      "distractors": [
+        "Il remplace à chaud la classe modifiée en conservant l'état des beans, exactement comme le HMR de Vite pour un module.",
+        "Il recompile le code dans le navigateur et recharge la page ; il est inclus dans le jar de production pour les correctifs à chaud.",
+        "Il surveille les fichiers sources et relance Maven entier à chaque modification, ce qui le rend plus lent qu'un redémarrage manuel."
+      ]
+    }
+  ]
+}

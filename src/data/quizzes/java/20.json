@@ -1,0 +1,50 @@
+{
+  "number": 20,
+  "questions": [
+    {
+      "question": "Pourquoi `compteur++` exécuté par deux threads sans protection donne-t-il un total faux, alors que le même code est correct dans une boucle d'événements JavaScript ?",
+      "correct": "Lire, ajouter, écrire : deux threads lisent la même valeur et un incrément se perd ; JavaScript n'a qu'un thread.",
+      "distractors": [
+        "Parce que Java arrondit les entiers partagés entre threads, alors que JavaScript utilise des nombres à virgule flottante.",
+        "Parce que `++` est réservé aux variables locales en Java ; sur un champ, il est ignoré une fois sur deux.",
+        "Parce que JavaScript verrouille automatiquement chaque variable, ce que Java fait seulement pour les champs `final`."
+      ]
+    },
+    {
+      "question": "Quelle est la différence entre appeler `start()` et `run()` sur un `Thread` ?",
+      "correct": "`start()` crée un fil qui appellera `run()` ; appeler `run()` l'exécute dans le thread courant, sans concurrence.",
+      "distractors": [
+        "`run()` crée un nouveau fil et attend sa fin ; `start()` le crée sans attendre, ce qui le rend plus risqué.",
+        "Aucune : `start()` est l'ancien nom de `run()`, conservé pour la compatibilité avec les premières versions de Java.",
+        "`start()` exécute la tâche une seule fois ; `run()` la répète en boucle jusqu'à ce que le thread soit interrompu."
+      ]
+    },
+    {
+      "question": "Qu'est-ce que la relation happens-before, et comment `volatile` l'utilise-t-il ?",
+      "correct": "La garantie qu'une action voit les effets d'une autre ; l'écriture d'un champ `volatile` précède toute lecture ultérieure, sans rendre atomiques les opérations composées.",
+      "distractors": [
+        "L'ordre dans lequel les threads démarrent ; `volatile` force un thread à s'exécuter avant tous les autres.",
+        "Une règle qui rend toute opération atomique ; `volatile` rend donc `compteur++` sûr entre plusieurs threads.",
+        "L'ordre des instructions dans le code source ; `volatile` empêche le compilateur d'optimiser la méthode entière."
+      ]
+    },
+    {
+      "question": "Pourquoi un champ modifiable dans un service Spring singleton est-il dangereux, et comment l'éviter ?",
+      "correct": "Le singleton sert les requêtes en parallèle : le champ partagé est écrasé ; on garde le service sans état.",
+      "distractors": [
+        "Parce que Spring recrée le service à chaque requête, ce qui remet le champ à zéro ; il faut le déclarer `static`.",
+        "Parce que Spring interdit les champs non finals et refuse de démarrer ; il faut les déclarer `volatile`.",
+        "Parce que le champ est sérialisé dans la session HTTP ; il faut le marquer `transient` pour l'éviter."
+      ]
+    },
+    {
+      "question": "Comment doit-on réagir à une `InterruptedException`, et pourquoi ?",
+      "correct": "La propager, ou restaurer l'indicateur avec `Thread.currentThread().interrupt()` et terminer proprement : un `catch` vide efface la demande d'arrêt.",
+      "distractors": [
+        "L'ignorer avec un `catch` vide, car elle ne signale qu'un délai dépassé sans conséquence pour la tâche.",
+        "Relancer immédiatement la même opération en boucle jusqu'à ce qu'elle se termine sans interruption.",
+        "Appeler `System.exit(1)`, car une interruption signifie toujours que la JVM est en train de s'arrêter."
+      ]
+    }
+  ]
+}

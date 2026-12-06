@@ -1,0 +1,26 @@
+{
+  "number": 32,
+  "title": "Tester une application Spring",
+  "questions": [
+    {
+      "question": "Pourquoi la règle « une commande est refusée si le stock est insuffisant » doit-elle être testée sans Spring, et comment ?",
+      "answer": "C'est une règle du domaine, qui ne dépend d'aucune infrastructure : la tester avec un contexte Spring serait lent et inutile. On instancie le service avec `new` en lui passant des fakes des ports, par exemple un stock en mémoire, et on vérifie l'exception levée ainsi que l'absence d'effet sur le stock et les commandes. Le test s'exécute en quelques millisecondes."
+    },
+    {
+      "question": "Qu'est-ce que le cache des contextes de test, et quelles pratiques le cassent ?",
+      "answer": "Spring réutilise un contexte déjà démarré pour toutes les classes de test qui demandent exactement la même configuration, ce qui évite de redémarrer l'application à chaque classe. La clé comprend les classes de configuration, les profils, les propriétés et les beans remplacés. Des `@MockitoBean` différents d'une classe à l'autre, des propriétés ou profils variables, et `@DirtiesContext` créent de nouveaux contextes, ce qui ralentit la suite et consomme de la mémoire."
+    },
+    {
+      "question": "Que charge `@WebMvcTest`, et pourquoi faut-il souvent ajouter `@Import` et des `@MockitoBean` ?",
+      "answer": "Il charge la couche web : Spring MVC, Jackson, la validation, les contrôleurs demandés, les `@ControllerAdvice` et les filtres, mais ni services, ni repositories, ni classes `@Configuration` de l'application. Les dépendances du contrôleur doivent donc être fournies par `@MockitoBean`, et la configuration de sécurité importée explicitement, sinon on teste la sécurité par défaut de Boot."
+    },
+    {
+      "question": "Pourquoi préférer Testcontainers à H2 pour tester la persistance, et que fait `@ServiceConnection` ?",
+      "answer": "H2 n'émule qu'une partie du dialecte PostgreSQL : fonctions, types, verrous et migrations Flyway peuvent se comporter différemment, si bien qu'un test vert sur H2 ne prouve rien pour la production. Testcontainers démarre un vrai PostgreSQL dans Docker. `@ServiceConnection` lit les coordonnées du conteneur et configure automatiquement la source de données, sans propriété à écrire."
+    },
+    {
+      "question": "Quels problèmes masque une classe de test annotée `@Transactional`, et que faire à la place pour un test d'intégration ?",
+      "answer": "La transaction du test englobe celle du service et est annulée à la fin : le service ne valide jamais, les contraintes ne sont vérifiées qu'au flush, le chargement paresseux fonctionne alors qu'il échouerait en production, et les écouteurs `AFTER_COMMIT` ne sont pas appelés. On retire l'annotation, on laisse le code ouvrir et valider ses transactions, et on nettoie la base explicitement avant chaque test."
+    }
+  ]
+}

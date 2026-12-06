@@ -1,6 +1,6 @@
 import pg from "pg";
 import { config } from "./config.ts";
-import { emptyProgress, type Progress } from "./progress.ts";
+import { emptyProgress, parseKey, progressKey, type Progress } from "./progress.ts";
 
 export const pool = new pg.Pool({ connectionString: config.databaseUrl, max: 10 });
 
@@ -73,19 +73,43 @@ export async function migrate() {
     CREATE INDEX IF NOT EXISTS sessions_user_id ON sessions (user_id);
     CREATE TABLE IF NOT EXISTS completions (
       user_id      bigint NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      book         text NOT NULL DEFAULT '360',
       course       integer NOT NULL,
       score        smallint NOT NULL CHECK (score BETWEEN 0 AND 5),
       completed_at timestamptz NOT NULL,
-      PRIMARY KEY (user_id, course)
+      PRIMARY KEY (user_id, book, course)
     );
     CREATE TABLE IF NOT EXISTS openings (
       user_id   bigint NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      book      text NOT NULL DEFAULT '360',
       course    integer NOT NULL,
       opened_at timestamptz NOT NULL,
-      PRIMARY KEY (user_id, course)
+      PRIMARY KEY (user_id, book, course)
     );
   `);
+  await pool.query(ADD_BOOK_COLUMN);
 }
+
+/**
+ * Several books: progress rows gain a book column. Rows written before belong to the 360 book
+ * (the default), so existing progress is kept as is. Idempotent.
+ */
+const ADD_BOOK_COLUMN = `
+  DO $$
+  DECLARE t text;
+  BEGIN
+    FOREACH t IN ARRAY ARRAY['completions', 'openings'] LOOP
+      EXECUTE format('ALTER TABLE %I ADD COLUMN IF NOT EXISTS book text NOT NULL DEFAULT ''360''', t);
+      IF NOT EXISTS (
+        SELECT 1 FROM information_schema.key_column_usage
+        WHERE table_schema = 'public' AND table_name = t AND constraint_name = t || '_pkey' AND column_name = 'book'
+      ) THEN
+        EXECUTE format('ALTER TABLE %I DROP CONSTRAINT %I, ADD PRIMARY KEY (user_id, book, course)', t, t || '_pkey');
+      END IF;
+    END LOOP;
+  END
+  $$;
+`;
 
 export type User = { id: string; email: string; name: string | null; picture: string | null };
 
@@ -126,12 +150,12 @@ export async function deleteExpiredSessions() {
 export async function readUserProgress(userId: string, client: pg.PoolClient | pg.Pool = pool): Promise<Progress> {
   const p = emptyProgress();
   const [completions, openings, user] = await Promise.all([
-    client.query(`SELECT course, score, completed_at FROM completions WHERE user_id = $1`, [userId]),
-    client.query(`SELECT course, opened_at FROM openings WHERE user_id = $1`, [userId]),
+    client.query(`SELECT book, course, score, completed_at FROM completions WHERE user_id = $1`, [userId]),
+    client.query(`SELECT book, course, opened_at FROM openings WHERE user_id = $1`, [userId]),
     client.query(`SELECT last_course, last_at FROM users WHERE id = $1`, [userId]),
   ]);
-  for (const r of completions.rows) p.completed[r.course] = { score: r.score, at: r.completed_at.toISOString() };
-  for (const r of openings.rows) p.opened[r.course] = r.opened_at.toISOString();
+  for (const r of completions.rows) p.completed[progressKey(r.book, r.course)] = { score: r.score, at: r.completed_at.toISOString() };
+  for (const r of openings.rows) p.opened[progressKey(r.book, r.course)] = r.opened_at.toISOString();
   if (user.rows[0]?.last_course != null) {
     p.last = user.rows[0].last_course;
     p.lastAt = user.rows[0].last_at?.toISOString() ?? null;
@@ -144,21 +168,23 @@ export async function mergeUserProgress(userId: string, received: Progress): Pro
   const client = await pool.connect();
   try {
     await client.query("BEGIN");
-    for (const [course, { score, at }] of Object.entries(received.completed)) {
+    for (const [key, { score, at }] of Object.entries(received.completed)) {
+      const { book, course } = parseKey(key)!;
       await client.query(
-        `INSERT INTO completions (user_id, course, score, completed_at) VALUES ($1, $2, $3, $4)
-         ON CONFLICT (user_id, course) DO UPDATE
+        `INSERT INTO completions (user_id, book, course, score, completed_at) VALUES ($1, $2, $3, $4, $5)
+         ON CONFLICT (user_id, book, course) DO UPDATE
          SET score = EXCLUDED.score, completed_at = EXCLUDED.completed_at
          WHERE EXCLUDED.score > completions.score
             OR (EXCLUDED.score = completions.score AND EXCLUDED.completed_at < completions.completed_at)`,
-        [userId, Number(course), score, at],
+        [userId, book, course, score, at],
       );
     }
-    for (const [course, at] of Object.entries(received.opened)) {
+    for (const [key, at] of Object.entries(received.opened)) {
+      const { book, course } = parseKey(key)!;
       await client.query(
-        `INSERT INTO openings (user_id, course, opened_at) VALUES ($1, $2, $3)
-         ON CONFLICT (user_id, course) DO UPDATE SET opened_at = LEAST(openings.opened_at, EXCLUDED.opened_at)`,
-        [userId, Number(course), at],
+        `INSERT INTO openings (user_id, book, course, opened_at) VALUES ($1, $2, $3, $4)
+         ON CONFLICT (user_id, book, course) DO UPDATE SET opened_at = LEAST(openings.opened_at, EXCLUDED.opened_at)`,
+        [userId, book, course, at],
       );
     }
     if (received.last != null) {

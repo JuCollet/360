@@ -1,0 +1,65 @@
+---
+// Progress of a set of lessons (a whole book or one part): count, gauge and, optionally, the
+// button that opens the next lesson to complete. Hidden until the user has started the book.
+import { courseIndex, type Book, type Lesson } from "../lib/library";
+
+interface Props {
+  book: Book;
+  lessons: Lesson[];
+  continueButton?: boolean;
+}
+const { book, lessons, continueButton = false } = Astro.props;
+const keys = new Set(lessons.map((l) => l.key));
+const index = courseIndex(book).filter((c) => keys.has(c.k));
+---
+<div class="book-progress" hidden>
+  <script is:inline type="application/json" set:html={JSON.stringify(index)} />
+  <div class="gauge" aria-hidden="true"><div class="gauge-bar"></div></div>
+  <p class="status"></p>
+  {continueButton && (
+    <a class="button continue" href="#">
+      <span class="label">Continuer</span>
+      <span class="detail"></span>
+    </a>
+  )}
+</div>
+
+<script>
+  import { readProgress, isCompleted, hasStarted, nextCourse, PROGRESS_UPDATED, type CourseIndexEntry } from "../scripts/progress";
+
+  function render() {
+    const p = readProgress();
+    for (const box of document.querySelectorAll<HTMLElement>(".book-progress")) {
+      const index: CourseIndexEntry[] = JSON.parse(box.querySelector("script")!.textContent!);
+      box.hidden = !hasStarted(p, index);
+      if (box.hidden) continue;
+      const done = index.filter((c) => isCompleted(p, c.k)).length;
+      box.querySelector<HTMLElement>(".gauge-bar")!.style.width = `${(done / index.length) * 100}%`;
+      box.querySelector(".status")!.textContent =
+        `${done}/${index.length} cours validés`;
+      const button = box.querySelector<HTMLAnchorElement>(".continue");
+      if (!button) continue;
+      const next = nextCourse(p, index);
+      button.hidden = !next;
+      if (next) {
+        button.href = next.u;
+        button.querySelector(".detail")!.textContent = `${next.n}. ${next.t}`;
+      }
+    }
+  }
+
+  render();
+  window.addEventListener(PROGRESS_UPDATED, render);
+</script>
+
+<style>
+  .book-progress { margin: 18px 0 0; }
+  .book-progress[hidden], .continue[hidden] { display: none; }
+  .gauge { height: 6px; background: var(--border); border-radius: 99px; overflow: hidden; }
+  .gauge-bar { height: 100%; width: 0; background: var(--text); border-radius: 99px; transition: width 0.4s ease; }
+  .status { margin: 8px 0 0; font: 600 0.9rem var(--sans); }
+  .continue { margin-top: 14px; width: 100%; flex-direction: column; gap: 2px; border: 0; }
+  .continue .label { font-weight: 600; }
+  .continue .detail { font: 400 0.82rem/1.3 var(--sans); opacity: 0.75; }
+  .continue .detail:empty { display: none; }
+</style>

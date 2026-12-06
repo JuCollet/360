@@ -1,0 +1,26 @@
+{
+  "number": 6,
+  "title": "Classes et objets",
+  "questions": [
+    {
+      "question": "Comment remplace-t-on en Java les paramètres optionnels et les valeurs par défaut d'un constructeur TypeScript ?",
+      "answer": "Par la surcharge des constructeurs : plusieurs constructeurs avec des paramètres différents, les versions courtes appelant la version complète avec `this(...)` et des valeurs par défaut. Quand les combinaisons deviennent nombreuses, on préfère des méthodes de fabrique statiques au nom explicite, ou le patron Builder."
+    },
+    {
+      "question": "Qu'est-ce qu'une méthode statique, et pourquoi en rencontre-t-on autant en Java ?",
+      "answer": "C'est une méthode qui appartient à la classe et s'appelle sans instance, comme `Math.max(a, b)`. Java n'ayant pas de fonctions libres, les méthodes statiques servent de fonctions utilitaires, regroupées dans des classes au constructeur privé, et de méthodes de fabrique comme `List.of` ou `LocalDate.of`, qui ont un nom explicite et peuvent valider ou réutiliser des instances."
+    },
+    {
+      "question": "Un champ `List<Ligne> lignes` est déclaré `final`. Peut-on ajouter un élément à cette liste ? Pourquoi ?",
+      "answer": "Oui. `final` garantit seulement que le champ est affecté une seule fois et désignera toujours la même liste, comme `const` en JavaScript. Il ne rend pas l'objet référencé immuable : la liste elle-même reste modifiable. Pour l'empêcher, il faut une liste immuable, par exemple créée avec `List.copyOf`."
+    },
+    {
+      "question": "Quelle différence y a-t-il entre le `private` de TypeScript et celui de Java ?",
+      "answer": "Le `private` de TypeScript n'existe qu'à la compilation : il disparaît dans le JavaScript produit, et le champ reste accessible à l'exécution. Le `private` de Java est inscrit dans le bytecode et appliqué par la JVM : un autre code ne peut pas y accéder, sauf par réflexion explicite."
+    },
+    {
+      "question": "Pourquoi déclare-t-on en général une classe imbriquée avec `static` ?",
+      "answer": "Une classe imbriquée sans `static`, dite classe interne, est liée à une instance de la classe englobante et garde une référence cachée vers elle, ce qui la rend dépendante de cette instance et peut retenir des objets en mémoire. Une classe imbriquée statique, ou un record imbriqué, est une classe indépendante simplement rangée dans une autre pour l'organisation."
+    }
+  ]
+}

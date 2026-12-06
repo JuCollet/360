@@ -1,0 +1,50 @@
+{
+  "number": 18,
+  "questions": [
+    {
+      "question": "Comment Spring Data JPA fournit-il une implémentation pour une simple interface qui étend `JpaRepository` ?",
+      "correct": "Il crée un bean proxy : opérations standard déléguées à `SimpleJpaRepository`, méthodes déclarées traduites en requêtes vérifiées au démarrage.",
+      "distractors": [
+        "Un processeur d'annotations génère une classe d'implémentation à la compilation, visible dans `target/generated-sources` et modifiable à la main.",
+        "Il exécute chaque appel en SQL brut construit à partir du nom de la méthode, sans aucune vérification avant le premier appel en production.",
+        "Il faut écrire une classe `ImplRepository` à côté de l'interface ; Spring Data se contente de l'enregistrer comme bean au démarrage."
+      ]
+    },
+    {
+      "question": "Quand préférer une `Slice` à une `Page` ?",
+      "correct": "Quand le total est inutile, comme pour un défilement infini : la `Slice` évite la requête de comptage en lisant un élément de plus.",
+      "distractors": [
+        "Quand on veut le nombre total de pages, que seule la `Slice` calcule avec précision grâce à une requête de comptage optimisée.",
+        "Quand la table est petite, car la `Slice` charge toute la table en mémoire avant de la découper en pages de taille fixe.",
+        "Quand le tri est nécessaire, la `Page` ne sachant pas trier les résultats autrement que par leur identifiant technique croissant."
+      ]
+    },
+    {
+      "question": "Quelles précautions faut-il prendre avec une méthode `@Modifying` ?",
+      "correct": "Elle contourne le contexte de persistance : `flushAutomatically` et `clearAutomatically`, transaction en écriture, ni version ni audit.",
+      "distractors": [
+        "Elle doit être appelée hors transaction, car elle ouvre la sienne ; et elle met à jour automatiquement les entités déjà chargées en mémoire.",
+        "Elle ne peut contenir que des `SELECT` ; toute requête de mise à jour doit passer par `save` pour déclencher le dirty checking d'Hibernate.",
+        "Elle incrémente la version de chaque ligne et déclenche l'audit ; la seule précaution est de la limiter à cent lignes par appel."
+      ]
+    },
+    {
+      "question": "Que fait réellement `save`, et quel piège pose un identifiant attribué par l'application ?",
+      "correct": "`persist` si l'entité paraît nouvelle, sinon `merge`, dont on garde le retour ; un identifiant attribué ajoute un `SELECT`.",
+      "distractors": [
+        "Il exécute toujours un `INSERT` immédiat ; un identifiant attribué provoque une erreur de clé dupliquée dès le deuxième appel de `save`.",
+        "Il exécute toujours un `UPDATE` ; un identifiant attribué est ignoré et remplacé par une valeur de séquence au moment du flush.",
+        "Il copie l'entité dans un cache sans toucher la base ; un identifiant attribué empêche l'entité d'être écrite au commit de la transaction."
+      ]
+    },
+    {
+      "question": "Pourquoi une projection est-elle souvent préférable au chargement d'entités pour un écran de liste ?",
+      "correct": "Elle ne lit que les colonnes utiles, hors du contexte de persistance, sans dirty checking ni N+1, et donne un DTO immuable.",
+      "distractors": [
+        "Parce qu'elle garde les entités en cache de second niveau, ce qui accélère les écrans de détail ouverts ensuite depuis la liste.",
+        "Parce qu'elle permet de modifier directement les résultats affichés, le dirty checking les enregistrant au commit de la transaction.",
+        "Parce qu'elle charge toutes les relations en une seule requête, ce qui évite d'avoir à choisir les colonnes nécessaires à l'écran."
+      ]
+    }
+  ]
+}

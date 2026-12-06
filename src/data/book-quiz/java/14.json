@@ -1,0 +1,26 @@
+{
+  "number": 14,
+  "title": "Annotations et réflexion",
+  "questions": [
+    {
+      "question": "Quelle est la différence fondamentale entre une annotation Java et un décorateur TypeScript ?",
+      "answer": "Un décorateur TypeScript est une fonction qui s'exécute et peut modifier ou envelopper ce qu'il décore. Une annotation Java est une métadonnée inerte : elle n'a aucun effet tant qu'aucun programme ne la lit, que ce soit le compilateur, un processeur d'annotations ou un framework par réflexion. Une classe annotée `@Service` sans Spring est une classe ordinaire."
+    },
+    {
+      "question": "À quoi servent les méta-annotations `@Retention` et `@Target` ?",
+      "answer": "`@Target` indique sur quels éléments l'annotation peut être posée : classe, méthode, champ, paramètre, composant de record. `@Retention` indique jusqu'où elle survit : `SOURCE`, seulement pour le compilateur ; `CLASS`, dans le bytecode mais invisible à l'exécution ; `RUNTIME`, lisible par réflexion pendant l'exécution, ce qui est nécessaire aux frameworks."
+    },
+    {
+      "question": "Qu'est-ce que la réflexion, et comment Spring l'utilise-t-il ?",
+      "answer": "C'est la capacité d'un programme à examiner et manipuler sa propre structure à l'exécution : lister les champs, méthodes et annotations d'une classe, créer des objets, appeler des méthodes. Spring parcourt les paquets au démarrage, repère par réflexion les classes annotées comme `@Service`, examine leurs constructeurs, crée les objets et leur fournit leurs dépendances."
+    },
+    {
+      "question": "Comment une annotation comme `@Transactional` peut-elle modifier le comportement d'une méthode si les annotations sont passives ?",
+      "answer": "Le framework lit l'annotation et crée un proxy, un objet qui s'intercale devant l'objet d'origine avec la même interface. Le proxy ouvre la transaction, appelle la vraie méthode, puis valide ou annule. Il est créé avec `java.lang.reflect.Proxy` pour une interface, ou par génération de bytecode pour une classe. Un appel interne à la classe ne passe pas par le proxy, ce qui explique que l'annotation soit alors ignorée."
+    },
+    {
+      "question": "Quels sont les inconvénients de la réflexion, et quelle alternative existe à la compilation ?",
+      "answer": "Elle est plus lente qu'un appel direct, déplace les erreurs de la compilation vers l'exécution, rend le code moins explicite, se heurte à l'encapsulation forte du JDK et complique la compilation native. Les processeurs d'annotations, comme MapStruct, lisent les annotations pendant la compilation et génèrent du code ordinaire, visible et vérifié par le compilateur."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "number": 30,
+  "title": "Cache avec @Cacheable",
+  "questions": [
+    {
+      "question": "Quelle est la différence entre `condition` et `unless` dans `@Cacheable` ?",
+      "answer": "`condition` est évaluée avant l'appel, sur les paramètres : si elle est fausse, le cache n'est ni lu ni alimenté. `unless` est évaluée après l'appel, sur le résultat `#result` : si elle est vraie, le résultat n'est pas mis en cache, par exemple une liste vide. `unless` n'est pas compatible avec `sync = true`."
+    },
+    {
+      "question": "Pourquoi le cache par défaut de Spring Boot ne convient-il pas à la production, et que lui préférer ?",
+      "answer": "Sans bibliothèque de cache, Spring Boot utilise des `ConcurrentHashMap` sans expiration ni limite de taille : les entrées s'accumulent indéfiniment et les données ne se corrigent jamais seules. On lui préfère Caffeine, avec une taille maximale, une expiration et des statistiques, ou Redis quand le cache doit être partagé entre instances."
+    },
+    {
+      "question": "Pourquoi ne faut-il pas mettre en cache des entités JPA, et que mettre en cache à la place ?",
+      "answer": "Une entité renvoyée par le cache est détachée : ses associations paresseuses lèvent une `LazyInitializationException`, ses proxies se sérialisent mal, et la sauvegarder peut écraser des données plus récentes. Avec un cache local, elle est en outre partagée et mutable. On met en cache des records ou des DTO immuables, construits dans la transaction avec les données nécessaires."
+    },
+    {
+      "question": "L'application tourne en trois instances avec Caffeine. Un administrateur modifie le prix d'un produit. Que voient les clients, et comment améliorer la situation ?",
+      "answer": "L'éviction ou la mise à jour n'a lieu que sur l'instance qui a traité la modification ; les deux autres servent l'ancien prix jusqu'à l'expiration de leur entrée. On peut raccourcir le TTL, passer à un cache distribué comme Redis, ou publier un événement de modification que chaque instance consomme pour évincer sa propre entrée."
+    },
+    {
+      "question": "Une API renvoie `Cache-Control: max-age=600` pour la fiche d'un produit, et le front appelle `invalidateQueries` après avoir modifié ce produit. Pourquoi la fiche affichée peut-elle rester ancienne, et que faire ?",
+      "answer": "TanStack Query relance bien la requête, mais le navigateur peut la servir depuis son cache HTTP pendant dix minutes sans contacter le serveur. Pour les données modifiables par l'utilisateur, on renvoie plutôt `no-cache` avec un `ETag` : le navigateur revalide à chaque fois et le serveur répond 304 si rien n'a changé. Les `max-age` longs sont réservés aux données publiques et stables."
+    }
+  ]
+}

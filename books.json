@@ -1,0 +1,51 @@
+{
+  "comment": "The books published on the site, in home page order. Adding a book only needs a new entry here, then the export (livre-360/outils/export_notion.py --livre <id>) and npm run import. The 360 book keeps its historical pipeline and URLs (layout: legacy).",
+  "books": [
+    {
+      "id": "360",
+      "layout": "legacy",
+      "title": "Le tour de l’IT",
+      "path": "/360/",
+      "notionDataSource": "b6a02643-b23a-4f46-a910-ea486c25a5ef",
+      "description": "Réseau, bases de données, sécurité, architecture, cloud, IA : 125 cours pour approfondir tout ce qui entoure le front-end.",
+      "next": "java"
+    },
+    {
+      "id": "java",
+      "layout": "book",
+      "title": "Apprendre Java",
+      "path": "/java/",
+      "notionDataSource": "42d8034c-b92f-8140-9994-000b63f9400f",
+      "description": "Le langage, ses collections, sa concurrence et son outillage, expliqués à partir de ce que l’on connaît déjà en TypeScript.",
+      "introduction": "Ce parcours présente Java à un développeur qui connaît déjà TypeScript : l’écosystème et ses outils, le langage comparé à TypeScript, les collections et le style fonctionnel, la concurrence, puis l’outillage et la qualité de code.",
+      "parts": [
+        "L'écosystème",
+        "Le langage vu depuis TypeScript",
+        "Collections et style fonctionnel",
+        "Concurrence",
+        "Outillage et qualité"
+      ],
+      "next": "spring-boot"
+    },
+    {
+      "id": "spring-boot",
+      "layout": "book",
+      "title": "Apprendre Spring Boot",
+      "path": "/spring-boot/",
+      "notionDataSource": "42d8034c-b92f-8185-99ca-000b4ee7dca7",
+      "description": "Injection de dépendances, API web, données, sécurité et mise en production : construire et comprendre une application Spring Boot.",
+      "introduction": "Ce parcours couvre Spring Boot de ses fondations à la production : le conteneur et l’auto-configuration, la construction d’une API web, l’accès aux données, l’architecture, la sécurité, les traitements au-delà du CRUD, puis les tests et l’exploitation.",
+      "prerequisite": "java",
+      "parts": [
+        "Les fondations",
+        "Construire une API web",
+        "Les données",
+        "Architecture",
+        "La sécurité",
+        "Au-delà du CRUD",
+        "Tests et production"
+      ],
+      "next": null
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "number": 6,
+  "title": "Proxies et AOP",
+  "questions": [
+    {
+      "question": "Comment une annotation comme `@Transactional`, qui ne contient aucun code, peut-elle ouvrir une transaction ?",
+      "answer": "Au démarrage, Spring détecte l'annotation et injecte à la place du bean un proxy du même type. Chaque appel passe par ce proxy, qui exécute une chaîne d'intercepteurs, dont `TransactionInterceptor` qui ouvre la transaction, délègue à la méthode réelle de la cible, puis valide ou annule au retour."
+    },
+    {
+      "question": "Quelle est la différence entre un proxy dynamique du JDK et une sous-classe générée, et lequel Spring Boot utilise-t-il par défaut ?",
+      "answer": "Le proxy JDK implémente des interfaces et ne peut se faire passer que pour une interface. La sous-classe générée, avec la copie de CGLIB intégrée à Spring, hérite de la classe cible et redéfinit ses méthodes. Spring Boot utilise par défaut la sous-classe, reconnaissable au suffixe `$$SpringCGLIB$$`, ce qui permet d'injecter un bean par sa classe concrète."
+    },
+    {
+      "question": "Expliquer le piège de l'auto-invocation à l'aide d'un exemple, et la solution recommandée.",
+      "answer": "Une méthode publique `facturerLot` appelle `this.facturer()`, annotée `@Transactional`, dans la même classe. L'appel interne vise directement la cible et ne traverse pas le proxy : aucune transaction n'est ouverte, sans aucun message. Il en va de même pour `@Cacheable` ou `@Async`. La solution recommandée est d'extraire `facturer` dans un autre bean injecté, ou de revoir sur quelle méthode placer l'annotation."
+    },
+    {
+      "question": "Définir aspect, pointcut, join point et advice, et donner l'équivalent front-end d'un advice `@Around`.",
+      "answer": "Un aspect regroupe une préoccupation transverse ; un join point est un point d'exécution interceptable, dans Spring l'exécution d'une méthode de bean ; un pointcut est une expression qui sélectionne des join points ; un advice est le code exécuté à ces points, avant, après ou autour. Un `@Around` équivaut à un middleware Express qui exécute du code avant et après l'appel à `next()`, ici `proceed()`."
+    },
+    {
+      "question": "Pourquoi une annotation `@Transactional` est-elle sans effet sur une méthode `private`, et pourquoi un service ne devrait-il pas être un record ?",
+      "answer": "Le proxy de classe est une sous-classe générée qui redéfinit les méthodes ; une méthode privée, comme une méthode `final` ou `static`, ne peut pas être redéfinie, donc pas interceptée. Un record est une classe `final` dont on ne peut pas créer de sous-classe : s'il avait besoin d'un proxy, Spring ne pourrait pas le créer. Les services s'écrivent donc comme des classes ordinaires non finales."
+    }
+  ]
+}

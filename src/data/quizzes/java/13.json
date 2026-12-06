@@ -1,0 +1,50 @@
+{
+  "number": 13,
+  "questions": [
+    {
+      "question": "Qu'apportent les expressions `switch` à flèches par rapport au `switch` classique ?",
+      "correct": "Elles produisent une valeur, n'enchaînent pas sur le cas suivant, regroupent plusieurs valeurs et sont exhaustives.",
+      "distractors": [
+        "Elles s'exécutent en parallèle sur plusieurs cœurs, ce qui accélère les `switch` qui comportent beaucoup de cas.",
+        "Elles autorisent le passage au cas suivant sans `break`, ce qui évite de répéter le même code dans plusieurs cas.",
+        "Elles acceptent n'importe quel objet sans vérification d'exhaustivité, le cas `default` étant ajouté par le compilateur."
+      ]
+    },
+    {
+      "question": "Pourquoi ne faut-il pas ajouter de `default` à un `switch` sur une interface scellée ?",
+      "correct": "Sans `default`, oublier une nouvelle variante devient une erreur de compilation au lieu d'un cas avalé en silence.",
+      "distractors": [
+        "Parce que le compilateur refuse tout `default` dans un `switch` à flèches, quel que soit le type sur lequel il porte.",
+        "Parce qu'un `default` rend le `switch` plus lent : la JVM doit alors tester chaque variante une par une à l'exécution.",
+        "Parce qu'un `default` empêche d'utiliser les record patterns dans les autres cas du même `switch`."
+      ]
+    },
+    {
+      "question": "Que fait le motif `case Carte(var numero, var expiration) ->` ?",
+      "correct": "Un record pattern : il vérifie que la valeur est une `Carte` puis la décompose en `numero` et `expiration`.",
+      "distractors": [
+        "Il crée un nouveau record `Carte` à partir des variables `numero` et `expiration` déclarées plus haut dans la méthode.",
+        "Il compare la valeur à une `Carte` dont le numéro et l'expiration sont nuls, comme un motif par défaut.",
+        "Il appelle le constructeur compact de `Carte` pour valider le numéro et l'expiration avant d'entrer dans le cas."
+      ]
+    },
+    {
+      "question": "Que sont les blocs de texte, et comment y insère-t-on des valeurs ?",
+      "correct": "Des chaînes multilignes entre trois guillemets, sans indentation ; sans interpolation, on utilise `formatted`.",
+      "distractors": [
+        "Des chaînes sur plusieurs lignes entre accents graves, qui interpolent directement les variables écrites `${nom}`.",
+        "Des commentaires de documentation lus par Javadoc ; on y insère des valeurs avec la balise `@value`.",
+        "Des fichiers de ressources chargés depuis le classpath ; on y insère des valeurs avec `getResourceAsStream`."
+      ]
+    },
+    {
+      "question": "Dans quels cas utiliser `var`, et où est-il interdit ?",
+      "correct": "Pour une variable locale au type évident ; interdit pour les champs, paramètres, types de retour et l'initialisation à `null`.",
+      "distractors": [
+        "Partout où le type est long à écrire, champs compris ; il rend la variable dynamiquement typée comme en JavaScript.",
+        "Pour les paramètres de méthode et les types de retour ; il est interdit pour les variables locales, où le type doit être explicite.",
+        "Pour les variables non initialisées que l'on remplira plus tard ; il est interdit après un `new`, où le type est déjà visible."
+      ]
+    }
+  ]
+}

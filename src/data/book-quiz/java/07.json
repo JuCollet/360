@@ -1,0 +1,26 @@
+{
+  "number": 7,
+  "title": "Interfaces, classes abstraites et héritage",
+  "questions": [
+    {
+      "question": "Quelles sont les principales différences entre une interface et une classe abstraite, et laquelle choisir par défaut ?",
+      "answer": "Une classe peut implémenter plusieurs interfaces mais n'hériter que d'une classe abstraite. Une interface n'a ni état ni constructeur et ne partage du code que par des méthodes par défaut ; une classe abstraite peut avoir des champs, des constructeurs et des méthodes complètes. On choisit une interface par défaut, et une classe abstraite seulement quand des implémentations partagent réellement de l'état et du code."
+    },
+    {
+      "question": "Pourquoi un service devrait-il dépendre d'une interface `Notificateur` plutôt que de la classe `NotificateurEmail` ?",
+      "answer": "Le service ne dépend alors que du contrat dont il a besoin, pas d'une technique particulière. On peut remplacer l'envoi de courriels par des SMS ou une file de messages sans le modifier, et dans les tests lui passer une implémentation factice qui enregistre les messages sans serveur. L'interface joue le rôle de port, et `NotificateurEmail` celui d'adapter, selon l'architecture ports et adapters."
+    },
+    {
+      "question": "À quoi sert l'annotation `@Override` ?",
+      "answer": "Elle indique qu'une méthode redéfinit une méthode d'une classe parente ou implémente une méthode d'une interface. Le compilateur vérifie alors qu'une telle méthode existe bien ; une faute dans le nom ou dans les paramètres, qui créerait sinon une nouvelle méthode sans rapport, devient une erreur de compilation."
+    },
+    {
+      "question": "Pourquoi recommande-t-on de préférer la composition à l'héritage ?",
+      "answer": "Une sous-classe dépend des détails internes de sa classe parente, et une modification du parent peut casser ses descendants sans qu'on s'en aperçoive : c'est le problème de la classe de base fragile. Java ne permet en plus qu'une seule classe parente. Avec la composition, on reçoit l'objet à réutiliser en champ et on lui délègue le travail, ce qui crée un couplage plus faible et plus explicite, comme on compose des composants en React au lieu de les faire hériter."
+    },
+    {
+      "question": "Qu'est-ce qu'une interface scellée, et quel avantage apporte-t-elle ?",
+      "answer": "C'est une interface déclarée `sealed` dont la clause `permits` liste les seuls sous-types autorisés, souvent des records. Le compilateur connaît toutes les variantes possibles : il peut vérifier qu'un `switch` les traite toutes et signaler les oublis quand on ajoute une variante. C'est l'équivalent Java d'une union discriminée en TypeScript."
+    }
+  ]
+}

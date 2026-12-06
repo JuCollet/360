@@ -1,0 +1,26 @@
+{
+  "number": 26,
+  "title": "Lombok",
+  "questions": [
+    {
+      "question": "En quoi Lombok va-t-il plus loin qu'un processeur d'annotations standard, et quelle conséquence cela a-t-il ?",
+      "answer": "Un processeur standard peut seulement générer de nouveaux fichiers ; Lombok modifie la classe en cours de compilation en utilisant des API internes du compilateur, ce qui lui permet d'ajouter des méthodes à la classe elle-même. La conséquence est une dépendance forte aux entrailles du JDK : chaque nouvelle version de Java peut demander une nouvelle version de Lombok."
+    },
+    {
+      "question": "Pourquoi `@RequiredArgsConstructor` est-il si courant dans les applications Spring ?",
+      "answer": "Il génère un constructeur qui reçoit tous les champs `final` (et ceux marqués `@NonNull`). En déclarant les dépendances d'un service comme champs `final`, on obtient automatiquement le constructeur que Spring utilise pour l'injection, sans l'écrire. Ajouter une dépendance revient à ajouter un champ."
+    },
+    {
+      "question": "Quels problèmes pose `@Data` sur une entité JPA ?",
+      "answer": "`equals` et `hashCode` dépendent de tous les champs, y compris l'identifiant attribué à la sauvegarde et des champs modifiables, ce qui casse l'usage dans les ensembles et les tables de hachage. `toString` parcourt les relations, ce qui déclenche des chargements inattendus et peut provoquer une `StackOverflowError` avec des relations bidirectionnelles. Les setters générés exposent aussi tout l'état."
+    },
+    {
+      "question": "Comment savoir précisément ce que Lombok a généré pour une classe ?",
+      "answer": "La vue Structure d'IntelliJ affiche les membres générés avec leurs signatures. Delombok, depuis l'IDE ou en ligne de commande, produit le code source équivalent sans annotations. Il faut aussi consulter un éventuel fichier `lombok.config`, qui peut modifier le comportement des annotations."
+    },
+    {
+      "question": "Dans un code neuf, quand préférer un record et quand Lombok reste-t-il pertinent ?",
+      "answer": "Le record convient aux données immuables : objets de valeur, objets de transfert, réponses d'API ; il fait partie du langage et ne dépend d'aucun outil. Lombok reste pertinent pour ce que les records ne couvrent pas : classes mutables comme les entités JPA, classes qui héritent d'une autre, builders pour de nombreux champs optionnels, constructeurs d'injection, si l'équipe a adopté Lombok."
+    }
+  ]
+}

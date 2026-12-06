@@ -1,0 +1,50 @@
+{
+  "number": 14,
+  "questions": [
+    {
+      "question": "Quelle est la différence fondamentale entre une annotation Java et un décorateur TypeScript ?",
+      "correct": "Le décorateur est une fonction qui s'exécute ; l'annotation est une métadonnée inerte, sans effet tant qu'un compilateur ou un framework ne la lit pas.",
+      "distractors": [
+        "L'annotation est une fonction exécutée au chargement de la classe ; le décorateur est une simple métadonnée lue par l'IDE.",
+        "Les deux sont identiques : `@Service` enveloppe la classe dans un proxy même sans framework, comme un décorateur.",
+        "L'annotation ne peut être posée que sur des méthodes, alors que le décorateur s'applique aussi aux classes et aux champs."
+      ]
+    },
+    {
+      "question": "À quoi servent les méta-annotations `@Retention` et `@Target` ?",
+      "correct": "`@Target` dit où poser l'annotation ; `@Retention` jusqu'où elle survit, `RUNTIME` pour la lire par réflexion.",
+      "distractors": [
+        "`@Target` désigne le framework qui lira l'annotation ; `@Retention` fixe combien de temps elle reste en cache mémoire.",
+        "`@Retention` dit sur quels éléments poser l'annotation ; `@Target` choisit la version de Java minimale requise.",
+        "`@Target` indique la classe qui implémente l'annotation ; `@Retention` empêche qu'elle soit héritée par les sous-classes."
+      ]
+    },
+    {
+      "question": "Qu'est-ce que la réflexion, et comment Spring l'utilise-t-il ?",
+      "correct": "Examiner et manipuler sa structure à l'exécution : Spring trouve ainsi les classes annotées et les instancie.",
+      "distractors": [
+        "Une copie de l'objet créée à chaque appel de méthode ; Spring s'en sert pour isoler les requêtes HTTP entre elles.",
+        "Un outil de compilation qui génère du code à partir des annotations ; Spring s'en sert pour produire ses classes au build.",
+        "Un mécanisme de journalisation des appels ; Spring s'en sert pour tracer les méthodes annotées `@Service`."
+      ]
+    },
+    {
+      "question": "Comment une annotation comme `@Transactional` peut-elle modifier le comportement d'une méthode si les annotations sont passives ?",
+      "correct": "Un proxy s'intercale, ouvre la transaction, appelle la méthode puis valide ou annule ; un appel interne l'évite.",
+      "distractors": [
+        "Le compilateur réécrit la méthode pour y insérer le code transactionnel, ce qui fonctionne aussi pour les appels internes.",
+        "La JVM lit l'annotation à chaque appel et ouvre la transaction elle-même, sans intervention de Spring.",
+        "L'annotation contient du code exécutable qui s'exécute avant la méthode, à la manière d'un décorateur TypeScript."
+      ]
+    },
+    {
+      "question": "Quels sont les inconvénients de la réflexion, et quelle alternative existe à la compilation ?",
+      "correct": "Lente, elle repousse les erreurs à l'exécution et gêne le natif ; MapStruct génère le code à la compilation.",
+      "distractors": [
+        "Elle oblige à écrire du code en double ; l'alternative est de désactiver les annotations avec `--no-annotations`.",
+        "Elle ne fonctionne qu'avec les records ; l'alternative est d'utiliser des classes anonymes pour chaque objet.",
+        "Elle est interdite depuis Java 17 ; l'alternative est de déclarer chaque bean à la main dans un fichier XML."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "number": 9,
+  "questions": [
+    {
+      "question": "Qu'est-ce que l'effacement de type, et quelles conséquences a-t-il ? En citer au moins deux.",
+      "correct": "Les génériques sont vérifiés à la compilation puis effacés : pas de `new T()` ni de `instanceof List<String>`, d'où `Class<T>`.",
+      "distractors": [
+        "Les génériques sont recompilés pour chaque type utilisé : `List<String>` et `List<Integer>` deviennent deux classes distinctes à l'exécution.",
+        "Les types sont conservés mais les valeurs `null` sont effacées : une `List<String>` ne peut plus contenir de `null` après compilation.",
+        "Le compilateur efface les génériques sans les vérifier : une `List<String>` accepte n'importe quel objet, même à la compilation."
+      ]
+    },
+    {
+      "question": "Pourquoi une `List<Integer>` n'est-elle pas acceptée là où une `List<Number>` est attendue ?",
+      "correct": "Les génériques sont invariants : sinon la méthode pourrait ajouter un `Double` dans une liste qui est en fait d'entiers.",
+      "distractors": [
+        "Parce que `Integer` n'hérite pas de `Number`, contrairement à `Double` et `Long` qui en héritent tous les deux.",
+        "Parce que les génériques sont covariants seulement pour les tableaux et les `Set`, jamais pour les implémentations de `List`.",
+        "Parce que l'autoboxing ne fonctionne pas sur les listes : il faudrait d'abord convertir chaque élément en `int` à la main."
+      ]
+    },
+    {
+      "question": "Que signifie la règle PECS ? Donner un exemple.",
+      "correct": "Producer Extends, Consumer Super : on lit dans `List<? extends Number>`, on écrit des `Integer` dans `List<? super Integer>`.",
+      "distractors": [
+        "Private Extends, Constructor Super : un champ privé s'étend avec `extends`, un constructeur appelle toujours `super`.",
+        "Producer Super, Consumer Extends : on lit dans `List<? super Number>`, on écrit des `Integer` dans `List<? extends Integer>`.",
+        "Parameter Equals Class Signature : un paramètre générique doit toujours porter exactement le même type que la classe."
+      ]
+    },
+    {
+      "question": "Pourquoi ne peut-on pas écrire `List<int>`, et quelle conséquence cela a-t-il ?",
+      "correct": "Les paramètres de type n'acceptent que des références : chaque `Integer` est un objet coûteux, d'où des types comme `IntStream`.",
+      "distractors": [
+        "Parce que `int` est un mot réservé aux tableaux ; la conséquence est qu'une liste ne peut contenir que des chaînes ou des objets métier.",
+        "Parce que `int` ne peut pas valoir `null` ; la conséquence est que `List<Integer>` est plus rapide que les tableaux d'`int`.",
+        "C'est possible depuis Java 21 ; la conséquence est surtout une incompatibilité avec les bibliothèques écrites avant cette version."
+      ]
+    },
+    {
+      "question": "Comment lire la signature `<R> Stream<R> map(Function<? super T, ? extends R> f)` ?",
+      "correct": "`map` produit un `Stream<R>` ; la fonction consomme des `T`, d'où `? super T`, et produit des `R`, d'où `? extends R`.",
+      "distractors": [
+        "`map` modifie le stream en place ; la fonction doit hériter de `T` et être un parent de `R`, ce qui impose une classe dédiée.",
+        "`map` produit un `Stream<T>` ; les wildcards indiquent que la fonction peut lever des exceptions vérifiées de type `T` ou `R`.",
+        "`map` produit une `List<R>` ; `? super T` signifie que la fonction doit être déclarée dans une classe parente de `T`."
+      ]
+    }
+  ]
+}

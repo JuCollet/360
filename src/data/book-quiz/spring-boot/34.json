@@ -1,0 +1,26 @@
+{
+  "number": 34,
+  "title": "Packaging et déploiement",
+  "questions": [
+    {
+      "question": "Pourquoi extraire le jar en couches avant de construire l'image Docker ?",
+      "answer": "Une image est un empilement de couches mises en cache. Le jar extrait sépare les dépendances, le chargeur, les dépendances en version instantanée et le code de l'application. Chaque répertoire devient une couche ; une modification du code ne reconstruit et ne transfère que la dernière, de petite taille, au lieu du fat jar entier. Le jar extrait démarre aussi un peu plus vite."
+    },
+    {
+      "question": "Quelles bonnes pratiques illustre le Dockerfile multi-étapes de la boutique ?",
+      "answer": "La construction se fait dans une étape avec JDK et Maven, l'exécution dans une image qui ne contient qu'un JRE et l'application extraite, ce qui réduit la taille et la surface d'attaque. Les dépendances sont téléchargées avant la copie des sources pour profiter du cache. Le processus tourne sous un utilisateur non root, et l'`ENTRYPOINT` en forme JSON fait de la JVM le processus principal, qui reçoit le signal d'arrêt."
+    },
+    {
+      "question": "Pourquoi régler `MaxRAMPercentage` dans un conteneur, et pourquoi ne pas le fixer à 100 ?",
+      "answer": "Par défaut, la JVM ne donne au tas que le quart de la mémoire disponible, ce qui gaspille la mémoire d'un conteneur dédié. On monte donc la proportion, typiquement entre 60 et 75 %. Il faut laisser de la place au metaspace, aux piles des threads, au cache de code et à la mémoire hors tas : au-delà de la limite, le noyau tue le conteneur sans erreur Java."
+    },
+    {
+      "question": "Comment les sondes Kubernetes et l'arrêt gracieux de Spring coopèrent-ils lors d'une mise à jour ?",
+      "answer": "La sonde de démarrage laisse le temps à l'application de démarrer, la readiness indique quand envoyer du trafic, la liveness quand redémarrer. À l'arrêt, une courte pause `preStop` laisse le temps au pod de sortir des points d'accès, puis Spring passe la readiness en refus, cesse d'accepter des requêtes et termine celles en cours. `terminationGracePeriodSeconds` doit couvrir l'ensemble, sinon le processus est tué."
+    },
+    {
+      "question": "Quelles précautions impose l'exécution de plusieurs instances d'un même service ?",
+      "answer": "L'application doit être sans état : sessions dans un stockage partagé ou authentification par jeton, fichiers dans un stockage objet, caches locaux tolérants au décalage. Les tâches planifiées doivent être protégées par un verrou partagé pour ne s'exécuter qu'une fois. Les migrations de schéma sont sérialisées par le verrou de Flyway mais doivent rester compatibles avec la version précédente, qui tourne encore pendant la mise à jour progressive."
+    }
+  ]
+}

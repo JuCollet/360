@@ -1,0 +1,26 @@
+{
+  "number": 26,
+  "title": "Sécurité par méthode, CSRF et CORS",
+  "questions": [
+    {
+      "question": "Pourquoi la sécurité par méthode complète-t-elle utilement les règles d'URL ?",
+      "answer": "Les règles d'URL ne voient que le chemin et la méthode HTTP, et ne protègent que les appels qui passent par la chaîne de filtres. La sécurité par méthode protège un bean quel que soit son appelant, contrôleur, listener ou tâche planifiée, et peut fonder sa décision sur les paramètres, la valeur renvoyée ou un bean d'autorisation, par exemple pour vérifier la propriété d'une ressource."
+    },
+    {
+      "question": "Dans quelles situations une annotation `@PreAuthorize` est-elle silencieusement ignorée, et pourquoi ?",
+      "answer": "Elle repose sur un proxy qui entoure le bean. Elle est ignorée lors d'un appel interne à la même classe, qui passe par `this` et non par le proxy, sur une méthode privée, que le proxy ne peut pas intercepter, et sur un objet créé avec `new`, hors du conteneur. On place alors la méthode protégée dans un autre bean et l'on vérifie les refus par des tests."
+    },
+    {
+      "question": "Pourquoi une attaque CSRF fonctionne-t-elle avec un cookie de session mais pas avec un jeton Bearer ?",
+      "answer": "Le navigateur joint automatiquement les cookies à toute requête vers leur domaine, même déclenchée par une page malveillante d'un autre site, qui peut ainsi agir au nom de la victime sans lire la réponse. Un jeton Bearer doit être ajouté explicitement par le code JavaScript de l'application, et la page malveillante ne le connaît pas. C'est pourquoi une API purement Bearer peut désactiver CSRF."
+    },
+    {
+      "question": "Comment une SPA qui utilise un cookie de session transmet-elle le jeton CSRF attendu par Spring Security ?",
+      "answer": "Le serveur dépose le jeton dans un cookie `XSRF-TOKEN` lisible par JavaScript, grâce à `CookieCsrfTokenRepository.withHttpOnlyFalse()`, et la SPA le recopie dans l'en-tête `X-XSRF-TOKEN` de chaque requête modifiante. axios le fait automatiquement pour les requêtes de même origine, avec `fetch` on l'écrit soi-même. Une page d'une autre origine ne peut pas lire ce cookie, donc pas forger l'en-tête."
+    },
+    {
+      "question": "Pourquoi une requête préliminaire CORS peut-elle échouer avec Spring Security, et comment l'éviter ?",
+      "answer": "La requête `OPTIONS` envoyée par le navigateur ne porte ni cookie ni en-tête `Authorization`. Si la chaîne de sécurité exige une authentification avant de traiter CORS, elle répond 401 sans en-têtes CORS, et le navigateur signale une erreur CORS. On active CORS dans Spring Security avec `cors(...)` et un bean `CorsConfigurationSource`, ce qui place le `CorsFilter` avant l'authentification."
+    }
+  ]
+}

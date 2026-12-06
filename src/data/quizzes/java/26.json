@@ -1,0 +1,50 @@
+{
+  "number": 26,
+  "questions": [
+    {
+      "question": "En quoi Lombok va-t-il plus loin qu'un processeur d'annotations standard, et quelle conséquence cela a-t-il ?",
+      "correct": "Il modifie la classe pendant la compilation via des API internes du compilateur ; il dépend donc des versions du JDK.",
+      "distractors": [
+        "Il génère des fichiers sources à côté de la classe, comme tout processeur ; il faut donc versionner ces fichiers dans Git.",
+        "Il ajoute les méthodes à l'exécution par réflexion ; la conséquence est un démarrage de l'application plus lent.",
+        "Il réécrit le bytecode après la compilation ; la conséquence est qu'il ne fonctionne qu'avec Maven, pas avec Gradle."
+      ]
+    },
+    {
+      "question": "Pourquoi `@RequiredArgsConstructor` est-il si courant dans les applications Spring ?",
+      "correct": "Il génère un constructeur pour tous les champs `final`, celui que Spring utilise pour l'injection : ajouter une dépendance revient à ajouter un champ.",
+      "distractors": [
+        "Il marque la classe comme un bean Spring, ce qui évite d'ajouter l'annotation `@Service` ou `@Component`.",
+        "Il génère un constructeur sans argument, exigé par Spring pour créer les beans par réflexion.",
+        "Il rend tous les champs obligatoires dans la configuration, et Spring refuse de démarrer s'il en manque un."
+      ]
+    },
+    {
+      "question": "Quels problèmes pose `@Data` sur une entité JPA ?",
+      "correct": "`equals`/`hashCode` sur des champs modifiables, `toString` qui charge les relations, setters ouverts.",
+      "distractors": [
+        "`@Data` rend l'entité immuable, ce qui empêche Hibernate de renseigner les champs lors du chargement.",
+        "`@Data` supprime le constructeur sans argument, ce qui empêche JPA de créer l'entité à partir d'une ligne.",
+        "`@Data` génère des getters qui contournent le cache de premier niveau, ce qui multiplie les requêtes SQL."
+      ]
+    },
+    {
+      "question": "Comment savoir précisément ce que Lombok a généré pour une classe ?",
+      "correct": "Avec la vue Structure de l'IDE ou delombok, sans oublier un éventuel `lombok.config`.",
+      "distractors": [
+        "En lisant la documentation de chaque annotation : le code généré est toujours identique d'un projet à l'autre.",
+        "En ouvrant le dossier `target/generated-sources`, où Lombok écrit les fichiers Java complets de chaque classe.",
+        "En lançant l'application avec `-verbose:lombok`, qui affiche les méthodes générées au démarrage."
+      ]
+    },
+    {
+      "question": "Dans un code neuf, quand préférer un record et quand Lombok reste-t-il pertinent ?",
+      "correct": "Le record pour les données immuables, sans outil ; Lombok pour ce qu'il ne couvre pas : classes mutables comme les entités, héritage, builders, constructeurs d'injection.",
+      "distractors": [
+        "Le record pour les entités JPA, qu'il rend immuables ; Lombok pour les objets de transfert des API.",
+        "Toujours le record, car Lombok n'est plus compatible avec les versions récentes de Java.",
+        "Toujours Lombok, car les records ne peuvent pas avoir de méthodes ni implémenter d'interfaces."
+      ]
+    }
+  ]
+}

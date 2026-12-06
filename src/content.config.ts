@@ -11,4 +11,16 @@ const courses = defineCollection({
   }),
 });
 
-export const collections = { courses };
+// Chapters of the other books (books.json, layout "book"): src/content/chapters/<book>/NN-slug.md
+const chapters = defineCollection({
+  loader: glob({ pattern: "*/*.md", base: "./src/content/chapters" }),
+  schema: z.object({
+    book: z.string(),
+    number: z.number(),
+    title: z.string(),
+    goal: z.string(),
+    part: z.string(),
+  }),
+});
+
+export const collections = { courses, chapters };

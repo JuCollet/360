@@ -1,0 +1,26 @@
+{
+  "number": 10,
+  "title": "null, Optional et null-safety",
+  "questions": [
+    {
+      "question": "Comment écrire en Java l'équivalent de `client?.adresse?.ville ?? \"Inconnue\"` ?",
+      "answer": "Avec `Optional` : `Optional.ofNullable(client).map(Client::adresse).map(Adresse::ville).orElse(\"Inconnue\")`. Chaque `map` ne s'applique que si la valeur est présente, et un résultat nul donne un `Optional` vide ; `orElse` fournit la valeur par défaut. Si la méthode qui fournit le client renvoie déjà un `Optional`, on part directement de celui-ci."
+    },
+    {
+      "question": "Quelle différence y a-t-il entre `orElse` et `orElseGet`, et pourquoi faut-il éviter `get()` ?",
+      "answer": "`orElse(valeur)` évalue toujours son argument, même quand l'`Optional` contient une valeur ; `orElseGet(fournisseur)` ne calcule la valeur par défaut que si nécessaire, ce qui compte quand le calcul est coûteux. `get()` lève une exception si l'`Optional` est vide : l'appeler sans vérifier réintroduit le problème. On utilise `orElseThrow()`, qui exprime explicitement l'intention."
+    },
+    {
+      "question": "Où utiliser `Optional`, et où ne pas l'utiliser ?",
+      "answer": "Comme type de retour d'une méthode qui peut ne rien trouver, comme `findById` ou `findFirst`. On ne l'utilise pas en champ, ni en paramètre de méthode, où une surcharge ou un paramètre nullable conviennent mieux, ni pour une collection, qui doit simplement être vide. Une méthode qui renvoie un `Optional` ne doit jamais renvoyer `null`."
+    },
+    {
+      "question": "Que fait l'annotation `@NullMarked` de JSpecify, et quel outil faut-il pour en tirer parti ?",
+      "answer": "Posée sur un paquet ou une classe, elle rend tous les types non nuls par défaut : seuls ceux annotés `@Nullable` peuvent valoir `null`, comme dans TypeScript strict. Les annotations n'ont aucun effet à l'exécution : l'IDE les utilise pour avertir, et un analyseur comme NullAway, branché sur le compilateur, fait échouer le build en cas d'usage dangereux d'une valeur nullable."
+    },
+    {
+      "question": "Citer trois pratiques de conception qui réduisent les risques de `NullPointerException`.",
+      "answer": "Valider les paramètres aux frontières, par exemple avec `Objects.requireNonNull` dans les constructeurs, pour que tout objet construit soit complet ; renvoyer des collections vides plutôt que `null` ; utiliser des valeurs par défaut explicites, comme une constante d'enum ou un objet nul ; et renvoyer `Optional` pour les recherches qui peuvent échouer."
+    }
+  ]
+}

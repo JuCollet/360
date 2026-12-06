@@ -1,0 +1,150 @@
+---
+// Lesson page shared by every book: course text, quiz call, neighbours and, at the end of a book,
+// the button that leads to the next book.
+import Base from "../layouts/Base.astro";
+import { bookById, type Book, type Lesson } from "../lib/library";
+import { frenchTypography } from "../lib/french-typography.mjs";
+
+interface Props {
+  book: Book;
+  lesson: Lesson;
+  eyebrow: string;
+  glossaryUrl: string;
+}
+const { book, lesson, eyebrow, glossaryUrl } = Astro.props;
+const { number, title, goal } = lesson;
+const i = book.lessons.findIndex((l) => l.key === lesson.key);
+const previous = book.lessons[i - 1];
+const next = book.lessons[i + 1];
+const nextBook = !next && book.next ? bookById(book.next) : null;
+---
+<Base title={title} description={goal} breadcrumb={{ label: lesson.partName, href: lesson.partUrl }} glossary={glossaryUrl}>
+  <main class="container">
+    <header class="page-header">
+      <p class="eyebrow">{eyebrow}</p>
+      <h1 class="title">{frenchTypography(title)}</h1>
+      <p class="goal">{frenchTypography(goal)}</p>
+    </header>
+
+    <article class="prose" data-key={lesson.key}>
+      <slot />
+    </article>
+
+    <section class="quiz-call" aria-labelledby="quiz-call-title">
+      <h2 id="quiz-call-title" class="visually-hidden">Valider ce cours</h2>
+      <p class="status" id="quiz-status">5 questions à choix multiple. 4 bonnes réponses valident le cours.</p>
+      <a class="button full" id="quiz-button" href={lesson.quizUrl}>Répondre au quiz</a>
+    </section>
+
+    {nextBook && (
+      <a class="next-book" href={nextBook.path}>
+        <span>Fin du parcours « {book.title} »</span>
+        Continuer avec {nextBook.title.replace(/^Apprendre /, "")}
+      </a>
+    )}
+
+    <nav class="neighbours" aria-label="Voisins">
+      {previous ? <a href={previous.url} class="neighbour"><span>← Précédent</span>{previous.number}. {previous.title}</a> : <span />}
+      {next && <a href={next.url} class="neighbour end"><span>Suivant →</span>{next.number}. {next.title}</a>}
+    </nav>
+  </main>
+
+  <script>
+    import { readProgress, markOpened, PROGRESS_UPDATED } from "../scripts/progress";
+    const key = document.querySelector<HTMLElement>(".prose")!.dataset.key!;
+
+    function render() {
+      const completed = readProgress().completed[key];
+      if (!completed) return;
+      document.getElementById("quiz-status")!.innerHTML = `<strong class="success">✓ Cours validé</strong> avec ${completed.score}/5.`;
+      const button = document.getElementById("quiz-button")!;
+      button.textContent = "Refaire le quiz";
+      button.classList.add("secondary");
+    }
+
+    markOpened(key);
+    render();
+    window.addEventListener(PROGRESS_UPDATED, render);
+  </script>
+
+  <style>
+    .page-header { padding: 32px 0 8px; }
+    .eyebrow { font: 600 0.78rem var(--sans); text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin: 0 0 10px; }
+    .title { font: 700 clamp(1.8rem, 7.5vw, 2.5rem)/1.15 var(--serif); margin: 0; overflow-wrap: anywhere; }
+    .goal { font: 1rem/1.5 var(--sans); color: var(--text-muted); margin: 12px 0 0; }
+
+    .quiz-call {
+      margin: 48px 0 0; padding: 20px; border-radius: 16px;
+      background: var(--bg); border: 1px solid var(--border);
+    }
+    .quiz-call .status { margin: 0 0 14px; font-size: 0.95rem; color: var(--text-muted); }
+    .quiz-call .button { border: 0; }
+    .quiz-call .button.secondary { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+    .quiz-call :global(.success) { color: var(--success); }
+
+    .next-book {
+      display: grid; gap: 4px; margin-top: 16px; padding: 18px 20px; border-radius: 16px;
+      background: var(--black); color: var(--white); text-decoration: none;
+      font: 700 1.2rem/1.3 var(--serif); transition: transform 0.12s ease;
+    }
+    .next-book span { font: 600 0.75rem var(--sans); text-transform: uppercase; letter-spacing: 0.08em; color: #9a9a9a; }
+    .next-book:active { transform: scale(0.98); }
+    @media (hover: hover) { .next-book:hover { transform: translateY(-2px); } }
+
+    .neighbours { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 32px; }
+    .neighbour {
+      display: grid; gap: 4px; padding: 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+      text-decoration: none; font-size: 0.88rem; line-height: 1.3;
+    }
+    .neighbour span { font-size: 0.75rem; color: var(--text-muted); }
+    .neighbour.end { text-align: right; }
+
+    /* Course text */
+    .prose { font-family: var(--serif); font-size: 1.1rem; line-height: 1.7; overflow-wrap: break-word; hyphens: auto; }
+    .prose :global(p) { margin: 0 0 1.1em; }
+    .prose :global(h2) { font: 700 1.4rem/1.3 var(--serif); margin: 2em 0 0.6em; hyphens: manual; }
+    .prose :global(h3) { font: 700 1.15rem/1.35 var(--serif); margin: 1.8em 0 0.5em; }
+    .prose :global(strong) { font-weight: 650; }
+    .prose :global(ul), .prose :global(ol) { padding-left: 1.3em; margin: 0 0 1.1em; }
+    .prose :global(li) { margin: 0.3em 0; }
+    .prose :global(blockquote) {
+      margin: 1.2em 0; padding: 0.2em 0 0.2em 1em; border-left: 3px solid var(--border); color: var(--text-muted);
+    }
+    .prose :global(:not(pre) > code) {
+      font-family: var(--code); font-size: 0.84em; background: var(--code-bg);
+      padding: 0.1em 0.3em; border-radius: 4px; hyphens: none; overflow-wrap: anywhere;
+    }
+    .prose :global(pre) {
+      font-family: var(--code); font-size: 0.82rem; line-height: 1.55;
+      background: var(--code-bg) !important; border: 1px solid var(--border);
+      padding: 14px 16px; margin: 1.3em -16px; overflow-x: auto; hyphens: none;
+      border-left: 0; border-right: 0; border-radius: 0;
+    }
+    @media (min-width: 720px) {
+      .prose :global(pre) { margin: 1.3em 0; border: 1px solid var(--border); border-radius: 10px; }
+    }
+    .prose :global(pre span) { color: var(--shiki-light); }
+    @media (prefers-color-scheme: dark) {
+      .prose :global(pre span) { color: var(--shiki-dark); }
+    }
+    .prose :global(aside.key-takeaways) {
+      margin: 2.4em 0 0; padding: 18px 20px; border-radius: 14px;
+      background: var(--bg); border: 1px solid var(--border);
+      font-size: 1.02rem; line-height: 1.6;
+    }
+    .prose :global(aside.key-takeaways::before) {
+      content: "À retenir"; display: block; margin-bottom: 8px;
+      font: 700 0.78rem var(--sans); text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted);
+    }
+    .prose :global(aside.key-takeaways p:last-child) { margin-bottom: 0; }
+    /* Wide tables scroll horizontally instead of widening the page. */
+    .prose :global(table) {
+      display: block; overflow-x: auto; max-width: 100%; margin: 1.3em 0;
+      border-collapse: collapse; font: 0.88rem/1.45 var(--sans); hyphens: none;
+    }
+    .prose :global(th), .prose :global(td) { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+    .prose :global(th) { font-weight: 650; border-bottom-width: 2px; white-space: nowrap; }
+    .prose :global(td code) { overflow-wrap: normal; white-space: nowrap; }
+
+  </style>
+</Base>

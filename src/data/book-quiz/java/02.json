@@ -1,0 +1,26 @@
+{
+  "number": 2,
+  "title": "Les versions de Java",
+  "questions": [
+    {
+      "question": "Qu'est-ce qu'une version LTS de Java, à quel rythme sortent-elles, et pourquoi les utilise-t-on en entreprise ?",
+      "answer": "Une LTS est une version maintenue pendant plusieurs années, avec des correctifs de sécurité, alors que les autres versions ne sont suivies que six mois. Java sort une version tous les six mois et une LTS tous les deux ans depuis Java 17 : 17, 21, 25, puis 29. En entreprise, on veut une plateforme stable et corrigée longtemps, sans devoir migrer tous les six mois, d'où le choix d'une LTS, comme on choisit une version LTS de Node.js."
+    },
+    {
+      "question": "Pourquoi Java 8 est-il considéré comme une rupture, et qu'a-t-il apporté ?",
+      "answer": "Java 8 a introduit les lambdas et références de méthodes, l'API Stream, `Optional`, la nouvelle API de dates `java.time` et les méthodes par défaut dans les interfaces. Il a fait entrer le style fonctionnel dans Java et changé profondément la manière d'écrire du code. Il est resté très répandu longtemps, d'où le nombre de projets écrits dans ce style ou plus ancien."
+    },
+    {
+      "question": "Comment reconnaître rapidement qu'un code Java est moderne ? Donner au moins trois indices.",
+      "answer": "Par exemple des records au lieu de classes avec getters, `equals` et `hashCode` ; des lambdas et des streams avec `toList()` au lieu de classes anonymes et de boucles avec index ; `var` ; `switch` à flèches et pattern matching ; `instanceof` qui déclare directement une variable ; `java.time` au lieu de `Date` ; des imports `jakarta.*` au lieu de `javax.*` pour les API serveur."
+    },
+    {
+      "question": "Qu'est-ce qu'une fonctionnalité en préversion, et peut-on l'utiliser en production ?",
+      "answer": "C'est une fonctionnalité complète mais dont l'API peut encore changer, livrée pour recueillir des retours avant sa finalisation. Elle doit être activée avec `--enable-preview` à la compilation et à l'exécution. On l'évite en production, car elle peut être modifiée ou retirée dans la version suivante, ce qui obligerait à réécrire le code."
+    },
+    {
+      "question": "Pourquoi trouve-t-on tantôt `javax.persistence`, tantôt `jakarta.persistence`, et faut-il remplacer tous les `javax` par `jakarta` ?",
+      "answer": "Les spécifications Java EE ont été transférées à la fondation Eclipse et renommées Jakarta EE ; à partir de Jakarta EE 9, leurs paquets sont passés de `javax.*` à `jakarta.*`. `javax.persistence` signale donc un code ancien, comme une application Spring Boot 2. Mais seuls les paquets issus de Java EE ont changé : des paquets du JDK comme `javax.crypto` ou `javax.sql` gardent leur nom."
+    }
+  ]
+}

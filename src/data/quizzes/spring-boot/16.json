@@ -1,0 +1,50 @@
+{
+  "number": 16,
+  "questions": [
+    {
+      "question": "Quelle est la différence entre JPA et Hibernate ?",
+      "correct": "JPA, devenu Jakarta Persistence, est une spécification ; Hibernate en est l'implémentation utilisée par défaut par Spring Boot.",
+      "distractors": [
+        "Hibernate est la spécification et JPA son implémentation de référence, que Spring Boot remplace par EclipseLink depuis la version 3.",
+        "JPA sert aux bases relationnelles et Hibernate aux bases NoSQL ; Spring Boot choisit l'un ou l'autre selon le pilote présent.",
+        "Ce sont deux bibliothèques concurrentes et incompatibles : un projet qui utilise les annotations JPA ne peut pas utiliser Hibernate."
+      ]
+    },
+    {
+      "question": "Pourquoi la stratégie `SEQUENCE` est-elle souvent préférable à `IDENTITY` avec Hibernate ?",
+      "correct": "Avec `IDENTITY`, l'`INSERT` part tout de suite et empêche les lots ; `SEQUENCE` connaît l'identifiant avant et en réserve plusieurs à la fois.",
+      "distractors": [
+        "Parce que `IDENTITY` produit des identifiants aléatoires non triés, alors que `SEQUENCE` garantit des identifiants consécutifs sans aucun trou.",
+        "Parce que `IDENTITY` n'existe pas dans PostgreSQL, qui ne connaît que les séquences, et lève une erreur dès le premier `INSERT`.",
+        "Parce que `SEQUENCE` génère l'identifiant côté Java sans aucun appel à la base, ce qui rend chaque insertion totalement indépendante."
+      ]
+    },
+    {
+      "question": "Pourquoi une entité JPA ne peut-elle pas être un record, et pourquoi son constructeur sans argument est-il protégé ?",
+      "correct": "Hibernate crée l'objet vide, remplit ses champs et en fait des sous-classes proxies : un record est final et immuable. Protégé, il évite les entités incomplètes.",
+      "distractors": [
+        "Parce que les records ne peuvent pas porter d'annotations ; le constructeur est protégé pour que seuls les tests puissent l'appeler.",
+        "Parce qu'un record ne peut pas avoir d'identifiant ; le constructeur est protégé car Hibernate exige qu'aucune méthode ne soit publique.",
+        "Parce que les records sont trop lents à sérialiser ; le constructeur est protégé pour empêcher Jackson de créer l'entité depuis le JSON."
+      ]
+    },
+    {
+      "question": "Une méthode transactionnelle charge une commande avec `find`, modifie son statut et se termine sans appeler aucune méthode d'enregistrement. Que se passe-t-il ?",
+      "correct": "L'entité est gérée : au flush du commit, le dirty checking détecte le changement et génère un `UPDATE`. Détachée, elle n'aurait rien changé.",
+      "distractors": [
+        "Rien n'est enregistré : sans appel explicite à `save`, Hibernate ignore toute modification faite sur une entité, même chargée dans la transaction.",
+        "Hibernate lève une exception au commit, car une entité modifiée sans `save` est considérée comme un état incohérent du contexte de persistance.",
+        "La modification est enregistrée immédiatement au moment de l'affectation du statut, avant même la fin de la méthode transactionnelle."
+      ]
+    },
+    {
+      "question": "Pourquoi désactiver `spring.jpa.open-in-view` ?",
+      "correct": "Il garde l'`EntityManager` ouvert toute la requête et masque les requêtes tardives, dont le N+1, en retenant parfois une connexion.",
+      "distractors": [
+        "Parce qu'il expose la base de données sur un port HTTP public, consultable depuis n'importe quel navigateur sans aucune authentification.",
+        "Parce qu'il désactive le chargement différé, ce qui charge systématiquement toutes les relations de chaque entité dès la première requête.",
+        "Parce qu'il ferme la transaction avant le contrôleur, ce qui empêche d'enregistrer les modifications faites dans les services métier."
+      ]
+    }
+  ]
+}

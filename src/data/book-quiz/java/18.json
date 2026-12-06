@@ -1,0 +1,26 @@
+{
+  "number": 18,
+  "title": "Dates et heures avec java.time",
+  "questions": [
+    {
+      "question": "Pourquoi `SimpleDateFormat` déclaré en constante statique pose-t-il problème dans une application serveur, et que faire à la place ?",
+      "answer": "`SimpleDateFormat` conserve un état interne pendant le formatage et n'est pas sûr entre fils d'exécution. Partagé entre plusieurs requêtes simultanées, il produit des résultats corrompus de façon aléatoire. On le remplace par `DateTimeFormatter` de `java.time`, immuable et sûr entre fils, qu'on peut déclarer en constante."
+    },
+    {
+      "question": "Quel type `java.time` choisir pour une date de naissance, pour l'heure de réception d'un paiement, et pour un rendez-vous dans six mois à Bruxelles ?",
+      "answer": "`LocalDate` pour la date de naissance, qui est une date de calendrier sans heure. `Instant` pour la réception du paiement, qui est un moment absolu. Pour le rendez-vous, un `ZonedDateTime`, ou en stockage la date et l'heure locales accompagnées de l'identifiant `Europe/Brussels`, car les règles du fuseau pourraient changer avant la date."
+    },
+    {
+      "question": "Le samedi 28 mars 2026 à midi à Bruxelles, quelle différence y a-t-il entre `plusDays(1)` et `plus(Duration.ofHours(24))` ?",
+      "answer": "La nuit suivante, on passe à l'heure d'été et la journée ne dure que 23 heures. `plusDays(1)` conserve l'heure murale et donne le dimanche à 12 h, soit 23 heures plus tard. `plus(Duration.ofHours(24))` ajoute 24 heures exactes et donne le dimanche à 13 h."
+    },
+    {
+      "question": "Comment tester une méthode qui détermine si une facture est en retard par rapport à la date du jour ?",
+      "answer": "On ne fait pas appeler `LocalDate.now()` sans argument à la méthode. On injecte une `Clock` dans la classe, par son constructeur, et on appelle `LocalDate.now(clock)`. En production on fournit `Clock.system(...)`, et en test `Clock.fixed(...)` avec un instant choisi, ce qui rend le test déterministe."
+    },
+    {
+      "question": "Pourquoi une date d'échéance envoyée sous la forme `\"2026-12-05T00:00:00Z\"` peut-elle s'afficher le 4 décembre côté front-end, et comment l'éviter ?",
+      "answer": "La date a été convertie en un instant à minuit UTC ; affichée dans un fuseau en retard sur UTC, elle tombe la veille. Une date de calendrier doit rester un `LocalDate` côté Java et voyager en `\"2026-12-05\"`, sans heure ni fuseau. Côté front-end, on évite de la transformer en `Date`, qui l'interpréterait aussi en UTC."
+    }
+  ]
+}

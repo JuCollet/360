@@ -1,0 +1,50 @@
+{
+  "number": 3,
+  "questions": [
+    {
+      "question": "Comment une bibliothèque est-elle identifiée dans l'écosystème Java, et où sont stockées les bibliothèques téléchargées ?",
+      "correct": "Par `groupId`, `artifactId` et `version` ; elle est rangée une seule fois dans un cache local partagé, `~/.m2/repository`.",
+      "distractors": [
+        "Par son nom de paquet Java et une empreinte SHA ; elle est copiée dans un dossier `lib` à la racine de chaque projet, comme `node_modules`.",
+        "Par son URL sur GitHub et un numéro de commit ; elle est recompilée à chaque build dans le dossier `target` du projet qui l'utilise.",
+        "Par le nom de sa classe principale et sa licence ; elle est installée globalement dans le JDK, qui la partage entre toutes les applications."
+      ]
+    },
+    {
+      "question": "Pourquoi un projet Java ne peut-il utiliser qu'une seule version d'une bibliothèque, et quel symptôme provoque un conflit de versions ?",
+      "correct": "Une classe n'existe qu'une fois sur le classpath : une seule version est retenue, et le conflit éclate à l'exécution.",
+      "distractors": [
+        "Le compilateur refuse deux versions de la même bibliothèque : le conflit apparaît toujours à la compilation, sous forme d'erreur de syntaxe.",
+        "Maven télécharge chaque version dans son propre dossier : le conflit ne survient que si deux bibliothèques ont exactement le même `artifactId`.",
+        "La JVM charge chaque version dans un espace isolé comme les `node_modules` imbriqués : un conflit se traduit seulement par plus de mémoire."
+      ]
+    },
+    {
+      "question": "Qu'est-ce qu'un BOM et quel problème résout-il ?",
+      "correct": "Un POM spécial qui liste des versions compatibles ; importé, il permet de déclarer les dépendances sans version et évite d'assortir les versions à la main.",
+      "distractors": [
+        "Un fichier qui fige la version exacte de chaque dépendance transitive après un build, comme `package-lock.json`, pour des builds reproductibles.",
+        "Un plugin Maven qui met automatiquement à jour toutes les dépendances vers leur dernière version disponible à chaque compilation.",
+        "Une archive qui regroupe toutes les dépendances d'un projet dans un seul fichier, pour éviter de les télécharger depuis Maven Central."
+      ]
+    },
+    {
+      "question": "Que se passe-t-il quand on lance `mvn package`, et quel rôle jouent les plugins ?",
+      "correct": "Toutes les phases jusqu'à `package`, compilation et tests compris ; ce sont les goals des plugins rattachés qui travaillent.",
+      "distractors": [
+        "Maven exécute seulement la phase `package`, sans compiler ni tester ; les plugins ne servent qu'à publier l'archive sur un dépôt distant.",
+        "Maven compile puis lance l'application ; les plugins sont des bibliothèques ajoutées au classpath de l'application pendant son exécution.",
+        "Chaque phase contient elle-même sa logique de compilation et de test ; les plugins ne font qu'ajouter des messages au journal du build."
+      ]
+    },
+    {
+      "question": "À quoi sert le wrapper `mvnw` ou `gradlew`, et pourquoi faut-il l'utiliser ?",
+      "correct": "Un script versionné qui télécharge une version précise de Maven ou Gradle : postes et CI utilisent le même outil.",
+      "distractors": [
+        "Un script qui installe globalement la dernière version de Maven ou Gradle, pour que chaque développeur profite des correctifs les plus récents.",
+        "Un raccourci vers le JDK du projet : il choisit la bonne version de Java, mais utilise l'outil de build installé sur chaque machine.",
+        "Un script qui met en cache les dépendances dans le dépôt Git, pour pouvoir construire le projet sans aucun accès à Maven Central."
+      ]
+    }
+  ]
+}

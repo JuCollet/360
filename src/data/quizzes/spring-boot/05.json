@@ -1,0 +1,50 @@
+{
+  "number": 5,
+  "questions": [
+    {
+      "question": "Une propriété `server.port` est définie à 8081 dans `application.yml`, la variable `SERVER_PORT` vaut 8082 et l'application est lancée avec `--server.port=8083`. Sur quel port démarre-t-elle, et pourquoi ?",
+      "correct": "8083 : la ligne de commande passe devant les variables d'environnement, elles-mêmes devant les fichiers inclus dans le jar.",
+      "distractors": [
+        "8081 : le fichier `application.yml` fait toujours foi, et les autres sources ne servent que si la propriété y est absente.",
+        "8082 : les variables d'environnement passent devant tout, y compris les arguments de la ligne de commande, pour la sécurité.",
+        "Aucun : trois valeurs différentes pour la même propriété provoquent une erreur de configuration et l'application refuse de démarrer."
+      ]
+    },
+    {
+      "question": "En quoi la configuration d'une application Vite diffère-t-elle de celle d'une application Spring Boot quant au moment où les valeurs sont lues ?",
+      "correct": "Vite remplace `import.meta.env` au build ; Spring Boot lit sa configuration au démarrage, donc une même image sert tous les environnements.",
+      "distractors": [
+        "Les deux lisent leur configuration au build : il faut reconstruire le jar comme le bundle pour changer d'environnement.",
+        "Vite lit ses variables à chaque requête dans le navigateur ; Spring Boot les fige à la compilation dans le bytecode des classes.",
+        "Spring Boot relit sa configuration toutes les minutes pendant l'exécution, alors que Vite la lit une seule fois au chargement de la page."
+      ]
+    },
+    {
+      "question": "Pourquoi préférer `@ConfigurationProperties` sur un record à plusieurs `@Value` ?",
+      "correct": "Un objet typé et immuable sous un préfixe, avec conversions automatiques, validation au démarrage et autocomplétion dans l'IDE.",
+      "distractors": [
+        "Parce que `@Value` a été retiré de Spring Boot 3 et ne fonctionne plus qu'avec les applications migrées depuis Boot 2.",
+        "Parce que les records sont relus à chaud quand le fichier change, alors que les `@Value` exigent un redémarrage complet de l'application.",
+        "Parce qu'un record chiffre automatiquement ses composants, ce qui protège les secrets que `@Value` laisserait en clair."
+      ]
+    },
+    {
+      "question": "À quoi servent les profils, et quelle limite faut-il leur fixer ?",
+      "correct": "Ils activent des fichiers et des beans selon l'environnement ou une capacité ; ils ne portent pas les valeurs d'un déploiement, ni les secrets.",
+      "distractors": [
+        "Ils stockent les mots de passe de chaque environnement dans `application-prod.yml`, à condition de ne jamais l'ouvrir dans l'IDE.",
+        "Ils gèrent les droits des utilisateurs connectés ; on évite d'en définir plus de trois pour ne pas ralentir l'authentification.",
+        "Ils choisissent la version de Java utilisée au démarrage ; leur limite est qu'un seul profil peut être actif à la fois."
+      ]
+    },
+    {
+      "question": "Comment fournir un mot de passe de base de données à une application en production sans l'écrire dans le dépôt ?",
+      "correct": "Variable d'environnement, secret Kubernetes lu avec `configtree:` ou coffre-fort comme Vault : la configuration vit dehors.",
+      "distractors": [
+        "En l'écrivant dans `application-prod.yml` et en ajoutant ce fichier au `.gitignore` sur le poste du développeur qui déploie.",
+        "En le chiffrant en Base64 dans `application.yml`, ce qui suffit à le protéger puisque Git ne sait pas décoder ce format.",
+        "En le passant en constante dans une classe `@Configuration` compilée, que personne ne peut lire une fois le jar construit."
+      ]
+    }
+  ]
+}

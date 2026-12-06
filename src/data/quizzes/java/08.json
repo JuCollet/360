@@ -1,0 +1,50 @@
+{
+  "number": 8,
+  "questions": [
+    {
+      "question": "Que génère le compilateur pour la déclaration `record Adresse(String rue, String codePostal, String ville) {}` ?",
+      "correct": "Des champs privés et finals, un constructeur canonique, un accesseur `ville()`, et `equals`, `hashCode`, `toString` par valeur.",
+      "distractors": [
+        "Des champs publics modifiables, un constructeur sans paramètre, des getters `getVille()` et des setters, et un `equals` qui compare les références.",
+        "Des champs privés et finals, un constructeur canonique et des getters `getVille()`, mais ni `equals` ni `hashCode`, à écrire soi-même.",
+        "Une interface `Adresse` et une classe d'implémentation cachée, avec des accesseurs générés à l'exécution par réflexion."
+      ]
+    },
+    {
+      "question": "À quoi sert un constructeur compact, et qu'est-ce qu'un objet valeur ?",
+      "correct": "Il valide et normalise les composants d'un record sans répéter leur liste ; un objet valeur, comme `Email`, remplace une valeur brute et est valide par construction.",
+      "distractors": [
+        "Il crée un record sans aucun paramètre ; un objet valeur est un record dont tous les composants sont des types primitifs.",
+        "Il réduit la taille du record en mémoire ; un objet valeur est un objet comparé par référence, contrairement à une entité.",
+        "Il remplace le constructeur canonique par un Builder ; un objet valeur est une `enum` qui porte une valeur numérique."
+      ]
+    },
+    {
+      "question": "En quoi une enum Java diffère-t-elle d'une union de chaînes littérales en TypeScript ?",
+      "correct": "Une vraie classe dont chaque constante est un objet avec champs et méthodes ; une union n'est qu'un ensemble de chaînes.",
+      "distractors": [
+        "C'est un simple alias d'entiers numérotés à partir de zéro ; une union TypeScript, elle, peut porter des méthodes sur chaque valeur.",
+        "C'est une liste de chaînes figée à la compilation, sans `switch` exhaustif, alors qu'une union TypeScript est vérifiée par le compilateur.",
+        "C'est une interface que chaque constante implémente dans une classe séparée, déclarée dans son propre fichier."
+      ]
+    },
+    {
+      "question": "Pourquoi ne faut-il pas enregistrer la valeur de `ordinal()` d'une enum en base de données ?",
+      "correct": "C'est la position de la constante : en insérer une ou réordonner change ce que désignent les valeurs enregistrées.",
+      "distractors": [
+        "C'est un identifiant aléatoire recalculé à chaque démarrage de la JVM, donc différent d'une exécution à l'autre.",
+        "C'est un nombre trop grand pour une colonne `integer`, qui dépasse la capacité de la base dès quelques dizaines de constantes.",
+        "C'est le hash du nom de la constante, qui change dès qu'on renomme la constante ou que l'on change de version de Java."
+      ]
+    },
+    {
+      "question": "Un record `Commande(String numero, List<Ligne> lignes)` est-il réellement immuable ? Comment le rendre immuable ?",
+      "correct": "Non, l'immuabilité est superficielle : on copie la liste avec `List.copyOf` dans le constructeur compact.",
+      "distractors": [
+        "Oui, un record rend immuables tous les objets qu'il contient ; il n'y a rien à faire de plus que de déclarer le record.",
+        "Non, car les champs d'un record ne sont pas finals ; il faut ajouter `final` devant chaque composant dans la déclaration.",
+        "Oui, tant que l'on n'appelle pas `lignes()` ; il suffit de rendre l'accesseur privé pour empêcher toute modification."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "number": 27,
+  "questions": [
+    {
+      "question": "Pourquoi tant de classes Java anciennes ont-elles un constructeur sans argument et un setter pour chaque champ ?",
+      "correct": "Les conventions JavaBeans : les frameworks créaient l'objet vide puis appelaient ses setters par réflexion, à l'époque.",
+      "distractors": [
+        "Parce que Java n'autorisait pas les constructeurs avec arguments avant Java 5, d'où les setters pour chaque champ.",
+        "Parce que les setters étaient plus rapides que les constructeurs dans les premières JVM, pour des raisons de compilation.",
+        "Parce que les champs `final` n'existaient pas encore, et qu'il fallait donc un setter pour chaque modification."
+      ]
+    },
+    {
+      "question": "Qu'est-ce qu'un modèle anémique et quel problème pose-t-il ?",
+      "correct": "Des objets réduits à leurs données, manipulés par des services : règles dispersées, états incohérents.",
+      "distractors": [
+        "Un modèle sans base de données, dont les objets sont perdus au redémarrage, ce qui impose un cache externe.",
+        "Un modèle dont les classes ont trop de méthodes, ce qui les rend difficiles à tester et à comprendre.",
+        "Un modèle qui n'utilise pas l'héritage, ce qui oblige à dupliquer les champs communs dans chaque classe."
+      ]
+    },
+    {
+      "question": "Quels indices permettent de dater un code d'avant Java 5 ou Java 8 ?",
+      "correct": "Types bruts, casts, classes anonymes, `Date`, `Vector`, `Hashtable` et imports `javax.persistence`.",
+      "distractors": [
+        "L'usage des records, des `var` et des `switch` avec flèches, apparus dans les toutes premières versions du langage.",
+        "La présence de génériques et d'annotations, qui n'existent plus depuis Java 8 et doivent être retirées.",
+        "Des imports `jakarta.persistence`, qui sont l'ancien nom de JPA avant son passage chez Oracle."
+      ]
+    },
+    {
+      "question": "Décrire une méthode pour moderniser une classe ancienne sans introduire de régression.",
+      "correct": "Tests de caractérisation d'abord, refactorisations de l'IDE, petites étapes, sans mêler structure et comportement.",
+      "distractors": [
+        "Réécrire la classe entièrement dans un nouveau fichier, puis remplacer l'ancienne en une seule fois après relecture.",
+        "Modifier le comportement et la structure dans le même commit, pour ne relancer les tests qu'une seule fois.",
+        "Supprimer d'abord les tests existants, qui figent l'ancien comportement, puis en écrire de nouveaux à la fin."
+      ]
+    },
+    {
+      "question": "Dans quels cas vaut-il mieux ne pas moderniser du code ancien ?",
+      "correct": "Quand il est stable et jamais modifié : le risque ne rapporte rien, on agit là où l'on travaille.",
+      "distractors": [
+        "Quand il n'a pas de tests, car moderniser sans tests est interdit par les conventions Java.",
+        "Quand il utilise des bibliothèques externes, car elles empêchent toute refactorisation automatique.",
+        "Jamais : tout code ancien doit être modernisé, et une réécriture complète est la méthode la plus sûre."
+      ]
+    }
+  ]
+}

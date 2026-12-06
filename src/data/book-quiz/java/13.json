@@ -1,0 +1,26 @@
+{
+  "number": 13,
+  "title": "Java moderne",
+  "questions": [
+    {
+      "question": "Qu'apportent les expressions `switch` à flèches par rapport au `switch` classique ?",
+      "answer": "Elles produisent une valeur qu'on peut affecter ou renvoyer, n'exécutent jamais le cas suivant par erreur, sans besoin de `break`, et permettent de regrouper plusieurs valeurs dans un cas. Elles doivent être exhaustives, et le compilateur signale les cas oubliés ; un bloc renvoie sa valeur avec `yield`."
+    },
+    {
+      "question": "Pourquoi ne faut-il pas ajouter de `default` à un `switch` sur une interface scellée ?",
+      "answer": "Le compilateur connaît toutes les implémentations d'une interface scellée, donc le `switch` est exhaustif sans `default`. Si l'on ajoute une nouvelle variante, chaque `switch` qui ne la traite pas provoque une erreur de compilation, ce qui oblige à y penser partout. Un `default` intercepterait silencieusement la nouvelle variante et supprimerait cette vérification."
+    },
+    {
+      "question": "Que fait le motif `case Carte(var numero, var expiration) ->` ?",
+      "answer": "C'est un record pattern : il teste que la valeur est une `Carte`, puis décompose ce record en déclarant des variables pour ses composants, ici `numero` et `expiration`, utilisables directement dans le cas. Les motifs peuvent s'imbriquer pour décomposer des records contenus dans d'autres, et `_` permet d'ignorer un composant."
+    },
+    {
+      "question": "Que sont les blocs de texte, et comment y insère-t-on des valeurs ?",
+      "answer": "Ce sont des chaînes sur plusieurs lignes délimitées par trois guillemets, dont l'indentation commune est retirée automatiquement, pratiques pour du SQL, du JSON ou du HTML. Ils n'ont pas d'interpolation comme les gabarits JavaScript : on insère des valeurs avec `String.format` ou `formatted`, et dans une requête SQL on utilise des paramètres pour éviter les injections."
+    },
+    {
+      "question": "Dans quels cas utiliser `var`, et où est-il interdit ?",
+      "answer": "`var` s'utilise pour les variables locales initialisées dont le type est évident à la lecture, par exemple après un `new` ; le type reste statique. Il est interdit pour les champs, les paramètres de méthode et les types de retour, et la variable doit être initialisée avec une valeur dont on peut déduire le type, pas avec `null` seul."
+    }
+  ]
+}

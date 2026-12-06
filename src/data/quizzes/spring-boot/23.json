@@ -1,0 +1,50 @@
+{
+  "number": 23,
+  "questions": [
+    {
+      "question": "Pourquoi le rangement par fonctionnalité protège-t-il mieux les frontières que le rangement par couche ?",
+      "correct": "Par fonctionnalité, tout est dans un même paquet et peut rester package-private ; seule l'API destinée aux autres est publique.",
+      "distractors": [
+        "Parce que Java interdit les imports entre paquets de même niveau, ce qui empêche automatiquement deux fonctionnalités de communiquer entre elles.",
+        "Parce que le rangement par fonctionnalité crée un module Maven par paquet, compilé séparément et sans accès aux autres modules du projet.",
+        "Parce que Spring ne scanne que le paquet de la fonctionnalité en cours d'utilisation, ce qui rend les autres classes invisibles à l'exécution."
+      ]
+    },
+    {
+      "question": "Quel problème pose la combinaison du rangement par fonctionnalité et de l'hexagone, et comment le résoudre ?",
+      "correct": "Les sous-paquets obligent à rendre les classes publiques ; ArchUnit, Modulith ou des modules de build rétablissent les frontières.",
+      "distractors": [
+        "Les classes du domaine ne peuvent plus être des records ; on contourne le problème en les déclarant toutes comme des classes abstraites.",
+        "Spring refuse de scanner les sous-paquets d'une fonctionnalité ; on le résout en déclarant chaque bean dans le paquet racine.",
+        "Les tests ne trouvent plus les classes à tester ; on le résout en plaçant les tests dans le même dossier que le code de production."
+      ]
+    },
+    {
+      "question": "Comment Spring Modulith identifie-t-il les modules et décide-t-il de ce qui est exposé ?",
+      "correct": "Chaque sous-paquet direct de l'application est un module ; les types publics de sa racine forment son API, le reste est interne sauf `@NamedInterface`.",
+      "distractors": [
+        "Chaque classe annotée `@Module` est un module ; tout ce qui est public dans le projet est exposé, et `verify()` ne contrôle que les cycles.",
+        "Chaque dépendance Maven est un module ; seules les classes annotées `@Exposed` sont visibles, les autres étant supprimées du jar final.",
+        "Chaque contrôleur REST définit un module ; son API est la liste de ses routes HTTP, et les services qu'il appelle sont toujours internes."
+      ]
+    },
+    {
+      "question": "À quoi sert le registre de publication d'événements de Spring Modulith ?",
+      "correct": "Il enregistre chaque publication dans la transaction métier, la marque terminée après l'écouteur et permet de la relancer : une outbox.",
+      "distractors": [
+        "Il garde l'historique de tous les événements pour les rejouer et reconstruire l'état de l'application, comme un système d'event sourcing.",
+        "Il garantit que chaque événement est traité exactement une fois, ce qui dispense d'écrire des écouteurs idempotents dans les modules.",
+        "Il transmet les événements à Kafka pour les autres applications, sans rien enregistrer en base de données ni dans la transaction."
+      ]
+    },
+    {
+      "question": "Pourquoi le monolithe modulaire est-il souvent préférable aux microservices pour démarrer ?",
+      "correct": "Un déploiement, des transactions locales, un débogage simple et des frontières explicites ; on extraira un module si besoin.",
+      "distractors": [
+        "Parce que les microservices sont interdits avec Spring Boot, qui ne sait démarrer qu'une seule application par machine virtuelle Java.",
+        "Parce qu'un monolithe modulaire tient mieux la charge que n'importe quel ensemble de microservices, quel que soit le nombre d'instances.",
+        "Parce qu'un monolithe modulaire peut être découpé automatiquement en microservices par Spring Modulith, sans aucune modification de code."
+      ]
+    }
+  ]
+}

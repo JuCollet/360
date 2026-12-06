@@ -1,0 +1,50 @@
+{
+  "number": 5,
+  "questions": [
+    {
+      "question": "Quelle est la différence entre typage structurel et typage nominal, et lequel utilise Java ?",
+      "correct": "Le typage structurel juge la compatibilité sur la forme, le nominal sur une déclaration explicite `implements` ou `extends` : Java est nominal.",
+      "distractors": [
+        "Le typage structurel juge la compatibilité sur le nom, le nominal sur la forme : Java est structurel, comme TypeScript.",
+        "Le typage nominal vérifie les types à l'exécution, le structurel à la compilation : Java combine les deux selon le contexte.",
+        "Le typage structurel s'applique aux classes, le nominal aux interfaces : Java accepte une classe qui a la bonne méthode sans rien déclarer."
+      ]
+    },
+    {
+      "question": "Citer un avantage du typage nominal par rapport au typage structurel.",
+      "correct": "Il évite de confondre deux types de même forme mais de sens différent, comme un montant et une température.",
+      "distractors": [
+        "Il permet de passer n'importe quel objet ayant les bonnes méthodes sans déclarer d'interface, ce qui évite d'écrire des adaptateurs.",
+        "Il supprime les vérifications de type à l'exécution, ce qui rend le code plus rapide qu'avec un typage structurel vérifié par la JVM.",
+        "Il autorise les objets littéraux comme en TypeScript, ce qui évite de créer des classes ou des records pour chaque structure de données."
+      ]
+    },
+    {
+      "question": "Pourquoi écrit-on `List<Integer>` et non `List<int>`, et quel piège l'autoboxing peut-il provoquer ?",
+      "correct": "Les génériques n'acceptent que des références ; un `Integer` à `null` lève une NPE et `==` compare des références.",
+      "distractors": [
+        "`int` est réservé aux tableaux ; l'autoboxing convertit silencieusement les `Integer` trop grands en `long`, ce qui fausse les comparaisons.",
+        "`List<int>` est accepté mais plus lent ; le piège est que l'autoboxing arrondit les `Integer` à l'entier pair le plus proche.",
+        "Les génériques n'acceptent que des types primitifs nommés en majuscule ; le piège est qu'un `Integer` ne peut jamais valoir `null`."
+      ]
+    },
+    {
+      "question": "Java n'a pas de types union. Comment représente-t-on un statut qui vaudrait `\"brouillon\" | \"envoyee\" | \"payee\"` en TypeScript, et un paramètre `string | number` ?",
+      "correct": "Le statut devient une `enum`, et le paramètre se traite par surcharge : une méthode pour la `String`, une pour le nombre.",
+      "distractors": [
+        "Le statut devient une `String` validée par une expression régulière, et le paramètre est déclaré `Object` puis converti avec un cast.",
+        "Le statut devient une constante `static final int` par valeur, et le paramètre utilise un générique `<T extends String | Number>`.",
+        "Le statut devient un record à trois champs booléens, et le paramètre est remplacé par une interface scellée à deux méthodes."
+      ]
+    },
+    {
+      "question": "Que vaut `7 / 2` en Java, et pourquoi ? Que faut-il utiliser pour des montants d'argent ?",
+      "correct": "`3`, car la division de deux `int` est entière et tronque le résultat ; pour l'argent, on utilise `BigDecimal`.",
+      "distractors": [
+        "`3.5`, car Java convertit automatiquement en `double` ; pour l'argent, un `double` suffit s'il est arrondi à deux décimales.",
+        "`4`, car la division entière arrondit au plus proche ; pour l'argent, on utilise un `long` exprimé en centimes et rien d'autre.",
+        "Une erreur de compilation, car il faut écrire `Math.div(7, 2)` ; pour l'argent, on utilise un `float` qui est plus précis qu'un `double`."
+      ]
+    }
+  ]
+}

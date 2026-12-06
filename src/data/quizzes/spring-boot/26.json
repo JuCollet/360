@@ -1,0 +1,50 @@
+{
+  "number": 26,
+  "questions": [
+    {
+      "question": "Pourquoi la sécurité par méthode complète-t-elle utilement les règles d'URL ?",
+      "correct": "Elle protège un bean quel que soit l'appelant, hors filtres compris, et peut décider selon les paramètres ou la ressource renvoyée.",
+      "distractors": [
+        "Parce que les règles d'URL ne fonctionnent qu'en développement et sont désactivées par Spring Security dès que le profil `prod` est actif.",
+        "Parce qu'elle est plus rapide que les règles d'URL, évaluées par une expression régulière coûteuse pour chaque requête reçue par l'API.",
+        "Parce qu'elle remplace l'authentification : une méthode annotée peut être appelée sans jeton, la vérification se faisant sur les paramètres."
+      ]
+    },
+    {
+      "question": "Dans quelles situations une annotation `@PreAuthorize` est-elle silencieusement ignorée, et pourquoi ?",
+      "correct": "Elle repose sur un proxy : appel interne via `this`, méthode privée, ou objet créé avec `new` lui échappent. On teste les refus.",
+      "distractors": [
+        "Quand l'utilisateur est administrateur, Spring Security sautant toutes les vérifications pour les comptes qui ont le rôle `ADMIN` dans leur jeton.",
+        "Quand la méthode renvoie `void`, l'annotation n'ayant d'effet que sur les méthodes qui renvoient une valeur à filtrer avant de la transmettre.",
+        "Quand la requête passe par HTTPS, le chiffrement du transport rendant la vérification redondante pour Spring Security."
+      ]
+    },
+    {
+      "question": "Pourquoi une attaque CSRF fonctionne-t-elle avec un cookie de session mais pas avec un jeton Bearer ?",
+      "correct": "Le navigateur joint seul les cookies, même pour une page malveillante ; le jeton Bearer est ajouté par le code, inconnu de l'attaquant.",
+      "distractors": [
+        "Parce que les cookies sont envoyés en clair et peuvent être lus par l'attaquant sur le réseau, alors que le jeton Bearer est toujours chiffré.",
+        "Parce que le jeton Bearer expire après chaque requête, alors que le cookie de session reste valable plusieurs jours sur le poste de la victime.",
+        "Parce que les jetons Bearer ne sont acceptés que pour les requêtes GET, que l'attaquant ne peut pas utiliser pour modifier des données."
+      ]
+    },
+    {
+      "question": "Comment une SPA qui utilise un cookie de session transmet-elle le jeton CSRF attendu par Spring Security ?",
+      "correct": "Le serveur dépose un cookie `XSRF-TOKEN` lisible, que la SPA recopie dans l'en-tête `X-XSRF-TOKEN` de chaque requête modifiante.",
+      "distractors": [
+        "Le jeton est inclus dans l'URL de chaque requête, la SPA le lisant dans le titre de la page renvoyée par le serveur au premier chargement.",
+        "Le jeton est stocké dans un cookie `HttpOnly` que le navigateur joint seul, sans qu'aucun code JavaScript n'ait à le lire ni à le recopier.",
+        "La SPA génère elle-même un jeton aléatoire à chaque requête, que Spring Security accepte tant qu'il fait au moins trente-deux caractères."
+      ]
+    },
+    {
+      "question": "Pourquoi une requête préliminaire CORS peut-elle échouer avec Spring Security, et comment l'éviter ?",
+      "correct": "`OPTIONS` n'a pas d'authentification : exigée avant CORS, elle donne un 401 sans en-têtes ; on active `cors(...)` dans la sécurité.",
+      "distractors": [
+        "Parce que Spring Security refuse toutes les méthodes autres que GET et POST ; on ajoute `OPTIONS` à la liste des méthodes autorisées par Tomcat.",
+        "Parce que le navigateur envoie `OPTIONS` vers le fournisseur d'identité et non vers l'API ; on configure CORS du côté de Keycloak.",
+        "Parce que le jeton CSRF manque dans `OPTIONS` ; on désactive CSRF pour toutes les routes, ce qui supprime l'erreur sans autre effet."
+      ]
+    }
+  ]
+}

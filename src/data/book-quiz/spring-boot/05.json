@@ -1,0 +1,26 @@
+{
+  "number": 5,
+  "title": "Configuration et profils",
+  "questions": [
+    {
+      "question": "Une propriété `server.port` est définie à 8081 dans `application.yml`, la variable `SERVER_PORT` vaut 8082 et l'application est lancée avec `--server.port=8083`. Sur quel port démarre-t-elle, et pourquoi ?",
+      "answer": "Sur le port 8083. Les arguments de ligne de commande ont la priorité la plus élevée, devant les variables d'environnement, elles-mêmes prioritaires sur les fichiers inclus dans le jar. La variable `SERVER_PORT` correspond bien à `server.port` grâce à la liaison souple, mais elle est surchargée par l'argument."
+    },
+    {
+      "question": "En quoi la configuration d'une application Vite diffère-t-elle de celle d'une application Spring Boot quant au moment où les valeurs sont lues ?",
+      "answer": "Vite remplace les variables `import.meta.env` au moment du build : changer de configuration impose de reconstruire. Spring Boot lit sa configuration au démarrage, à partir de l'environnement d'exécution : le même jar ou la même image peut être déployé dans tous les environnements avec des valeurs différentes."
+    },
+    {
+      "question": "Pourquoi préférer `@ConfigurationProperties` sur un record à plusieurs `@Value` ?",
+      "answer": "Les réglages liés sont regroupés sous un préfixe dans un objet typé et immuable ; les conversions vers `Duration`, `URI` ou `List` sont automatiques ; `@Validated` fait échouer le démarrage si une valeur est invalide ; et le processeur de configuration génère des métadonnées pour l'autocomplétion dans l'IDE. `@Value` disperse des clés textuelles sans validation ni autocomplétion."
+    },
+    {
+      "question": "À quoi servent les profils, et quelle limite faut-il leur fixer ?",
+      "answer": "Ils activent des fichiers `application-{profil}` et des beans annotés `@Profile` selon l'environnement ou la capacité voulue, par exemple des données de démonstration hors production ou un notificateur console en développement. Ils ne doivent pas contenir les valeurs propres à un déploiement, en particulier les secrets, qui viennent de l'environnement d'exécution."
+    },
+    {
+      "question": "Comment fournir un mot de passe de base de données à une application en production sans l'écrire dans le dépôt ?",
+      "answer": "Par une variable d'environnement comme `SPRING_DATASOURCE_PASSWORD` fournie par la plateforme, par un fichier de secret monté par Kubernetes et lu avec `spring.config.import=configtree:...`, ou par un coffre-fort comme Vault interrogé au démarrage. Le principe est celui des douze facteurs : la configuration vit dans l'environnement, une seule image sert tous les environnements."
+    }
+  ]
+}

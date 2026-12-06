@@ -1,8 +1,12 @@
 # Quizzes: format and writing rules
 
-Each course has a file `src/data/quizzes/NNN.json`, written from the book's questions and answers
-(`src/data/book-quiz/NNN.json`, produced by `npm run import`). The import script never touches the
-quizzes.
+Each lesson has a quiz file written from the book's questions and answers, produced by
+`npm run import`. The import script never touches the quizzes.
+
+| Book | Quiz | Book questions and answers |
+| --- | --- | --- |
+| Le tour de l'IT (360) | `src/data/quizzes/NNN.json` | `src/data/book-quiz/NNN.json` |
+| Other books (`java`, `spring-boot`, …) | `src/data/quizzes/<book>/NN.json` | `src/data/book-quiz/<book>/NN.json` |
 
 ```json
 {
@@ -31,5 +35,5 @@ quizzes.
    copied from the question only in the correct answer.
 5. Only one defensible answer: a partly true distractor must contain a clear error.
 
-`npm run quiz:check` checks the structure and reports how often the correct answer is the longest,
-second longest, etc. choice (ideally about 25 % each).
+`npm run quiz:check` checks the structure and reports, per book, how often the correct answer is the
+longest, second longest, etc. choice (ideally about 25 % each).

@@ -1,0 +1,26 @@
+{
+  "number": 7,
+  "title": "Spring MVC de l'intérieur",
+  "questions": [
+    {
+      "question": "Qu'est-ce que le modèle « un thread par requête », et que changent les threads virtuels ?",
+      "answer": "Tomcat attribue un thread de son pool à chaque requête pour toute la durée de son traitement, y compris pendant les attentes de la base ou d'un service distant ; le nombre de requêtes simultanées est donc limité par la taille du pool, 200 par défaut. Avec les threads virtuels activés par `spring.threads.virtual.enabled`, chaque requête reçoit un thread léger qui libère le thread système quand il bloque, ce qui permet beaucoup plus de requêtes concurrentes sans changer le code bloquant."
+    },
+    {
+      "question": "Quel est le rôle du `DispatcherServlet`, et à quels composants délègue-t-il ?",
+      "answer": "C'est le contrôleur frontal, la seule servlet de Spring MVC, qui reçoit toutes les requêtes. Il demande à un `HandlerMapping` quelle méthode de contrôleur appeler, à un `HandlerAdapter` de l'invoquer en résolvant ses arguments, à un `HttpMessageConverter` d'écrire la réponse, aux intercepteurs d'encadrer l'appel et aux `HandlerExceptionResolver` de traiter les exceptions."
+    },
+    {
+      "question": "Un client reçoit un 415 en envoyant une commande en POST. Que s'est-il probablement passé côté serveur ?",
+      "answer": "Le paramètre `@RequestBody` doit être lu par un `HttpMessageConverter` choisi selon le `Content-Type` de la requête. Si le client n'envoie pas `Content-Type: application/json`, aucun convertisseur ne prend en charge le corps et Spring répond 415 Unsupported Media Type. Il faut ajouter l'en-tête dans l'appel `fetch`."
+    },
+    {
+      "question": "Faut-il implémenter un filtre ou un intercepteur pour, d'une part, ajouter un identifiant de corrélation à toutes les requêtes et, d'autre part, refuser l'appel des méthodes portant une annotation maison `@ReserveAuxPartenaires` ?",
+      "answer": "L'identifiant de corrélation concerne toute requête HTTP, avant toute logique applicative : c'est un filtre, idéalement un `OncePerRequestFilter` placé tôt dans la chaîne. Le second besoin dépend de la méthode appelée et de ses annotations, que seul un intercepteur connaît grâce au handler reçu dans `preHandle`, qui renvoie `false` pour refuser."
+    },
+    {
+      "question": "Pourquoi une exception levée dans un filtre n'est-elle pas traitée par un `@ExceptionHandler` ?",
+      "answer": "Les `@ExceptionHandler` sont appliqués par les `HandlerExceptionResolver` du `DispatcherServlet`, qui ne voient que les exceptions survenues pendant son traitement. Un filtre s'exécute avant le `DispatcherServlet`, au niveau de l'API Servlet : son exception remonte jusqu'au serveur, qui la confie au mécanisme d'erreur de Spring Boot sur `/error`. Le filtre doit donc gérer ses erreurs lui-même ou écrire directement la réponse."
+    }
+  ]
+}

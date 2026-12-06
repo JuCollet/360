@@ -1,0 +1,50 @@
+{
+  "number": 28,
+  "questions": [
+    {
+      "question": "Un écouteur `@EventListener` lève une exception. Que se passe-t-il pour le service qui a publié l'événement, et pourquoi ?",
+      "correct": "Les écouteurs sont synchrones, dans le thread et la transaction de l'éditeur : l'exception remonte et la transaction est annulée.",
+      "distractors": [
+        "Rien : les écouteurs s'exécutent toujours dans un thread séparé, et l'exception est seulement journalisée sans atteindre le service éditeur.",
+        "Spring republie l'événement jusqu'à ce que l'écouteur réussisse, ce qui bloque le service éditeur tant que l'exception persiste.",
+        "Le service reçoit l'exception mais sa transaction est quand même validée, car les écouteurs ne participent jamais à une transaction."
+      ]
+    },
+    {
+      "question": "Pourquoi un écouteur `@TransactionalEventListener` en phase `AFTER_COMMIT` ne suffit-il pas à garantir qu'un traitement aura lieu, et que propose Spring Modulith ?",
+      "correct": "L'événement ne vit qu'en mémoire : un arrêt ou un échec le perd ; le registre de Modulith l'enregistre en base et republie l'incomplet.",
+      "distractors": [
+        "Parce qu'il s'exécute avant le commit et peut voir des données annulées ; Spring Modulith propose de déplacer l'écouteur dans un autre module.",
+        "Parce qu'il ne fonctionne qu'avec Kafka ; Spring Modulith propose un broker embarqué qui garantit la livraison sans base de données.",
+        "Parce qu'il est appelé une fois par instance ; Spring Modulith propose un verrou distribué qui choisit l'instance chargée du traitement."
+      ]
+    },
+    {
+      "question": "Pourquoi les consommateurs de messages doivent-ils être idempotents, et comment l'obtenir ?",
+      "correct": "La livraison est « au moins une fois » : des doublons arrivent ; on vérifie si l'opération est faite, avec une contrainte d'unicité.",
+      "distractors": [
+        "Parce que les brokers garantissent la livraison exactement une fois, et que l'idempotence sert seulement à accélérer le traitement des messages.",
+        "Parce que les messages arrivent toujours dans le désordre ; on l'obtient en triant les messages par date avant de les traiter un par un.",
+        "Parce que le consommateur peut être appelé par plusieurs brokers ; on l'obtient en ne s'abonnant qu'à un seul broker par application."
+      ]
+    },
+    {
+      "question": "Dans Kafka, comment garantir que les messages d'une même commande sont traités dans l'ordre, tout en répartissant la charge entre trois instances d'un consommateur ?",
+      "correct": "Même clé pour une commande, donc même partition ; dans un même groupe, chaque partition est lue par une seule instance.",
+      "distractors": [
+        "Une seule partition pour tout le topic et trois groupes de consommateurs différents, chacun lisant tous les messages dans l'ordre d'arrivée.",
+        "Une clé aléatoire par message pour répartir la charge, puis un tri des messages par horodatage dans chaque instance avant le traitement.",
+        "Trois topics, un par instance, et un routage des commandes par l'instance qui les a créées, avec un groupe différent pour chacune."
+      ]
+    },
+    {
+      "question": "Expliquer le motif outbox et le problème qu'il résout.",
+      "correct": "Le message entre dans une table, dans la transaction métier, puis un relais le publie : plus de perte, au prix de doublons.",
+      "distractors": [
+        "Les messages en échec sont placés dans une file à part pour être examinés à la main ; il résout le problème des messages mal formés.",
+        "Le broker écrit chaque message reçu dans la base de l'émetteur ; il résout le problème de la sauvegarde des brokers indisponibles.",
+        "Les messages sont envoyés avant la transaction et annulés en cas d'échec ; il résout le problème de la latence de publication."
+      ]
+    }
+  ]
+}

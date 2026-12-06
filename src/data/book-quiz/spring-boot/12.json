@@ -1,0 +1,26 @@
+{
+  "number": 12,
+  "title": "OpenAPI avec springdoc",
+  "questions": [
+    {
+      "question": "Quelle est la différence entre OpenAPI et Swagger UI, et pourquoi le document OpenAPI intéresse-t-il autant le front ?",
+      "answer": "OpenAPI est le format standard qui décrit l'API (chemins, paramètres, schémas, erreurs, sécurité) ; Swagger UI est une page qui affiche ce document et permet d'essayer les appels. Pour le front, le document est un contrat lisible par des outils : on en génère des types, des clients et des hooks, ce qui détecte les incohérences à la compilation."
+    },
+    {
+      "question": "Comment springdoc-openapi construit-il le document sans qu'on l'écrive, et quelles informations ne peut-il pas deviner ?",
+      "answer": "Au démarrage, il parcourt les mappings de Spring MVC, analyse les types de paramètres et de retour, introspecte les DTO avec les annotations Jackson et traduit les contraintes de validation en schéma. Il ne devine pas les descriptions, les exemples, les `operationId` stables ni les réponses d'erreur possibles, qu'on ajoute avec `@Operation`, `@ApiResponse`, `@Schema` et `@Parameter`."
+    },
+    {
+      "question": "Pourquoi faut-il fixer explicitement l'`operationId` des opérations ?",
+      "answer": "Les générateurs côté front en font le nom des fonctions ou des hooks produits. S'il dérive du nom de la méthode Java, un simple renommage côté serveur casse la compilation des clients. Le fixer rend ce nom stable et indépendant de l'implémentation."
+    },
+    {
+      "question": "Comparer les approches code-first et contract-first.",
+      "answer": "En code-first, le contrat est généré depuis les contrôleurs : c'est simple et toujours aligné sur le code, mais le contrat arrive tard et peut changer par inadvertance. En contract-first, on écrit et valide le document d'abord, puis on génère interfaces et DTO avec OpenAPI Generator : le front peut démarrer plus tôt, mais le build est plus lourd et le code généré impose ses conventions."
+    },
+    {
+      "question": "Comment empêcher qu'un changement cassant du contrat arrive en production sans être remarqué ?",
+      "answer": "On publie le document OpenAPI comme artefact versionné, puis en CI on le compare avec celui de la branche principale à l'aide d'un outil de diff comme oasdiff, configuré pour échouer sur les changements cassants (champ supprimé, champ devenu obligatoire, type modifié). Côté front, la régénération des types fait aussi échouer la compilation si le contrat a changé."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "number": 25,
+  "title": "Logging avec SLF4J et Logback",
+  "questions": [
+    {
+      "question": "Pourquoi l'écosystème Java sépare-t-il une façade comme SLF4J d'une implémentation comme Logback ?",
+      "answer": "Les bibliothèques doivent pouvoir journaliser sans imposer un système à l'application qui les utilise. Elles appellent toutes la même API, SLF4J, et l'application choisit une seule implémentation présente dans le classpath, configurée en un seul endroit. Changer d'implémentation ne touche pas au code, seulement aux dépendances et à la configuration."
+    },
+    {
+      "question": "Quelle différence concrète y a-t-il entre `log.debug(\"Total : \" + total)` et `log.debug(\"Total : {}\", total)` ?",
+      "answer": "Avec la concaténation, la chaîne est construite et `toString` est appelé à chaque exécution, même si le niveau `DEBUG` est désactivé. Avec les accolades, le formatage n'a lieu qu'après la vérification du niveau. Les arguments restent évalués dans les deux cas ; pour un calcul coûteux, on utilise `isDebugEnabled` ou un fournisseur avec l'API fluide."
+    },
+    {
+      "question": "Comment journaliser une exception pour obtenir sa trace complète ?",
+      "answer": "On passe l'objet exception en dernier argument, après les valeurs correspondant aux accolades, par exemple `log.error(\"Échec de la facture {}\", numero, e)`. SLF4J reconnaît le `Throwable` et imprime sa trace avec ses causes. Journaliser seulement `e.getMessage()` perd l'endroit de l'erreur et sa cause."
+    },
+    {
+      "question": "À quoi sert le MDC et quelle est sa principale limite ?",
+      "answer": "Le MDC associe des valeurs, comme un identifiant de corrélation, au thread courant ; Logback les ajoute à chaque ligne, ce qui permet de retrouver toutes les lignes d'une même requête. Il repose sur un `ThreadLocal` : il faut le nettoyer en fin de traitement car les threads sont réutilisés, et il n'est pas transmis automatiquement aux tâches exécutées sur d'autres threads, où il faut le copier."
+    },
+    {
+      "question": "Citer trois règles de bonne conduite pour la journalisation en production.",
+      "answer": "Ne jamais journaliser de secrets ni de données personnelles, en se méfiant des objets entiers et de leur `toString` ; journaliser une exception ou la relancer, mais pas les deux ; choisir le niveau selon l'action attendue du lecteur, en réservant `ERROR` aux échecs qui demandent une intervention ; préférer une sortie JSON structurée ; tenir à jour la bibliothèque de journalisation, comme l'a rappelé Log4Shell."
+    }
+  ]
+}

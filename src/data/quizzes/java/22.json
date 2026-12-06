@@ -1,0 +1,50 @@
+{
+  "number": 22,
+  "questions": [
+    {
+      "question": "Pourquoi un serveur à un thread par requête plafonne-t-il alors que son processeur est presque inactif ?",
+      "correct": "Chaque requête garde un thread coûteux pendant ses attentes, et ces threads sont vite limités : le débit plafonne.",
+      "distractors": [
+        "Parce que le système d'exploitation n'autorise qu'un thread actif par cœur, les autres restant suspendus en permanence.",
+        "Parce que le garbage collector arrête tous les threads dès qu'il y en a plus d'une centaine en même temps.",
+        "Parce que chaque thread consomme beaucoup de processeur même en attente, ce que la mesure ne montre pas."
+      ]
+    },
+    {
+      "question": "Que se passe-t-il quand un virtual thread effectue une lecture réseau bloquante ?",
+      "correct": "La JVM le démonte en copiant sa pile dans le tas, libère le porteur, et le remonte quand les données arrivent.",
+      "distractors": [
+        "Il bloque son thread porteur jusqu'à l'arrivée des données, comme un thread plateforme, mais consomme moins de mémoire.",
+        "La JVM le transforme en callback asynchrone, et le code qui suit doit être réécrit avec `thenApply`.",
+        "Il est détruit puis recréé à l'arrivée des données, et reprend depuis le début de la méthode en cours."
+      ]
+    },
+    {
+      "question": "Pourquoi ne met-on pas les virtual threads dans un pool, et comment limite-t-on alors le nombre d'appels simultanés vers un service fragile ?",
+      "correct": "Ils coûtent si peu qu'on en crée un par tâche ; pour borner la concurrence, un `Semaphore` libéré dans un `finally`.",
+      "distractors": [
+        "Parce que Java interdit de les mettre en pool ; on limite les appels en réduisant le nombre de cœurs alloués à la JVM.",
+        "Parce qu'un pool les rendrait plus lents ; on limite les appels en ajoutant un `Thread.sleep` avant chaque appel.",
+        "Parce qu'ils sont déjà dans un pool caché de taille fixe ; on limite les appels en réglant la taille de ce pool."
+      ]
+    },
+    {
+      "question": "Dans quel cas les virtual threads n'apportent-ils aucun gain ?",
+      "correct": "Pour le calcul intensif, qui occupe son porteur sans attendre ; ils n'accélèrent pas non plus une requête isolée et ne lèvent pas les limites comme le pool de connexions.",
+      "distractors": [
+        "Pour les appels réseau bloquants, qui restent aussi coûteux qu'avec des threads plateforme classiques.",
+        "Pour les applications Spring, dont le conteneur ne sait pas exécuter de code sur un virtual thread.",
+        "Pour les accès à une base de données, que les virtual threads rendent plus lents à cause de JDBC."
+      ]
+    },
+    {
+      "question": "Quels problèmes la concurrence structurée résout-elle par rapport à des `CompletableFuture` lancés séparément ?",
+      "correct": "Les sous-tâches vivent dans un bloc : toutes finies à sa sortie, et un échec annule les autres puis remonte.",
+      "distractors": [
+        "Elle exécute les sous-tâches l'une après l'autre dans l'ordre du code, ce qui supprime tout risque de concurrence.",
+        "Elle relance automatiquement les sous-tâches qui échouent, jusqu'à ce que toutes réussissent dans le délai fixé.",
+        "Elle répartit les sous-tâches sur plusieurs JVM, ce qui permet de dépasser la limite de cœurs d'une seule machine."
+      ]
+    }
+  ]
+}

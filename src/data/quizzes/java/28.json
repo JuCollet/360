@@ -1,0 +1,50 @@
+{
+  "number": 28,
+  "questions": [
+    {
+      "question": "Dans une méthode, où se trouvent une variable locale de type `int`, une variable locale de type `Commande`, et l'objet `Commande` lui-même ?",
+      "correct": "L'`int` et la référence sont sur la pile ; l'objet `Commande` vit dans le tas tant qu'on l'atteint.",
+      "distractors": [
+        "Les trois sont sur la pile du thread et disparaissent à la fin de la méthode, avec son cadre.",
+        "L'`int` est dans le tas, car tout est objet en Java ; la référence et l'objet sont sur la pile.",
+        "L'`int` et l'objet sont sur la pile ; seule la référence est dans le tas, pour être partagée entre threads."
+      ]
+    },
+    {
+      "question": "Pourquoi ne règle-t-on pas le tas maximal à 100 % de la limite mémoire d'un conteneur ?",
+      "correct": "`-Xmx` ne borne que le tas ; métaspace, piles, code compilé et buffers s'y ajoutent, et Kubernetes tuerait le conteneur. On garde une marge, vers 70 à 75 %.",
+      "distractors": [
+        "Parce que la JVM double automatiquement le tas en cas de besoin, et dépasserait alors la limite du conteneur.",
+        "Parce que le ramasse-miettes ne se déclenche jamais si le tas occupe toute la mémoire disponible.",
+        "Parce que Kubernetes réserve la moitié de la mémoire du conteneur à son propre agent de supervision."
+      ]
+    },
+    {
+      "question": "Comment une fuite de mémoire est-elle possible alors que Java dispose d'un ramasse-miettes ?",
+      "correct": "Il ne libère que l'inaccessible : un objet inutile mais encore référencé reste en mémoire.",
+      "distractors": [
+        "Parce que le ramasse-miettes ne s'exécute qu'au redémarrage de la JVM, et la mémoire s'accumule entre-temps.",
+        "Parce que les objets créés dans un thread secondaire ne sont jamais collectés par le ramasse-miettes.",
+        "Parce que le ramasse-miettes ignore les objets de plus d'un mégaoctet, qu'il faut libérer à la main."
+      ]
+    },
+    {
+      "question": "Que fait l'option `-XX:+HeapDumpOnOutOfMemoryError` et comment exploite-t-on son résultat ?",
+      "correct": "Elle écrit un instantané du tas lors d'une `OutOfMemoryError`, sur un chemin qui survit au redémarrage ; on l'analyse avec MAT ou VisualVM, et on le protège.",
+      "distractors": [
+        "Elle augmente automatiquement le tas lors d'une `OutOfMemoryError`, ce qui évite l'arrêt de l'application.",
+        "Elle écrit dans les journaux la liste des classes chargées, que l'on compare entre deux versions.",
+        "Elle redémarre la JVM lors d'une `OutOfMemoryError` et envoie un rapport anonymisé à l'équipe."
+      ]
+    },
+    {
+      "question": "Quelle démarche adopter face à un problème de performance mémoire supposé ?",
+      "correct": "Mesurer (GC, JFR, `jcmd`), trouver la cause, changer une seule chose, puis mesurer à nouveau.",
+      "distractors": [
+        "Changer de ramasse-miettes en premier, puisque c'est la cause la plus fréquente des problèmes mémoire.",
+        "Doubler le tas maximal, puis ajouter des options de la JVM jusqu'à la disparition du symptôme.",
+        "Appeler `System.gc()` régulièrement dans le code, pour forcer la libération de la mémoire inutilisée."
+      ]
+    }
+  ]
+}

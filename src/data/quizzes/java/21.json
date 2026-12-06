@@ -1,0 +1,50 @@
+{
+  "number": 21,
+  "questions": [
+    {
+      "question": "Pourquoi préfère-t-on un `ExecutorService` à la création d'un `Thread` par tâche ?",
+      "correct": "Il réutilise un nombre borné de threads, met les tâches en file, renvoie des `Future` et s'arrête proprement.",
+      "distractors": [
+        "Il exécute toutes les tâches dans le thread courant, ce qui évite les problèmes de concurrence sans changer le code.",
+        "Il crée un thread plateforme neuf par tâche mais les détruit plus vite, ce qui économise la mémoire du tas.",
+        "Il est obligatoire depuis Java 17, la création directe d'un `Thread` levant une `UnsupportedOperationException`."
+      ]
+    },
+    {
+      "question": "Comment dimensionner un pool de threads pour des tâches de calcul, puis pour des tâches qui appellent une base de données ?",
+      "correct": "Environ un thread par cœur pour le calcul ; bien plus pour les entrées-sorties, selon la part d'attente, à valider par la mesure.",
+      "distractors": [
+        "Beaucoup de threads pour le calcul, afin d'occuper chaque cœur plusieurs fois ; un seul thread pour la base, qui sérialise les requêtes.",
+        "Toujours un thread par cœur, quel que soit le type de tâche, car des threads supplémentaires n'apportent jamais rien.",
+        "Autant de threads que de requêtes attendues par seconde, pour le calcul comme pour la base, sans autre considération."
+      ]
+    },
+    {
+      "question": "Quelle est la différence entre `thenApply` et `thenCompose`, et pourquoi JavaScript n'a-t-il besoin que de `then` ?",
+      "correct": "`thenApply` transforme la valeur comme `map`, `thenCompose` enchaîne et aplatit comme `flatMap` ; `then` fait les deux.",
+      "distractors": [
+        "`thenApply` s'exécute de façon synchrone et `thenCompose` dans un autre thread ; JavaScript n'a qu'un thread, donc un seul `then`.",
+        "`thenCompose` combine deux futures indépendants en parallèle et `thenApply` les enchaîne ; `then` fait les deux selon l'argument.",
+        "`thenApply` gère les erreurs et `thenCompose` les valeurs ; JavaScript sépare cela avec `catch`, d'où un seul `then`."
+      ]
+    },
+    {
+      "question": "Pourquoi ne faut-il pas exécuter des appels HTTP bloquants avec `supplyAsync` sans executor ?",
+      "correct": "Ils occupent le `ForkJoinPool` commun, prévu pour le calcul et partagé par toute la JVM ; on passe un executor dédié.",
+      "distractors": [
+        "Parce que `supplyAsync` sans executor exécute la tâche dans le thread appelant, ce qui annule tout le bénéfice de l'asynchrone.",
+        "Parce que `supplyAsync` sans executor crée un nouveau thread plateforme par appel, sans aucune limite de nombre.",
+        "Parce que `supplyAsync` refuse les appels HTTP et lève une exception si aucun executor n'est fourni en argument."
+      ]
+    },
+    {
+      "question": "Que font `orTimeout` et `completeOnTimeout`, et que ne font-elles pas ?",
+      "correct": "Elles terminent le future en échec ou avec une valeur par défaut après le délai, sans arrêter le calcul sous-jacent, qui garde son thread.",
+      "distractors": [
+        "Elles interrompent le thread qui exécute la tâche à l'expiration du délai, mais ne renvoient aucune valeur à l'appelant.",
+        "Elles relancent automatiquement la tâche à l'expiration du délai, sans limite du nombre de nouvelles tentatives.",
+        "Elles annulent la requête réseau sous-jacente et libèrent son thread, mais ne terminent pas le future lui-même."
+      ]
+    }
+  ]
+}

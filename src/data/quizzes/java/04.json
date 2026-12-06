@@ -1,0 +1,50 @@
+{
+  "number": 4,
+  "questions": [
+    {
+      "question": "Quelles règles relient le nom d'une classe, son paquet et l'emplacement de son fichier ?",
+      "correct": "Le paquet suit le chemin sous `src/main/java`, et un fichier a au plus une classe publique de premier niveau, à son nom.",
+      "distractors": [
+        "Le paquet est libre et sans lien avec le chemin ; un fichier peut contenir plusieurs classes publiques tant que l'une porte le nom du fichier.",
+        "Le chemin doit correspondre au nom de la classe, et le paquet se déduit de l'`artifactId` déclaré dans le fichier de build du projet.",
+        "Le paquet doit correspondre au chemin, mais les imports désignent les classes par un chemin relatif, comme les imports de fichiers en TypeScript."
+      ]
+    },
+    {
+      "question": "Qu'est-ce que la visibilité package-private, et comment peut-elle servir à organiser un projet ?",
+      "correct": "La visibilité par défaut, limitée au paquet, sous-paquets exclus : on rend public le seul point d'entrée d'une fonctionnalité et on garde le reste interne.",
+      "distractors": [
+        "La visibilité par défaut, étendue au paquet et à ses sous-paquets : elle sert à partager des classes utilitaires entre toutes les couches.",
+        "Une visibilité réservée aux tests, qui expose les classes internes à JUnit tout en les cachant au reste de l'application en production.",
+        "Une visibilité qui rend une classe accessible à tout le projet mais pas aux bibliothèques externes, comme un module npm privé."
+      ]
+    },
+    {
+      "question": "Qu'est-ce que le classpath, et pourquoi lit-on un fichier de configuration avec `getResourceAsStream` plutôt qu'avec un chemin sur le disque ?",
+      "correct": "La liste ordonnée des répertoires et archives où la JVM cherche les classes ; dans un JAR, les ressources ne sont plus des fichiers.",
+      "distractors": [
+        "La variable qui indique où est installé le JDK ; `getResourceAsStream` est simplement plus rapide qu'une lecture de fichier sur le disque.",
+        "Le dossier `src/main/resources` lui-même ; un chemin sur le disque fonctionnerait aussi depuis le JAR, mais il n'est pas portable entre systèmes.",
+        "La liste des dépendances téléchargées par Maven ; `getResourceAsStream` télécharge le fichier depuis Maven Central s'il manque en local."
+      ]
+    },
+    {
+      "question": "Quelle différence y a-t-il entre `ClassNotFoundException`, `NoClassDefFoundError` et `NoSuchMethodError` ?",
+      "correct": "Classe chargée par son nom mais absente, classe présente à la compilation mais pas à l'exécution, mauvaise version de classe.",
+      "distractors": [
+        "La première vient d'une classe mal nommée à la compilation, la deuxième d'un import manquant, la troisième d'une méthode privée appelée hors de sa classe.",
+        "Les trois signalent la même absence de classe sur le classpath ; elles diffèrent seulement selon la version de la JVM qui les lève.",
+        "La première est levée par le compilateur, la deuxième par Maven pendant le build, la troisième par la JVM quand une méthode lève une exception."
+      ]
+    },
+    {
+      "question": "Les applications Java utilisent-elles en général les modules de Java 9, et dans quelle situation les rencontre-t-on quand même ?",
+      "correct": "Non, elles restent sur le classpath ; on les croise quand une vieille bibliothèque fouille les internes du JDK par réflexion.",
+      "distractors": [
+        "Oui, Spring Boot exige un `module-info.java` depuis Java 17 ; on les rencontre surtout quand on oublie d'exporter un paquet dans ce fichier.",
+        "Non, les modules ont été retirés du JDK en Java 11 ; on ne les rencontre plus que dans les applications écrites pour Java 9 et 10.",
+        "Oui, chaque dépendance Maven est un module ; on les rencontre quand deux modules exportent le même paquet, ce qui bloque le build."
+      ]
+    }
+  ]
+}

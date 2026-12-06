@@ -1,0 +1,26 @@
+{
+  "number": 23,
+  "title": "Synchronisation",
+  "questions": [
+    {
+      "question": "Quelles sont les deux garanties qu'apporte un bloc `synchronized`, et pourquoi faut-il aussi synchroniser les lectures ?",
+      "answer": "L'exclusion mutuelle, qui empêche deux threads d'exécuter la section critique en même temps, et la visibilité, qui garantit que le thread qui acquiert le verrou voit les écritures faites par le thread qui l'a libéré. Une lecture hors du verrou ne bénéficie pas de la relation happens-before et peut voir une valeur périmée."
+    },
+    {
+      "question": "Pourquoi `if (!map.containsKey(cle)) map.put(cle, valeur)` est-il incorrect sur une `ConcurrentHashMap`, et que faut-il écrire ?",
+      "answer": "Chaque appel est sûr isolément, mais la séquence ne l'est pas : deux threads peuvent constater l'absence de la clé puis insérer chacun leur valeur. Il faut une opération atomique de la table, comme `putIfAbsent`, `computeIfAbsent` ou `merge`, qui vérifie et modifie en une seule étape."
+    },
+    {
+      "question": "Comment fonctionne une mise à jour avec `compareAndSet`, et pourquoi la fonction passée à `updateAndGet` doit-elle être sans effet de bord ?",
+      "answer": "On lit la valeur, on calcule la nouvelle, puis `compareAndSet` ne l'écrit que si la valeur n'a pas changé depuis la lecture ; sinon on relit et on recommence. C'est une approche optimiste sans verrou. La fonction peut donc être exécutée plusieurs fois en cas de conflit, et un effet de bord serait répété."
+    },
+    {
+      "question": "Comment un interblocage se produit-il lors de virements croisés entre deux comptes, et comment l'éviter ?",
+      "answer": "Si chaque virement verrouille d'abord le compte source puis le compte destination, un virement de A vers B et un autre de B vers A peuvent chacun détenir un verrou et attendre l'autre indéfiniment. On impose un ordre global d'acquisition, par exemple selon l'identifiant du compte, ou on utilise `tryLock` avec un délai, et on évite d'appeler du code inconnu en détenant un verrou."
+    },
+    {
+      "question": "Pourquoi un `synchronized` ne suffit-il pas à empêcher deux réservations concurrentes du dernier article dans une application déployée en plusieurs instances ?",
+      "answer": "`synchronized` et les autres outils de ce chapitre ne coordonnent que les threads d'une même JVM. Deux requêtes traitées par deux instances différentes ne partagent aucun verrou. L'état partagé est en base de données, et c'est là qu'on gère la concurrence : verrouillage optimiste par version, verrouillage pessimiste, contraintes ou mise à jour conditionnelle atomique."
+    }
+  ]
+}

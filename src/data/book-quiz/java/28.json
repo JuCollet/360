@@ -1,0 +1,26 @@
+{
+  "number": 28,
+  "title": "La mémoire en pratique",
+  "questions": [
+    {
+      "question": "Dans une méthode, où se trouvent une variable locale de type `int`, une variable locale de type `Commande`, et l'objet `Commande` lui-même ?",
+      "answer": "La variable `int` stocke sa valeur directement sur la pile du thread, dans le cadre de la méthode. La variable de type `Commande` stocke sur la pile une référence. L'objet `Commande` vit dans le tas, partagé entre les threads, et y reste tant qu'une référence l'atteint, même après la fin de la méthode."
+    },
+    {
+      "question": "Pourquoi ne règle-t-on pas le tas maximal à 100 % de la limite mémoire d'un conteneur ?",
+      "answer": "Parce que `-Xmx` ne borne que le tas, alors que le processus utilise aussi la métaspace, les piles des threads, le cache du code compilé, les structures du ramasse-miettes et les buffers directs. La mémoire totale dépasserait la limite, et Kubernetes tuerait le conteneur (OOMKilled) sans `OutOfMemoryError` ni trace. On garde une marge, par exemple avec `MaxRAMPercentage` autour de 70 à 75 %."
+    },
+    {
+      "question": "Comment une fuite de mémoire est-elle possible alors que Java dispose d'un ramasse-miettes ?",
+      "answer": "Le ramasse-miettes ne libère que les objets inaccessibles. Un objet devenu inutile mais encore référencé, par un cache statique sans limite, un écouteur jamais désinscrit, un `ThreadLocal` non nettoyé ou une collection qui grossit, reste en mémoire indéfiniment. C'est le même mécanisme qu'une closure retenue par un écouteur jamais retiré en JavaScript."
+    },
+    {
+      "question": "Que fait l'option `-XX:+HeapDumpOnOutOfMemoryError` et comment exploite-t-on son résultat ?",
+      "answer": "Elle écrit automatiquement un instantané complet du tas au moment où une `OutOfMemoryError` survient, à l'emplacement indiqué par `-XX:HeapDumpPath`, qui doit survivre au redémarrage dans un conteneur. On l'analyse avec Eclipse MAT ou VisualVM pour trouver les objets qui retiennent le plus de mémoire. Le fichier contient toutes les données en mémoire et doit être protégé."
+    },
+    {
+      "question": "Quelle démarche adopter face à un problème de performance mémoire supposé ?",
+      "answer": "Mesurer d'abord : activer les journaux du ramasse-miettes, enregistrer avec JFR, observer l'occupation du tas avec `jcmd`, éventuellement analyser un heap dump. On identifie la cause réelle, on change une seule chose, puis on mesure à nouveau. Changer de ramasse-miettes ou empiler des options sans données produit rarement l'effet espéré."
+    }
+  ]
+}

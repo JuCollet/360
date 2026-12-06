@@ -1,0 +1,50 @@
+{
+  "number": 7,
+  "questions": [
+    {
+      "question": "Quelles sont les principales différences entre une interface et une classe abstraite, et laquelle choisir par défaut ?",
+      "correct": "On implémente plusieurs interfaces mais on n'hérite que d'une classe, seule à porter un état : l'interface par défaut.",
+      "distractors": [
+        "On hérite de plusieurs classes abstraites mais on n'implémente qu'une interface ; l'interface peut avoir des champs : on choisit la classe abstraite.",
+        "Les deux sont équivalentes depuis les méthodes par défaut ; on choisit la classe abstraite par défaut car elle est plus rapide à l'exécution.",
+        "Une interface ne contient que des constantes et une classe abstraite que des méthodes abstraites ; on choisit selon le nombre de méthodes."
+      ]
+    },
+    {
+      "question": "Pourquoi un service devrait-il dépendre d'une interface `Notificateur` plutôt que de la classe `NotificateurEmail` ?",
+      "correct": "Il ne dépend que du contrat : on passe des courriels aux SMS sans le modifier, et on injecte un faux en test.",
+      "distractors": [
+        "Parce que Java interdit d'injecter une classe concrète dans un constructeur : seules les interfaces peuvent servir de type de paramètre.",
+        "Parce qu'une interface est chargée plus vite par la JVM, ce qui réduit le temps de démarrage du service et sa consommation mémoire.",
+        "Pour que `NotificateurEmail` puisse hériter du service et réutiliser son code d'envoi sans le dupliquer dans plusieurs classes."
+      ]
+    },
+    {
+      "question": "À quoi sert l'annotation `@Override` ?",
+      "correct": "Elle signale une redéfinition, et le compilateur vérifie que la méthode parente existe : une faute de nom ou de paramètres devient une erreur.",
+      "distractors": [
+        "Elle force l'appel de la méthode parente avant la méthode redéfinie, comme `super` en TypeScript, sans qu'on ait à l'écrire.",
+        "Elle empêche les sous-classes de redéfinir à nouveau la méthode, comme le mot-clé `final` mais vérifié à l'exécution.",
+        "Elle rend la méthode prioritaire quand deux interfaces déclarent la même méthode par défaut, sinon la JVM en choisit une au hasard."
+      ]
+    },
+    {
+      "question": "Pourquoi recommande-t-on de préférer la composition à l'héritage ?",
+      "correct": "La sous-classe dépend des détails de sa parente, qui peut la casser ; déléguer à un champ couple moins et plus explicitement.",
+      "distractors": [
+        "Parce que l'héritage est plus lent : chaque appel de méthode héritée parcourt toute la hiérarchie de classes à l'exécution.",
+        "Parce que Java interdit l'héritage de classes concrètes depuis Java 17 ; seules les interfaces scellées peuvent encore être étendues.",
+        "Parce que la composition permet d'hériter de plusieurs classes à la fois, ce que Java refuse avec le mot-clé `extends`."
+      ]
+    },
+    {
+      "question": "Qu'est-ce qu'une interface scellée, et quel avantage apporte-t-elle ?",
+      "correct": "Une interface `sealed` dont `permits` liste les seuls sous-types autorisés : le compilateur connaît toutes les variantes et vérifie qu'un `switch` les traite toutes.",
+      "distractors": [
+        "Une interface dont les méthodes ne peuvent pas être redéfinies : elle garantit que toutes les implémentations ont le même comportement.",
+        "Une interface chiffrée dans le bytecode : elle empêche la réflexion et la décompilation des classes qui l'implémentent.",
+        "Une interface visible seulement dans son paquet : elle sert à cacher des classes internes, comme la visibilité package-private."
+      ]
+    }
+  ]
+}

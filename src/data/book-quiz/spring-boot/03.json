@@ -1,0 +1,26 @@
+{
+  "number": 3,
+  "title": "Scopes et cycle de vie des beans",
+  "questions": [
+    {
+      "question": "Pourquoi un bean singleton ne doit-il pas stocker dans un champ des données propres à une requête ?",
+      "answer": "La même instance est partagée par toutes les requêtes, traitées en parallèle sur des threads différents. Un champ modifiable est donc lu et écrit simultanément par plusieurs requêtes, ce qui mélange leurs données. Les données d'une requête doivent vivre dans des variables locales ou des paramètres ; un état partagé indispensable utilise des structures concurrentes."
+    },
+    {
+      "question": "Un bean prototype est injecté par constructeur dans un singleton. Combien d'instances du prototype le singleton utilise-t-il, et comment changer cela ?",
+      "answer": "Une seule, créée au moment de la construction du singleton, qui la garde ensuite pour toujours. Pour obtenir une nouvelle instance à chaque utilisation, on injecte un `ObjectProvider<T>` et on appelle `getObject()` au moment voulu."
+    },
+    {
+      "question": "Comment peut-on injecter un bean de scope request dans un singleton créé au démarrage ?",
+      "answer": "Spring injecte un proxy de scope, qui a le type du bean mais ne contient aucune donnée. À chaque appel de méthode, il retrouve l'instance liée à la requête HTTP en cours et lui délègue l'appel. `@RequestScope` active ce proxy automatiquement."
+    },
+    {
+      "question": "Décrire les étapes du cycle de vie d'un singleton et l'analogie avec React.",
+      "answer": "Instanciation par le constructeur avec ses dépendances, injection complémentaire éventuelle, appel de la méthode `@PostConstruct` puis enveloppement éventuel dans un proxy, utilisation, et enfin appel de `@PreDestroy` à l'arrêt du contexte. `@PostConstruct` joue le rôle du corps d'un `useEffect` au montage, `@PreDestroy` celui de sa fonction de nettoyage."
+    },
+    {
+      "question": "Quels sont les avantages et inconvénients de l'initialisation paresseuse ?",
+      "answer": "Elle accélère le démarrage puisque les beans ne sont créés qu'à leur première utilisation. En contrepartie, la première requête est plus lente, et les erreurs de configuration n'apparaissent qu'au moment où le bean est utilisé, parfois longtemps après le déploiement. En production, on préfère généralement l'initialisation immédiate."
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "number": 2,
+  "questions": [
+    {
+      "question": "Qu'est-ce que l'inversion de contrôle, et quel rôle y joue l'`ApplicationContext` ?",
+      "correct": "Une classe déclare ce dont elle a besoin au lieu de le créer ; l'`ApplicationContext` résout le graphe, crée les beans dans l'ordre et les injecte.",
+      "distractors": [
+        "Une classe crée elle-même ses collaborateurs avec `new` ; l'`ApplicationContext` se contente de lister les classes chargées.",
+        "Le contrôle passe de la base de données à l'application ; l'`ApplicationContext` gère les transactions et le pool de connexions.",
+        "Les appels de méthodes s'exécutent dans l'ordre inverse ; l'`ApplicationContext` mémorise la pile d'appels de chaque requête HTTP reçue."
+      ]
+    },
+    {
+      "question": "Pourquoi préfère-t-on l'injection par constructeur à l'injection par champ ?",
+      "correct": "L'objet est complet dès sa construction, ses dépendances sont `final` et visibles, et un test l'instancie sans Spring.",
+      "distractors": [
+        "Elle est plus rapide au démarrage, car Spring n'a pas besoin de réflexion pour lire les constructeurs, contrairement aux champs annotés.",
+        "Elle permet de changer une dépendance à l'exécution en rappelant le constructeur, ce que l'injection par champ empêche.",
+        "Elle est la seule à fonctionner avec les beans singletons ; l'injection par champ est réservée aux beans de scope prototype."
+      ]
+    },
+    {
+      "question": "Deux beans implémentent `Notificateur`. Quelles sont les façons de lever l'ambiguïté ?",
+      "correct": "`@Primary` sur l'implémentation par défaut, `@Qualifier` à l'injection, ou une `List` ou `Map` de toutes.",
+      "distractors": [
+        "Spring choisit l'implémentation déclarée en premier dans l'ordre alphabétique des classes ; il suffit de renommer celle que l'on veut.",
+        "Ajouter `@Order(1)` sur l'une d'elles, ce qui supprime l'autre du contexte au démarrage.",
+        "Déclarer les deux beans dans des paquets différents : Spring n'injecte que celui du même paquet que la classe appelante."
+      ]
+    },
+    {
+      "question": "Quand utilise-t-on `@Configuration` et `@Bean` plutôt qu'un stéréotype ?",
+      "correct": "Pour un objet dont on ne contrôle pas la classe, une construction particulière, ou pour garder des classes métier sans annotation Spring.",
+      "distractors": [
+        "Pour tous les services métier, les stéréotypes comme `@Service` étant réservés aux contrôleurs web et aux dépôts de données.",
+        "Pour les beans de scope prototype uniquement, car un stéréotype crée toujours un singleton sans possibilité de le changer.",
+        "Pour les classes de test, que Spring ne peut pas scanner avec `@Component` parce qu'elles sont en dehors de `src/main/java`."
+      ]
+    },
+    {
+      "question": "Que signifie une erreur indiquant qu'un constructeur « required a bean of type ... that could not be found », et quelles en sont les causes fréquentes ?",
+      "correct": "Aucun bean du type demandé : stéréotype oublié, classe hors du paquet scanné, ou auto-configuration non déclenchée faute de dépendance ou de propriété.",
+      "distractors": [
+        "Deux beans du même type existent : il faut supprimer l'un d'eux ou ajouter `@Primary` sur celui que l'on veut injecter.",
+        "Le bean existe mais n'est pas encore créé : il faut ajouter `@Lazy` sur le constructeur pour attendre sa création.",
+        "Le constructeur est `public` alors qu'il devrait être privé : Spring refuse d'injecter dans un constructeur visible de l'extérieur."
+      ]
+    }
+  ]
+}

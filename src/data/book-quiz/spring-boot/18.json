@@ -1,0 +1,26 @@
+{
+  "number": 18,
+  "title": "Spring Data JPA",
+  "questions": [
+    {
+      "question": "Comment Spring Data JPA fournit-il une implémentation pour une simple interface qui étend `JpaRepository` ?",
+      "answer": "Au démarrage, Spring Data détecte l'interface et crée un bean proxy. Les opérations standard sont déléguées à `SimpleJpaRepository`, et les méthodes déclarées sont transformées en requêtes, déduites de leur nom ou de leur annotation `@Query`. Ces requêtes sont analysées au démarrage, si bien qu'une erreur empêche l'application de démarrer."
+    },
+    {
+      "question": "Quand préférer une `Slice` à une `Page` ?",
+      "answer": "Une `Page` exige une requête de comptage supplémentaire pour fournir le nombre total d'éléments et de pages, ce qui peut coûter cher sur une grande table. Une `Slice` demande un élément de plus que la taille de la page pour savoir s'il existe une suite, sans compter. On la préfère quand le client n'a pas besoin du total, par exemple pour un défilement infini."
+    },
+    {
+      "question": "Quelles précautions faut-il prendre avec une méthode `@Modifying` ?",
+      "answer": "La requête de masse s'exécute directement en base et contourne le contexte de persistance : les entités chargées ne voient pas la modification et les modifications en attente peuvent entrer en conflit. On utilise `flushAutomatically` et `clearAutomatically`. Elle n'incrémente pas la version, ne déclenche pas l'audit, et doit s'exécuter dans une transaction en écriture."
+    },
+    {
+      "question": "Que fait réellement `save`, et quel piège pose un identifiant attribué par l'application ?",
+      "answer": "`save` appelle `persist` si l'entité est jugée nouvelle et renvoie la même instance, sinon `merge`, qui renvoie l'instance gérée, d'où l'obligation d'utiliser la valeur de retour. L'entité est nouvelle si sa version de type objet est nulle, à défaut si son identifiant est nul. Avec un identifiant attribué et sans version, l'entité paraît ancienne : `merge` provoque un `SELECT` superflu avant l'`INSERT`. On ajoute un champ `@Version` de type `Long` ou on implémente `Persistable`."
+    },
+    {
+      "question": "Pourquoi une projection est-elle souvent préférable au chargement d'entités pour un écran de liste ?",
+      "answer": "Une projection ne sélectionne que les colonnes nécessaires et peut faire les jointures utiles en une seule requête. Les résultats n'entrent pas dans le contexte de persistance, sans copie pour le dirty checking ni chargement différé, donc sans risque de N+1. Un record obtenu par `select new` constitue en plus un DTO immuable, directement exploitable par le contrôleur."
+    }
+  ]
+}

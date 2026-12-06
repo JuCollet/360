@@ -1,0 +1,26 @@
+{
+  "number": 3,
+  "title": "Maven et Gradle",
+  "questions": [
+    {
+      "question": "Comment une bibliothèque est-elle identifiée dans l'écosystème Java, et où sont stockées les bibliothèques téléchargées ?",
+      "answer": "Par ses coordonnées : `groupId`, l'organisation, `artifactId`, le nom de la bibliothèque, et `version`. Elles sont publiées sur Maven Central ou un dépôt d'entreprise, puis rangées une seule fois dans un cache local partagé par tous les projets, `~/.m2/repository` pour Maven, au lieu d'être copiées dans chaque projet comme avec `node_modules`."
+    },
+    {
+      "question": "Pourquoi un projet Java ne peut-il utiliser qu'une seule version d'une bibliothèque, et quel symptôme provoque un conflit de versions ?",
+      "answer": "Toutes les classes sont chargées depuis un même classpath où une classe ne peut exister qu'une fois, contrairement aux `node_modules` imbriqués de npm. L'outil de build choisit donc une version unique : la plus proche dans l'arbre pour Maven, la plus élevée pour Gradle. Si une bibliothèque attendait une autre version, l'erreur apparaît à l'exécution, sous forme de `NoSuchMethodError` ou `NoClassDefFoundError`. On l'analyse avec `mvn dependency:tree` ou `./gradlew dependencies`."
+    },
+    {
+      "question": "Qu'est-ce qu'un BOM et quel problème résout-il ?",
+      "answer": "Un BOM est un POM spécial qui contient une liste de versions de bibliothèques compatibles entre elles. Importé dans `dependencyManagement`, ou avec `platform()` dans Gradle, il permet de déclarer les dépendances sans version : celles du BOM s'appliquent. On évite ainsi d'assortir les versions à la main et les conflits entre modules d'un même écosystème. Spring Boot fournit un BOM qui couvre plusieurs centaines de bibliothèques."
+    },
+    {
+      "question": "Que se passe-t-il quand on lance `mvn package`, et quel rôle jouent les plugins ?",
+      "answer": "Maven exécute toutes les phases du cycle de vie jusqu'à `package` : validation, compilation, tests, puis création de l'archive dans `target`. Chaque phase ne fait rien par elle-même : ce sont les goals des plugins rattachés à la phase qui travaillent, comme le plugin de compilation ou Surefire pour les tests unitaires."
+    },
+    {
+      "question": "À quoi sert le wrapper `mvnw` ou `gradlew`, et pourquoi faut-il l'utiliser ?",
+      "answer": "C'est un script versionné avec le projet qui télécharge et exécute une version précise de Maven ou de Gradle, fixée dans un fichier du projet. En l'utilisant à la place d'une installation globale, tous les développeurs et le serveur d'intégration continue construisent le projet avec exactement la même version de l'outil, ce qui évite les différences de comportement."
+    }
+  ]
+}

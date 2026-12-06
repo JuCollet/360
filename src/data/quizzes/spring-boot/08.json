@@ -1,0 +1,50 @@
+{
+  "number": 8,
+  "questions": [
+    {
+      "question": "Quelle est la différence entre `@Controller` et `@RestController` ?",
+      "correct": "`@RestController` ajoute `@ResponseBody` : le retour est écrit dans le corps en JSON, pas pris pour un nom de vue.",
+      "distractors": [
+        "`@Controller` renvoie du JSON et `@RestController` du XML ; on choisit selon le format attendu par le client de l'API.",
+        "`@RestController` rend les méthodes asynchrones, alors que `@Controller` traite chaque requête de façon bloquante sur son thread.",
+        "`@RestController` n'accepte que les méthodes GET ; il faut `@Controller` pour les méthodes POST, PUT et DELETE."
+      ]
+    },
+    {
+      "question": "Comment rendre facultatif un paramètre de requête `statut`, et que se passe-t-il s'il est obligatoire et absent ?",
+      "correct": "Avec `required = false`, une `defaultValue` ou un `Optional` ; obligatoire par défaut, son absence donne une réponse 400.",
+      "distractors": [
+        "En l'annotant `@Nullable` ; s'il est obligatoire et absent, Spring transmet `null` et le contrôleur doit lever lui-même une erreur.",
+        "En le déclarant `String` plutôt qu'enum ; s'il est absent, Spring renvoie 404 car la route ne correspond plus à la requête.",
+        "Un paramètre de requête est toujours facultatif ; il n'y a pas de cas où il manque, Spring fournit la valeur par défaut du type."
+      ]
+    },
+    {
+      "question": "Que doit renvoyer un endpoint de création, et comment le construit-on avec Spring ?",
+      "correct": "Un 201, un en-tête `Location` vers la ressource et celle-ci en corps : `ResponseEntity.created(uri).body(creee)`.",
+      "distractors": [
+        "Un 200 avec l'identifiant seul dans le corps, construit par `ResponseEntity.ok(id)`, le client relisant ensuite la ressource.",
+        "Un 204 sans corps, construit par `ResponseEntity.noContent()`, puisque le client connaît déjà les données qu'il vient d'envoyer.",
+        "Un 302 vers la page de la ressource, construit avec `redirect:` dans le nom de vue renvoyé par la méthode."
+      ]
+    },
+    {
+      "question": "Pourquoi est-il préférable de ne pas sérialiser directement une `Page` de Spring Data dans la réponse ?",
+      "correct": "Son JSON dépend d'une implémentation interne non garantie ; un record dédié fixe un format paginé explicite et stable.",
+      "distractors": [
+        "Parce qu'une `Page` charge toujours toute la table en mémoire avant de la découper, ce qui sature le serveur.",
+        "Parce que Jackson ne sait pas sérialiser les interfaces génériques, ce qui produit une erreur 500 sur chaque appel de la liste.",
+        "Parce qu'une `Page` expose la requête SQL dans le JSON produit, ce qui révèle la structure des tables de la base."
+      ]
+    },
+    {
+      "question": "Pourquoi le contrôleur doit-il rester mince, et quel rôle joue-t-il dans une architecture ports et adapters ?",
+      "correct": "Il traduit HTTP en appels au service, qui reste testable et réutilisable ; c'est un adapter entrant qui appelle un port du cœur.",
+      "distractors": [
+        "Pour réduire la taille du jar ; dans une architecture ports et adapters, il est le cœur métier qui appelle les adapters de sortie.",
+        "Parce que Spring limite le nombre de méthodes par contrôleur ; dans ports et adapters, il est un port sortant vers la base.",
+        "Pour accélérer la sérialisation JSON ; dans ports et adapters, il remplace le service et accède directement aux dépôts de données."
+      ]
+    }
+  ]
+}

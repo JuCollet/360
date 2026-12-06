@@ -1,0 +1,50 @@
+{
+  "number": 9,
+  "questions": [
+    {
+      "question": "En quoi la désérialisation Jackson diffère-t-elle d'un `JSON.parse` suivi d'une assertion de type TypeScript ?",
+      "correct": "Jackson construit un objet du type cible et convertit chaque valeur : un type incompatible fait échouer la lecture, d'où un 400.",
+      "distractors": [
+        "Aucune différence : Jackson lit le JSON en `Map` sans vérifier les types, comme `JSON.parse`, et les erreurs surviennent plus tard.",
+        "Jackson vérifie les types à la compilation grâce aux records, alors que `JSON.parse` les vérifie à l'exécution dans le navigateur.",
+        "Jackson ignore toute valeur incompatible et la remplace par `null`, sans erreur, pour rester tolérant envers les clients."
+      ]
+    },
+    {
+      "question": "Pourquoi un montant `BigDecimal` envoyé comme nombre JSON peut-il poser problème au front, et quelles solutions existent ?",
+      "correct": "Il devient un `number` flottant : zéros finaux perdus, arrondis faux, précision limitée ; on l'envoie en chaîne ou en centimes entiers.",
+      "distractors": [
+        "Jackson le sérialise en notation scientifique illisible ; la solution est de le convertir en `double` avant l'envoi.",
+        "Le navigateur le refuse car JSON n'a pas de nombres décimaux ; la solution est de l'envoyer en `float` côté Java.",
+        "Il est envoyé en binaire, que `fetch` ne sait pas lire ; la solution est d'utiliser `XMLHttpRequest` côté front."
+      ]
+    },
+    {
+      "question": "Citer quatre raisons de ne pas exposer une entité JPA dans un contrôleur.",
+      "correct": "Fuite de champs internes, affectation de masse en entrée, pièges du chargement paresseux, et contrat d'API couplé au schéma.",
+      "distractors": [
+        "Les entités sont trop lentes à sérialiser, ne supportent pas les dates, ne peuvent pas être validées et sont toujours mutables.",
+        "Les entités n'ont pas de constructeur, ne sont pas des beans, ne peuvent pas être annotées par Jackson et ne gèrent pas les listes.",
+        "Les entités exigent une transaction pour être lues, sont réservées aux tests, ne sont pas `Serializable` et ralentissent Hibernate."
+      ]
+    },
+    {
+      "question": "Qu'est-ce qui change pour un développeur qui passe d'un code Spring Boot 3 à Spring Boot 4 côté Jackson ?",
+      "correct": "Jackson 3 : cœur en `tools.jackson`, annotations inchangées, exceptions non vérifiées, mappers immuables via builder.",
+      "distractors": [
+        "Jackson est remplacé par Gson, et toutes les annotations `@JsonProperty` doivent être réécrites en `@SerializedName`.",
+        "Rien ne change : Boot 4 garde Jackson 2 et les mêmes paquets `com.fasterxml.jackson` pour le cœur comme pour les annotations.",
+        "Les annotations passent en `tools.jackson` mais le cœur reste en `com.fasterxml.jackson`, et les exceptions deviennent vérifiées."
+      ]
+    },
+    {
+      "question": "Pourquoi définir des DTO distincts pour la création, la mise à jour et la réponse d'une même ressource ?",
+      "correct": "Chaque usage a ses champs : sans identifiant à la création, sans champs figés à la mise à jour, avec champs calculés en réponse.",
+      "distractors": [
+        "Parce que Jackson ne peut pas réutiliser un même record pour la lecture et l'écriture du JSON, pour des raisons de cache interne.",
+        "Pour que chaque DTO corresponde à une table différente de la base, ce qui simplifie les requêtes de Spring Data JPA.",
+        "Pour accélérer la sérialisation, un petit DTO étant converti plus vite qu'un grand, même si leurs champs sont identiques."
+      ]
+    }
+  ]
+}

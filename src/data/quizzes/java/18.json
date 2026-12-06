@@ -1,0 +1,50 @@
+{
+  "number": 18,
+  "questions": [
+    {
+      "question": "Pourquoi `SimpleDateFormat` déclaré en constante statique pose-t-il problème dans une application serveur, et que faire à la place ?",
+      "correct": "Il a un état interne, non sûr entre threads : partagé, il corrompt les résultats ; `DateTimeFormatter` est immuable.",
+      "distractors": [
+        "Il est recréé à chaque requête et consomme trop de mémoire ; on le remplace par une instance créée dans chaque méthode.",
+        "Il ne gère que le fuseau UTC, ce qui fausse les dates des utilisateurs ; on le remplace par `Calendar.getInstance()`.",
+        "Il est déprécié et lève une exception depuis Java 17 ; on le remplace par `Date.toString()` suivi d'un découpage."
+      ]
+    },
+    {
+      "question": "Quel type `java.time` choisir pour une date de naissance, pour l'heure de réception d'un paiement, et pour un rendez-vous dans six mois à Bruxelles ?",
+      "correct": "`LocalDate` pour la naissance, `Instant` pour le paiement, une date-heure avec `Europe/Brussels` pour le rendez-vous.",
+      "distractors": [
+        "`Instant` pour la naissance, `LocalDate` pour le paiement, et un `Instant` calculé dès aujourd'hui pour le rendez-vous.",
+        "`ZonedDateTime` pour les trois, avec le fuseau UTC, car c'est le seul type qui se stocke correctement en base.",
+        "`LocalDateTime` pour la naissance et le paiement, et un décalage fixe `+01:00` pour le rendez-vous à Bruxelles."
+      ]
+    },
+    {
+      "question": "Le samedi 28 mars 2026 à midi à Bruxelles, quelle différence y a-t-il entre `plusDays(1)` et `plus(Duration.ofHours(24))` ?",
+      "correct": "La nuit passe à l'heure d'été : `plusDays(1)` donne dimanche 12 h, 23 heures plus tard, et `plus(Duration.ofHours(24))` dimanche 13 h.",
+      "distractors": [
+        "Aucune : un jour vaut toujours 24 heures dans `java.time`, et les deux donnent le dimanche à 12 h.",
+        "`plusDays(1)` donne dimanche 13 h et `plus(Duration.ofHours(24))` dimanche 12 h, la durée suivant l'heure murale.",
+        "`plusDays(1)` lève une exception car l'heure de midi n'existe pas le dimanche, et la durée donne dimanche 11 h."
+      ]
+    },
+    {
+      "question": "Comment tester une méthode qui détermine si une facture est en retard par rapport à la date du jour ?",
+      "correct": "On injecte une `Clock` et on appelle `LocalDate.now(clock)` ; le test fournit une horloge `Clock.fixed(...)`.",
+      "distractors": [
+        "On change l'horloge système de la machine de test avant de lancer le test, puis on la remet à l'heure après.",
+        "On appelle `LocalDate.now()` et on choisit des dates d'échéance très éloignées pour que le résultat ne change jamais.",
+        "On remplace `LocalDate.now()` par `new Date()` dans les tests, qui renvoie toujours la date de compilation."
+      ]
+    },
+    {
+      "question": "Pourquoi une date d'échéance envoyée sous la forme `\"2026-12-05T00:00:00Z\"` peut-elle s'afficher le 4 décembre côté front-end, et comment l'éviter ?",
+      "correct": "Convertie en instant à minuit UTC, elle tombe la veille dans un fuseau en retard : elle reste un `LocalDate`.",
+      "distractors": [
+        "Parce que JSON arrondit les dates au jour précédent ; il faut envoyer la date en nombre de millisecondes depuis 1970.",
+        "Parce que le navigateur soustrait un jour aux dates futures ; il faut ajouter un jour avant l'envoi côté Java.",
+        "Parce que `Z` signifie « zéro jour » ; il suffit de remplacer `Z` par `+00:00` pour obtenir le bon jour."
+      ]
+    }
+  ]
+}

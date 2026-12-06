@@ -1,0 +1,26 @@
+{
+  "number": 5,
+  "title": "Typage nominal contre typage structurel",
+  "questions": [
+    {
+      "question": "Quelle est la différence entre typage structurel et typage nominal, et lequel utilise Java ?",
+      "answer": "En typage structurel, comme en TypeScript, un type est compatible avec un autre s'il a la même forme, les mêmes propriétés et méthodes, sans rien déclarer. En typage nominal, celui de Java, un type n'est compatible avec un autre que s'il le déclare explicitement avec `implements` ou `extends`. Une classe qui a la bonne méthode mais ne déclare pas l'interface n'est pas acceptée."
+    },
+    {
+      "question": "Citer un avantage du typage nominal par rapport au typage structurel.",
+      "answer": "Il empêche de confondre deux types qui ont la même forme mais pas le même sens, comme un montant et une température tous deux réduits à une valeur numérique ; en TypeScript, il faut des types marqués pour obtenir cette protection. Il rend aussi les relations entre types explicites et visibles : on voit quels contrats une classe remplit, et l'IDE liste toutes les implémentations d'une interface."
+    },
+    {
+      "question": "Pourquoi écrit-on `List<Integer>` et non `List<int>`, et quel piège l'autoboxing peut-il provoquer ?",
+      "answer": "Les génériques et les collections ne manipulent que des types références, pas des types primitifs, d'où la classe enveloppe `Integer`. L'autoboxing convertit automatiquement entre `int` et `Integer`. Pièges : un `Integer` peut valoir `null`, et sa conversion en `int` lève une `NullPointerException` ; et `==` entre deux `Integer` compare des références et non des valeurs."
+    },
+    {
+      "question": "Java n'a pas de types union. Comment représente-t-on un statut qui vaudrait `\"brouillon\" | \"envoyee\" | \"payee\"` en TypeScript, et un paramètre `string | number` ?",
+      "answer": "Le statut se représente par une `enum` avec trois constantes. Un paramètre qui accepte deux types se traite par la surcharge : deux méthodes de même nom, l'une prenant une `String`, l'autre un nombre, le compilateur choisissant selon le type de l'argument. Pour des variantes de formes différentes, on utilise une interface scellée implémentée par des records."
+    },
+    {
+      "question": "Que vaut `7 / 2` en Java, et pourquoi ? Que faut-il utiliser pour des montants d'argent ?",
+      "answer": "`7 / 2` vaut `3`, car la division de deux `int` est une division entière qui tronque le résultat. Pour obtenir `3.5`, un des opérandes doit être un `double`, comme `7 / 2.0`. Pour l'argent, ni `int` ni `double` ne conviennent, à cause des imprécisions des nombres à virgule flottante : on utilise `BigDecimal`."
+    }
+  ]
+}

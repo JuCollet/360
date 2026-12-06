@@ -1,0 +1,22 @@
+---
+import QuizPage from "../../../components/QuizPage.astro";
+import { OTHER_BOOKS } from "../../../lib/library";
+
+const bookQuizzes = import.meta.glob("../../../data/book-quiz/*/*.json", { eager: true, import: "default" });
+const quizzes = import.meta.glob("../../../data/quizzes/*/*.json", { eager: true, import: "default" });
+const fileKey = (n: number) => String(n).padStart(2, "0");
+
+export function getStaticPaths() {
+  return OTHER_BOOKS.flatMap((book) =>
+    book.lessons.map((lesson) => ({ params: { section: book.id, chapter: lesson.slug }, props: { book, lesson } })));
+}
+const { book, lesson } = Astro.props;
+const file = `${book.id}/${fileKey(lesson.number)}.json`;
+---
+<QuizPage
+  book={book}
+  lesson={lesson}
+  bookQuiz={bookQuizzes[`../../../data/book-quiz/${file}`] as any}
+  quiz={quizzes[`../../../data/quizzes/${file}`] as any}
+  glossaryUrl={`${book.path}glossaire/`}
+/>

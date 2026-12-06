@@ -1,0 +1,50 @@
+{
+  "number": 17,
+  "questions": [
+    {
+      "question": "Que se passe-t-il si l'on écrit un pipeline `commandes.stream().filter(...).map(...)` sans opération terminale ?",
+      "correct": "Rien : les opérations intermédiaires sont paresseuses et attendent une opération terminale comme `toList`.",
+      "distractors": [
+        "Le pipeline s'exécute immédiatement et le résultat est conservé en cache jusqu'au prochain appel d'une opération terminale.",
+        "Le compilateur refuse le code : un stream sans opération terminale provoque une erreur de compilation explicite.",
+        "Le pipeline s'exécute en arrière-plan sur le pool commun, et son résultat est perdu faute d'être collecté."
+      ]
+    },
+    {
+      "question": "Quelle différence y a-t-il entre `stream.toList()` et `stream.collect(Collectors.toList())` ?",
+      "correct": "`toList()` renvoie une liste non modifiable, `Collectors.toList()` en pratique une `ArrayList` : les échanger peut casser.",
+      "distractors": [
+        "`toList()` renvoie une `ArrayList` modifiable ; `Collectors.toList()` renvoie une liste non modifiable, plus sûre à partager.",
+        "Aucune : `toList()` est un simple raccourci de `collect(Collectors.toList())`, avec exactement le même résultat.",
+        "`toList()` trie les éléments avant de les renvoyer ; `Collectors.toList()` conserve l'ordre de rencontre du stream."
+      ]
+    },
+    {
+      "question": "Pourquoi `Collectors.toMap(Client::email, Function.identity())` peut-il échouer en production alors qu'il passe les tests ?",
+      "correct": "Deux clients au même email lèvent une `IllegalStateException` ; il faut une fonction de fusion ou `groupingBy`.",
+      "distractors": [
+        "Parce que `toMap` refuse les valeurs nulles en production seulement, la JVM étant plus stricte hors des tests.",
+        "Parce que `Function.identity()` copie chaque client, ce qui épuise la mémoire quand le volume de données augmente.",
+        "Parce que `toMap` garde silencieusement le dernier client pour un email dupliqué, ce qui perd des données sans erreur."
+      ]
+    },
+    {
+      "question": "Comment obtenir le nombre de commandes par statut, et comment obtenir des groupes triés par clé ?",
+      "correct": "`groupingBy(Commande::statut, Collectors.counting())` ; pour des clés triées, on passe `TreeMap::new` en deuxième argument.",
+      "distractors": [
+        "`groupingBy(Commande::statut)` renvoie directement les nombres ; pour trier, on appelle `sorted()` sur la map obtenue.",
+        "`counting(Commande::statut)` renvoie une map de compteurs ; les clés sont toujours triées car le résultat est une `TreeMap`.",
+        "`partitioningBy(Commande::statut, Collectors.counting())` ; pour trier, on passe `HashMap::new` en deuxième argument."
+      ]
+    },
+    {
+      "question": "Pourquoi déconseille-t-on d'ajouter des éléments à une liste extérieure dans un `forEach` de stream ou d'utiliser `parallelStream` par défaut ?",
+      "correct": "L'effet de bord casse si le stream devient parallèle, et `parallelStream` partage le pool commun pour un gain rare.",
+      "distractors": [
+        "Parce que `forEach` ne peut pas appeler `add` ; et `parallelStream` est toujours plus lent qu'une boucle, quelle que soit la charge.",
+        "Parce que la liste extérieure est copiée à chaque élément ; et `parallelStream` crée un nouveau thread par élément du stream.",
+        "Parce que `forEach` s'exécute toujours en parallèle ; et `parallelStream` est réservé aux streams de types primitifs."
+      ]
+    }
+  ]
+}

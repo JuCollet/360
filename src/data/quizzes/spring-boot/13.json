@@ -1,0 +1,50 @@
+{
+  "number": 13,
+  "questions": [
+    {
+      "question": "Pourquoi une API consommée par une application web peut-elle avoir besoin d'être versionnée, alors que le front est redéployé en même temps que le serveur ?",
+      "correct": "Tous les clients ne se mettent pas à jour en même temps : onglets ouverts, applications mobiles, partenaires ; le serveur doit les servir encore.",
+      "distractors": [
+        "Parce que les navigateurs gardent l'API en cache pendant un an, et qu'un numéro de version dans l'URL est le seul moyen de vider ce cache.",
+        "Parce que le front et le serveur ne peuvent pas être déployés en même temps, Kubernetes imposant un délai d'une heure entre deux déploiements.",
+        "Parce qu'un numéro de version est exigé par la spécification HTTP pour toute API publique, sans quoi les navigateurs refusent la réponse."
+      ]
+    },
+    {
+      "question": "Donner deux exemples de changements compatibles et deux exemples de changements cassants.",
+      "correct": "Compatibles : ajouter une opération ou un champ de réponse. Cassants : renommer un champ ou rendre obligatoire un champ de requête.",
+      "distractors": [
+        "Compatibles : renommer un champ ou changer son type, que les clients s'adaptent seuls. Cassants : ajouter une opération ou un champ de réponse.",
+        "Compatibles : supprimer un champ inutilisé ou ajouter une valeur d'énumération. Cassants : ajouter un paramètre optionnel ou une opération.",
+        "Compatibles : tous les changements, tant qu'ils sont documentés. Cassants : seulement les changements d'URL, de méthode HTTP ou de port."
+      ]
+    },
+    {
+      "question": "Avec le versionnement intégré de Spring Framework 7, que signifient `version = \"1.0\"`, `version = \"2.0+\"` et l'absence de version sur un mapping ?",
+      "correct": "`1.0` seulement la 1.0 ; `2.0+` la 2.0 et les suivantes jusqu'à un mapping plus précis ; sans version, toutes, mais en dernier recours.",
+      "distractors": [
+        "`1.0` toutes les versions 1.x ; `2.0+` uniquement la 2.0 et la dernière ; sans version, le mapping est désactivé jusqu'à ce qu'on lui en donne une.",
+        "`1.0` la version minimale acceptée ; `2.0+` une version expérimentale ; sans version, le mapping gagne toujours sur tous les mappings versionnés.",
+        "`1.0` et `2.0+` sont équivalents et désignent toutes les versions ; sans version, le mapping ne répond qu'aux requêtes qui n'en indiquent aucune."
+      ]
+    },
+    {
+      "question": "Pourquoi un POST JSON vers une API d'une autre origine déclenche-t-il une requête OPTIONS, et que doit répondre le serveur ?",
+      "correct": "`application/json` sort des requêtes simples : le navigateur pose la question d'abord, et le serveur répond avec les en-têtes `Access-Control-Allow-*`.",
+      "distractors": [
+        "Parce que POST n'est jamais autorisé entre origines ; le serveur doit répondre 405 pour que le navigateur réessaie automatiquement en GET.",
+        "Parce que le serveur doit d'abord authentifier le client ; il répond à OPTIONS avec un jeton que le navigateur joint ensuite à la vraie requête.",
+        "Parce que le navigateur vérifie que le serveur est en ligne ; le serveur répond 200 sans en-tête particulier, et la requête part ensuite."
+      ]
+    },
+    {
+      "question": "Une configuration `addCorsMappings` fonctionne en local, mais toutes les requêtes préliminaires échouent en 401 dès que Spring Security est ajouté. Pourquoi, et comment corriger ?",
+      "correct": "Les filtres de sécurité passent avant MVC et exigent une authentification qu'OPTIONS n'a pas : on active `http.cors(...)` avec sa source.",
+      "distractors": [
+        "Spring Security désactive CORS en production uniquement ; il faut ajouter `@CrossOrigin(\"*\")` sur chaque contrôleur pour le réactiver.",
+        "Les requêtes OPTIONS sont refusées par Tomcat dès qu'un filtre existe ; il faut les autoriser dans `server.http.methods` du fichier de configuration.",
+        "Le navigateur envoie les cookies dans OPTIONS, que Spring Security rejette ; il faut désactiver complètement l'authentification pour l'API."
+      ]
+    }
+  ]
+}

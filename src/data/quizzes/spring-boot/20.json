@@ -1,0 +1,50 @@
+{
+  "number": 20,
+  "questions": [
+    {
+      "question": "Pourquoi ne pas utiliser `spring.jpa.hibernate.ddl-auto=update` en production, et quelle valeur choisir avec Flyway ?",
+      "correct": "`update` ne fait qu'ajouter, sans migrer les données ni laisser de trace ; avec Flyway, on choisit `validate`.",
+      "distractors": [
+        "Parce que `update` supprime et recrée toutes les tables à chaque démarrage ; avec Flyway, on choisit `create-drop` pour garder la même logique.",
+        "Parce que `update` est trop lent sur les grandes tables ; avec Flyway, on choisit `update` uniquement pour les tables de moins de mille lignes.",
+        "Parce que `update` n'est pas supporté par PostgreSQL ; avec Flyway, on choisit `create` pour que Hibernate génère un script de migration initial."
+      ]
+    },
+    {
+      "question": "Une erreur de type de colonne est découverte dans `V2__ajout_telephone_client.sql`, déjà déployée en recette et en production. Que faire, et pourquoi ?",
+      "correct": "Écrire une nouvelle migration corrective : modifier `V2` changerait sa somme de contrôle, et ne serait jamais rejouée sur ces bases.",
+      "distractors": [
+        "Corriger directement `V2`, Flyway détectant la modification et rejouant automatiquement la migration corrigée sur toutes les bases déjà migrées.",
+        "Supprimer `V2` du dépôt et corriger la colonne à la main en production, Flyway ignorant les migrations absentes de son dossier.",
+        "Renommer `V2` en `V2.1` avec la correction, Flyway exécutant les sous-versions sans contrôler la somme de la version principale."
+      ]
+    },
+    {
+      "question": "Que se passe-t-il quand trois instances de l'application démarrent en même temps avec de nouvelles migrations, et quand préférer exécuter les migrations dans une étape séparée ?",
+      "correct": "Une instance prend un verrou et migre, les autres attendent puis n'ont rien à faire ; une étape séparée convient aux migrations longues ou aux droits restreints.",
+      "distractors": [
+        "Les trois appliquent les migrations en parallèle, ce qui les exécute trois fois ; une étape séparée est donc toujours obligatoire dès deux instances.",
+        "La première instance migre et les deux autres échouent au démarrage, puis Kubernetes les relance ; une étape séparée sert à éviter ces redémarrages.",
+        "Flyway répartit les migrations entre les instances pour aller plus vite ; une étape séparée sert à les exécuter sur une seule machine plus puissante."
+      ]
+    },
+    {
+      "question": "Décrire les étapes permettant de renommer la colonne `adresse` en `adresse_livraison` sans interrompre le service.",
+      "correct": "Ajouter la colonne, écrire dans les deux et lire la nouvelle, recopier par lots, poser la contrainte, cesser d'utiliser l'ancienne, puis la supprimer.",
+      "distractors": [
+        "Exécuter `ALTER TABLE ... RENAME COLUMN` pendant la nuit puis déployer le nouveau code, l'opération étant instantanée et sans risque pour les instances.",
+        "Créer une vue nommée `adresse_livraison` sur l'ancienne colonne, puis attendre que tous les clients l'utilisent avant de supprimer la vue.",
+        "Déployer d'abord le code qui lit `adresse_livraison`, puis renommer la colonne : les erreurs de lecture entre-temps sont rattrapées par le cache."
+      ]
+    },
+    {
+      "question": "Quelles différences principales distinguent Flyway et Liquibase ?",
+      "correct": "Flyway exécute des fichiers SQL versionnés, très simple ; Liquibase décrit des changesets portables, avec rollback et préconditions.",
+      "distractors": [
+        "Flyway est réservé à MySQL et Liquibase à PostgreSQL ; leur syntaxe est identique, seule la base cible change entre les deux outils.",
+        "Flyway génère les migrations à partir des entités JPA, alors que Liquibase exige de les écrire à la main en Java dans des classes dédiées.",
+        "Liquibase exécute les migrations à chaque requête et Flyway une seule fois au démarrage ; Liquibase est donc réservé au développement."
+      ]
+    }
+  ]
+}

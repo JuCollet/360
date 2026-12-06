@@ -1,0 +1,50 @@
+{
+  "number": 12,
+  "questions": [
+    {
+      "question": "Quelle est la différence entre OpenAPI et Swagger UI, et pourquoi le document OpenAPI intéresse-t-il autant le front ?",
+      "correct": "OpenAPI décrit l'API, Swagger UI l'affiche ; le front en génère des types et des clients vérifiés à la compilation.",
+      "distractors": [
+        "OpenAPI est un serveur et Swagger UI son client ; le front l'utilise pour appeler l'API sans passer par `fetch`.",
+        "Ce sont deux noms du même outil ; le front s'y intéresse parce qu'il remplace les tests de bout en bout de l'interface.",
+        "Swagger UI est le format et OpenAPI la page de rendu ; le front s'en sert surtout pour générer les maquettes graphiques."
+      ]
+    },
+    {
+      "question": "Comment springdoc-openapi construit-il le document sans qu'on l'écrive, et quelles informations ne peut-il pas deviner ?",
+      "correct": "Il lit mappings, DTO et contraintes au démarrage ; il ne devine ni descriptions, ni exemples, ni `operationId`, ni erreurs.",
+      "distractors": [
+        "Il lit les commentaires Javadoc à la compilation ; il ne peut pas deviner les types des paramètres, qu'il faut toujours déclarer.",
+        "Il observe le trafic réel en production ; il ne peut pas deviner les routes jamais appelées, qui restent absentes du document.",
+        "Il analyse les tests d'intégration ; il ne peut pas deviner les DTO, qu'il faut décrire dans un fichier YAML séparé."
+      ]
+    },
+    {
+      "question": "Pourquoi faut-il fixer explicitement l'`operationId` des opérations ?",
+      "correct": "Les générateurs en font le nom des fonctions du client : dérivé du nom Java, un renommage serveur casserait la compilation du front.",
+      "distractors": [
+        "Parce que sans `operationId`, Swagger UI refuse d'afficher l'opération, qui disparaît de la documentation publiée.",
+        "Parce que l'`operationId` sert de clé primaire à la base qui enregistre les appels, et doit donc rester unique et numérique.",
+        "Parce que springdoc génère un identifiant aléatoire à chaque démarrage, qui casse le cache HTTP du navigateur entre deux versions."
+      ]
+    },
+    {
+      "question": "Comparer les approches code-first et contract-first.",
+      "correct": "Code-first génère le contrat depuis le code, aligné mais tardif ; contract-first l'écrit d'abord : plus tôt, plus lourd.",
+      "distractors": [
+        "Code-first écrit le contrat d'abord et génère les contrôleurs ; contract-first écrit le code et en extrait la documentation ensuite.",
+        "Code-first est réservé aux API publiques et contract-first aux API internes ; les deux produisent exactement le même build.",
+        "Code-first interdit la génération de types côté front ; contract-first impose de n'utiliser que des API GraphQL."
+      ]
+    },
+    {
+      "question": "Comment empêcher qu'un changement cassant du contrat arrive en production sans être remarqué ?",
+      "correct": "Publier le document comme artefact versionné et le comparer en CI avec oasdiff, qui échoue sur un changement cassant ; les types front aussi.",
+      "distractors": [
+        "Désactiver Swagger UI en production, ce qui empêche les clients de voir les changements et donc d'être cassés par eux.",
+        "Incrémenter la version majeure de l'API à chaque déploiement, ce qui garantit qu'aucun client ne casse jamais.",
+        "Relire le document à la main avant chaque mise en production, car aucun outil ne sait comparer deux documents OpenAPI."
+      ]
+    }
+  ]
+}

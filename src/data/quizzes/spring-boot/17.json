@@ -1,0 +1,50 @@
+{
+  "number": 17,
+  "questions": [
+    {
+      "question": "Dans une relation bidirectionnelle entre `Commande` et `LigneCommande`, quel est le côté propriétaire, et quelle conséquence cela a-t-il ?",
+      "correct": "Le `@ManyToOne` de `LigneCommande`, qui porte la clé étrangère : seul son état est écrit, d'où des méthodes comme `ajouterLigne`.",
+      "distractors": [
+        "Le `@OneToMany` de `Commande`, qui porte la liste : ajouter une ligne à la liste suffit, le champ `commande` de la ligne étant rempli seul.",
+        "Les deux côtés sont propriétaires à égalité : Hibernate fusionne leurs états au flush et choisit la valeur la plus récente en cas de conflit.",
+        "Aucun côté n'est propriétaire : la clé étrangère est gérée par une table de jointure que Hibernate crée automatiquement pour chaque relation."
+      ]
+    },
+    {
+      "question": "Pourquoi faut-il déclarer explicitement `fetch = FetchType.LAZY` sur un `@ManyToOne` ?",
+      "correct": "Par défaut, ces relations sont `EAGER` et chargent tout en cascade sans retour possible ; en `LAZY`, on choisit cas par cas.",
+      "distractors": [
+        "Parce que `LAZY` est obligatoire pour les relations vers une seule entité, Hibernate refusant de démarrer avec un `@ManyToOne` en `EAGER`.",
+        "Parce que `LAZY` charge la relation dans la même requête par une jointure, ce qui est toujours plus rapide que le mode par défaut.",
+        "Parce que sans `LAZY`, la relation n'est jamais chargée, et l'accès à `ligne.getCommande()` renvoie `null` dans toute l'application."
+      ]
+    },
+    {
+      "question": "Expliquez le problème N+1 et donnez deux façons de le corriger.",
+      "correct": "Une requête charge N entités, puis chaque relation différée en ajoute une ; on corrige par `join fetch` ou `@EntityGraph`, lots, ou projection.",
+      "distractors": [
+        "Une requête renvoie une ligne de trop à cause d'une jointure mal écrite ; on corrige en ajoutant `DISTINCT` ou en réduisant la page d'un élément.",
+        "La base crée N+1 connexions pour une seule requête ; on corrige en réduisant la taille du pool à une seule connexion par instance.",
+        "Hibernate exécute chaque requête deux fois pour vérifier le cache ; on corrige en désactivant le cache de second niveau et le dirty checking."
+      ]
+    },
+    {
+      "question": "Que se passe-t-il quand on pagine une requête qui fait un `join fetch` sur une collection, et comment l'éviter ?",
+      "correct": "Hibernate charge tout et pagine en mémoire, avec un simple avertissement ; on pagine d'abord les identifiants, ou sans jointure avec des lots.",
+      "distractors": [
+        "La base refuse la requête et lève une erreur de syntaxe ; on l'évite en remplaçant `join fetch` par une sous-requête écrite en SQL natif.",
+        "La pagination porte sur les entités principales comme prévu, sans aucun effet de bord ; il n'y a donc rien de particulier à éviter.",
+        "Hibernate renvoie une page vide à partir de la deuxième page ; on l'évite en triant toujours les résultats par identifiant décroissant."
+      ]
+    },
+    {
+      "question": "Pourquoi `CascadeType.REMOVE` est-il dangereux sur certaines relations ?",
+      "correct": "Il propage la suppression : sur un `@ManyToOne` vers `Produit`, supprimer une ligne supprimerait le produit. Réservé au parent et à ses enfants.",
+      "distractors": [
+        "Parce qu'il supprime les entités en base sans transaction, ce qui rend toute annulation impossible en cas d'erreur pendant le traitement.",
+        "Parce qu'il désactive les contraintes de clé étrangère de PostgreSQL le temps de la suppression, ce qui peut laisser des lignes orphelines.",
+        "Parce qu'il empêche toute suppression des enfants tant que le parent existe, ce qui bloque la modification des lignes d'une commande."
+      ]
+    }
+  ]
+}

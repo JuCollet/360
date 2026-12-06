@@ -1,0 +1,26 @@
+{
+  "number": 11,
+  "title": "Gestion des erreurs",
+  "questions": [
+    {
+      "question": "Que se passe-t-il quand une exception non gérée sort d'un contrôleur dans une application Spring Boot sans configuration particulière ?",
+      "answer": "Aucun `HandlerExceptionResolver` ne la traite, le conteneur de servlets redirige en interne vers `/error`, où le `BasicErrorController` de Spring Boot produit une réponse JSON minimale (horodatage, statut, libellé, chemin) ou une page HTML pour un navigateur. Le message et la trace sont exclus par défaut, ce qu'il faut conserver en production."
+    },
+    {
+      "question": "Pourquoi préférer un `@RestControllerAdvice` à des `ResponseStatusException` levées dans chaque contrôleur ?",
+      "answer": "Le conseil centralise la politique d'erreur : chaque type d'exception est traduit une seule fois, toujours dans le même format, avec la même journalisation. Les contrôleurs et le domaine restent concentrés sur leur logique, et le front peut compter sur une forme unique pour toutes les erreurs."
+    },
+    {
+      "question": "Quels sont les membres standard d'un `ProblemDetail` selon la RFC 9457, et comment y ajouter des informations propres à l'application ?",
+      "answer": "`type` (URI de la catégorie de problème), `title` (résumé stable), `status` (code HTTP), `detail` (explication de cette occurrence) et `instance` (URI de l'occurrence). On ajoute des propriétés d'extension avec `setProperty`, par exemple un code métier, la liste des champs invalides ou un identifiant de corrélation ; Jackson les place au premier niveau du JSON."
+    },
+    {
+      "question": "Comment renvoyer au front la liste des champs invalides pour qu'un formulaire react-hook-form les affiche ?",
+      "answer": "Dans un `@RestControllerAdvice` qui hérite de `ResponseEntityExceptionHandler`, on redéfinit `handleMethodArgumentNotValid` pour construire un `ProblemDetail` 400 avec une extension contenant, pour chaque `FieldError`, le nom du champ et le message. Côté front, on parcourt cette liste dans `onError` et on appelle `setError` pour chaque champ."
+    },
+    {
+      "question": "Pourquoi les exceptions du domaine ne devraient-elles pas porter `@ResponseStatus`, et qui choisit alors le code HTTP ?",
+      "answer": "Le domaine ne doit pas dépendre de la façon dont il est exposé ; le même service peut être appelé hors HTTP, par un consommateur de messages ou une tâche planifiée. Les exceptions expriment des situations métier (introuvable, conflit, règle violée), et c'est l'adapter web, le gestionnaire global, qui les traduit en 404, 409 ou 422."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "number": 11,
+  "title": "Exceptions",
+  "questions": [
+    {
+      "question": "Quelle est la différence entre une exception vérifiée et une exception non vérifiée ?",
+      "answer": "Une exception vérifiée, qui hérite d'`Exception` sans passer par `RuntimeException`, comme `IOException`, doit être soit attrapée, soit déclarée avec `throws` dans la signature, et le compilateur le vérifie. Une exception non vérifiée hérite de `RuntimeException`, comme `IllegalArgumentException`, et peut être levée sans déclaration. Les `Error` ne sont pas vérifiées non plus."
+    },
+    {
+      "question": "Pourquoi la pratique moderne privilégie-t-elle les exceptions non vérifiées ?",
+      "answer": "Les exceptions vérifiées obligent à déclarer `throws` sur toute la chaîne d'appels, même dans des méthodes qui n'ont rien à faire de l'erreur, ce qui pousse à les étouffer dans des `catch` vides. Elles s'accordent mal avec les lambdas, car les interfaces fonctionnelles comme `Function` ne déclarent aucune exception. Les frameworks comme Spring utilisent donc des exceptions non vérifiées et on convertit les exceptions vérifiées, par exemple en `UncheckedIOException`."
+    },
+    {
+      "question": "Que fait try-with-resources, et quelle condition doit remplir une ressource pour l'utiliser ?",
+      "answer": "Les ressources déclarées dans les parenthèses du `try` sont fermées automatiquement à la fin du bloc, dans l'ordre inverse de leur ouverture, même si une exception est levée. Une exception survenant à la fermeture est attachée comme exception supprimée au lieu de masquer l'erreur d'origine. La ressource doit implémenter `AutoCloseable`. C'est l'équivalent des déclarations `using` de TypeScript."
+    },
+    {
+      "question": "Pourquoi faut-il passer l'exception d'origine en paramètre quand on lève une nouvelle exception dans un `catch` ?",
+      "answer": "Pour la conserver comme cause. La trace d'appels affichera alors les deux exceptions, avec une section « Caused by » qui montre l'erreur d'origine et sa propre trace. Sans cause, l'information la plus utile au diagnostic, l'erreur réelle et l'endroit où elle s'est produite, est perdue."
+    },
+    {
+      "question": "Citer trois mauvaises pratiques dans la gestion des exceptions.",
+      "answer": "Étouffer une exception avec un `catch` vide ou un simple affichage ; attraper `Exception` de façon trop large, ce qui masque les erreurs de programmation ; journaliser une exception puis la relancer, ce qui la duplique dans les journaux ; perdre la cause en enveloppant ; utiliser les exceptions pour contrôler un flux normal au lieu d'un type de retour explicite."
+    }
+  ]
+}

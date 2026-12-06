@@ -1,0 +1,50 @@
+{
+  "number": 24,
+  "questions": [
+    {
+      "question": "Pourquoi une classe de test nommée `VerificationPanier` risque-t-elle de ne jamais être exécutée par `mvn test` ?",
+      "correct": "Surefire ne retient que `Test*`, `*Test`, `*Tests` ou `*TestCase` : les autres classes sont ignorées en silence.",
+      "distractors": [
+        "Parce que Maven n'exécute que les classes annotées `@SpringBootTest`, les autres étant considérées comme des utilitaires.",
+        "Parce que les noms de classe en français ne sont pas pris en charge par JUnit, qui les ignore à la compilation.",
+        "Parce que Surefire n'exécute que les tests du paquet racine, et non ceux rangés dans des sous-paquets."
+      ]
+    },
+    {
+      "question": "En quoi le cycle de vie d'une classe de test JUnit diffère-t-il d'un bloc `describe` de Vitest, et quelle conséquence cela a-t-il sur `@BeforeAll` ?",
+      "correct": "JUnit crée une instance par méthode de test, donc aucun état ne fuit ; `@BeforeAll` s'exécute avant toute instance et doit être `static`.",
+      "distractors": [
+        "JUnit partage une seule instance entre toutes les méthodes, comme `describe` ; `@BeforeAll` s'exécute avant chaque test.",
+        "JUnit crée une instance par classe de test ; `@BeforeAll` doit être `private` pour ne pas être exécuté plusieurs fois.",
+        "JUnit exécute toutes les méthodes en parallèle ; `@BeforeAll` doit être `synchronized` pour éviter les conflits."
+      ]
+    },
+    {
+      "question": "Quelle différence y a-t-il entre `isEqualTo` et `usingRecursiveComparison().isEqualTo` dans AssertJ ?",
+      "correct": "`isEqualTo` s'appuie sur `equals` ; la comparaison récursive compare champ par champ, même sans `equals`.",
+      "distractors": [
+        "`isEqualTo` compare champ par champ ; la comparaison récursive compare les références, comme l'opérateur `==`.",
+        "`isEqualTo` compare les chaînes de `toString` ; la comparaison récursive utilise `hashCode` pour comparer les objets.",
+        "Les deux sont équivalentes ; la comparaison récursive est seulement plus lente car elle parcourt aussi les collections."
+      ]
+    },
+    {
+      "question": "Pourquoi préférer un fake écrit à la main à un mock Mockito pour un port comme un dépôt de commandes ?",
+      "correct": "Le mock fige les interactions et casse au moindre remaniement ; le fake en mémoire vérifie l'état et se réutilise.",
+      "distractors": [
+        "Parce que Mockito ne sait pas simuler les interfaces, seulement les classes concrètes annotées `@Component`.",
+        "Parce qu'un fake s'exécute contre la vraie base de données, ce qui rend le test plus réaliste qu'un mock.",
+        "Parce que les mocks sont interdits dans les tests unitaires depuis JUnit 5, qui les réserve aux tests d'intégration."
+      ]
+    },
+    {
+      "question": "Comment teste-t-on en Java un code qui dépend de l'heure courante, et pourquoi pas comme avec `vi.useFakeTimers` ?",
+      "correct": "On injecte une `Clock` figée avec `Clock.fixed` ; Java ne permet pas de remplacer simplement l'horloge globale, et l'injection rend la dépendance explicite.",
+      "distractors": [
+        "On appelle `System.setTime` au début du test ; c'est l'équivalent exact de `vi.useFakeTimers` et il est recommandé.",
+        "On utilise `@MockTime` de JUnit, qui remplace `Instant.now()` dans toute la JVM pendant la durée du test.",
+        "On ne teste pas ce code, car un test dépendant de l'heure est par nature non déterministe en Java."
+      ]
+    }
+  ]
+}

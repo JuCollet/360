@@ -1,0 +1,3151 @@
+[
+  {
+    "term": "Abonnement",
+    "definition": "Action qui déclenche l'exécution d'un Mono ou d'un Flux, jusque-là simple description d'un traitement.",
+    "chapters": [
+      31
+    ]
+  },
+  {
+    "term": "AccessDeniedException",
+    "definition": "Exception levée par Spring Security quand une règle d'autorisation refuse l'accès, traduite en réponse 403.",
+    "chapters": [
+      26
+    ]
+  },
+  {
+    "term": "AccessDeniedHandler",
+    "definition": "Composant qui produit la réponse, en général 403, quand un utilisateur authentifié se voit refuser l'accès.",
+    "chapters": [
+      24
+    ]
+  },
+  {
+    "term": "ACID (Atomicité, Cohérence, Isolation, Durabilité)",
+    "definition": "Ensemble des quatre garanties qu'apporte une transaction de base de données.",
+    "chapters": [
+      19
+    ]
+  },
+  {
+    "term": "Actuator",
+    "definition": "Module de Spring Boot qui expose des endpoints techniques sur l'état, la configuration et les métriques de l'application.",
+    "chapters": [
+      33
+    ]
+  },
+  {
+    "term": "Adapter entrant",
+    "definition": "Composant qui traduit un stimulus externe, comme une requête HTTP ou un message, en appel d'un port entrant.",
+    "chapters": [
+      22
+    ]
+  },
+  {
+    "term": "Adapter sortant",
+    "definition": "Composant qui implémente un port du domaine en s'appuyant sur une technologie externe, comme un appel HTTP.",
+    "chapters": [
+      14,
+      22
+    ]
+  },
+  {
+    "term": "Advice (greffon)",
+    "definition": "Code exécuté par un aspect aux points sélectionnés, avant, après ou autour de l'appel d'une méthode.",
+    "chapters": [
+      6
+    ]
+  },
+  {
+    "term": "Agrégat",
+    "definition": "Groupe d'entités modifiées et maintenues cohérentes ensemble, accessible par une entité racine.",
+    "chapters": [
+      17,
+      21
+    ]
+  },
+  {
+    "term": "AOP (Aspect-Oriented Programming)",
+    "definition": "Programmation orientée aspect, qui écrit une fois les préoccupations transverses et les applique par déclaration.",
+    "chapters": [
+      6
+    ]
+  },
+  {
+    "term": "API exposée",
+    "definition": "Partie d'un module accessible aux autres modules, dans Spring Modulith les types publics de son paquet racine.",
+    "chapters": [
+      23
+    ]
+  },
+  {
+    "term": "API Servlet",
+    "definition": "Norme Java, dans le paquet jakarta.servlet, qui définit comment un serveur transmet les requêtes HTTP à des servlets et des filtres.",
+    "chapters": [
+      7
+    ]
+  },
+  {
+    "term": "application.yml",
+    "definition": "Fichier de configuration principal d'une application Spring Boot au format YAML, équivalent de application.properties.",
+    "chapters": [
+      5
+    ]
+  },
+  {
+    "term": "ApplicationContext",
+    "definition": "Conteneur de Spring qui enregistre les définitions de beans, les crée et les injecte.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "term": "ApplicationContextRunner",
+    "definition": "Outil de test qui démarre un contexte minimal pour vérifier le comportement d'une auto-configuration.",
+    "chapters": [
+      4
+    ]
+  },
+  {
+    "term": "ApplicationEventPublisher",
+    "definition": "Interface de Spring qui publie un événement vers tous les écouteurs de l'application.",
+    "chapters": [
+      28
+    ]
+  },
+  {
+    "term": "ApplicationModuleListener",
+    "definition": "Annotation de Spring Modulith qui déclare un écouteur d'événement asynchrone, transactionnel et exécuté après le commit.",
+    "chapters": [
+      23
+    ]
+  },
+  {
+    "term": "ApplicationModules",
+    "definition": "Classe de Spring Modulith qui analyse la structure de l'application en modules et vérifie leurs frontières.",
+    "chapters": [
+      23
+    ]
+  },
+  {
+    "term": "ApplicationReadyEvent",
+    "definition": "Événement publié en fin de démarrage, quand l'application est prête à recevoir du trafic.",
+    "chapters": [
+      3
+    ]
+  },
+  {
+    "term": "ApplicationRunner",
+    "definition": "Interface d'un bean dont la méthode run est exécutée une fois le contexte démarré, avec les arguments analysés.",
+    "chapters": [
+      3
+    ]
+  },
+  {
+    "term": "Architecture hexagonale",
+    "definition": "Architecture qui isole un domaine sans dépendance technique et le relie à l'extérieur par des ports et des adapters.",
+    "chapters": [
+      22
+    ]
+  },
+  {
+    "term": "ArchUnit",
+    "definition": "Bibliothèque qui vérifie les règles de dépendance entre paquets et classes sous forme de tests JUnit.",
+    "chapters": [
+      22,
+      32
+    ]
+  },
+  {
+    "term": "Argo CD",
+    "definition": "Outil GitOps installé dans un cluster Kubernetes qui applique automatiquement l'état décrit dans un dépôt Git de manifestes.",
+    "chapters": [
+      34
+    ]
+  },
+  {
+    "term": "Arrêt gracieux",
+    "definition": "Arrêt qui refuse les nouvelles requêtes et laisse les requêtes en cours se terminer avant de fermer le contexte.",
+    "chapters": [
+      3
+    ]
+  },
+  {
+    "term": "Aspect",
+    "definition": "Module qui regroupe une préoccupation transverse, composé d'advices et de pointcuts.",
+    "chapters": [
+      6
+    ]
+  },
+  {
+    "term": "AspectJ",
+    "definition": "Bibliothèque d'AOP complète dont Spring reprend la syntaxe d'annotations et qui peut aussi modifier le bytecode.",
+    "chapters": [
+      6
+    ]
+  },
+  {
+    "term": "AsyncUncaughtExceptionHandler",
+    "definition": "Interface de Spring qui reçoit les exceptions levées par les méthodes asynchrones renvoyant void.",
+    "chapters": [
+      27
+    ]
+  },
+  {
+    "term": "Audience",
+    "definition": "Claim aud d'un jeton qui désigne le ou les destinataires prévus, que le resource server doit vérifier.",
+    "chapters": [
+      25
+    ]
+  },
+  {
+    "term": "Audit",
+    "definition": "Remplissage automatique de champs de suivi comme les dates de création et de modification, activé par @EnableJpaAuditing.",
+    "chapters": [
+      18
+    ]
+  },
+  {
+    "term": "Authentication",
+    "definition": "Objet qui représente une identité, avec son principal, ses credentials et ses autorités, avant ou après vérification.",
+    "chapters": [
+      24
+    ]
+  },
+  {
+    "term": "AuthenticationEntryPoint",
+    "definition": "Composant qui produit la réponse, redirection ou 401, quand une requête non authentifiée exige une authentification.",
+    "chapters": [
+      24
+    ]
+  },
+  {
+    "term": "Authentification",
+    "definition": "Vérification de l'identité de l'auteur d'une requête.",
+    "chapters": [
+      24
+    ]
+  },
+  {
+    "term": "Authorization Code avec PKCE",
+    "definition": "Flux OAuth 2.0 où le client échange un code à usage unique contre des jetons en prouvant qu'il détient un secret généré au départ.",
+    "chapters": [
+      25
+    ]
+  },
+  {
+    "term": "Authorization server",
+    "definition": "Serveur qui authentifie l'utilisateur et délivre les jetons, comme Keycloak ou Entra ID.",
+    "chapters": [
+      25
+    ]
+  },
+  {
+    "term": "Auto-configuration",
+    "definition": "Mécanisme de Spring Boot qui crée automatiquement des beans selon les bibliothèques présentes et la configuration.",
+    "chapters": [
+      1,
+      4
+    ]
+  },
+  {
+    "term": "Auto-invocation",
+    "definition": "Appel d'une méthode d'un bean depuis une autre méthode du même bean, qui ne traverse pas le proxy.",
+    "chapters": [
+      6,
+      35
+    ]
+  },
+  {
+    "term": "AutoConfiguration.imports",
+    "definition": "Fichier d'un jar qui liste les classes d'auto-configuration à évaluer, depuis Spring Boot 2.7.",
+    "chapters": [
+      4
+    ]
+  },
+  {
+    "term": "Autorisation",
+    "definition": "Décision d'accorder ou de refuser une action à une identité déjà établie.",
+    "chapters": [
+      24
+    ]
+  },
+  {
+    "term": "Backoff",
+    "definition": "Stratégie qui augmente le délai entre deux nouvelles tentatives, souvent de façon exponentielle et avec une part aléatoire.",
+    "chapters": [
+      14
+    ]
+  },
+  {
+    "term": "Baseline",
+    "definition": "Opération qui marque une base existante comme étant à une version donnée, sans exécuter les migrations antérieures.",
+    "chapters": [
+      20
+    ]
+  },
+  {
+    "term": "BasicErrorController",
+    "definition": "Contrôleur de Spring Boot associé au chemin d'erreur, qui produit la réponse par défaut des erreurs non gérées.",
+    "chapters": [
+      11
+    ]
+  },
+  {
+    "term": "BCrypt",
+    "definition": "Algorithme de hachage de mots de passe lent et salé, choix par défaut de Spring Security.",
+    "chapters": [
+      24
+    ]
+  },
+  {
+    "term": "Bean",
+    "definition": "Objet créé, configuré et géré par le conteneur Spring.",
+    "chapters": [
+      1,
+      2
+    ]
+  },
+  {
+    "term": "Bean avec état",
+    "definition": "Bean singleton qui conserve dans ses champs des données propres à une requête, partagées à tort entre tous les threads.",
+    "chapters": [
+      35
+    ]
+  },
+  {
+    "term": "Bean d'autorisation",
+    "definition": "Bean Spring ordinaire appelé depuis une expression de sécurité pour porter une règle d'autorisation en Java.",
+    "chapters": [
+      26
+    ]
+  },
+  {
+    "term": "Bean Validation",
+    "definition": "Spécification Jakarta qui définit des contraintes déclaratives sous forme d'annotations et un moteur pour les vérifier.",
+    "chapters": [
+      10
+    ]
+  },
+  {
+    "term": "BFF (Backend for Frontend)",
+    "definition": "Serveur dédié à un front qui détient les jetons côté serveur et n'expose au navigateur qu'un cookie de session.",
+    "chapters": [
+      25
+    ]
+  },
+  {
+    "term": "BigDecimal",
+    "definition": "Type Java de nombre décimal à précision exacte, utilisé pour les montants.",
+    "chapters": [
+      9
+    ]
+  },
+  {
+    "term": "BlockHound",
+    "definition": "Outil qui détecte les appels bloquants exécutés sur des threads censés rester non bloquants.",
+    "chapters": [
+      31
+    ]
+  },
+  {
+    "term": "BOM (Bill of Materials)",
+    "definition": "Nomenclature qui fixe les versions compatibles d'un ensemble de dépendances.",
+    "chapters": [
+      1
+    ]
+  },
+  {
+    "term": "Boucle d'événements",
+    "definition": "Modèle où un petit nombre de threads traite toutes les opérations en réagissant à des événements d'entrée-sortie.",
+    "chapters": [
+      31
+    ]
+  },
+  {
+    "term": "Broker de messages",
+    "definition": "Serveur intermédiaire qui reçoit les messages des producteurs, les stocke et les distribue aux consommateurs.",
+    "chapters": [
+      28
+    ]
+  },
+  {
+    "term": "Builder de test",
+    "definition": "Classe qui construit un objet de test avec des valeurs par défaut valides et ne demande de préciser que les champs utiles au test.",
+    "chapters": [
+      32
+    ]
+  },
+  {
+    "term": "Cache de premier niveau",
+    "definition": "Registre des entités chargées par un EntityManager, qui évite de relire une même ligne dans une transaction.",
+    "chapters": [
+      16
+    ]
+  },
+  {
+    "term": "Cache des contextes",
+    "definition": "Mécanisme du framework de test de Spring qui réutilise un contexte déjà démarré pour toutes les classes de test de même configuration.",
+    "chapters": [
+      32
+    ]
+  },
+  {
+    "term": "Cache distribué",
+    "definition": "Cache partagé par toutes les instances d'une application, hébergé dans un serveur séparé comme Redis.",
+    "chapters": [
+      30
+    ]
+  },
+  {
+    "term": "Cache-Control",
+    "definition": "En-tête HTTP qui indique si une réponse peut être stockée, par qui et pendant combien de temps.",
+    "chapters": [
+      30
+    ]
+  },
+  {
+    "term": "Cacheable",
+    "definition": "Annotation de Spring qui renvoie le résultat mis en cache d'une méthode au lieu de l'exécuter de nouveau.",
+    "chapters": [
+      30
+    ]
+  },
+  {
+    "term": "CacheEvict",
+    "definition": "Annotation de Spring qui retire une ou toutes les entrées d'un cache après ou avant l'exécution d'une méthode.",
+    "chapters": [
+      30
+    ]
+  },
+  {
+    "term": "CacheManager",
+    "definition": "Interface de Spring qui fournit les caches nommés d'un fournisseur donné.",
+    "chapters": [
+      30
+    ]
+  },
+  {
+    "term": "CachePut",
+    "definition": "Annotation de Spring qui exécute toujours la méthode et range son résultat dans le cache.",
+    "chapters": [
+      30
+    ]
+  },
+  {
+    "term": "Caffeine",
+    "definition": "Bibliothèque Java de cache local à haute performance, avec limite de taille, expiration et statistiques.",
+    "chapters": [
+      30
+    ]
+  },
+  {
+    "term": "CallerRunsPolicy",
+    "definition": "Politique de rejet qui fait exécuter une tâche par le thread appelant quand le pool et sa file sont pleins.",
+    "chapters": [
+      27
+    ]
+  },
+  {
+    "term": "Cardinalité",
+    "definition": "Nombre de combinaisons distinctes de valeurs de tags d'une métrique, donc de séries temporelles qu'elle produit.",
+    "chapters": [
+      33
+    ]
+  },
+  {
+    "term": "Cas d'utilisation",
+    "definition": "Opération offerte par l'application à ses utilisateurs, décrite par un port entrant.",
+    "chapters": [
+      22
+    ]
+  },
+  {
+    "term": "Cascade",
+    "definition": "Propagation d'une opération de l'EntityManager, comme la persistance ou la suppression, d'une entité vers les entités liées.",
+    "chapters": [
+      17
+    ]
+  },
+  {
+    "term": "CDS (Class Data Sharing)",
+    "definition": "Mécanisme de la JVM qui réutilise une archive de classes préparée lors d'une exécution d'entraînement pour accélérer le démarrage.",
+    "chapters": [
+      34
+    ]
+  },
+  {
+    "term": "CGLIB",
+    "definition": "Bibliothèque de génération de bytecode dont Spring intègre une copie pour créer des sous-classes proxy.",
+    "chapters": [
+      6
+    ]
+  },
+  {
+    "term": "Chaîne de filtres",
+    "definition": "Suite ordonnée de filtres que traverse chaque requête avant d'atteindre la servlet, puis au retour.",
+    "chapters": [
+      7
+    ]
+  },
+  {
+    "term": "Changelog",
+    "definition": "Fichier Liquibase qui liste des changesets ou inclut d'autres changelogs.",
+    "chapters": [
+      20
+    ]
+  },
+  {
+    "term": "Changement cassant",
+    "definition": "Modification d'une API qui oblige les clients existants à changer leur code, comme la suppression d'un champ.",
+    "chapters": [
+      12
+    ]
+  },
+  {
+    "term": "Changement compatible",
+    "definition": "Évolution d'une API qui ne demande aucune modification aux clients existants, comme l'ajout d'un champ.",
+    "chapters": [
+      13
+    ]
+  },
+  {
+    "term": "Changeset",
+    "definition": "Unité de changement de Liquibase, identifiée par un identifiant, un auteur et un fichier.",
+    "chapters": [
+      20
+    ]
+  },
+  {
+    "term": "Chargement différé (lazy loading)",
+    "definition": "Chargement d'une relation au moment de son premier accès plutôt qu'avec l'entité qui la porte.",
+    "chapters": [
+      17
+    ]
+  },
+  {
+    "term": "Chargement immédiat (eager loading)",
+    "definition": "Chargement d'une relation en même temps que l'entité qui la porte.",
+    "chapters": [
+      17
+    ]
+  },
+  {
+    "term": "Checksum (somme de contrôle)",
+    "definition": "Empreinte du contenu d'une migration, enregistrée pour détecter toute modification ultérieure du fichier.",
+    "chapters": [
+      20
+    ]
+  },
+  {
+    "term": "Cible",
+    "definition": "Instance réelle du bean, à laquelle le proxy délègue les appels après les intercepteurs.",
+    "chapters": [
+      6
+    ]
+  },
+  {
+    "term": "Claim",
+    "definition": "Information contenue dans la charge utile d'un JWT, comme l'émetteur, le sujet ou l'expiration.",
+    "chapters": [
+      25
+    ]
+  },
+  {
+    "term": "Classe de configuration",
+    "definition": "Classe annotée Configuration dont les méthodes annotées Bean déclarent des beans.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "term": "Classpath",
+    "definition": "Ensemble des classes et ressources disponibles pour l'application, issues de son code et de ses dépendances.",
+    "chapters": [
+      4
+    ]
+  },
+  {
+    "term": "Clé de partition",
+    "definition": "Valeur associée à un message Kafka qui détermine sa partition, et donc l'ordre relatif des messages de même clé.",
+    "chapters": [
+      28
+    ]
+  },
+  {
+    "term": "Client credentials",
+    "definition": "Flux OAuth 2.0 par lequel une application obtient un jeton en son propre nom, sans utilisateur.",
+    "chapters": [
+      25
+    ]
+  },
+  {
+    "term": "ClientHttpRequestInterceptor",
+    "definition": "Interface de Spring qui intercepte chaque requête d'un client HTTP pour la modifier ou l'observer.",
+    "chapters": [
+      14
+    ]
+  },
+  {
+    "term": "Cloud Native Buildpacks",
+    "definition": "Composants qui construisent une image de conteneur à partir du code source ou d'un artefact, sans Dockerfile.",
+    "chapters": [
+      34
+    ]
+  },
+  {
+    "term": "Code-first",
+    "definition": "Approche où l'on écrit d'abord le code du serveur et où le contrat OpenAPI en est généré.",
+    "chapters": [
+      12
+    ]
+  },
+  {
+    "term": "CompletableFuture",
+    "definition": "Classe Java représentant un résultat calculé de façon asynchrone, combinable avec d'autres comme une promesse.",
+    "chapters": [
+      27
+    ]
+  },
+  {
+    "term": "Compteur",
+    "definition": "Instrument de mesure dont la valeur ne fait que croître, comme un nombre de commandes passées.",
+    "chapters": [
+      33
+    ]
+  },
+  {
+    "term": "ConcurrentWebSocketSessionDecorator",
+    "definition": "Enveloppe de Spring qui sérialise les envois sur une session WebSocket et limite le temps et le tampon d'envoi.",
+    "chapters": [
+      29
+    ]
+  },
+  {
+    "term": "ConditionalOnClass",
+    "definition": "Condition satisfaite quand une classe donnée est présente dans le classpath.",
+    "chapters": [
+      4
+    ]
+  },
+  {
+    "term": "ConditionalOnMissingBean",
+    "definition": "Condition satisfaite quand aucun bean du type indiqué n'a encore été déclaré.",
+    "chapters": [
+      4
+    ]
+  },
+  {
+    "term": "ConditionalOnProperty",
+    "definition": "Condition satisfaite quand une propriété de configuration a la valeur attendue.",
+    "chapters": [
+      4
+    ]
+  },
+  {
+    "term": "ConditionalOnWebApplication",
+    "definition": "Condition satisfaite quand l'application s'exécute comme application web.",
+    "chapters": [
+      4
+    ]
+  },
+  {
+    "term": "ConfigMap",
+    "definition": "Objet Kubernetes qui contient de la configuration non sensible, injectable dans les conteneurs sous forme de variables ou de fichiers.",
+    "chapters": [
+      34
+    ]
+  },
+  {
+    "term": "Configtree",
+    "definition": "Type de source qui lit un répertoire dont chaque fichier fournit une propriété, utilisé pour les secrets Kubernetes.",
+    "chapters": [
+      5
+    ]
+  },
+  {
+    "term": "ConfigurationProperties",
+    "definition": "Annotation qui lie un ensemble de propriétés partageant un préfixe à un objet typé.",
+    "chapters": [
+      5
+    ]
+  },
+  {
+    "term": "Connection",
+    "definition": "Interface JDBC qui représente une session ouverte avec la base, dans laquelle s'exécutent les requêtes et les transactions.",
+    "chapters": [
+      15
+    ]
+  },
+  {
+    "term": "ConstraintValidator",
+    "definition": "Interface implémentée par la classe qui contient la logique de vérification d'une contrainte personnalisée.",
+    "chapters": [
+      10
+    ]
+  },
+  {
+    "term": "Constructeur canonique",
+    "definition": "Constructeur d'un record qui reçoit tous ses composants, utilisé par Jackson pour la désérialisation.",
+    "chapters": [
+      9
+    ]
+  },
+  {
+    "term": "Context (Reactor)",
+    "definition": "Table immuable attachée à un abonnement, qui remplace les ThreadLocal dans le code réactif.",
+    "chapters": [
+      31
+    ]
+  },
+  {
+    "term": "Contexte de persistance",
+    "definition": "Ensemble des entités gérées par un EntityManager, garantissant une seule instance par ligne et suivant leurs modifications.",
+    "chapters": [
+      16
+    ]
+  },
+  {
+    "term": "Contract-first",
+    "definition": "Approche où l'on écrit et valide d'abord le contrat OpenAPI, puis où l'on génère le code à partir de lui.",
+    "chapters": [
+      12
+    ]
+  },
+  {
+    "term": "Contrainte",
+    "definition": "Annotation qui exprime une règle de validité sur une valeur, comme NotBlank ou Size.",
+    "chapters": [
+      10
+    ]
+  },
+  {
+    "term": "Contrainte de classe",
+    "definition": "Contrainte posée sur un type entier pour vérifier une règle qui porte sur plusieurs champs.",
+    "chapters": [
+      10
+    ]
+  },
+  {
+    "term": "Contre-pression (backpressure)",
+    "definition": "Mécanisme par lequel un abonné limite le nombre d'éléments que le producteur peut lui envoyer.",
+    "chapters": [
+      31
+    ]
+  },
+  {
+    "term": "Contrôleur frontal",
+    "definition": "Motif de conception où un point d'entrée unique reçoit toutes les requêtes et délègue leur traitement.",
+    "chapters": [
+      7
+    ]
+  },
+  {
+    "term": "Contrôleur mince",
+    "definition": "Contrôleur qui se limite à traduire la requête HTTP en appels de service et à former la réponse, sans logique métier.",
+    "chapters": [
+      8
+    ]
+  },
+  {
+    "term": "ControllerAdvice",
+    "definition": "Annotation qui déclare une classe dont les gestionnaires d'exceptions et autres méthodes s'appliquent à plusieurs contrôleurs.",
+    "chapters": [
+      11
+    ]
+  },
+  {
+    "term": "CORS (Cross-Origin Resource Sharing)",
+    "definition": "Mécanisme par lequel un serveur autorise des origines précises à lire ses réponses dans un navigateur.",
+    "chapters": [
+      13,
+      26
+    ]
+  },
+  {
+    "term": "CorsConfigurationSource",
+    "definition": "Interface de Spring qui fournit la configuration CORS applicable à une requête, utilisée notamment par Spring Security.",
+    "chapters": [
+      13,
+      26
+    ]
+  },
+  {
+    "term": "Côté propriétaire",
+    "definition": "Côté d'une relation JPA qui porte la clé étrangère et dont l'état est écrit en base.",
+    "chapters": [
+      17
+    ]
+  },
+  {
+    "term": "CQRS (Command Query Responsibility Segregation)",
+    "definition": "Séparation entre le modèle qui modifie l'état et celui qui sert les lectures.",
+    "chapters": [
+      21
+    ]
+  },
+  {
+    "term": "CREATE INDEX CONCURRENTLY",
+    "definition": "Instruction PostgreSQL qui construit un index sans bloquer les écritures, mais hors de toute transaction.",
+    "chapters": [
+      20
+    ]
+  },
+  {
+    "term": "Credentials",
+    "definition": "Cookies, authentification HTTP ou certificats client envoyés par le navigateur, qui exigent une autorisation CORS explicite.",
+    "chapters": [
+      13
+    ]
+  },
+  {
+    "term": "CronJob",
+    "definition": "Objet Kubernetes qui lance un conteneur selon une expression cron, une seule fois par échéance.",
+    "chapters": [
+      27
+    ]
+  },
+  {
+    "term": "CrossOrigin",
+    "definition": "Annotation de Spring qui autorise des origines sur un contrôleur ou une méthode précise.",
+    "chapters": [
+      13
+    ]
+  },
+  {
+    "term": "CRUD (Create, Read, Update, Delete)",
+    "definition": "Ensemble des quatre opérations de base sur une ressource : créer, lire, mettre à jour et supprimer.",
+    "chapters": [
+      8
+    ]
+  },
+  {
+    "term": "CSRF (Cross-Site Request Forgery)",
+    "definition": "Attaque qui fait envoyer par le navigateur de la victime une requête authentifiée par ses cookies vers un site où elle est connectée.",
+    "chapters": [
+      26
+    ]
+  },
+  {
+    "term": "CTE (Common Table Expression)",
+    "definition": "Sous-requête nommée introduite par la clause WITH, réutilisable dans la requête principale.",
+    "chapters": [
+      21
+    ]
+  },
+  {
+    "term": "Customizer",
+    "definition": "Interface de personnalisation qui ajuste un bean auto-configuré sans le remplacer.",
+    "chapters": [
+      4
+    ]
+  },
+  {
+    "term": "Cycle de vie",
+    "definition": "Suite des étapes d'un bean : instanciation, injection, initialisation, utilisation et destruction.",
+    "chapters": [
+      3
+    ]
+  },
+  {
+    "term": "DataAccessException",
+    "definition": "Racine de la hiérarchie d'exceptions non vérifiées de Spring pour l'accès aux données, indépendante de la base.",
+    "chapters": [
+      15
+    ]
+  },
+  {
+    "term": "DataSource",
+    "definition": "Interface standard qui fournit des connexions à une base, implémentée notamment par un pool comme HikariCP.",
+    "chapters": [
+      15
+    ]
+  },
+  {
+    "term": "ddl-auto",
+    "definition": "Propriété qui indique à Hibernate s'il doit créer, modifier, valider ou ignorer le schéma de la base.",
+    "chapters": [
+      20
+    ]
+  },
+  {
+    "term": "DDLDatabase",
+    "definition": "Source de jOOQ qui génère le code en analysant des scripts SQL, comme des migrations, sans base réelle.",
+    "chapters": [
+      21
+    ]
+  },
+  {
+    "term": "Définition de bean",
+    "definition": "Description enregistrée par le conteneur : classe, nom, portée et manière de construire un bean.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "term": "Délai de connexion",
+    "definition": "Temps maximal accordé à l'établissement d'une connexion avec le serveur distant.",
+    "chapters": [
+      14
+    ]
+  },
+  {
+    "term": "Délai de lecture",
+    "definition": "Temps maximal d'attente de la réponse une fois la connexion établie.",
+    "chapters": [
+      14
+    ]
+  },
+  {
+    "term": "DelegatingFilterProxy",
+    "definition": "Filtre de servlet qui délègue le traitement à un bean Spring, ici la chaîne de sécurité.",
+    "chapters": [
+      24
+    ]
+  },
+  {
+    "term": "Dépendance circulaire",
+    "definition": "Situation où deux beans ou plus dépendent les uns des autres, refusée par défaut depuis Spring Boot 2.6.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "term": "Deployment",
+    "definition": "Objet Kubernetes qui décrit l'image, le nombre de réplicas et la stratégie de mise à jour d'une application.",
+    "chapters": [
+      34
+    ]
+  },
+  {
+    "term": "Deprecation (en-tête)",
+    "definition": "En-tête de réponse normalisé par la RFC 9745 qui signale qu'une ressource ou une version est dépréciée.",
+    "chapters": [
+      13
+    ]
+  },
+  {
+    "term": "Désérialisation",
+    "definition": "Transformation d'un texte JSON en objet Java d'un type donné, avec conversion et vérification des valeurs.",
+    "chapters": [
+      9
+    ]
+  },
+  {
+    "term": "DevTools",
+    "definition": "Module de développement qui redémarre automatiquement l'application quand le code change.",
+    "chapters": [
+      1
+    ]
+  },
+  {
+    "term": "Dirty checking",
+    "definition": "Mécanisme par lequel Hibernate détecte les modifications des entités gérées et génère les UPDATE correspondants au flush.",
+    "chapters": [
+      16
+    ]
+  },
+  {
+    "term": "Disjoncteur (circuit breaker)",
+    "definition": "Mécanisme qui coupe temporairement les appels vers un service défaillant après trop d'échecs.",
+    "chapters": [
+      14
+    ]
+  },
+  {
+    "term": "DispatcherServlet",
+    "definition": "Servlet unique de Spring MVC qui aiguille chaque requête vers la bonne méthode de contrôleur.",
+    "chapters": [
+      7
+    ]
+  },
+  {
+    "term": "Distribution summary",
+    "definition": "Instrument de Micrometer qui mesure la distribution d'une valeur autre qu'une durée, comme un montant.",
+    "chapters": [
+      33
+    ]
+  },
+  {
+    "term": "Domaine anémique",
+    "definition": "Modèle de domaine réduit à des données sans comportement, dont les règles sont dispersées dans les services.",
+    "chapters": [
+      22
+    ]
+  },
+  {
+    "term": "Douze facteurs",
+    "definition": "Méthode de conception d'applications déployables qui impose notamment de stocker la configuration dans l'environnement.",
+    "chapters": [
+      5
+    ]
+  },
+  {
+    "term": "DSLContext",
+    "definition": "Point d'entrée de l'API jOOQ, qui construit et exécute les requêtes sur une connexion.",
+    "chapters": [
+      21
+    ]
+  },
+  {
+    "term": "DTO (Data Transfer Object)",
+    "definition": "Objet dédié au transport de données à travers une frontière, comme le contrat d'une API.",
+    "chapters": [
+      9
+    ]
+  },
+  {
+    "term": "Échange (exchange)",
+    "definition": "Composant RabbitMQ qui reçoit les messages et les route vers des files selon des liaisons et des clés de routage.",
+    "chapters": [
+      28
+    ]
+  },
+  {
+    "term": "En-tête Location",
+    "definition": "En-tête HTTP qui indique l'URL d'une ressource, notamment celle créée par une réponse 201.",
+    "chapters": [
+      8
+    ]
+  },
+  {
+    "term": "EnableAutoConfiguration",
+    "definition": "Annotation, incluse dans SpringBootApplication, qui active le chargement des auto-configurations.",
+    "chapters": [
+      4
+    ]
+  },
+  {
+    "term": "EnableMethodSecurity",
+    "definition": "Annotation qui active les annotations de sécurité sur les méthodes des beans, en remplacement d'@EnableGlobalMethodSecurity.",
+    "chapters": [
+      26
+    ]
+  },
+  {
+    "term": "Entité",
+    "definition": "Classe annotée @Entity dont les instances correspondent aux lignes d'une table.",
+    "chapters": [
+      16
+    ]
+  },
+  {
+    "term": "Entité détachée",
+    "definition": "Entité qui possède une identité en base mais n'est plus suivie par un contexte de persistance.",
+    "chapters": [
+      16
+    ]
+  },
+  {
+    "term": "Entité JPA",
+    "definition": "Classe Java associée à une table de base de données et gérée par l'outil de persistance.",
+    "chapters": [
+      9
+    ]
+  },
+  {
+    "term": "Entity graph",
+    "definition": "Description des relations à charger avec une entité, déclarée par exemple avec @EntityGraph.",
+    "chapters": [
+      17
+    ]
+  },
+  {
+    "term": "EntityManager",
+    "definition": "Interface JPA qui permet de rendre persistantes, charger, supprimer et interroger les entités.",
+    "chapters": [
+      16
+    ]
+  },
+  {
+    "term": "Environment",
+    "definition": "Abstraction de Spring qui rassemble toutes les sources de propriétés classées par priorité.",
+    "chapters": [
+      5
+    ]
+  },
+  {
+    "term": "ErrorResponse",
+    "definition": "Interface de Spring implémentée par les exceptions capables de fournir un statut et un ProblemDetail.",
+    "chapters": [
+      11
+    ]
+  },
+  {
+    "term": "ETag",
+    "definition": "Empreinte d'une version de ressource, renvoyée par le client pour obtenir une réponse 304 si rien n'a changé.",
+    "chapters": [
+      30
+    ]
+  },
+  {
+    "term": "EventListener",
+    "definition": "Annotation de Spring qui fait d'une méthode de bean un écouteur d'événements applicatifs, appelé de façon synchrone par défaut.",
+    "chapters": [
+      28
+    ]
+  },
+  {
+    "term": "EventSource",
+    "definition": "API du navigateur qui reçoit un flux Server-Sent Events et se reconnecte automatiquement.",
+    "chapters": [
+      29
+    ]
+  },
+  {
+    "term": "ExceptionHandler",
+    "definition": "Annotation qui désigne une méthode chargée de traduire un type d'exception en réponse HTTP.",
+    "chapters": [
+      11
+    ]
+  },
+  {
+    "term": "Exclusion",
+    "definition": "Désactivation explicite d'une auto-configuration par l'annotation principale ou la propriété spring.autoconfigure.exclude.",
+    "chapters": [
+      4
+    ]
+  },
+  {
+    "term": "Exécuteur",
+    "definition": "Composant qui reçoit des tâches et les fait exécuter par un ensemble de threads, avec une file d'attente.",
+    "chapters": [
+      27
+    ]
+  },
+  {
+    "term": "Expand and contract",
+    "definition": "Démarche qui découpe un changement de schéma incompatible en étapes compatibles déployées successivement.",
+    "chapters": [
+      20
+    ]
+  },
+  {
+    "term": "Fake",
+    "definition": "Implémentation simplifiée et fonctionnelle d'un port, souvent en mémoire, utilisée dans les tests.",
+    "chapters": [
+      22,
+      32
+    ]
+  },
+  {
+    "term": "Fat jar",
+    "definition": "Archive exécutable unique qui contient le code de l'application, ses dépendances et le serveur embarqué.",
+    "chapters": [
+      1,
+      34
+    ]
+  },
+  {
+    "term": "Fetch size",
+    "definition": "Nombre de lignes que le pilote JDBC récupère à chaque aller-retour lors de la lecture d'un résultat.",
+    "chapters": [
+      21
+    ]
+  },
+  {
+    "term": "Fichier de build",
+    "definition": "Fichier pom.xml ou build.gradle.kts qui déclare les versions, les dépendances et les plugins d'un projet.",
+    "chapters": [
+      35
+    ]
+  },
+  {
+    "term": "File de lettres mortes (dead letter queue)",
+    "definition": "File ou sujet qui recueille les messages dont le traitement a échoué de façon répétée.",
+    "chapters": [
+      28
+    ]
+  },
+  {
+    "term": "Filter",
+    "definition": "Composant de l'API Servlet exécuté autour de chaque requête, équivalent d'un middleware Express.",
+    "chapters": [
+      7
+    ]
+  },
+  {
+    "term": "FilterChainProxy",
+    "definition": "Bean de Spring Security qui choisit la chaîne de filtres de sécurité applicable à chaque requête.",
+    "chapters": [
+      24
+    ]
+  },
+  {
+    "term": "fixedDelay",
+    "definition": "Mode de @Scheduled qui attend un délai donné après la fin de l'exécution précédente.",
+    "chapters": [
+      27
+    ]
+  },
+  {
+    "term": "fixedRate",
+    "definition": "Mode de @Scheduled qui démarre une exécution à intervalle régulier, mesuré de début à début.",
+    "chapters": [
+      27
+    ]
+  },
+  {
+    "term": "Flush",
+    "definition": "Synchronisation des modifications en attente du contexte de persistance avec la base, au commit ou avant certaines requêtes.",
+    "chapters": [
+      16
+    ]
+  },
+  {
+    "term": "Flux",
+    "definition": "Type de Reactor qui représente une séquence asynchrone de zéro à N éléments.",
+    "chapters": [
+      31
+    ]
+  },
+  {
+    "term": "Flyway schema history",
+    "definition": "Table flyway_schema_history dans laquelle Flyway enregistre les migrations appliquées à une base.",
+    "chapters": [
+      35
+    ]
+  },
+  {
+    "term": "flyway_schema_history",
+    "definition": "Table où Flyway enregistre les migrations appliquées, leur somme de contrôle et leur résultat.",
+    "chapters": [
+      20
+    ]
+  },
+  {
+    "term": "Fonction de fenêtrage",
+    "definition": "Fonction SQL qui calcule une valeur sur un ensemble de lignes liées à la ligne courante, avec la clause OVER.",
+    "chapters": [
+      21
+    ]
+  },
+  {
+    "term": "Fragment de repository",
+    "definition": "Interface accompagnée d'une implémentation suffixée par Impl que Spring Data intègre au proxy d'un repository.",
+    "chapters": [
+      18
+    ]
+  },
+  {
+    "term": "GitOps",
+    "definition": "Pratique qui décrit l'état voulu de l'infrastructure dans Git et laisse un outil l'appliquer automatiquement.",
+    "chapters": [
+      34
+    ]
+  },
+  {
+    "term": "GrantedAuthority",
+    "definition": "Autorité accordée à une identité, comme un rôle préfixé par ROLE_ ou une permission.",
+    "chapters": [
+      24
+    ]
+  },
+  {
+    "term": "Groupe de consommateurs",
+    "definition": "Ensemble d'instances Kafka qui se partagent les partitions d'un sujet, chaque partition n'étant lue que par une instance.",
+    "chapters": [
+      28
+    ]
+  },
+  {
+    "term": "Groupe de profils",
+    "definition": "Nom qui active d'un coup plusieurs profils, déclaré avec la propriété spring.profiles.group.",
+    "chapters": [
+      5
+    ]
+  },
+  {
+    "term": "Groupe de validation",
+    "definition": "Interface servant d'étiquette pour n'appliquer qu'une partie des contraintes dans un contexte donné.",
+    "chapters": [
+      10
+    ]
+  },
+  {
+    "term": "GroupedOpenApi",
+    "definition": "Bean de springdoc qui définit un groupe d'opérations publié comme un document OpenAPI distinct.",
+    "chapters": [
+      12
+    ]
+  },
+  {
+    "term": "HandlerAdapter",
+    "definition": "Composant qui sait invoquer un handler donné, en résolvant ses arguments et en traitant sa valeur de retour.",
+    "chapters": [
+      7
+    ]
+  },
+  {
+    "term": "HandlerExceptionResolver",
+    "definition": "Composant qui transforme une exception levée par un handler en réponse HTTP.",
+    "chapters": [
+      7,
+      11
+    ]
+  },
+  {
+    "term": "HandlerInterceptor",
+    "definition": "Point d'extension de Spring MVC exécuté avant, après et à la fin de l'appel d'un handler.",
+    "chapters": [
+      7
+    ]
+  },
+  {
+    "term": "HandlerMapping",
+    "definition": "Composant qui associe une requête à la méthode de contrôleur chargée de la traiter.",
+    "chapters": [
+      7
+    ]
+  },
+  {
+    "term": "HandlerMethodArgumentResolver",
+    "definition": "Composant qui extrait de la requête la valeur d'un paramètre de méthode de contrôleur et la convertit.",
+    "chapters": [
+      7
+    ]
+  },
+  {
+    "term": "HandlerMethodValidationException",
+    "definition": "Exception levée par la validation de méthode intégrée à Spring MVC quand un paramètre de contrôleur est invalide.",
+    "chapters": [
+      10
+    ]
+  },
+  {
+    "term": "Hibernate",
+    "definition": "Implémentation de JPA la plus répandue, utilisée par défaut par Spring Boot.",
+    "chapters": [
+      16
+    ]
+  },
+  {
+    "term": "Hibernate Validator",
+    "definition": "Implémentation de référence de Bean Validation, utilisée par défaut avec Spring Boot.",
+    "chapters": [
+      10
+    ]
+  },
+  {
+    "term": "HikariCP",
+    "definition": "Pool de connexions JDBC rapide et léger, utilisé par défaut par Spring Boot.",
+    "chapters": [
+      15
+    ]
+  },
+  {
+    "term": "HttpExchange",
+    "definition": "Annotation qui déclare une interface ou une méthode comme description d'un appel HTTP, implémentée par un proxy.",
+    "chapters": [
+      14
+    ]
+  },
+  {
+    "term": "HttpMessageConverter",
+    "definition": "Composant qui lit le corps d'une requête ou écrit celui d'une réponse dans un format donné, comme JSON.",
+    "chapters": [
+      7
+    ]
+  },
+  {
+    "term": "Idempotence",
+    "definition": "Propriété d'une opération qui produit le même effet qu'on l'exécute une ou plusieurs fois, comme PUT et DELETE.",
+    "chapters": [
+      8,
+      14,
+      27,
+      28
+    ]
+  },
+  {
+    "term": "Identifiant de corrélation",
+    "definition": "Valeur unique attachée à une requête, reprise dans chaque ligne de journal et renvoyée au client pour retrouver une erreur.",
+    "chapters": [
+      11
+    ]
+  },
+  {
+    "term": "IDOR (Insecure Direct Object Reference)",
+    "definition": "Faille qui permet d'accéder à la ressource d'autrui en modifiant son identifiant dans une requête.",
+    "chapters": [
+      26
+    ]
+  },
+  {
+    "term": "Image native",
+    "definition": "Exécutable autonome produit par GraalVM à partir d'une application Java, qui démarre sans JVM.",
+    "chapters": [
+      34
+    ]
+  },
+  {
+    "term": "Indicateur de santé",
+    "definition": "Composant qui vérifie l'état d'une dépendance ou d'une ressource et contribue au statut de l'endpoint health.",
+    "chapters": [
+      33
+    ]
+  },
+  {
+    "term": "Initialisation paresseuse",
+    "definition": "Création d'un bean retardée jusqu'à sa première utilisation au lieu du démarrage.",
+    "chapters": [
+      3
+    ]
+  },
+  {
+    "term": "Injection de dépendances",
+    "definition": "Technique qui fournit à un objet ses collaborateurs depuis l'extérieur au lieu qu'il les crée.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "term": "Injection par constructeur",
+    "definition": "Forme d'injection où les dépendances sont des paramètres du constructeur, stockées dans des champs final.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "term": "Injection SQL",
+    "definition": "Attaque qui consiste à glisser du SQL dans une valeur concaténée à une requête pour en modifier le sens.",
+    "chapters": [
+      15
+    ]
+  },
+  {
+    "term": "Intercepteur",
+    "definition": "Élément de la chaîne exécutée par un proxy autour d'un appel, comme celui des transactions ou du cache.",
+    "chapters": [
+      6
+    ]
+  },
+  {
+    "term": "Introspection",
+    "definition": "Appel par lequel un resource server demande au serveur d'autorisation si un jeton opaque est valide.",
+    "chapters": [
+      25
+    ]
+  },
+  {
+    "term": "Invalidation",
+    "definition": "Opération qui retire ou remplace une donnée de cache devenue fausse.",
+    "chapters": [
+      30
+    ]
+  },
+  {
+    "term": "Invariant",
+    "definition": "Règle qu'un objet du domaine garantit en permanence, vérifiée dès sa construction.",
+    "chapters": [
+      22
+    ]
+  },
+  {
+    "term": "Inversion de contrôle",
+    "definition": "Principe selon lequel un framework, et non le code de l'application, crée et relie les objets.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "term": "Isolation (niveau d')",
+    "definition": "Réglage qui définit quelles modifications des transactions concurrentes une transaction peut voir.",
+    "chapters": [
+      19
+    ]
+  },
+  {
+    "term": "Jackson",
+    "definition": "Bibliothèque Java de sérialisation et de désérialisation JSON utilisée par défaut par Spring.",
+    "chapters": [
+      9
+    ]
+  },
+  {
+    "term": "Jakarta EE",
+    "definition": "Suite de spécifications Java d'entreprise, successeur de Java EE, dont les paquets commencent par jakarta.",
+    "chapters": [
+      1
+    ]
+  },
+  {
+    "term": "Jar en couches",
+    "definition": "Organisation du contenu d'un jar Spring Boot en couches, de la plus stable à la plus changeante, pour optimiser les images Docker.",
+    "chapters": [
+      34
+    ]
+  },
+  {
+    "term": "Jauge",
+    "definition": "Instrument de mesure qui relève une valeur instantanée pouvant monter et descendre.",
+    "chapters": [
+      33
+    ]
+  },
+  {
+    "term": "JDBC (Java Database Connectivity)",
+    "definition": "API standard de Java pour exécuter des requêtes SQL sur une base relationnelle au moyen d'un pilote.",
+    "chapters": [
+      15
+    ]
+  },
+  {
+    "term": "JdbcClient",
+    "definition": "API fluide de Spring, apparue avec Spring Framework 6.1, pour exécuter des requêtes SQL avec des paramètres nommés et un mapping des résultats.",
+    "chapters": [
+      15,
+      21
+    ]
+  },
+  {
+    "term": "JdbcTemplate",
+    "definition": "Classe historique de Spring qui prend en charge les connexions, les requêtes et la traduction des exceptions JDBC.",
+    "chapters": [
+      15
+    ]
+  },
+  {
+    "term": "Jeton CSRF",
+    "definition": "Valeur imprévisible que le serveur exige sur les requêtes modifiantes pour prouver qu'elles viennent de sa propre application.",
+    "chapters": [
+      26
+    ]
+  },
+  {
+    "term": "Jeton opaque",
+    "definition": "Jeton sans contenu lisible, dont la validité ne peut être vérifiée que par introspection.",
+    "chapters": [
+      25
+    ]
+  },
+  {
+    "term": "JobRunr",
+    "definition": "Bibliothèque qui enregistre des tâches d'arrière-plan en base, les répartit entre instances et les retente en cas d'échec.",
+    "chapters": [
+      27
+    ]
+  },
+  {
+    "term": "JOIN FETCH",
+    "definition": "Clause JPQL qui charge une relation dans la même requête que l'entité principale.",
+    "chapters": [
+      17
+    ]
+  },
+  {
+    "term": "Join point (point de jonction)",
+    "definition": "Point de l'exécution où un aspect peut intervenir, dans Spring AOP l'exécution d'une méthode.",
+    "chapters": [
+      6
+    ]
+  },
+  {
+    "term": "jOOQ",
+    "definition": "Bibliothèque qui génère des classes depuis le schéma et permet d'écrire du SQL typé vérifié à la compilation.",
+    "chapters": [
+      21
+    ]
+  },
+  {
+    "term": "JPA (Java Persistence API)",
+    "definition": "Nom historique de la spécification Jakarta Persistence, qui standardise le mapping objet-relationnel en Java.",
+    "chapters": [
+      16
+    ]
+  },
+  {
+    "term": "JpaRepository",
+    "definition": "Interface de Spring Data qui réunit les opérations CRUD, la pagination, le tri et des méthodes propres à JPA.",
+    "chapters": [
+      18
+    ]
+  },
+  {
+    "term": "JPQL (Jakarta Persistence Query Language)",
+    "definition": "Langage de requête de JPA, proche de SQL, qui s'exprime sur les entités et leurs champs.",
+    "chapters": [
+      17
+    ]
+  },
+  {
+    "term": "JsonCreator",
+    "definition": "Annotation qui désigne le constructeur ou la méthode de fabrique à utiliser pour désérialiser un type.",
+    "chapters": [
+      9
+    ]
+  },
+  {
+    "term": "JsonInclude",
+    "definition": "Annotation qui précise quelles valeurs écrire, par exemple en omettant les propriétés nulles.",
+    "chapters": [
+      9
+    ]
+  },
+  {
+    "term": "JsonProperty",
+    "definition": "Annotation qui fixe le nom JSON d'une propriété.",
+    "chapters": [
+      9
+    ]
+  },
+  {
+    "term": "JWKS (JSON Web Key Set)",
+    "definition": "Document publié par le serveur d'autorisation qui contient ses clés publiques de signature.",
+    "chapters": [
+      25
+    ]
+  },
+  {
+    "term": "JWT (JSON Web Token)",
+    "definition": "Jeton compact composé d'un en-tête, d'une charge utile de claims et d'une signature.",
+    "chapters": [
+      25
+    ]
+  },
+  {
+    "term": "JwtAuthenticationConverter",
+    "definition": "Composant de Spring Security qui transforme un JWT validé en authentification avec ses autorités.",
+    "chapters": [
+      25
+    ]
+  },
+  {
+    "term": "KafkaTemplate",
+    "definition": "Classe de Spring for Apache Kafka qui envoie des messages vers des sujets Kafka.",
+    "chapters": [
+      28
+    ]
+  },
+  {
+    "term": "Lazy loading (chargement paresseux)",
+    "definition": "Chargement d'une relation en base au moment où on y accède plutôt qu'à la lecture de l'entité.",
+    "chapters": [
+      9
+    ]
+  },
+  {
+    "term": "LazyInitializationException",
+    "definition": "Exception levée quand on accède à une relation différée alors que le contexte de persistance est fermé.",
+    "chapters": [
+      17
+    ]
+  },
+  {
+    "term": "Lecture fantôme",
+    "definition": "Anomalie où une requête relancée dans la même transaction voit des lignes apparaître ou disparaître.",
+    "chapters": [
+      19
+    ]
+  },
+  {
+    "term": "Lecture non répétable",
+    "definition": "Anomalie où une ligne relue dans la même transaction a changé de valeur entre-temps.",
+    "chapters": [
+      19
+    ]
+  },
+  {
+    "term": "Liaison souple",
+    "definition": "Correspondance automatique entre différentes écritures d'une même clé, comme SPRING_DATASOURCE_URL et spring.datasource.url.",
+    "chapters": [
+      5
+    ]
+  },
+  {
+    "term": "Liveness",
+    "definition": "Sonde qui indique si le processus doit être redémarré parce qu'il ne peut plus se rétablir seul.",
+    "chapters": [
+      33
+    ]
+  },
+  {
+    "term": "Long polling",
+    "definition": "Technique où le client envoie une requête que le serveur garde ouverte jusqu'à disposer d'une information à renvoyer.",
+    "chapters": [
+      29
+    ]
+  },
+  {
+    "term": "Mappings",
+    "definition": "Endpoint d'Actuator qui liste toutes les routes HTTP enregistrées par l'application et les méthodes qui les traitent.",
+    "chapters": [
+      35
+    ]
+  },
+  {
+    "term": "MapStruct",
+    "definition": "Bibliothèque qui génère à la compilation le code de conversion entre objets, comme entités et DTO.",
+    "chapters": [
+      9,
+      22
+    ]
+  },
+  {
+    "term": "Mass assignment (affectation de masse)",
+    "definition": "Faille où un client remplit des champs qu'il ne devrait pas pouvoir modifier en les ajoutant à sa requête.",
+    "chapters": [
+      9
+    ]
+  },
+  {
+    "term": "MaxRAMPercentage",
+    "definition": "Option de la JVM qui fixe la taille maximale du tas en proportion de la mémoire disponible pour le conteneur.",
+    "chapters": [
+      34
+    ]
+  },
+  {
+    "term": "MDC (Mapped Diagnostic Context)",
+    "definition": "Contexte de la bibliothèque de journalisation qui ajoute des valeurs, comme un identifiant de corrélation, à chaque ligne d'un même thread.",
+    "chapters": [
+      11
+    ]
+  },
+  {
+    "term": "MessageMapping",
+    "definition": "Annotation de Spring qui associe une destination STOMP à une méthode de l'application.",
+    "chapters": [
+      29
+    ]
+  },
+  {
+    "term": "Métadonnées de configuration",
+    "definition": "Fichier généré par le processeur de configuration qui permet à l'IDE de compléter et documenter les propriétés.",
+    "chapters": [
+      5
+    ]
+  },
+  {
+    "term": "MethodArgumentNotValidException",
+    "definition": "Exception levée quand un corps de requête annoté Valid ne respecte pas ses contraintes.",
+    "chapters": [
+      10
+    ]
+  },
+  {
+    "term": "Méthode dérivée",
+    "definition": "Méthode de repository dont la requête est déduite de son nom, comme findByStatut.",
+    "chapters": [
+      18
+    ]
+  },
+  {
+    "term": "Micrometer",
+    "definition": "Façade de mesure de l'écosystème Spring qui transmet métriques et observations au système de supervision choisi.",
+    "chapters": [
+      33
+    ]
+  },
+  {
+    "term": "Microservice",
+    "definition": "Service déployé indépendamment, avec ses propres données, qui communique avec les autres par le réseau.",
+    "chapters": [
+      23
+    ]
+  },
+  {
+    "term": "Migration répétable",
+    "definition": "Migration Flyway préfixée R__, réexécutée chaque fois que son contenu change.",
+    "chapters": [
+      20
+    ]
+  },
+  {
+    "term": "Migration versionnée",
+    "definition": "Migration Flyway préfixée V et numérotée, appliquée une seule fois dans l'ordre des versions.",
+    "chapters": [
+      20
+    ]
+  },
+  {
+    "term": "Mise à jour par lots (batch)",
+    "definition": "Envoi de plusieurs jeux de paramètres pour une même requête en un seul aller-retour.",
+    "chapters": [
+      21
+    ]
+  },
+  {
+    "term": "Mise à jour perdue",
+    "definition": "Anomalie où deux transactions modifient la même donnée et où la seconde écrase la première sans la voir.",
+    "chapters": [
+      19
+    ]
+  },
+  {
+    "term": "MockitoBean",
+    "definition": "Annotation qui remplace un bean du contexte de test par une doublure Mockito, et succède à @MockBean.",
+    "chapters": [
+      32
+    ]
+  },
+  {
+    "term": "MockMvc",
+    "definition": "Outil de Spring qui envoie des requêtes simulées au DispatcherServlet sans passer par le réseau.",
+    "chapters": [
+      32
+    ]
+  },
+  {
+    "term": "MockMvcTester",
+    "definition": "Variante de MockMvc introduite par Spring Framework 6.2, qui s'utilise avec les assertions AssertJ.",
+    "chapters": [
+      32
+    ]
+  },
+  {
+    "term": "MockRestServiceServer",
+    "definition": "Outil de test de Spring qui simule les réponses d'un serveur pour un client RestClient ou RestTemplate.",
+    "chapters": [
+      14,
+      32
+    ]
+  },
+  {
+    "term": "Modifying",
+    "definition": "Annotation qui signale qu'une méthode @Query exécute une mise à jour ou une suppression en masse.",
+    "chapters": [
+      18
+    ]
+  },
+  {
+    "term": "Module applicatif",
+    "definition": "Dans Spring Modulith, sous-paquet direct du paquet principal qui forme une unité fonctionnelle avec une API et un intérieur.",
+    "chapters": [
+      23
+    ]
+  },
+  {
+    "term": "Module de build",
+    "definition": "Sous-projet Maven ou Gradle qui produit son propre artefact et déclare explicitement ses dépendances.",
+    "chapters": [
+      23
+    ]
+  },
+  {
+    "term": "Mono",
+    "definition": "Type de Reactor qui représente un résultat asynchrone de zéro ou un élément.",
+    "chapters": [
+      31
+    ]
+  },
+  {
+    "term": "Monolithe distribué",
+    "definition": "Ensemble de services déployés séparément mais si couplés qu'ils doivent évoluer ensemble.",
+    "chapters": [
+      23
+    ]
+  },
+  {
+    "term": "Monolithe modulaire",
+    "definition": "Application déployée d'un seul bloc mais découpée en modules aux frontières explicites et vérifiées.",
+    "chapters": [
+      23
+    ]
+  },
+  {
+    "term": "Multi-étapes (construction)",
+    "definition": "Technique de Dockerfile qui construit l'application dans une image et ne copie que le résultat dans une image d'exécution réduite.",
+    "chapters": [
+      34
+    ]
+  },
+  {
+    "term": "MultipartFile",
+    "definition": "Interface de Spring qui représente un fichier reçu dans une requête multipart/form-data.",
+    "chapters": [
+      8
+    ]
+  },
+  {
+    "term": "N+1",
+    "definition": "Problème de performance où une requête principale est suivie d'une requête supplémentaire par élément du résultat.",
+    "chapters": [
+      35
+    ]
+  },
+  {
+    "term": "NamedInterface",
+    "definition": "Annotation de Spring Modulith qui expose un sous-paquet d'un module comme partie de son API.",
+    "chapters": [
+      23
+    ]
+  },
+  {
+    "term": "Netty",
+    "definition": "Serveur réseau non bloquant utilisé par défaut par Spring WebFlux.",
+    "chapters": [
+      31
+    ]
+  },
+  {
+    "term": "NoSuchBeanDefinitionException",
+    "definition": "Erreur levée quand aucun bean ne correspond au type ou au nom demandé.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "term": "NotBlank",
+    "definition": "Contrainte qui exige une chaîne non nulle contenant au moins un caractère non blanc.",
+    "chapters": [
+      10
+    ]
+  },
+  {
+    "term": "NotEmpty",
+    "definition": "Contrainte qui exige une valeur non nulle de taille au moins 1, chaîne ou collection.",
+    "chapters": [
+      10
+    ]
+  },
+  {
+    "term": "NotNull",
+    "definition": "Contrainte qui exige seulement que la valeur ne soit pas nulle.",
+    "chapters": [
+      10
+    ]
+  },
+  {
+    "term": "NoUniqueBeanDefinitionException",
+    "definition": "Erreur levée quand plusieurs beans correspondent à un point d'injection qui en attend un seul.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "term": "Object Mother",
+    "definition": "Classe qui fournit des objets de test types et nommés, comme un client professionnel ou une commande payée.",
+    "chapters": [
+      32
+    ]
+  },
+  {
+    "term": "ObjectMapper",
+    "definition": "Objet central de Jackson qui lit et écrit du JSON selon sa configuration.",
+    "chapters": [
+      9
+    ]
+  },
+  {
+    "term": "ObjectProvider",
+    "definition": "Type injectable qui permet d'obtenir un bean à la demande, par exemple une nouvelle instance d'un prototype.",
+    "chapters": [
+      3
+    ]
+  },
+  {
+    "term": "Objet valeur",
+    "definition": "Objet du domaine défini par sa valeur et non par une identité, immuable et porteur de ses propres règles.",
+    "chapters": [
+      22
+    ]
+  },
+  {
+    "term": "Observation API",
+    "definition": "Abstraction de Micrometer qui produit à partir d'une même mesure un timer et un span de trace.",
+    "chapters": [
+      33
+    ]
+  },
+  {
+    "term": "Offset",
+    "definition": "Position d'un consommateur dans une partition Kafka, qui indique le prochain message à lire.",
+    "chapters": [
+      28
+    ]
+  },
+  {
+    "term": "OIDC (OpenID Connect)",
+    "definition": "Couche d'identité au-dessus d'OAuth 2.0 qui ajoute le jeton d'identité et des informations standard sur l'utilisateur.",
+    "chapters": [
+      25
+    ]
+  },
+  {
+    "term": "OncePerRequestFilter",
+    "definition": "Classe de base de Spring pour écrire un filtre exécuté une seule fois par requête.",
+    "chapters": [
+      7
+    ]
+  },
+  {
+    "term": "Open Session in View",
+    "definition": "Motif qui garde l'EntityManager ouvert pendant toute la requête HTTP, activé par spring.jpa.open-in-view.",
+    "chapters": [
+      16
+    ]
+  },
+  {
+    "term": "Open-in-view",
+    "definition": "Option de Spring Boot, active par défaut, qui garde la session JPA ouverte jusqu'à la fin du traitement de la requête HTTP.",
+    "chapters": [
+      35
+    ]
+  },
+  {
+    "term": "OpenAPI",
+    "definition": "Spécification standard qui décrit une API HTTP dans un document JSON ou YAML.",
+    "chapters": [
+      12
+    ]
+  },
+  {
+    "term": "OpenAPI Generator",
+    "definition": "Outil qui génère des clients et des squelettes de serveur dans de nombreux langages à partir d'un document OpenAPI.",
+    "chapters": [
+      12
+    ]
+  },
+  {
+    "term": "openapi-typescript",
+    "definition": "Outil qui génère des types TypeScript à partir d'un document OpenAPI.",
+    "chapters": [
+      12
+    ]
+  },
+  {
+    "term": "OpenTelemetry (OTel)",
+    "definition": "Standard ouvert qui définit la collecte, le format, la propagation et l'export des traces, métriques et journaux.",
+    "chapters": [
+      33
+    ]
+  },
+  {
+    "term": "operationId",
+    "definition": "Identifiant unique d'une opération dans un document OpenAPI, utilisé comme nom de fonction par les générateurs.",
+    "chapters": [
+      12
+    ]
+  },
+  {
+    "term": "Origine",
+    "definition": "Combinaison du schéma, de l'hôte et du port d'une URL, qui délimite la politique de même origine.",
+    "chapters": [
+      13
+    ]
+  },
+  {
+    "term": "ORM (Object-Relational Mapping)",
+    "definition": "Technique qui fait correspondre des classes et des tables et génère le SQL de lecture et d'écriture.",
+    "chapters": [
+      16
+    ]
+  },
+  {
+    "term": "orphanRemoval",
+    "definition": "Option d'une relation qui supprime en base une entité enfant retirée de la collection de son parent.",
+    "chapters": [
+      17
+    ]
+  },
+  {
+    "term": "orval",
+    "definition": "Générateur qui produit des fonctions d'appel et des hooks TanStack Query à partir d'un document OpenAPI.",
+    "chapters": [
+      12
+    ]
+  },
+  {
+    "term": "Outbox",
+    "definition": "Motif qui enregistre les messages à envoyer dans une table, dans la même transaction que les données métier, pour les envoyer ensuite.",
+    "chapters": [
+      19,
+      28
+    ]
+  },
+  {
+    "term": "Outbox transactionnelle",
+    "definition": "Patron qui enregistre les messages à publier dans la même transaction que les données métier, puis les délivre ensuite.",
+    "chapters": [
+      23
+    ]
+  },
+  {
+    "term": "Package-private",
+    "definition": "Visibilité Java par défaut, qui limite l'accès à une classe ou à un membre aux classes du même paquet.",
+    "chapters": [
+      23
+    ]
+  },
+  {
+    "term": "Page",
+    "definition": "Type de Spring Data qui contient une page de résultats et les informations de pagination, dont les totaux.",
+    "chapters": [
+      8,
+      18
+    ]
+  },
+  {
+    "term": "Pageable",
+    "definition": "Type de Spring Data qui décrit la page demandée, sa taille et son tri, construit à partir des paramètres de requête.",
+    "chapters": [
+      8
+    ]
+  },
+  {
+    "term": "Partition",
+    "definition": "Sous-ensemble ordonné d'un sujet Kafka, unité de parallélisme et de garantie d'ordre.",
+    "chapters": [
+      28
+    ]
+  },
+  {
+    "term": "PasswordEncoder",
+    "definition": "Interface qui hache les mots de passe et compare un mot de passe saisi à un hachage stocké.",
+    "chapters": [
+      24
+    ]
+  },
+  {
+    "term": "PathVariable",
+    "definition": "Annotation qui lie un paramètre de méthode à un segment variable du chemin de l'URL.",
+    "chapters": [
+      8
+    ]
+  },
+  {
+    "term": "Persistable",
+    "definition": "Interface de Spring Data qui permet à une entité d'indiquer elle-même si elle est nouvelle.",
+    "chapters": [
+      18
+    ]
+  },
+  {
+    "term": "Pile d'appels",
+    "definition": "Liste des méthodes en cours d'exécution au moment d'un arrêt du débogueur, de la plus récente à la plus ancienne.",
+    "chapters": [
+      35
+    ]
+  },
+  {
+    "term": "Pilote JDBC",
+    "definition": "Bibliothèque propre à une base de données qui implémente les interfaces JDBC et parle son protocole réseau.",
+    "chapters": [
+      15
+    ]
+  },
+  {
+    "term": "Poignée de main (handshake)",
+    "definition": "Requête HTTP initiale par laquelle client et serveur conviennent de passer au protocole WebSocket.",
+    "chapters": [
+      29
+    ]
+  },
+  {
+    "term": "Point d'arrêt conditionnel",
+    "definition": "Point d'arrêt qui ne suspend l'exécution que si une expression donnée est vraie.",
+    "chapters": [
+      35
+    ]
+  },
+  {
+    "term": "Pointcut (point de coupe)",
+    "definition": "Expression qui sélectionne les join points auxquels appliquer un advice.",
+    "chapters": [
+      6
+    ]
+  },
+  {
+    "term": "Politique de même origine",
+    "definition": "Règle du navigateur qui empêche un script de lire les réponses provenant d'une autre origine.",
+    "chapters": [
+      13
+    ]
+  },
+  {
+    "term": "Pool de connexions",
+    "definition": "Réserve de connexions ouvertes prêtées aux threads de l'application et récupérées après usage.",
+    "chapters": [
+      15
+    ]
+  },
+  {
+    "term": "Port entrant",
+    "definition": "Interface qui décrit ce que l'application offre au monde extérieur, implémentée par un service applicatif.",
+    "chapters": [
+      22,
+      35
+    ]
+  },
+  {
+    "term": "Port sortant",
+    "definition": "Interface déclarée par le cœur pour exprimer un besoin envers l'extérieur, implémentée par un adapter.",
+    "chapters": [
+      22
+    ]
+  },
+  {
+    "term": "PostAuthorize",
+    "definition": "Annotation qui vérifie une expression de sécurité après l'exécution d'une méthode, avec accès à la valeur renvoyée.",
+    "chapters": [
+      26
+    ]
+  },
+  {
+    "term": "PostConstruct",
+    "definition": "Annotation d'une méthode appelée une fois le bean construit et ses dépendances injectées.",
+    "chapters": [
+      3
+    ]
+  },
+  {
+    "term": "PreAuthorize",
+    "definition": "Annotation qui vérifie une expression de sécurité avant l'exécution d'une méthode.",
+    "chapters": [
+      26
+    ]
+  },
+  {
+    "term": "Précondition",
+    "definition": "Condition Liquibase vérifiée avant un changeset pour décider de l'exécuter, de l'ignorer ou d'échouer.",
+    "chapters": [
+      20
+    ]
+  },
+  {
+    "term": "PreDestroy",
+    "definition": "Annotation d'une méthode appelée avant la destruction du bean, à l'arrêt du contexte.",
+    "chapters": [
+      3
+    ]
+  },
+  {
+    "term": "Préoccupation transverse",
+    "definition": "Exigence technique qui concerne de nombreuses méthodes sans appartenir à aucune, comme les transactions ou la sécurité.",
+    "chapters": [
+      6
+    ]
+  },
+  {
+    "term": "PreparedStatement",
+    "definition": "Interface JDBC qui représente une requête SQL avec des paramètres transmis séparément du texte.",
+    "chapters": [
+      15
+    ]
+  },
+  {
+    "term": "Primary",
+    "definition": "Annotation qui désigne le bean à choisir par défaut parmi plusieurs candidats du même type.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "term": "ProblemDetail",
+    "definition": "Classe de Spring qui représente le corps d'erreur normalisé par la RFC 9457.",
+    "chapters": [
+      11
+    ]
+  },
+  {
+    "term": "Problème N+1",
+    "definition": "Anti-motif où une requête de liste est suivie d'une requête supplémentaire par élément pour charger une relation.",
+    "chapters": [
+      17
+    ]
+  },
+  {
+    "term": "ProceedingJoinPoint",
+    "definition": "Objet reçu par un advice Around qui représente l'appel intercepté et permet de l'exécuter avec proceed.",
+    "chapters": [
+      6
+    ]
+  },
+  {
+    "term": "Profil",
+    "definition": "Nom qui active un ensemble de fichiers de configuration et de beans selon l'environnement ou la capacité voulue.",
+    "chapters": [
+      5,
+      35
+    ]
+  },
+  {
+    "term": "Project Reactor",
+    "definition": "Bibliothèque réactive sur laquelle repose Spring WebFlux, fournissant Mono, Flux et leurs opérateurs.",
+    "chapters": [
+      31
+    ]
+  },
+  {
+    "term": "Projection",
+    "definition": "Résultat de requête limité à certaines propriétés, sous forme d'interface ou de record.",
+    "chapters": [
+      18,
+      21
+    ]
+  },
+  {
+    "term": "Prometheus",
+    "definition": "Base de séries temporelles qui collecte périodiquement les métriques exposées par les applications.",
+    "chapters": [
+      33
+    ]
+  },
+  {
+    "term": "Propagation",
+    "definition": "Règle qui définit le comportement d'une méthode transactionnelle selon qu'une transaction existe déjà ou non.",
+    "chapters": [
+      19
+    ]
+  },
+  {
+    "term": "Propriété",
+    "definition": "Paire clé et valeur de configuration lue par Spring Boot depuis une source.",
+    "chapters": [
+      5
+    ]
+  },
+  {
+    "term": "Propriété d'extension",
+    "definition": "Membre ajouté librement à un ProblemDetail en plus des membres standard, comme un code métier.",
+    "chapters": [
+      11
+    ]
+  },
+  {
+    "term": "Prototype",
+    "definition": "Scope qui crée une nouvelle instance du bean à chaque demande au conteneur.",
+    "chapters": [
+      3
+    ]
+  },
+  {
+    "term": "Proxy",
+    "definition": "Objet du même type qu'un bean, intercalé devant lui, qui ajoute un comportement avant et après chaque appel.",
+    "chapters": [
+      6
+    ]
+  },
+  {
+    "term": "Proxy de scope",
+    "definition": "Objet injecté à la place d'un bean à portée limitée, qui délègue chaque appel à l'instance courante.",
+    "chapters": [
+      3
+    ]
+  },
+  {
+    "term": "Proxy dynamique du JDK",
+    "definition": "Proxy créé par java.lang.reflect.Proxy, qui implémente des interfaces mais ne peut pas étendre une classe.",
+    "chapters": [
+      6
+    ]
+  },
+  {
+    "term": "Proxy Hibernate",
+    "definition": "Sous-classe générée qui remplace une entité non encore chargée et la charge au premier appel de méthode.",
+    "chapters": [
+      17
+    ]
+  },
+  {
+    "term": "Qualifier",
+    "definition": "Annotation qui désigne au point d'injection le bean voulu par son nom ou par un qualificatif.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "term": "Query by Example",
+    "definition": "Mécanisme qui construit une requête à partir d'un objet sonde dont les champs renseignés servent de critères.",
+    "chapters": [
+      18
+    ]
+  },
+  {
+    "term": "R2DBC (Reactive Relational Database Connectivity)",
+    "definition": "Spécification de pilotes non bloquants pour accéder aux bases relationnelles.",
+    "chapters": [
+      31
+    ]
+  },
+  {
+    "term": "RabbitTemplate",
+    "definition": "Classe de Spring AMQP qui envoie des messages vers un échange RabbitMQ.",
+    "chapters": [
+      28
+    ]
+  },
+  {
+    "term": "Rangement par fonctionnalité",
+    "definition": "Organisation du code en un paquet par domaine métier plutôt que par type technique.",
+    "chapters": [
+      23
+    ]
+  },
+  {
+    "term": "Rapport d'auto-configuration",
+    "definition": "Rapport produit avec l'option --debug qui indique quelles auto-configurations ont été appliquées et pourquoi.",
+    "chapters": [
+      35
+    ]
+  },
+  {
+    "term": "Rapport des conditions",
+    "definition": "Rapport qui liste les auto-configurations appliquées ou écartées et la condition responsable.",
+    "chapters": [
+      4
+    ]
+  },
+  {
+    "term": "Reactive Streams",
+    "definition": "Spécification Java commune aux bibliothèques réactives, qui définit éditeurs, abonnés et contre-pression.",
+    "chapters": [
+      31
+    ]
+  },
+  {
+    "term": "Readiness",
+    "definition": "Sonde qui indique si une instance peut recevoir du trafic à cet instant.",
+    "chapters": [
+      33
+    ]
+  },
+  {
+    "term": "Registre de publication",
+    "definition": "Mécanisme de Spring Modulith qui persiste les publications d'événements pour pouvoir relancer celles qui ont échoué.",
+    "chapters": [
+      23
+    ]
+  },
+  {
+    "term": "Registre de publication des événements",
+    "definition": "Mécanisme de Spring Modulith qui persiste les événements et suit leur traitement pour pouvoir les rejouer.",
+    "chapters": [
+      28
+    ]
+  },
+  {
+    "term": "Relais de broker",
+    "definition": "Configuration où Spring transmet les destinations STOMP à un broker externe partagé par toutes les instances.",
+    "chapters": [
+      29
+    ]
+  },
+  {
+    "term": "Relation bidirectionnelle",
+    "definition": "Relation navigable depuis les deux entités, dont un seul côté est propriétaire.",
+    "chapters": [
+      17
+    ]
+  },
+  {
+    "term": "Repository",
+    "definition": "Interface qui donne accès aux entités d'un type comme à une collection, implémentée par Spring Data.",
+    "chapters": [
+      18
+    ]
+  },
+  {
+    "term": "Request",
+    "definition": "Scope web qui crée une instance du bean par requête HTTP.",
+    "chapters": [
+      3
+    ]
+  },
+  {
+    "term": "RequestBody",
+    "definition": "Annotation qui désérialise le corps de la requête dans un objet Java à l'aide d'un convertisseur de messages.",
+    "chapters": [
+      8
+    ]
+  },
+  {
+    "term": "RequestParam",
+    "definition": "Annotation qui lie un paramètre de méthode à un paramètre de la chaîne de requête ou d'un formulaire.",
+    "chapters": [
+      8
+    ]
+  },
+  {
+    "term": "Requests et limits",
+    "definition": "Réglages Kubernetes qui réservent des ressources pour un conteneur et fixent leur plafond.",
+    "chapters": [
+      34
+    ]
+  },
+  {
+    "term": "Requête native",
+    "definition": "Requête écrite en SQL de la base, et non en JPQL, exécutée depuis JPA ou Spring Data JPA.",
+    "chapters": [
+      21
+    ]
+  },
+  {
+    "term": "Requête préliminaire",
+    "definition": "Requête OPTIONS envoyée par le navigateur avant une requête cross-origin non simple pour obtenir l'autorisation du serveur.",
+    "chapters": [
+      13,
+      26
+    ]
+  },
+  {
+    "term": "Requête simple",
+    "definition": "Requête cross-origin limitée à certaines méthodes, en-têtes et types de contenu, envoyée sans requête préliminaire.",
+    "chapters": [
+      13
+    ]
+  },
+  {
+    "term": "Resilience4j",
+    "definition": "Bibliothèque de résilience qui fournit disjoncteur, nouvelles tentatives, limitation de débit et cloisonnement.",
+    "chapters": [
+      14
+    ]
+  },
+  {
+    "term": "Resource server",
+    "definition": "API qui protège des ressources et n'accepte que les requêtes accompagnées d'un jeton d'accès valide.",
+    "chapters": [
+      25
+    ]
+  },
+  {
+    "term": "ResponseEntity",
+    "definition": "Type qui représente une réponse HTTP complète : statut, en-têtes et corps.",
+    "chapters": [
+      8
+    ]
+  },
+  {
+    "term": "ResponseEntityExceptionHandler",
+    "definition": "Classe de base qui traduit les exceptions standard de Spring MVC en réponses ProblemDetail.",
+    "chapters": [
+      11
+    ]
+  },
+  {
+    "term": "ResponseStatus",
+    "definition": "Annotation qui fixe le statut HTTP renvoyé par une méthode ou associé à une exception.",
+    "chapters": [
+      8,
+      11
+    ]
+  },
+  {
+    "term": "ResponseStatusException",
+    "definition": "Exception de Spring qui porte directement un code HTTP et un message.",
+    "chapters": [
+      11
+    ]
+  },
+  {
+    "term": "RestClient",
+    "definition": "Client HTTP synchrone de Spring, à l'API fluide, recommandé pour les applications Spring MVC.",
+    "chapters": [
+      14
+    ]
+  },
+  {
+    "term": "RestClientResponseException",
+    "definition": "Exception de base levée par les clients HTTP de Spring pour une réponse d'erreur 4xx ou 5xx.",
+    "chapters": [
+      14
+    ]
+  },
+  {
+    "term": "RestController",
+    "definition": "Stéréotype qui déclare un contrôleur dont les valeurs de retour sont écrites dans le corps de la réponse.",
+    "chapters": [
+      8
+    ]
+  },
+  {
+    "term": "RestControllerAdvice",
+    "definition": "Combinaison de ControllerAdvice et ResponseBody, qui sérialise en JSON la valeur renvoyée par ses gestionnaires.",
+    "chapters": [
+      11
+    ]
+  },
+  {
+    "term": "ResultSet",
+    "definition": "Interface JDBC qui permet de parcourir les lignes renvoyées par une requête et d'en lire les colonnes.",
+    "chapters": [
+      15
+    ]
+  },
+  {
+    "term": "Rétroremplissage (backfill)",
+    "definition": "Recopie ou calcul des valeurs d'une nouvelle colonne pour les lignes existantes, souvent par lots.",
+    "chapters": [
+      20
+    ]
+  },
+  {
+    "term": "Reverse proxy",
+    "definition": "Serveur intermédiaire qui reçoit les requêtes des clients et les relaie vers les services internes, souvent sous un même domaine.",
+    "chapters": [
+      13
+    ]
+  },
+  {
+    "term": "RFC 9457 (Request for Comments 9457)",
+    "definition": "Norme « Problem Details for HTTP APIs » qui définit le format application/problem+json et remplace la RFC 7807.",
+    "chapters": [
+      11
+    ]
+  },
+  {
+    "term": "Rollback",
+    "definition": "Annulation de toutes les opérations effectuées depuis le début d'une transaction.",
+    "chapters": [
+      19
+    ]
+  },
+  {
+    "term": "RowMapper",
+    "definition": "Interface fonctionnelle de Spring qui convertit une ligne d'un résultat en objet Java.",
+    "chapters": [
+      15
+    ]
+  },
+  {
+    "term": "Ruée sur le cache (cache stampede)",
+    "definition": "Afflux de calculs simultanés d'une même valeur lorsqu'une entrée très demandée est absente ou expire.",
+    "chapters": [
+      30
+    ]
+  },
+  {
+    "term": "SameSite",
+    "definition": "Attribut de cookie qui limite son envoi lors de requêtes initiées par un autre site.",
+    "chapters": [
+      26
+    ]
+  },
+  {
+    "term": "Savepoint (point de sauvegarde)",
+    "definition": "Marque posée dans une transaction, jusqu'à laquelle on peut annuler sans annuler toute la transaction.",
+    "chapters": [
+      19
+    ]
+  },
+  {
+    "term": "Scan des composants",
+    "definition": "Parcours au démarrage des paquets de l'application à la recherche de classes annotées Component ou ses variantes.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "term": "Schéma de sécurité",
+    "definition": "Déclaration, dans le document OpenAPI, du mode d'authentification attendu, comme un jeton porteur.",
+    "chapters": [
+      12
+    ]
+  },
+  {
+    "term": "Scope",
+    "definition": "Portée d'un bean, qui détermine combien d'instances le conteneur crée et combien de temps elles vivent.",
+    "chapters": [
+      3,
+      25
+    ]
+  },
+  {
+    "term": "Secret",
+    "definition": "Valeur sensible, comme un mot de passe ou une clé, à injecter par l'environnement et jamais à versionner.",
+    "chapters": [
+      5,
+      34
+    ]
+  },
+  {
+    "term": "SecurityContextHolder",
+    "definition": "Classe qui donne accès au contexte de sécurité courant, stocké par défaut dans une variable liée au thread.",
+    "chapters": [
+      24
+    ]
+  },
+  {
+    "term": "SecurityFilterChain",
+    "definition": "Bean qui décrit une chaîne de filtres de sécurité et les règles appliquées à un ensemble de requêtes.",
+    "chapters": [
+      24
+    ]
+  },
+  {
+    "term": "SELECT FOR UPDATE",
+    "definition": "Requête SQL qui lit des lignes en les verrouillant jusqu'à la fin de la transaction.",
+    "chapters": [
+      19
+    ]
+  },
+  {
+    "term": "Séquence",
+    "definition": "Objet de la base de données qui distribue des nombres croissants, utilisé pour générer des identifiants.",
+    "chapters": [
+      16
+    ]
+  },
+  {
+    "term": "Sérialisation",
+    "definition": "Transformation d'un objet Java en texte JSON.",
+    "chapters": [
+      9
+    ]
+  },
+  {
+    "term": "Server-Sent Events (SSE)",
+    "definition": "Mécanisme HTTP standard par lequel le serveur pousse un flux d'événements textuels vers le navigateur.",
+    "chapters": [
+      29
+    ]
+  },
+  {
+    "term": "Serveur embarqué",
+    "definition": "Serveur HTTP, Tomcat par défaut, inclus dans l'application au lieu de l'héberger.",
+    "chapters": [
+      1,
+      7
+    ]
+  },
+  {
+    "term": "Service (Kubernetes)",
+    "definition": "Objet qui fournit une adresse stable devant un ensemble de pods et répartit le trafic entre ceux qui sont prêts.",
+    "chapters": [
+      34
+    ]
+  },
+  {
+    "term": "Service applicatif",
+    "definition": "Classe qui implémente un port entrant en orchestrant le domaine et les ports sortants, et qui porte la transaction.",
+    "chapters": [
+      22
+    ]
+  },
+  {
+    "term": "ServiceConnection",
+    "definition": "Annotation de Spring Boot qui configure automatiquement une connexion à partir d'un conteneur Testcontainers.",
+    "chapters": [
+      32
+    ]
+  },
+  {
+    "term": "Session",
+    "definition": "Scope web qui crée une instance du bean par session HTTP.",
+    "chapters": [
+      3
+    ]
+  },
+  {
+    "term": "ShallowEtagHeaderFilter",
+    "definition": "Filtre de Spring qui calcule un ETag à partir du corps de la réponse et renvoie 304 s'il correspond.",
+    "chapters": [
+      30
+    ]
+  },
+  {
+    "term": "ShedLock",
+    "definition": "Bibliothèque qui empêche l'exécution simultanée d'une tâche planifiée sur plusieurs instances grâce à un verrou partagé.",
+    "chapters": [
+      27
+    ]
+  },
+  {
+    "term": "SimpleJpaRepository",
+    "definition": "Implémentation générique de Spring Data JPA à laquelle les proxies de repository délèguent les opérations standard.",
+    "chapters": [
+      18
+    ]
+  },
+  {
+    "term": "SimpMessagingTemplate",
+    "definition": "Classe de Spring qui publie un message vers une destination STOMP ou vers un utilisateur précis.",
+    "chapters": [
+      29
+    ]
+  },
+  {
+    "term": "Singleton",
+    "definition": "Scope par défaut, avec une seule instance du bean par contexte d'application, partagée par tous.",
+    "chapters": [
+      3
+    ]
+  },
+  {
+    "term": "Sinks",
+    "definition": "API de Reactor qui permet de pousser des valeurs dans un flux depuis du code impératif, comme un Subject RxJS.",
+    "chapters": [
+      31
+    ]
+  },
+  {
+    "term": "SKIP LOCKED",
+    "definition": "Clause SQL qui fait ignorer à une requête de verrouillage les lignes déjà verrouillées par une autre transaction.",
+    "chapters": [
+      27
+    ]
+  },
+  {
+    "term": "Slice",
+    "definition": "Portion de résultats qui indique s'il existe une suite, sans calculer le nombre total d'éléments.",
+    "chapters": [
+      18
+    ]
+  },
+  {
+    "term": "socket.io",
+    "definition": "Bibliothèque JavaScript de temps réel dotée de son propre protocole, transporté par WebSocket ou HTTP.",
+    "chapters": [
+      29
+    ]
+  },
+  {
+    "term": "Span",
+    "definition": "Étape élémentaire d'une trace, avec un début, une durée et un lien vers son parent.",
+    "chapters": [
+      33
+    ]
+  },
+  {
+    "term": "Specification",
+    "definition": "Critère de requête réutilisable et combinable, fondé sur l'API Criteria de JPA.",
+    "chapters": [
+      18
+    ]
+  },
+  {
+    "term": "SpEL (Spring Expression Language)",
+    "definition": "Langage d'expressions de Spring utilisé notamment dans les annotations de sécurité.",
+    "chapters": [
+      26,
+      30
+    ]
+  },
+  {
+    "term": "Spring Batch",
+    "definition": "Projet Spring dédié aux traitements par lots volumineux, avec reprise sur incident.",
+    "chapters": [
+      27
+    ]
+  },
+  {
+    "term": "Spring Boot",
+    "definition": "Couche au-dessus de Spring Framework qui apporte starters, auto-configuration et serveur embarqué.",
+    "chapters": [
+      1
+    ]
+  },
+  {
+    "term": "Spring Data JDBC",
+    "definition": "Module Spring Data qui persiste des agrégats en SQL sans contexte de persistance ni chargement paresseux.",
+    "chapters": [
+      21
+    ]
+  },
+  {
+    "term": "Spring Framework",
+    "definition": "Framework Java fondé sur un conteneur d'inversion de contrôle et une série de modules.",
+    "chapters": [
+      1
+    ]
+  },
+  {
+    "term": "Spring Initializr",
+    "definition": "Service web qui génère un squelette de projet Spring Boot avec les dépendances choisies.",
+    "chapters": [
+      1
+    ]
+  },
+  {
+    "term": "Spring Modulith",
+    "definition": "Projet Spring qui vérifie, teste et documente les modules d'un monolithe modulaire.",
+    "chapters": [
+      23
+    ]
+  },
+  {
+    "term": "Spring WebFlux",
+    "definition": "Framework web réactif de Spring, alternative non bloquante à Spring MVC.",
+    "chapters": [
+      31
+    ]
+  },
+  {
+    "term": "spring.config.import",
+    "definition": "Propriété qui ajoute des sources de configuration supplémentaires, comme un fichier, un configtree ou un coffre-fort.",
+    "chapters": [
+      5
+    ]
+  },
+  {
+    "term": "spring.factories",
+    "definition": "Ancien fichier de déclaration des auto-configurations, remplacé par AutoConfiguration.imports.",
+    "chapters": [
+      4
+    ]
+  },
+  {
+    "term": "SpringBootApplication",
+    "definition": "Annotation de la classe principale qui combine configuration, auto-configuration et scan des composants.",
+    "chapters": [
+      1
+    ]
+  },
+  {
+    "term": "SpringBootTest",
+    "definition": "Annotation qui démarre le contexte complet de l'application pour un test d'intégration.",
+    "chapters": [
+      32
+    ]
+  },
+  {
+    "term": "springdoc-openapi",
+    "definition": "Bibliothèque qui génère un document OpenAPI et Swagger UI à partir d'une application Spring.",
+    "chapters": [
+      12
+    ]
+  },
+  {
+    "term": "SseEmitter",
+    "definition": "Classe de Spring MVC qui envoie des Server-Sent Events sur une réponse HTTP maintenue ouverte.",
+    "chapters": [
+      29
+    ]
+  },
+  {
+    "term": "Starter",
+    "definition": "Dépendance qui regroupe les bibliothèques nécessaires à une fonctionnalité, comme le web ou JPA.",
+    "chapters": [
+      1,
+      4
+    ]
+  },
+  {
+    "term": "Stéréotype",
+    "definition": "Annotation qui déclare une classe comme bean en précisant son rôle, comme Service, Repository ou Controller.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "term": "STOMP (Simple Text Oriented Messaging Protocol)",
+    "definition": "Protocole de messagerie textuel qui ajoute destinations, abonnements et commandes au-dessus de WebSocket.",
+    "chapters": [
+      29
+    ]
+  },
+  {
+    "term": "Sunset (en-tête)",
+    "definition": "En-tête de réponse normalisé par la RFC 8594 qui annonce la date à laquelle une ressource cessera de répondre.",
+    "chapters": [
+      13
+    ]
+  },
+  {
+    "term": "Swagger UI",
+    "definition": "Interface web qui affiche un document OpenAPI et permet d'essayer ses opérations.",
+    "chapters": [
+      12,
+      35
+    ]
+  },
+  {
+    "term": "Table d'association",
+    "definition": "Table contenant deux clés étrangères qui matérialise une relation plusieurs-à-plusieurs.",
+    "chapters": [
+      17
+    ]
+  },
+  {
+    "term": "TaskDecorator",
+    "definition": "Interface de Spring qui enveloppe chaque tâche soumise à un exécuteur, par exemple pour recopier un contexte.",
+    "chapters": [
+      27
+    ]
+  },
+  {
+    "term": "Taux de succès",
+    "definition": "Proportion des lectures servies directement par le cache, indicateur principal de son efficacité.",
+    "chapters": [
+      30
+    ]
+  },
+  {
+    "term": "Testcontainers",
+    "definition": "Bibliothèque qui démarre de vrais services, comme PostgreSQL, dans des conteneurs Docker pendant les tests.",
+    "chapters": [
+      15,
+      32
+    ]
+  },
+  {
+    "term": "TextWebSocketHandler",
+    "definition": "Classe de base de Spring pour traiter les messages texte d'une connexion WebSocket brute.",
+    "chapters": [
+      29
+    ]
+  },
+  {
+    "term": "Thread virtuel",
+    "definition": "Thread léger de Java 21 géré par la JVM, qui libère le thread système pendant les attentes d'entrée-sortie.",
+    "chapters": [
+      7,
+      14,
+      27
+    ]
+  },
+  {
+    "term": "Traceparent",
+    "definition": "En-tête HTTP du standard W3C Trace Context qui transporte l'identifiant de trace et du span parent entre services.",
+    "chapters": [
+      33
+    ]
+  },
+  {
+    "term": "Tranche de test",
+    "definition": "Test qui ne démarre qu'une partie de l'application, comme la couche web ou la persistance, à l'aide d'une annotation dédiée.",
+    "chapters": [
+      32
+    ]
+  },
+  {
+    "term": "Transaction longue",
+    "definition": "Transaction qui reste ouverte pendant des opérations sans lien avec la base, comme un appel réseau, et immobilise une connexion.",
+    "chapters": [
+      35
+    ]
+  },
+  {
+    "term": "TransactionalEventListener",
+    "definition": "Annotation de Spring qui diffère l'exécution d'un écouteur d'événement jusqu'à une phase de la transaction, comme après le commit.",
+    "chapters": [
+      19
+    ]
+  },
+  {
+    "term": "TransactionTemplate",
+    "definition": "Classe de Spring qui exécute un bloc de code dans une transaction, sans annotation ni proxy.",
+    "chapters": [
+      19
+    ]
+  },
+  {
+    "term": "TTL (Time To Live)",
+    "definition": "Durée de vie d'une entrée de cache, au-delà de laquelle elle expire automatiquement.",
+    "chapters": [
+      30
+    ]
+  },
+  {
+    "term": "UserDetailsService",
+    "definition": "Interface qui charge un utilisateur, son mot de passe haché et ses autorités à partir de son identifiant.",
+    "chapters": [
+      24
+    ]
+  },
+  {
+    "term": "Valid",
+    "definition": "Annotation qui déclenche la validation d'un argument ou propage la validation à un objet imbriqué.",
+    "chapters": [
+      10
+    ]
+  },
+  {
+    "term": "Validated",
+    "definition": "Annotation de Spring qui active la validation des paramètres par proxy ou choisit des groupes de validation.",
+    "chapters": [
+      10
+    ]
+  },
+  {
+    "term": "ValidationMessages.properties",
+    "definition": "Fichier de ressources à la racine du classpath qui contient les messages de validation personnalisés.",
+    "chapters": [
+      10
+    ]
+  },
+  {
+    "term": "Value",
+    "definition": "Annotation qui injecte la valeur d'une propriété isolée dans un paramètre ou un champ.",
+    "chapters": [
+      5
+    ]
+  },
+  {
+    "term": "Vault",
+    "definition": "Coffre-fort de secrets de HashiCorp, intégrable à Spring Boot par Spring Cloud Vault.",
+    "chapters": [
+      5
+    ]
+  },
+  {
+    "term": "Verrou consultatif (advisory lock)",
+    "definition": "Verrou PostgreSQL défini par l'application, utilisé par Flyway pour qu'une seule instance migre à la fois.",
+    "chapters": [
+      20
+    ]
+  },
+  {
+    "term": "Verrou optimiste",
+    "definition": "Technique qui détecte les modifications concurrentes grâce à un numéro de version vérifié à l'écriture.",
+    "chapters": [
+      19
+    ]
+  },
+  {
+    "term": "Verrou pessimiste",
+    "definition": "Technique qui verrouille les lignes dès leur lecture pour faire attendre les transactions concurrentes.",
+    "chapters": [
+      19
+    ]
+  },
+  {
+    "term": "Verrouillage optimiste",
+    "definition": "Technique qui détecte les modifications concurrentes grâce à une colonne de version vérifiée à chaque mise à jour.",
+    "chapters": [
+      16
+    ]
+  },
+  {
+    "term": "Version de base",
+    "definition": "Version de mapping suivie d'un signe plus, qui correspond à cette version et aux versions supportées supérieures.",
+    "chapters": [
+      13
+    ]
+  },
+  {
+    "term": "Versionnement d'API",
+    "definition": "Pratique qui permet de faire coexister plusieurs variantes d'une API pour faire évoluer le contrat sans casser les clients.",
+    "chapters": [
+      13
+    ]
+  },
+  {
+    "term": "WebClient",
+    "definition": "Client HTTP réactif de Spring, qui renvoie des Mono et des Flux.",
+    "chapters": [
+      31
+    ]
+  },
+  {
+    "term": "WebSocket",
+    "definition": "Protocole qui établit un canal bidirectionnel et permanent entre le navigateur et le serveur sur une seule connexion TCP.",
+    "chapters": [
+      29
+    ]
+  },
+  {
+    "term": "WebSocketSession",
+    "definition": "Objet de Spring représentant une connexion WebSocket ouverte, par lequel on envoie des messages au client.",
+    "chapters": [
+      29
+    ]
+  },
+  {
+    "term": "WireMock",
+    "definition": "Serveur HTTP simulé, programmable, utilisé pour tester les intégrations avec des services externes.",
+    "chapters": [
+      14,
+      32
+    ]
+  },
+  {
+    "term": "Wrapper",
+    "definition": "Script, comme mvnw ou gradlew, qui télécharge et exécute la bonne version de l'outil de build.",
+    "chapters": [
+      1
+    ]
+  }
+]

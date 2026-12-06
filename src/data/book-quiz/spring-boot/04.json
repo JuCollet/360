@@ -1,0 +1,26 @@
+{
+  "number": 4,
+  "title": "L'auto-configuration démystifiée",
+  "questions": [
+    {
+      "question": "Qu'est-ce qu'une classe d'auto-configuration, et comment Spring Boot la trouve-t-il ?",
+      "answer": "C'est une classe de configuration ordinaire, annotée `@AutoConfiguration`, avec des méthodes `@Bean` protégées par des conditions. Elle n'est pas trouvée par le scan des composants : elle est déclarée dans le fichier `META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports` de son jar (ou dans `spring.factories` avant Boot 2.7), que `@EnableAutoConfiguration` lit au démarrage."
+    },
+    {
+      "question": "Pourquoi déclarer son propre bean `DataSource` désactive-t-il celui de Spring Boot ?",
+      "answer": "Les auto-configurations sont évaluées après les beans de l'application, et la méthode qui crée la source de données est protégée par `@ConditionalOnMissingBean`. Comme un bean de ce type existe déjà, la condition échoue et Boot ne crée rien. C'est la règle « la configuration de l'application gagne »."
+    },
+    {
+      "question": "Une application ne dispose pas d'un bean attendu. Comment trouver pourquoi ?",
+      "answer": "Lancer l'application avec `--debug` ou `debug=true` pour obtenir le rapport d'évaluation des conditions, ou consulter l'endpoint Actuator `conditions`. On cherche l'auto-configuration correspondante dans les correspondances négatives : la condition qui a échoué, comme une classe absente ou une propriété manquante, indique la cause."
+    },
+    {
+      "question": "Quel est le rôle d'un starter, et en quoi diffère-t-il de l'auto-configuration ?",
+      "answer": "Un starter est une dépendance qui regroupe un ensemble cohérent de bibliothèques, dont les versions viennent du BOM ; il ne contient presque pas de code. Il ajoute des classes dans le classpath. L'auto-configuration détecte ensuite ces classes grâce à `@ConditionalOnClass` et crée les beans correspondants."
+    },
+    {
+      "question": "Quelles bonnes pratiques suivre pour écrire l'auto-configuration d'un starter interne ?",
+      "answer": "Déclarer la classe dans le fichier `AutoConfiguration.imports`, protéger chaque bean par `@ConditionalOnMissingBean` pour que l'application puisse le remplacer, conditionner l'ensemble à la présence des classes nécessaires, prévoir une propriété pour désactiver la fonctionnalité, exposer des propriétés typées et documentées, et tester avec `ApplicationContextRunner`."
+    }
+  ]
+}

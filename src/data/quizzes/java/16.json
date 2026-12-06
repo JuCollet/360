@@ -1,0 +1,50 @@
+{
+  "number": 16,
+  "questions": [
+    {
+      "question": "Pourquoi `var doubler = x -> x * 2;` ne compile-t-il pas en Java, alors que l'équivalent est valide en TypeScript ?",
+      "correct": "Une lambda n'a pas de type propre : elle prend celui de l'interface fonctionnelle attendue, et `var` n'en fournit aucun ; il faut déclarer par exemple `IntUnaryOperator`.",
+      "distractors": [
+        "Parce que les lambdas doivent toujours avoir des paramètres typés explicitement, comme `(int x) -> x * 2`.",
+        "Parce que `var` est réservé aux types numériques et que le résultat d'une lambda est toujours un objet.",
+        "Parce que les lambdas ne peuvent être déclarées que comme champs statiques, jamais comme variables locales."
+      ]
+    },
+    {
+      "question": "Qu'est-ce qu'une interface fonctionnelle, et à quoi sert `@FunctionalInterface` ?",
+      "correct": "Une interface à une seule méthode abstraite, qui accepte une lambda ; l'annotation fait échouer la compilation sinon.",
+      "distractors": [
+        "Une interface sans aucune méthode, utilisée comme marqueur ; l'annotation est obligatoire pour qu'elle reçoive une lambda.",
+        "Une interface dont toutes les méthodes sont `default` ; l'annotation rend ses méthodes plus rapides à l'exécution.",
+        "Une interface qui hérite de `Function` ; l'annotation génère automatiquement une classe d'implémentation au build."
+      ]
+    },
+    {
+      "question": "Quelle est la différence entre les références `codesPromo::contains` et `String::toUpperCase` ?",
+      "correct": "La première fixe l'objet `codesPromo` et passe l'argument à `contains` ; dans la seconde, l'argument devient l'objet appelé, soit `s -> s.toUpperCase()`.",
+      "distractors": [
+        "La première appelle une méthode statique, la seconde une méthode d'instance de la classe `String` elle-même.",
+        "Aucune : les deux sont des références à des méthodes statiques, et l'argument est toujours passé en paramètre.",
+        "La première crée une copie de `codesPromo` à chaque appel, la seconde modifie la chaîne reçue sur place."
+      ]
+    },
+    {
+      "question": "Pourquoi le code `int total = 0; lignes.forEach(l -> total += l.prix());` ne compile-t-il pas, et que faire à la place ?",
+      "correct": "Une lambda ne capture que des variables effectivement finales, or `total` est réaffectée : boucle `for` ou `reduce`.",
+      "distractors": [
+        "Parce que `forEach` n'accepte pas de lambda qui renvoie une valeur ; on utilise `map` qui, lui, modifie `total`.",
+        "Parce que `total` est de type `int` et non `Integer` ; il suffit de le déclarer `Integer` pour que le code compile.",
+        "Parce que `forEach` s'exécute toujours en parallèle ; il faut le remplacer par `forEachOrdered` pour modifier `total`."
+      ]
+    },
+    {
+      "question": "Comment appeler, dans une lambda passée à `map`, une méthode qui déclare `throws IOException` ?",
+      "correct": "Les interfaces standard ne déclarent aucune exception vérifiée : on l'attrape dans la lambda et on relance une `UncheckedIOException`.",
+      "distractors": [
+        "On ajoute `throws IOException` à la lambda elle-même, la syntaxe étant `l -> throws IOException { ... }`.",
+        "On ne peut pas : `map` refuse toute méthode qui lève une exception, il faut toujours repasser à une boucle.",
+        "On déclare `throws IOException` sur la méthode englobante, ce qui suffit pour que la lambda compile."
+      ]
+    }
+  ]
+}

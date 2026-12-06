@@ -1,0 +1,50 @@
+{
+  "number": 1,
+  "questions": [
+    {
+      "question": "Que produit le compilateur `javac`, et pourquoi ce résultat n'est-il pas directement exécutable par le processeur ?",
+      "correct": "Des fichiers `.class` en bytecode, destinés à la JVM et non au processeur : c'est elle qui les charge, les vérifie, les interprète puis les compile en code natif.",
+      "distractors": [
+        "Un exécutable natif propre à chaque système, qui doit d'abord être signé par la JVM avant que le processeur accepte de le lancer.",
+        "Du code JavaScript intermédiaire que la JVM transpile ensuite en code machine, à la manière de TypeScript compilé par `tsc`.",
+        "Des fichiers `.class` en code machine x86 : ils ne tournent pas directement car il faut d'abord les décompresser depuis un JAR."
+      ]
+    },
+    {
+      "question": "Qu'est-ce que la montée en température d'une application Java, et pourquoi existe-t-elle ?",
+      "correct": "Le bytecode est d'abord interprété, puis le JIT compile en code natif les méthodes les plus appelées : l'application accélère.",
+      "distractors": [
+        "La JVM réserve progressivement de la mémoire au système : l'application ralentit pendant ses premières minutes, le temps que le tas soit alloué.",
+        "Le JIT compile tout le bytecode en code natif avant le démarrage, ce qui rend le lancement long mais l'exécution immédiatement rapide.",
+        "Le garbage collector ne s'active qu'après quelques minutes, ce qui rend l'application rapide au début puis plus lente une fois lancé."
+      ]
+    },
+    {
+      "question": "Quelle est la différence entre le JDK et le JRE aujourd'hui, et comment choisir une distribution de Java ?",
+      "correct": "Le JRE n'est plus distribué seul depuis Java 11 ; Temurin et Corretto viennent du même OpenJDK : on choisit la version, on vérifie la licence.",
+      "distractors": [
+        "Le JDK sert au développement et le JRE à la production, toujours distribué à part ; Temurin et Corretto diffèrent fortement et ne sont pas interchangeables.",
+        "Le JRE a remplacé le JDK depuis Java 11 ; Oracle JDK est la seule distribution gratuite, les autres comme Corretto exigent une licence commerciale.",
+        "JDK et JRE sont deux noms du même paquet ; on choisit la distribution selon le langage visé, Corretto pour Kotlin et Temurin pour Java."
+      ]
+    },
+    {
+      "question": "Qu'est-ce qu'un JAR, et en quoi diffère-t-il d'un paquet npm ?",
+      "correct": "Une archive ZIP de bytecode, de ressources et d'un manifeste, là où un paquet npm contient du code source.",
+      "distractors": [
+        "Un fichier de configuration qui liste les dépendances, comme `package.json`, mais sans aucun code : la JVM télécharge les classes au démarrage.",
+        "Une archive de code source Java que la JVM compile au lancement, alors qu'un paquet npm contient du JavaScript déjà minifié et compilé.",
+        "Un exécutable natif autonome, qui contient la JVM et toutes les dépendances, là où un paquet npm a besoin de Node.js installé."
+      ]
+    },
+    {
+      "question": "Quelle différence fondamentale existe entre les types TypeScript et les types Java au moment de l'exécution ?",
+      "correct": "Les types TypeScript sont effacés ; en Java ils restent dans le bytecode et une mauvaise conversion lève une `ClassCastException`.",
+      "distractors": [
+        "Les deux sont effacés à l'exécution : une conversion incorrecte passe sans erreur en Java comme une assertion de type erronée en TypeScript.",
+        "Les types TypeScript sont vérifiés à l'exécution par le moteur JavaScript, alors que Java les efface tous, génériques compris, dans le bytecode.",
+        "En Java seuls les génériques sont conservés à l'exécution, alors que les classes sont effacées ; TypeScript conserve ses interfaces au runtime."
+      ]
+    }
+  ]
+}

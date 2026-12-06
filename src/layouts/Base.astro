@@ -6,9 +6,17 @@ interface Props {
   description?: string;
   breadcrumb?: { label: string; href: string };
   home?: boolean;
+  /** Glossary of the book the page belongs to (the 360 glossary by default). */
+  glossary?: string;
 }
-const { title, description = "Approfondir l'IT en 125 sessions pour les développeurs front-end de niveau intermédiaire à avancé, chacune validée par un quiz.", breadcrumb, home = false } = Astro.props;
-const fullTitle = home ? "360° · Approfondir l'IT quand on est développeur front-end" : `${title} · 360°`;
+const {
+  title,
+  description = "Le tour de l'IT, Java et Spring Boot pour les développeurs front-end : des cours de niveau intermédiaire à avancé, chacun validé par un quiz.",
+  breadcrumb,
+  home = false,
+  glossary = "/glossaire/",
+} = Astro.props;
+const fullTitle = title === "Accueil" ? "360° · Approfondir l'IT quand on est développeur front-end" : `${title} · 360°`;
 ---
 <!doctype html>
 <html lang="fr">
@@ -29,7 +37,7 @@ const fullTitle = home ? "360° · Approfondir l'IT quand on est développeur fr
         <div class="container">
           <a class="logo" href="/" aria-label="Accueil 360°"><img src="/logo-360.svg" alt="" /></a>
           {breadcrumb && <a class="breadcrumb" href={breadcrumb.href}>{breadcrumb.label}</a>}
-          <a class="end" href="/glossaire/">Glossaire</a>
+          <a class="end" href={glossary}>Glossaire</a>
           <div class="account" data-account></div>
         </div>
       </header>

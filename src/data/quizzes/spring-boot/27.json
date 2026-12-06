@@ -1,0 +1,50 @@
+{
+  "number": 27,
+  "questions": [
+    {
+      "question": "Pourquoi une méthode annotée `@Async` appelée depuis une autre méthode de la même classe s'exécute-t-elle de façon synchrone, et comment l'éviter ?",
+      "correct": "L'appel interne passe par `this` et contourne le proxy ; on place la méthode asynchrone, publique, dans un autre bean injecté.",
+      "distractors": [
+        "Parce que Spring exécute toujours la première méthode `@Async` d'une classe de façon synchrone pour initialiser l'exécuteur ; il faut l'appeler deux fois.",
+        "Parce que l'exécuteur par défaut n'a qu'un thread, déjà occupé par l'appelant ; il faut augmenter sa taille dans la configuration de l'application.",
+        "Parce que `@Async` n'agit que sur les méthodes `static` ; il faut rendre la méthode statique pour que l'appel interne devienne asynchrone."
+      ]
+    },
+    {
+      "question": "Une méthode `@Async` qui renvoie `void` lève une exception. Que se passe-t-il, et que faire si l'on veut réagir à ces échecs ?",
+      "correct": "L'appelant est déjà reparti et Spring se contente de journaliser ; on fournit un `AsyncUncaughtExceptionHandler` ou un `CompletableFuture`.",
+      "distractors": [
+        "L'exception remonte dans le thread de l'appelant au prochain appel de méthode ; il suffit de l'attraper avec un `try` autour de l'appel `@Async`.",
+        "L'application s'arrête, car une exception non attrapée dans un thread de l'exécuteur tue la JVM ; on ajoute un `catch` dans chaque méthode.",
+        "Spring relance automatiquement la méthode jusqu'à trois fois ; on désactive ce comportement pour réagir soi-même dans le contrôleur."
+      ]
+    },
+    {
+      "question": "Pourquoi une méthode asynchrone ne voit-elle ni la transaction ni l'utilisateur connecté de l'appelant, et quelles solutions existent ?",
+      "correct": "Ces contextes sont des `ThreadLocal` du thread appelant ; on ouvre sa propre transaction après commit, et on recopie la sécurité par un `TaskDecorator`.",
+      "distractors": [
+        "Parce que Spring les efface volontairement pour des raisons de sécurité ; on les rend visibles en annotant la méthode avec `@Transactional(propagation = SUPPORTS)`.",
+        "Parce que l'exécuteur tourne dans une autre JVM ; on transmet la transaction et l'utilisateur par un appel HTTP vers l'instance d'origine.",
+        "Parce que la méthode asynchrone s'exécute avant l'appelant ; on attend la fin de l'appelant avec `Thread.sleep` avant de lire le contexte."
+      ]
+    },
+    {
+      "question": "Quelle différence y a-t-il entre `fixedRate` et `fixedDelay`, et quel est le piège principal des expressions `cron` de Spring ?",
+      "correct": "`fixedRate` compte de début à début, `fixedDelay` après la fin ; les cron Spring ont six champs, secondes en tête.",
+      "distractors": [
+        "`fixedRate` s'exprime en secondes et `fixedDelay` en minutes ; le piège des cron Spring est qu'elles ignorent le fuseau horaire du serveur.",
+        "`fixedRate` lance des exécutions en parallèle et `fixedDelay` les annule ; le piège des cron est qu'elles ne s'exécutent qu'une fois par jour.",
+        "Les deux sont identiques et `fixedDelay` est obsolète ; le piège des cron Spring est qu'elles ont cinq champs au lieu de six en crontab."
+      ]
+    },
+    {
+      "question": "L'application est déployée en trois instances. Que devient une tâche `@Scheduled` quotidienne, et comment la faire exécuter une seule fois ?",
+      "correct": "Elle s'exécute trois fois ; on pose un verrou ShedLock, on répartit par `SKIP LOCKED` ou on passe par un `CronJob` idempotent.",
+      "distractors": [
+        "Spring détecte les autres instances et n'exécute la tâche que sur la plus ancienne ; il n'y a rien à faire tant qu'elles partagent la base.",
+        "Elle ne s'exécute plus du tout, les ordonnanceurs s'annulant entre eux ; on la déplace dans un `@PostConstruct` appelé au démarrage.",
+        "Kubernetes la répartit automatiquement sur une seule instance ; il suffit d'ajouter une annotation sur le déploiement pour l'activer."
+      ]
+    }
+  ]
+}

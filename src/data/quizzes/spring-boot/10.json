@@ -1,0 +1,50 @@
+{
+  "number": 10,
+  "questions": [
+    {
+      "question": "Pourquoi faut-il valider côté serveur alors que le formulaire React valide déjà les données avec Zod ?",
+      "correct": "La validation client améliore l'expérience mais ne protège rien : n'importe qui peut appeler l'API ou modifier la requête.",
+      "distractors": [
+        "Parce que Zod ne fonctionne pas dans tous les navigateurs, et que certaines données arrivent donc sans aucune validation.",
+        "Parce que le schéma Zod est perdu à la compilation TypeScript, et que les données arrivent sans les types attendus par le serveur.",
+        "Il ne le faut pas : si le front valide avec Zod, une validation serveur ne fait que dupliquer le travail et ralentir l'API."
+      ]
+    },
+    {
+      "question": "Quelle est la différence entre `@NotNull`, `@NotEmpty` et `@NotBlank`, et pourquoi `@Size(min = 5)` seul ne suffit-il pas à rendre un champ obligatoire ?",
+      "correct": "`@NotNull` refuse `null`, `@NotEmpty` aussi le vide, `@NotBlank` aussi les espaces ; `@Size` tient `null` pour valide.",
+      "distractors": [
+        "Les trois sont synonymes depuis Bean Validation 3 ; `@Size` ne suffit pas car il ne s'applique qu'aux collections et pas aux chaînes.",
+        "`@NotBlank` refuse seulement `null`, `@NotNull` les chaînes vides ; `@Size` ne suffit pas car il ne vérifie que la longueur maximale.",
+        "`@NotEmpty` s'applique aux nombres, `@NotBlank` aux dates ; `@Size(min = 5)` ne suffit pas car il est ignoré sans `@Valid`."
+      ]
+    },
+    {
+      "question": "Une commande contient une liste de lignes, et les contraintes posées sur `LigneDemande` ne sont jamais vérifiées. Pourquoi, et comment corriger ?",
+      "correct": "La validation ne descend pas seule dans les objets imbriqués : on écrit `List<@Valid LigneDemande>` pour la cascade.",
+      "distractors": [
+        "Les listes ne peuvent pas être validées en Java ; il faut vérifier chaque ligne à la main dans le contrôleur avec une boucle.",
+        "`LigneDemande` doit être une classe et non un record, car Bean Validation ignore les contraintes posées sur les composants des records.",
+        "Il faut annoter `LigneDemande` avec `@Component` pour que Spring la connaisse et applique ses contraintes à chaque requête."
+      ]
+    },
+    {
+      "question": "Comment s'assurer qu'une date de fin suit une date de début, et comment rattacher l'erreur au bon champ du formulaire ?",
+      "correct": "Une contrainte de classe dont le validateur compare les dates et rattache la violation par `addPropertyNode(\"fin\")`.",
+      "distractors": [
+        "En posant `@Future` sur la date de fin, qui la compare automatiquement à la date de début déclarée juste avant elle.",
+        "En comparant les dates dans le constructeur du record et en levant une `IllegalArgumentException`, rattachée au champ par Jackson.",
+        "En ajoutant `@Min(debut)` sur le champ de fin ; l'erreur est rattachée automatiquement au champ qui porte l'annotation."
+      ]
+    },
+    {
+      "question": "Le stock disponible d'un produit doit-il être vérifié par une contrainte Bean Validation sur le DTO de commande ?",
+      "correct": "Non : Bean Validation vérifie la forme de la requête ; le stock dépend de l'état du système, c'est une règle métier, par exemple un 409.",
+      "distractors": [
+        "Oui : une contrainte personnalisée qui interroge la base garantit le stock jusqu'à l'enregistrement de la commande.",
+        "Oui, avec `@Min(1)` sur la quantité, qui consulte automatiquement le stock du produit référencé par la ligne.",
+        "Non, car le stock doit être vérifié côté front, avant l'envoi de la commande, pour éviter une requête inutile au serveur."
+      ]
+    }
+  ]
+}

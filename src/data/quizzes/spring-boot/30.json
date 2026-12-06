@@ -1,0 +1,50 @@
+{
+  "number": 30,
+  "questions": [
+    {
+      "question": "Quelle est la différence entre `condition` et `unless` dans `@Cacheable` ?",
+      "correct": "`condition` s'évalue avant l'appel, sur les paramètres ; `unless` après, sur `#result`, par exemple pour écarter une liste vide.",
+      "distractors": [
+        "`condition` s'applique à la lecture du cache et `unless` à l'éviction ; les deux sont évaluées après l'appel, sur le résultat de la méthode.",
+        "`unless` est l'ancien nom de `condition`, conservé pour la compatibilité ; les deux s'évaluent avant l'appel et ont exactement le même effet.",
+        "`condition` choisit le cache à utiliser et `unless` la durée de vie de l'entrée ; aucune des deux n'empêche la mise en cache du résultat."
+      ]
+    },
+    {
+      "question": "Pourquoi le cache par défaut de Spring Boot ne convient-il pas à la production, et que lui préférer ?",
+      "correct": "Ce sont des `ConcurrentHashMap` sans expiration ni limite ; on préfère Caffeine, borné et expirant, ou Redis pour partager entre instances.",
+      "distractors": [
+        "Parce qu'il écrit chaque entrée sur le disque, ce qui ralentit fortement les lectures ; on lui préfère un cache en base de données relationnelle.",
+        "Parce qu'il est désactivé dès que le profil `prod` est actif ; on lui préfère un cache réactivé par la propriété `spring.cache.enabled=true`.",
+        "Parce qu'il partage ses entrées entre toutes les applications de la machine ; on lui préfère un cache isolé par une clé aléatoire."
+      ]
+    },
+    {
+      "question": "Pourquoi ne faut-il pas mettre en cache des entités JPA, et que mettre en cache à la place ?",
+      "correct": "Une entité en cache est détachée : relations paresseuses en erreur, proxies mal sérialisés, sauvegarde qui écrase ; on met des DTO.",
+      "distractors": [
+        "Parce que les entités sont trop grosses pour tenir en mémoire ; on met en cache uniquement leur identifiant, rechargé ensuite depuis la base.",
+        "Parce que Spring refuse de mettre en cache un objet annoté `@Entity` et lève une exception ; on retire l'annotation avant la mise en cache.",
+        "Parce que les entités changent de type à chaque redémarrage ; on met en cache leur représentation JSON produite par le contrôleur."
+      ]
+    },
+    {
+      "question": "L'application tourne en trois instances avec Caffeine. Un administrateur modifie le prix d'un produit. Que voient les clients, et comment améliorer la situation ?",
+      "correct": "Seule l'instance modifiée évince ; les autres servent l'ancien prix jusqu'à expiration. TTL court, Redis ou éviction diffusée.",
+      "distractors": [
+        "Tous voient le nouveau prix immédiatement, car Caffeine synchronise ses entrées entre instances par le réseau ; il n'y a rien à améliorer.",
+        "Aucun ne voit le nouveau prix avant le redémarrage des trois instances ; on améliore la situation en redémarrant après chaque modification.",
+        "Les clients voient une erreur 500 tant que les caches divergent ; on améliore la situation en désactivant le cache pendant les modifications."
+      ]
+    },
+    {
+      "question": "Une API renvoie `Cache-Control: max-age=600` pour la fiche d'un produit, et le front appelle `invalidateQueries` après avoir modifié ce produit. Pourquoi la fiche affichée peut-elle rester ancienne, et que faire ?",
+      "correct": "La requête relancée peut être servie par le cache HTTP du navigateur pendant dix minutes ; on renvoie plutôt `no-cache` avec un `ETag`.",
+      "distractors": [
+        "Parce que `invalidateQueries` ne relance jamais la requête, il se contente de vider l'affichage ; on appelle `refetch` deux fois de suite à la place.",
+        "Parce que le serveur garde la fiche en cache pendant dix minutes ; on désactive tout cache côté serveur et on conserve le `max-age` côté navigateur.",
+        "Parce que TanStack Query met la fiche en cache dix minutes, en lisant le `max-age` ; on règle `staleTime` à zéro dans le client."
+      ]
+    }
+  ]
+}

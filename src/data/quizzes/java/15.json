@@ -1,0 +1,50 @@
+{
+  "number": 15,
+  "questions": [
+    {
+      "question": "Pourquoi `LinkedHashMap` est-elle un équivalent plus fidèle de la `Map` JavaScript que `HashMap` ?",
+      "correct": "Elle conserve l'ordre d'insertion, comme la `Map` JavaScript, alors que `HashMap` ne garantit aucun ordre.",
+      "distractors": [
+        "Elle trie ses clés par ordre alphabétique, comme la `Map` JavaScript, alors que `HashMap` les range par ordre d'insertion.",
+        "Elle accepte des clés de n'importe quel type, alors que `HashMap` n'accepte que des chaînes comme un objet JavaScript.",
+        "Elle est sûre entre plusieurs fils d'exécution, comme la `Map` JavaScript, alors que `HashMap` ne l'est pas."
+      ]
+    },
+    {
+      "question": "Quelle différence y a-t-il entre `List.copyOf(liste)` et `Collections.unmodifiableList(liste)` ?",
+      "correct": "`List.copyOf` crée une copie immuable indépendante ; `unmodifiableList` crée une vue en lecture seule qui reflète encore les changements de l'originale.",
+      "distractors": [
+        "`List.copyOf` crée une copie modifiable ; `unmodifiableList` crée une copie immuable indépendante de l'originale.",
+        "Les deux créent une vue sur l'originale, mais `List.copyOf` refuse les modifications dès la compilation.",
+        "`unmodifiableList` trie la liste en plus de la protéger ; `List.copyOf` conserve l'ordre mais accepte les ajouts."
+      ]
+    },
+    {
+      "question": "Comment compter les occurrences de chaque référence produit d'une liste avec l'API moderne de `Map` ?",
+      "correct": "Avec `compteurs.merge(reference, 1, Integer::sum)` pour chaque élément : 1 si la clé est absente, sinon la somme.",
+      "distractors": [
+        "Avec `compteurs.put(reference, 1)` pour chaque élément, `put` additionnant automatiquement les valeurs d'une même clé.",
+        "Avec `compteurs.computeIfAbsent(reference, 1)`, qui incrémente la valeur à chaque appel pour une clé déjà présente.",
+        "Avec `compteurs.replace(reference, Integer::sum)`, qui crée la clé avec la valeur 0 lors de sa première apparition."
+      ]
+    },
+    {
+      "question": "Pourquoi la suppression d'un élément dans une boucle `for` améliorée lève-t-elle une `ConcurrentModificationException`, et comment l'éviter ?",
+      "correct": "Les itérateurs sont fail-fast et détectent une modification extérieure, même sur un seul fil ; on utilise `removeIf`, l'itérateur explicite ou une nouvelle collection.",
+      "distractors": [
+        "Parce que la boucle s'exécute sur plusieurs fils en parallèle ; on l'évite en déclarant la liste `synchronized`.",
+        "Parce que `remove` est interdit sur les listes ; on l'évite en convertissant la liste en tableau avant de supprimer.",
+        "Parce que la boucle copie la liste à chaque tour ; on l'évite en utilisant une boucle `while` sur `size()`."
+      ]
+    },
+    {
+      "question": "Qu'apportent les collections séquencées de Java 21 ?",
+      "correct": "Une API commune aux collections ordonnées : `getFirst`, `getLast`, `addFirst`, `removeLast` et la vue `reversed`.",
+      "distractors": [
+        "Des collections dont les éléments sont numérotés automatiquement, avec un identifiant unique ajouté à chaque insertion.",
+        "Des collections qui trient automatiquement leurs éléments à chaque ajout, comme `TreeSet`, mais pour les listes.",
+        "Des collections partagées entre fils d'exécution qui garantissent l'ordre des modifications concurrentes."
+      ]
+    }
+  ]
+}

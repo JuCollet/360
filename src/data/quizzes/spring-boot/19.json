@@ -1,0 +1,50 @@
+{
+  "number": 19,
+  "questions": [
+    {
+      "question": "Pourquoi place-t-on `@Transactional` sur la couche service plutôt que sur le contrôleur ou sur le repository ?",
+      "correct": "Le service sait quelles écritures forment un tout ; sur le repository, un échec partiel resterait, sur le contrôleur la connexion durerait.",
+      "distractors": [
+        "Parce que Spring ne sait créer des proxies que pour les classes annotées `@Service`, l'annotation étant ignorée sur les contrôleurs et les dépôts.",
+        "Parce que les repositories sont déjà transactionnels par défaut pour toutes leurs méthodes, et qu'une seconde annotation provoquerait une erreur.",
+        "Parce que le contrôleur s'exécute dans un autre thread que le service, et qu'une transaction ne peut pas traverser deux threads différents."
+      ]
+    },
+    {
+      "question": "Une méthode `@Transactional` lève une `PaiementRefuseException` qui hérite de `Exception`. La transaction est-elle annulée ? Et si la méthode attrape une `RuntimeException` levée par un autre bean transactionnel puis continue ?",
+      "correct": "Non, une exception vérifiée valide par défaut : il faut `rollbackFor`. Dans le second cas, la transaction est rollback-only et le commit échoue.",
+      "distractors": [
+        "Oui, toute exception annule la transaction ; dans le second cas, l'exception attrapée est oubliée et la transaction est validée normalement à la fin.",
+        "Non, seules les `Error` annulent une transaction ; dans le second cas, l'autre bean ouvre sa propre transaction, annulée sans effet sur l'appelante.",
+        "Oui, mais seulement si l'exception est journalisée ; dans le second cas, Spring relance automatiquement la méthode de l'autre bean une fois."
+      ]
+    },
+    {
+      "question": "Dans quel cas utiliser la propagation `REQUIRES_NEW`, et quel risque présente-t-elle ?",
+      "correct": "Pour une écriture validée à part, comme un audit ; l'appelante garde sa connexion et la nouvelle en prend une autre : pool menacé.",
+      "distractors": [
+        "Pour toute méthode appelée depuis un contrôleur ; le risque est qu'elle partage la connexion de l'appelante et bloque ses verrous jusqu'au commit.",
+        "Pour les lectures seules, qu'elle accélère ; le risque est qu'elle ignore les modifications non validées de la transaction appelante.",
+        "Pour les appels dans la même classe, qu'elle force à traverser le proxy ; le risque est un léger ralentissement au démarrage."
+      ]
+    },
+    {
+      "question": "Le niveau `READ COMMITTED` de PostgreSQL empêche-t-il deux requêtes concurrentes de décrémenter le même stock de façon incorrecte ? Quelles solutions existent ?",
+      "correct": "Non, la mise à jour perdue reste possible ; on utilise `@Version` (conflit en 409), un verrou `PESSIMISTIC_WRITE`, ou une isolation plus forte avec reprise.",
+      "distractors": [
+        "Oui, `READ COMMITTED` verrouille chaque ligne lue jusqu'à la fin de la transaction ; aucune autre solution n'est nécessaire dans ce cas.",
+        "Non, et aucune solution n'existe côté base ; il faut synchroniser la méthode avec `synchronized`, ce qui suffit pour plusieurs instances.",
+        "Oui, à condition d'utiliser `@Transactional(readOnly = true)`, qui empêche les deux transactions d'écrire la même ligne en même temps."
+      ]
+    },
+    {
+      "question": "Pourquoi ne pas envoyer l'e-mail de confirmation de commande à l'intérieur de la méthode transactionnelle, et que faire à la place ?",
+      "correct": "Il prolonge la transaction et peut partir avant une annulation ; on l'envoie après commit, par `@TransactionalEventListener` ou outbox.",
+      "distractors": [
+        "Parce que les serveurs SMTP refusent les connexions ouvertes pendant une transaction SQL ; on envoie l'e-mail dans un `@PostConstruct` du service.",
+        "Parce que l'e-mail serait annulé avec la transaction et jamais renvoyé ; on l'envoie avant d'ouvrir la transaction, dès la réception de la requête.",
+        "Parce que l'envoi bloquerait le contrôleur ; on le confie à un `@Async` appelé dans la transaction, qui garantit qu'il ne part qu'après le commit."
+      ]
+    }
+  ]
+}

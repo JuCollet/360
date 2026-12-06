@@ -1,0 +1,50 @@
+{
+  "number": 4,
+  "questions": [
+    {
+      "question": "Qu'est-ce qu'une classe d'auto-configuration, et comment Spring Boot la trouve-t-il ?",
+      "correct": "Une configuration `@AutoConfiguration` à beans conditionnels, listée dans `AutoConfiguration.imports` et non scannée.",
+      "distractors": [
+        "Une classe générée à la compilation par un processeur d'annotations, que Spring Boot trouve dans `target/generated-sources`.",
+        "Une classe annotée `@Component` dans le paquet `org.springframework.boot`, trouvée par le scan des composants de l'application.",
+        "Un fichier YAML fourni par chaque starter, lu au démarrage pour créer les beans sans aucune classe Java."
+      ]
+    },
+    {
+      "question": "Pourquoi déclarer son propre bean `DataSource` désactive-t-il celui de Spring Boot ?",
+      "correct": "L'auto-configuration passe après l'application et son bean est protégé par `@ConditionalOnMissingBean` : la configuration de l'application gagne.",
+      "distractors": [
+        "Parce que deux `DataSource` provoqueraient une erreur : Spring Boot détecte le conflit et supprime le plus ancien des deux beans.",
+        "Parce que Spring Boot lit le nom du bean : s'il s'appelle `dataSource`, il remplace celui de Boot, quel que soit son type.",
+        "Parce que le bean de l'application est annoté `@Primary` par défaut, ce qui masque celui de Boot sans le supprimer du contexte."
+      ]
+    },
+    {
+      "question": "Une application ne dispose pas d'un bean attendu. Comment trouver pourquoi ?",
+      "correct": "Avec `--debug` ou l'endpoint Actuator `conditions` : dans les correspondances négatives, la condition qui a échoué donne la cause.",
+      "distractors": [
+        "En ajoutant `@Autowired(required = false)` partout, puis en cherchant dans les journaux le premier champ resté à `null`.",
+        "En supprimant les starters un par un jusqu'à ce que l'application refuse de démarrer, ce qui désigne le starter fautif.",
+        "En lisant le fichier `pom.xml`, car un bean absent vient toujours d'une dépendance déclarée sans numéro de version explicite."
+      ]
+    },
+    {
+      "question": "Quel est le rôle d'un starter, et en quoi diffère-t-il de l'auto-configuration ?",
+      "correct": "Le starter apporte des bibliothèques, presque sans code ; l'auto-configuration détecte leurs classes et crée les beans.",
+      "distractors": [
+        "Le starter contient les beans prêts à l'emploi et l'auto-configuration n'est qu'un fichier de propriétés qui les active.",
+        "Les deux sont synonymes : un starter est le nom commercial d'une classe d'auto-configuration publiée sur Maven Central.",
+        "Le starter démarre l'application et l'auto-configuration s'exécute après, pour ajuster les beans déjà créés par le starter."
+      ]
+    },
+    {
+      "question": "Quelles bonnes pratiques suivre pour écrire l'auto-configuration d'un starter interne ?",
+      "correct": "Déclaration dans `AutoConfiguration.imports`, beans `@ConditionalOnMissingBean`, conditions sur les classes, propriété de désactivation, tests avec `ApplicationContextRunner`.",
+      "distractors": [
+        "Annoter la classe avec `@Component` pour qu'elle soit scannée, et marquer chaque bean `@Primary` pour qu'il ne puisse pas être remplacé.",
+        "Créer tous les beans sans condition pour garantir leur présence, et les configurer par des constantes plutôt que par des propriétés.",
+        "Placer la classe dans le paquet racine de chaque application cliente, et la tester uniquement par un démarrage complet."
+      ]
+    }
+  ]
+}

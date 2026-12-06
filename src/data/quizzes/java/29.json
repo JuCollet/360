@@ -1,0 +1,50 @@
+{
+  "number": 29,
+  "questions": [
+    {
+      "question": "Quels outils Java correspondent à Prettier, à ESLint et à `strictNullChecks` ?",
+      "correct": "Spotless pour Prettier ; Checkstyle, SpotBugs, Error Prone, PMD pour ESLint ; NullAway pour `strictNullChecks`.",
+      "distractors": [
+        "Checkstyle pour Prettier, SonarQube pour ESLint, et le mot-clé `Optional` pour `strictNullChecks`.",
+        "Maven pour Prettier, JUnit pour ESLint, et l'annotation `@NotNull` de Jakarta Validation pour `strictNullChecks`.",
+        "IntelliJ pour les trois, qui ne sont pas disponibles en ligne de commande dans l'écosystème Java."
+      ]
+    },
+    {
+      "question": "Quelle différence de fonctionnement y a-t-il entre SpotBugs, Error Prone et PMD ?",
+      "correct": "SpotBugs analyse le bytecode compilé, Error Prone s'insère dans `javac` pendant la compilation, PMD analyse le source et détecte la duplication avec CPD.",
+      "distractors": [
+        "SpotBugs analyse le source, Error Prone le bytecode, et PMD s'exécute dans l'application en production.",
+        "Les trois analysent le bytecode ; ils ne diffèrent que par le nombre de règles fournies par défaut.",
+        "SpotBugs formate le code, Error Prone exécute les tests, et PMD mesure la couverture de code."
+      ]
+    },
+    {
+      "question": "Qu'est-ce qu'une quality gate et pourquoi l'appliquer au code nouveau ?",
+      "correct": "Des conditions SonarQube qui acceptent ou refusent le build ; sur le code nouveau, l'historique ne bloque rien.",
+      "distractors": [
+        "Une revue manuelle obligatoire avant chaque fusion ; sur le code nouveau, elle évite de relire tout l'historique.",
+        "Un pare-feu qui bloque les dépendances non approuvées ; sur le code nouveau, il évite les failles connues.",
+        "Un seuil de performance mesuré en production ; sur le code nouveau, il détecte les régressions de latence."
+      ]
+    },
+    {
+      "question": "Comment ArchUnit aide-t-il à préserver une architecture ports et adapters ?",
+      "correct": "Il écrit les règles d'architecture en tests JUnit, qui échouent dès que le domaine importe Spring ou JPA.",
+      "distractors": [
+        "Il génère automatiquement les paquets ports et adapters à partir d'un diagramme UML du projet.",
+        "Il déplace les classes mal placées dans le bon paquet à chaque compilation, sans intervention.",
+        "Il interdit à l'exécution les appels entre couches, en levant une exception dans l'application en production."
+      ]
+    },
+    {
+      "question": "Comment introduire ces outils sur un projet existant volumineux ?",
+      "correct": "Progressivement : reformatage en un commit ignoré par `git blame`, règles en avertissement puis durcies par paquet, NullAway limité, Sonar sur le code nouveau.",
+      "distractors": [
+        "En activant toutes les règles en erreur d'un coup, pour corriger l'ensemble du projet en une seule fois.",
+        "En les réservant aux nouveaux projets, car ils ne peuvent pas s'appliquer à un code déjà écrit.",
+        "En remplaçant la revue de code par ces outils, qui détectent aussi les problèmes de conception."
+      ]
+    }
+  ]
+}

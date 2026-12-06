@@ -1,0 +1,26 @@
+{
+  "number": 19,
+  "title": "Strings, formatage et BigDecimal",
+  "questions": [
+    {
+      "question": "Pourquoi `\"192.168.1.1\".split(\".\")` renvoie-t-il un tableau vide, et comment obtenir les quatre nombres ?",
+      "answer": "`split` interprète son argument comme une expression régulière, et `.` y signifie « n'importe quel caractère ». Chaque caractère est donc un séparateur, toutes les sous-chaînes sont vides, et les chaînes vides finales sont supprimées. On échappe le point avec `split(\"\\\\.\")` ou on utilise `split(Pattern.quote(\".\"))`."
+    },
+    {
+      "question": "Pourquoi la chaîne `\"Top 👍\"` a-t-elle une longueur de 6, et comment compter ses caractères ?",
+      "answer": "`length()` compte les unités de code UTF-16, et un emoji hors du plan multilingue de base occupe deux unités, une paire de substitution, comme en JavaScript. Pour compter les points de code, on utilise `codePointCount(0, s.length())` ou `codePoints().count()`, ce qui donne 5. Certains symboles perçus comme un seul caractère combinent même plusieurs points de code."
+    },
+    {
+      "question": "Pourquoi faut-il écrire `new BigDecimal(\"0.1\")` et non `new BigDecimal(0.1)` ?",
+      "answer": "Le littéral `0.1` est d'abord converti en `double`, qui ne peut pas représenter exactement cette valeur en binaire. Le constructeur prenant un `double` capture fidèlement cette approximation et produit une valeur avec plus de cinquante décimales. Le constructeur prenant une `String` crée la valeur décimale exacte ; `BigDecimal.valueOf(0.1)` donne aussi `0.1`."
+    },
+    {
+      "question": "Que se passe-t-il avec `new BigDecimal(\"100\").divide(new BigDecimal(\"3\"))`, et comment l'écrire correctement ?",
+      "answer": "Le quotient a un développement décimal infini, et `divide` sans précision lève une `ArithmeticException`. On fournit une échelle et un mode d'arrondi, par exemple `divide(trois, 2, RoundingMode.HALF_EVEN)` qui donne `33.33`, ou un `MathContext` comme `MathContext.DECIMAL128`. Le choix entre `HALF_UP` et `HALF_EVEN` est une règle métier."
+    },
+    {
+      "question": "Pourquoi `new BigDecimal(\"2.0\").equals(new BigDecimal(\"2.00\"))` renvoie-t-il `false`, et quelle conséquence cela a-t-il ?",
+      "answer": "`equals` compare la valeur et l'échelle, qui diffèrent ici (1 et 2). Il faut comparer les montants avec `compareTo(...) == 0` ou `signum()`. Conséquence sur les collections : un `HashSet` considère ces deux valeurs comme distinctes alors qu'un `TreeSet`, qui s'appuie sur `compareTo`, n'en garde qu'une ; pour des clés, on normalise l'échelle."
+    }
+  ]
+}

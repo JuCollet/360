@@ -1,86 +1,48 @@
 ---
+// Home: the books side by side. None is locked; the order of books.json is the recommended one.
 import Base from "../layouts/Base.astro";
-import { PARTS, COURSE_INDEX, ALL_COURSES, partUrl, courseUrl, isNew, hasNewCourses } from "../lib/book";
-const firstCourse = ALL_COURSES[0];
+import { BOOKS, courseIndex, isNewBook, lessonCount } from "../lib/library";
+import { frenchTypography } from "../lib/french-typography.mjs";
 ---
 <Base title="Accueil" home>
   <main>
     <header class="container wide hero">
-      <img class="hero-logo" src="/logo-360.svg" alt="360°" width="56" height="58" />
-      <h1 class="tagline">Approfondir l’IT en {ALL_COURSES.length} sessions, pour les développeurs front-end</h1>
+      <img class="hero-logo" src="/logo-360.svg" alt="360°" width="48" height="50" />
+      <h1 class="visually-hidden">360° · Approfondir l’IT quand on est développeur front-end</h1>
     </header>
 
-    <section class="container wide progress-area" aria-label="Ta progression">
-      <div class="progress" id="progress" hidden>
-        <div class="gauge" aria-hidden="true"><div class="gauge-bar" id="gauge"></div></div>
-        <p class="progress-status"><strong id="percent">0 %</strong> <span id="progress-detail"></span></p>
-        <a class="white-button" id="continue" href="#">
-          <span class="white-button-label">Continuer le cours</span>
-          <span class="white-button-detail" id="continue-title"></span>
-        </a>
-      </div>
-      <div class="progress" id="start">
-        <a class="white-button" href={courseUrl(firstCourse)}>
-          <span class="white-button-label">Commencer</span>
-          <span class="white-button-detail">{firstCourse.number}. {firstCourse.title}</span>
-        </a>
-      </div>
-    </section>
-
-    <nav class="container wide" aria-label="Chapitres">
-      <ul class="tiles">
-        {PARTS.map((p) => (
-          <li>
-            <a class="tile" href={partUrl(p)} data-courses={p.courses.map((c) => c.number).join(",")}>
-              <span class="tile-top">
-                <span class="tile-number">{p.number}</span>
-                {isNew(p.publishedAt) && <span class="badge">Nouveau</span>}
-                {hasNewCourses(p) && <span class="badge">Nouveaux cours</span>}
-              </span>
-              <span class="tile-name">{p.name}</span>
-              <span class="tile-footer">
-                <span class="tile-count"><span class="done-count">0</span>/{p.courses.length} cours</span>
-                <span class="mini-gauge" aria-hidden="true"><span></span></span>
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
-      <p class="glossary-link"><a href="/glossaire/">Glossaire des termes et sigles</a></p>
-    </nav>
+    <ul class="container wide books" aria-label="Parcours">
+      {BOOKS.map((book) => (
+        <li class="book">
+          <script is:inline type="application/json" set:html={JSON.stringify(courseIndex(book))} />
+          <div class="book-top">
+            <span class="book-count">{lessonCount(book)}</span>
+            {isNewBook(book) && <span class="badge">Nouveau</span>}
+          </div>
+          <h2 class="book-title"><a href={book.path}>{book.title}</a></h2>
+          <p class="book-description">{frenchTypography(book.description)}</p>
+          <div class="book-progress" hidden>
+            <div class="mini-gauge" aria-hidden="true"><span></span></div>
+            <p class="book-status"></p>
+          </div>
+        </li>
+      ))}
+    </ul>
   </main>
 
-  <script is:inline type="application/json" id="course-index" set:html={JSON.stringify(COURSE_INDEX)} />
   <script>
-    import { readProgress, hasStarted, isCompleted, nextCourse, PROGRESS_UPDATED, type CourseIndexEntry } from "../scripts/progress";
-    const index: CourseIndexEntry[] = JSON.parse(document.getElementById("course-index")!.textContent!);
+    import { readProgress, isCompleted, hasStarted, PROGRESS_UPDATED, type CourseIndexEntry } from "../scripts/progress";
 
     function render() {
       const p = readProgress();
-      document.querySelectorAll<HTMLAnchorElement>(".tile").forEach((tile) => {
-        const numbers = tile.dataset.courses!.split(",").map(Number);
-        const done = numbers.filter((n) => isCompleted(p, n)).length;
-        tile.querySelector(".done-count")!.textContent = String(done);
-        (tile.querySelector(".mini-gauge span") as HTMLElement).style.width = `${(done / numbers.length) * 100}%`;
-        tile.classList.toggle("finished", done === numbers.length);
-      });
-
-      const started = hasStarted(p);
-      document.getElementById("progress")!.hidden = !started;
-      document.getElementById("start")!.hidden = started;
-      if (!started) return;
-      const completed = index.filter((c) => isCompleted(p, c.n)).length;
-      document.getElementById("percent")!.textContent = `${Math.round((completed / index.length) * 100)} %`;
-      document.getElementById("gauge")!.style.width = `${(completed / index.length) * 100}%`;
-      const next = nextCourse(p, index);
-      const button = document.getElementById("continue") as HTMLAnchorElement;
-      button.hidden = !next;
-      document.getElementById("progress-detail")!.textContent = next
-        ? `· ${completed} cours validé${completed > 1 ? "s" : ""} sur ${index.length}`
-        : "· tous les cours sont validés, bravo !";
-      if (next) {
-        button.href = next.u;
-        document.getElementById("continue-title")!.textContent = `${next.n}. ${next.t}`;
+      for (const card of document.querySelectorAll<HTMLElement>(".book")) {
+        const index: CourseIndexEntry[] = JSON.parse(card.querySelector("script")!.textContent!);
+        const started = hasStarted(p, index);
+        const done = index.filter((c) => isCompleted(p, c.k)).length;
+        card.querySelector<HTMLElement>(".book-progress")!.hidden = !started;
+        card.querySelector<HTMLElement>(".mini-gauge span")!.style.width = `${(done / index.length) * 100}%`;
+        card.querySelector(".book-status")!.textContent = `${Math.round((done / index.length) * 100)} % · ${done}/${index.length} validés`;
+        card.classList.toggle("finished", done === index.length);
       }
     }
 
@@ -93,62 +55,39 @@ const firstCourse = ALL_COURSES[0];
     body.home .footer { border-color: rgba(0, 0, 0, 0.12); color: rgba(0, 0, 0, 0.6); }
   </style>
   <style>
-    .hero { padding-top: 28px; padding-bottom: 20px; text-align: center; }
-    .hero-logo { width: 56px; height: auto; display: block; margin: 0 auto 20px; }
-    .tagline {
-      font: 700 clamp(1.35rem, 5.5vw, 1.9rem)/1.25 var(--serif);
-      margin: 0 auto; max-width: 36ch; text-wrap: balance;
-    }
+    .hero { padding-top: 28px; padding-bottom: 24px; text-align: center; }
+    .hero-logo { width: 56px; height: auto; display: block; margin: 0 auto; }
 
-    .progress-area { margin-bottom: 28px; }
-    .progress { max-width: 30rem; margin: 0 auto; }
-    .progress[hidden], #continue[hidden] { display: none; }
-    .gauge { height: 8px; background: rgba(0, 0, 0, 0.12); border-radius: 99px; overflow: hidden; }
-    .gauge-bar { height: 100%; width: 0; background: var(--black); border-radius: 99px; transition: width 0.4s ease; }
-    .progress-status { margin: 10px 0 16px; font-size: 0.92rem; text-align: center; }
-    .progress-status strong { font-weight: 700; }
-
-    .white-button {
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-      min-height: 56px; padding: 12px 20px; border-radius: 14px;
-      background: var(--white); color: var(--black); text-decoration: none; text-align: center;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    .books {
+      list-style: none; margin-top: 0; margin-bottom: 0;
+      display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
     }
-    .white-button-label { font-weight: 600; font-size: 1.02rem; }
-    .white-button-detail { font-size: 0.82rem; color: #666; line-height: 1.3; }
-    .white-button-detail:empty { display: none; }
-    /* Same lift as the tiles on hover, same press effect on tap. */
-    .white-button:active { transform: scale(0.98); }
-    @media (hover: hover) {
-      .white-button:hover { transform: translateY(-2px); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12); }
-    }
-
-    .tiles {
-      list-style: none; margin: 0; padding: 0;
-      display: grid; gap: 10px;
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
-    }
-    .tile {
-      display: flex; flex-direction: column; gap: 6px; height: 100%; min-height: 140px;
-      padding: 14px; border-radius: 14px;
-      background: var(--black); color: var(--white); text-decoration: none;
+    .book {
+      position: relative; display: flex; flex-direction: column; gap: 8px;
+      padding: 18px; border-radius: 16px; background: var(--black); color: var(--white);
       transition: transform 0.12s ease;
     }
-    .tile:active { transform: scale(0.98); }
-    @media (hover: hover) { .tile:hover { transform: translateY(-2px); } }
-    .tile-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-    .tile-number { font: 700 0.8rem var(--mono); color: #8a8a8a; }
+    .book:has(.book-title a:active) { transform: scale(0.99); }
+    @media (hover: hover) { .book:has(.book-title a:hover) { transform: translateY(-2px); } }
+    .book-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .book-count { font: 600 0.75rem var(--sans); text-transform: uppercase; letter-spacing: 0.08em; color: #8a8a8a; }
     .badge {
       font: 700 0.62rem/1 var(--sans); text-transform: uppercase; letter-spacing: 0.06em;
-      padding: 4px 7px; border-radius: 99px; background: var(--yellow); color: var(--black); white-space: nowrap;
+      padding: 4px 7px; border-radius: 99px; background: var(--white); color: var(--black);
     }
-    .tile-name { font: 600 1.12rem/1.2 var(--serif); hyphens: auto; overflow-wrap: anywhere; }
-    .tile-footer { margin-top: auto; display: grid; gap: 6px; font-size: 0.78rem; color: #9a9a9a; }
-    .mini-gauge { height: 3px; background: #333; border-radius: 9px; overflow: hidden; }
+    .book-title { margin: 0; font: 700 1.45rem/1.2 var(--serif); }
+    /* The whole card opens the book. */
+    .book-title a { color: inherit; text-decoration: none; }
+    .book-title a::after { content: ""; position: absolute; inset: 0; border-radius: 16px; }
+    .book-title a:focus-visible { outline: none; }
+    .book-title a:focus-visible::after { outline: 3px solid var(--white); outline-offset: -6px; }
+    .book-description { margin: 0; font: 0.92rem/1.5 var(--sans); color: #b5b5b5; }
+    .book-progress { margin-top: auto; padding-top: 8px; display: grid; gap: 6px; }
+    .book-progress[hidden] { display: none; }
+    .mini-gauge { height: 4px; background: #333; border-radius: 9px; overflow: hidden; }
     .mini-gauge span { display: block; height: 100%; width: 0; background: var(--yellow); }
-    .tile.finished .tile-count { color: var(--yellow); }
+    .book-status { margin: 0; font: 0.8rem var(--sans); color: #9a9a9a; }
+    .book.finished .book-status { color: var(--yellow); }
 
-    .glossary-link { margin: 24px 0 0; text-align: center; font-weight: 500; }
   </style>
 </Base>

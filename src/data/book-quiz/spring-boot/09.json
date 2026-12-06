@@ -1,0 +1,26 @@
+{
+  "number": 9,
+  "title": "JSON avec Jackson, DTO contre entités",
+  "questions": [
+    {
+      "question": "En quoi la désérialisation Jackson diffère-t-elle d'un `JSON.parse` suivi d'une assertion de type TypeScript ?",
+      "answer": "`JSON.parse` accepte tout JSON valide et l'assertion TypeScript n'est qu'une supposition sans vérification à l'exécution. Jackson construit un objet du type cible et convertit chaque valeur selon le type déclaré : une valeur de type incompatible, ou rejetée par le constructeur d'un record, fait échouer la lecture, ce que Spring traduit en réponse 400."
+    },
+    {
+      "question": "Pourquoi un montant `BigDecimal` envoyé comme nombre JSON peut-il poser problème au front, et quelles solutions existent ?",
+      "answer": "Côté navigateur, le nombre devient un `number` flottant : les zéros finaux disparaissent, les calculs introduisent des erreurs d'arrondi et les très grandes valeurs perdent en précision. On peut sérialiser le montant en chaîne avec `@JsonFormat(shape = JsonFormat.Shape.STRING)`, ou l'exprimer en centimes entiers, et laisser les calculs au serveur."
+    },
+    {
+      "question": "Citer quatre raisons de ne pas exposer une entité JPA dans un contrôleur.",
+      "answer": "La fuite de champs internes comme un hash de mot de passe ou tout champ ajouté plus tard ; l'affectation de masse, un client pouvant remplir des champs sensibles s'il sert d'entrée ; le chargement paresseux, qui déclenche des requêtes, échoue hors session ou boucle sur les relations bidirectionnelles ; et le couplage du contrat d'API au schéma de la base."
+    },
+    {
+      "question": "Qu'est-ce qui change pour un développeur qui passe d'un code Spring Boot 3 à Spring Boot 4 côté Jackson ?",
+      "answer": "Boot 4 utilise Jackson 3 : les classes du cœur sont dans les paquets `tools.jackson` au lieu de `com.fasterxml.jackson`, mais les annotations restent dans `com.fasterxml.jackson.annotation`. Les exceptions deviennent non vérifiées, le support de `java.time` est intégré, les mappers sont immuables et créés par un builder, et les noms des customizers de Spring Boot diffèrent."
+    },
+    {
+      "question": "Pourquoi définir des DTO distincts pour la création, la mise à jour et la réponse d'une même ressource ?",
+      "answer": "Chaque usage a des champs différents : la création n'a ni identifiant ni date, que le serveur attribue ; la mise à jour exclut les champs non modifiables ; la réponse contient les champs calculés. Des DTO séparés rendent le contrat explicite et empêchent un client de remplir un champ qu'il ne doit pas fournir."
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "number": 2,
+  "questions": [
+    {
+      "question": "Qu'est-ce qu'une version LTS de Java, à quel rythme sortent-elles, et pourquoi les utilise-t-on en entreprise ?",
+      "correct": "Une version maintenue plusieurs années, une tous les deux ans depuis Java 17 : l'entreprise évite de migrer tous les six mois.",
+      "distractors": [
+        "Une version réservée aux clients payants d'Oracle ; il en sort une par an, et l'entreprise la choisit pour obtenir les nouveautés en avant-première.",
+        "Une version suivie six mois seulement ; une LTS sort tous les six mois, et l'entreprise l'adopte pour toujours rester sur la dernière version.",
+        "Une version sans nouvelle fonctionnalité ; il en sort une tous les cinq ans, et l'entreprise la choisit parce qu'elle ne reçoit plus de correctifs."
+      ]
+    },
+    {
+      "question": "Pourquoi Java 8 est-il considéré comme une rupture, et qu'a-t-il apporté ?",
+      "correct": "Il a fait entrer le style fonctionnel dans Java avec les lambdas, l'API Stream, `Optional`, `java.time` et les méthodes par défaut des interfaces.",
+      "distractors": [
+        "Il a introduit les records, le pattern matching et les virtual threads, ce qui a rendu obsolète tout le code écrit dans les versions précédentes.",
+        "Il a remplacé la JVM par une compilation native, ce qui a supprimé la montée en température et divisé par dix le temps de démarrage.",
+        "Il a renommé les paquets `javax.*` en `jakarta.*`, obligeant toutes les applications serveur à migrer leurs imports d'un seul coup."
+      ]
+    },
+    {
+      "question": "Comment reconnaître rapidement qu'un code Java est moderne ? Donner au moins trois indices.",
+      "correct": "Des records, des lambdas, des streams avec `toList()`, `var`, un `switch` à flèches, `java.time` et des imports `jakarta.*`.",
+      "distractors": [
+        "Des classes anonymes, des boucles avec index, des getters et setters écrits à la main, `Date` pour les dates et des imports `javax.persistence`.",
+        "L'usage systématique de `Optional` en paramètre, des classes abstraites partout et la présence d'un fichier `module-info.java` dans chaque paquet.",
+        "Des annotations Lombok sur chaque classe, `Vector` à la place de `ArrayList` et des exceptions vérifiées déclarées sur toutes les méthodes."
+      ]
+    },
+    {
+      "question": "Qu'est-ce qu'une fonctionnalité en préversion, et peut-on l'utiliser en production ?",
+      "correct": "Une fonctionnalité complète mais dont l'API peut encore changer, activée par `--enable-preview` ; on l'évite en production car elle peut être modifiée ou retirée.",
+      "distractors": [
+        "Une fonctionnalité expérimentale incomplète, réservée aux builds nocturnes du JDK ; on peut l'utiliser en production si elle passe les tests.",
+        "Une fonctionnalité stable mais payante, activée par une licence Oracle ; elle est conseillée en production car elle bénéficie d'un support dédié.",
+        "Une fonctionnalité activée par défaut pendant six mois puis désactivée ; elle convient à la production tant que l'on ne change pas de version."
+      ]
+    },
+    {
+      "question": "Pourquoi trouve-t-on tantôt `javax.persistence`, tantôt `jakarta.persistence`, et faut-il remplacer tous les `javax` par `jakarta` ?",
+      "correct": "Java EE est devenu Jakarta EE, en `jakarta.*` depuis Jakarta EE 9 ; les paquets du JDK comme `javax.crypto` ne changent pas.",
+      "distractors": [
+        "Oracle a renommé tous les paquets du JDK en `jakarta.*` avec Java 17 : il faut remplacer chaque import `javax`, `javax.crypto` compris.",
+        "`jakarta.persistence` est une bibliothèque concurrente d'Hibernate ; on choisit l'un ou l'autre selon le fournisseur de base de données utilisé.",
+        "`javax` désigne les API gratuites et `jakarta` les API commerciales ; le remplacement n'est nécessaire que pour obtenir le support d'Eclipse."
+      ]
+    }
+  ]
+}

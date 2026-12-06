@@ -1,0 +1,50 @@
+{
+  "number": 15,
+  "questions": [
+    {
+      "question": "Pourquoi faut-il toujours passer les valeurs par des paramètres d'un `PreparedStatement` plutôt que de les concaténer dans le texte SQL ?",
+      "correct": "SQL et valeurs voyagent séparément : une valeur ne peut jamais être interprétée comme du SQL, ce qui protège de l'injection.",
+      "distractors": [
+        "Parce que la concaténation est interdite par le pilote JDBC depuis Java 17, et que la requête lève une erreur de syntaxe à l'exécution.",
+        "Parce que les paramètres sont chiffrés par le pilote avant l'envoi, alors que le texte SQL concaténé circule en clair sur le réseau.",
+        "Parce que les paramètres permettent aussi de choisir dynamiquement les noms de colonnes et le sens du tri sans aucune validation."
+      ]
+    },
+    {
+      "question": "Quel problème résout un pool de connexions, et que se passe-t-il quand il est épuisé ?",
+      "correct": "Il évite d'ouvrir une connexion coûteuse à chaque fois en prêtant des connexions ouvertes ; épuisé, le thread attend puis reçoit une exception.",
+      "distractors": [
+        "Il répartit les requêtes entre plusieurs bases ; épuisé, il ouvre automatiquement de nouvelles connexions sans limite jusqu'à la fin du pic.",
+        "Il met en cache les résultats des requêtes ; épuisé, il vide son cache et renvoie les résultats directement depuis la base, plus lentement.",
+        "Il chiffre les connexions à la base ; épuisé, les requêtes passent en clair, ce qui est signalé par un simple avertissement dans les journaux."
+      ]
+    },
+    {
+      "question": "Comment dimensionner le pool d'une application déployée en plusieurs instances ?",
+      "correct": "Partir petit, selon la capacité de la base ou le débit, puis multiplier par le nombre d'instances et rester sous `max_connections`.",
+      "distractors": [
+        "Donner à chaque instance autant de connexions que `max_connections`, la base répartissant automatiquement les connexions entre les instances.",
+        "Prendre le nombre de threads de Tomcat, soit 200 par instance, pour qu'aucune requête n'attende jamais de connexion à la base de données.",
+        "Un pool d'une seule connexion par instance, pour éviter les conflits entre transactions, quelle que soit la charge reçue par l'application."
+      ]
+    },
+    {
+      "question": "Pourquoi les threads virtuels rendent-ils le pool de connexions plus critique, et comment y répondre ?",
+      "correct": "Sans la limite des threads, des milliers de requêtes se disputent le petit pool ; on garde des transactions courtes et on borne la concurrence.",
+      "distractors": [
+        "Parce que les threads virtuels ne savent pas utiliser JDBC ; on y répond en passant l'accès aux données en réactif avec R2DBC.",
+        "Parce que chaque thread virtuel ouvre sa propre connexion hors du pool ; on y répond en désactivant les threads virtuels pour les dépôts.",
+        "Parce que les threads virtuels ralentissent la base ; on y répond en agrandissant le pool au nombre de threads virtuels en circulation."
+      ]
+    },
+    {
+      "question": "Quel est l'intérêt de la traduction des exceptions SQL en `DataAccessException` ?",
+      "correct": "Les `SQLException` vérifiées et propres à chaque base deviennent une hiérarchie commune non vérifiée, comme `DuplicateKeyException`.",
+      "distractors": [
+        "Elle masque toutes les erreurs SQL derrière une seule exception générique, pour ne pas révéler la structure de la base aux clients de l'API.",
+        "Elle transforme les erreurs SQL en exceptions vérifiées, ce qui oblige le code appelant à les déclarer avec `throws` dans chaque méthode.",
+        "Elle réessaie automatiquement chaque requête en échec trois fois avant de lever l'exception, ce qui corrige la plupart des erreurs."
+      ]
+    }
+  ]
+}

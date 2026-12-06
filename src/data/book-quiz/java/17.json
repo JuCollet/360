@@ -1,0 +1,26 @@
+{
+  "number": 17,
+  "title": "Streams API",
+  "questions": [
+    {
+      "question": "Que se passe-t-il si l'on écrit un pipeline `commandes.stream().filter(...).map(...)` sans opération terminale ?",
+      "answer": "Rien n'est exécuté. Les opérations intermédiaires sont paresseuses : elles se contentent d'enregistrer des étapes. Le traitement ne démarre qu'avec une opération terminale comme `toList`, `count`, `findFirst` ou `collect`, et il peut alors s'arrêter tôt grâce au court-circuit."
+    },
+    {
+      "question": "Quelle différence y a-t-il entre `stream.toList()` et `stream.collect(Collectors.toList())` ?",
+      "answer": "`toList()`, depuis Java 16, renvoie toujours une liste non modifiable. `Collectors.toList()` ne garantit ni le type ni la modifiabilité de la liste, qui est en pratique une `ArrayList` modifiable. Remplacer l'un par l'autre peut provoquer une `UnsupportedOperationException` si le code appelant ajoutait des éléments à la liste."
+    },
+    {
+      "question": "Pourquoi `Collectors.toMap(Client::email, Function.identity())` peut-il échouer en production alors qu'il passe les tests ?",
+      "answer": "Si deux éléments produisent la même clé, ici deux clients avec le même email, `toMap` lève une `IllegalStateException` pour clé dupliquée. Les données de test n'ont souvent pas de doublon. Il faut fournir une fonction de fusion en troisième argument, ou utiliser `groupingBy` si plusieurs valeurs par clé sont possibles."
+    },
+    {
+      "question": "Comment obtenir le nombre de commandes par statut, et comment obtenir des groupes triés par clé ?",
+      "answer": "On utilise `collect(Collectors.groupingBy(Commande::statut, Collectors.counting()))`, qui renvoie une `Map<StatutCommande, Long>`. Pour des clés triées, on passe une fabrique de table en deuxième argument, `groupingBy(Commande::statut, TreeMap::new, Collectors.counting())`, car le résultat par défaut est une `HashMap` sans ordre garanti."
+    },
+    {
+      "question": "Pourquoi déconseille-t-on d'ajouter des éléments à une liste extérieure dans un `forEach` de stream ou d'utiliser `parallelStream` par défaut ?",
+      "answer": "Modifier un état extérieur depuis une lambda est un effet de bord : il rend le code fragile, n'est pas sûr si le stream devient parallèle, et la bonne pratique est de produire le résultat avec `map` et `toList` ou un collecteur. Les streams parallèles utilisent le pool commun partagé par toute l'application ; sur un serveur, le gain est rare, et il faut le mesurer avant de l'adopter."
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "number": 34,
+  "questions": [
+    {
+      "question": "Pourquoi extraire le jar en couches avant de construire l'image Docker ?",
+      "correct": "Dépendances et code deviennent des couches séparées : un changement de code ne reconstruit et ne transfère que la dernière, petite.",
+      "distractors": [
+        "Parce que Docker ne sait pas exécuter un fichier jar, et qu'il faut d'abord le décompresser en classes pour que la JVM puisse les charger.",
+        "Parce que le jar extrait est chiffré couche par couche, ce qui empêche la lecture du code de l'application dans le registre d'images.",
+        "Parce que chaque couche est exécutée dans un conteneur distinct, ce qui répartit la charge de l'application entre plusieurs processus."
+      ]
+    },
+    {
+      "question": "Quelles bonnes pratiques illustre le Dockerfile multi-étapes de la boutique ?",
+      "correct": "Construction avec JDK, exécution sur un JRE seul ; dépendances avant les sources pour le cache ; utilisateur non root ; `ENTRYPOINT` en JSON.",
+      "distractors": [
+        "Une seule étape avec le JDK complet pour pouvoir déboguer en production, l'exécution en root pour les droits, et un script shell comme point d'entrée.",
+        "La copie des sources avant les dépendances pour que le cache soit toujours invalidé, garantissant ainsi des dépendances à jour à chaque build.",
+        "La compilation dans le conteneur au démarrage, pour que l'image reste petite et que le code soit toujours à la dernière version du dépôt."
+      ]
+    },
+    {
+      "question": "Pourquoi régler `MaxRAMPercentage` dans un conteneur, et pourquoi ne pas le fixer à 100 ?",
+      "correct": "Le tas n'a par défaut que le quart de la mémoire ; on monte vers 60 à 75 %, en gardant du hors-tas, sinon le noyau tue le conteneur.",
+      "distractors": [
+        "Parce que la JVM ignore la limite du conteneur et prend toute la mémoire de la machine ; à 100, elle désactiverait le ramasse-miettes.",
+        "Parce que Kubernetes l'exige pour démarrer un pod Java ; à 100, la JVM réserverait la mémoire de tous les pods du nœud au démarrage.",
+        "Parce qu'il fixe la part du processeur réservée au ramasse-miettes ; à 100, l'application ne disposerait plus d'aucun temps de calcul."
+      ]
+    },
+    {
+      "question": "Comment les sondes Kubernetes et l'arrêt gracieux de Spring coopèrent-ils lors d'une mise à jour ?",
+      "correct": "Les sondes règlent démarrage, trafic et redémarrage ; à l'arrêt, `preStop`, refus de trafic et fin des requêtes, dans le délai de grâce.",
+      "distractors": [
+        "Kubernetes tue l'ancien pod dès que le nouveau démarre, et Spring rejoue ensuite les requêtes interrompues à partir de ses journaux d'accès.",
+        "La liveness passe en échec à l'arrêt pour forcer un redémarrage immédiat, et Spring abandonne les requêtes en cours pour aller plus vite.",
+        "Les sondes sont désactivées pendant une mise à jour, et Spring attend que tous les utilisateurs se déconnectent avant de s'arrêter seul."
+      ]
+    },
+    {
+      "question": "Quelles précautions impose l'exécution de plusieurs instances d'un même service ?",
+      "correct": "Être sans état (sessions, fichiers, caches), verrouiller les tâches planifiées, et garder les migrations compatibles avec la version précédente.",
+      "distractors": [
+        "Donner à chaque instance sa propre base de données, synchronisée chaque nuit, pour éviter les conflits d'écriture entre instances.",
+        "Désactiver les migrations Flyway sur toutes les instances sauf la première, et redémarrer les autres après chaque changement de schéma.",
+        "Épingler chaque utilisateur à une instance par son adresse IP, ce qui permet de garder les sessions et les fichiers en mémoire locale."
+      ]
+    }
+  ]
+}

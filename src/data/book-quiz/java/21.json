@@ -1,0 +1,26 @@
+{
+  "number": 21,
+  "title": "ExecutorService et CompletableFuture",
+  "questions": [
+    {
+      "question": "Pourquoi préfère-t-on un `ExecutorService` à la création d'un `Thread` par tâche ?",
+      "answer": "Un thread plateforme est coûteux à créer et consomme de la mémoire, et rien ne limite leur nombre si l'on en crée un par tâche, ce qui peut faire tomber l'application sous la charge. Un executor réutilise un nombre maîtrisé de threads, met les tâches en file, renvoie un `Future` pour récupérer le résultat ou l'exception, et peut être arrêté proprement."
+    },
+    {
+      "question": "Comment dimensionner un pool de threads pour des tâches de calcul, puis pour des tâches qui appellent une base de données ?",
+      "answer": "Pour du calcul, on vise à peu près le nombre de cœurs, car des threads supplémentaires n'apportent que des changements de contexte. Pour des tâches qui attendent surtout des entrées-sorties, on peut prévoir beaucoup plus de threads, selon le rapport entre temps d'attente et temps de calcul, par exemple cœurs × (1 + attente ÷ calcul), puis valider par la mesure en tenant compte des limites comme le pool de connexions."
+    },
+    {
+      "question": "Quelle est la différence entre `thenApply` et `thenCompose`, et pourquoi JavaScript n'a-t-il besoin que de `then` ?",
+      "answer": "`thenApply` transforme la valeur avec une fonction ordinaire, comme `map`. `thenCompose` enchaîne une fonction qui renvoie elle-même un `CompletableFuture` et aplatit le résultat, comme `flatMap`. `then` en JavaScript détecte dynamiquement si la fonction renvoie une promesse et aplatit automatiquement, alors que le typage statique de Java impose de choisir explicitement."
+    },
+    {
+      "question": "Pourquoi ne faut-il pas exécuter des appels HTTP bloquants avec `supplyAsync` sans executor ?",
+      "answer": "Sans executor, la tâche s'exécute dans le pool commun `ForkJoinPool`, dimensionné pour le calcul et partagé par toute la JVM, y compris les streams parallèles. Des appels bloquants y monopolisent les quelques threads disponibles et ralentissent ou bloquent d'autres traitements. On passe donc un executor dédié aux entrées-sorties."
+    },
+    {
+      "question": "Que font `orTimeout` et `completeOnTimeout`, et que ne font-elles pas ?",
+      "answer": "`orTimeout` termine le `CompletableFuture` en échec avec une `TimeoutException` si le résultat n'arrive pas dans le délai, et `completeOnTimeout` le termine avec une valeur par défaut. Aucune des deux n'arrête le calcul sous-jacent, qui continue d'occuper son thread, exactement comme un `Promise.race` avec un minuteur n'annule pas la requête perdante."
+    }
+  ]
+}

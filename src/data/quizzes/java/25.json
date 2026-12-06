@@ -1,0 +1,50 @@
+{
+  "number": 25,
+  "questions": [
+    {
+      "question": "Pourquoi l'écosystème Java sépare-t-il une façade comme SLF4J d'une implémentation comme Logback ?",
+      "correct": "Les bibliothèques passent par une API commune, et l'application choisit et configure une seule implémentation.",
+      "distractors": [
+        "Parce que SLF4J écrit les messages et Logback les lit, pour séparer la production des journaux de leur affichage.",
+        "Parce que Logback ne fonctionne qu'en production et SLF4J qu'en développement, chacun avec son propre format.",
+        "Parce que chaque bibliothèque doit embarquer sa propre implémentation, et SLF4J les fusionne au démarrage."
+      ]
+    },
+    {
+      "question": "Quelle différence concrète y a-t-il entre `log.debug(\"Total : \" + total)` et `log.debug(\"Total : {}\", total)` ?",
+      "correct": "La concaténation construit la chaîne même si `DEBUG` est coupé ; avec `{}`, le formatage suit le test du niveau.",
+      "distractors": [
+        "Aucune : le compilateur transforme automatiquement la concaténation en message paramétré avec des accolades.",
+        "Avec `{}`, l'argument `total` n'est jamais évalué si `DEBUG` est désactivé, même s'il provient d'un calcul coûteux.",
+        "La concaténation est plus rapide, car les accolades obligent SLF4J à analyser le message avec une expression régulière."
+      ]
+    },
+    {
+      "question": "Comment journaliser une exception pour obtenir sa trace complète ?",
+      "correct": "En passant l'exception en dernier argument, après les valeurs des accolades : `log.error(\"Échec de la facture {}\", numero, e)`.",
+      "distractors": [
+        "En journalisant `e.getMessage()`, qui contient la trace complète et les causes de l'exception.",
+        "En appelant `e.printStackTrace()` juste après `log.error`, car SLF4J n'affiche jamais les traces.",
+        "En plaçant l'exception dans une accolade du message : `log.error(\"Échec : {}\", e)` sans autre argument."
+      ]
+    },
+    {
+      "question": "À quoi sert le MDC et quelle est sa principale limite ?",
+      "correct": "Il attache au thread des valeurs comme un identifiant de corrélation, ajoutées à chaque ligne ; reposant sur un `ThreadLocal`, il faut le nettoyer et le copier vers les autres threads.",
+      "distractors": [
+        "Il chiffre les données personnelles dans les journaux ; sa limite est qu'il ne chiffre que les chaînes de caractères.",
+        "Il regroupe les journaux de plusieurs instances ; sa limite est qu'il exige un serveur central toujours disponible.",
+        "Il compresse les fichiers de journaux ; sa limite est qu'il ne fonctionne pas avec une sortie au format JSON."
+      ]
+    },
+    {
+      "question": "Citer trois règles de bonne conduite pour la journalisation en production.",
+      "correct": "Ni secrets ni données personnelles, journaliser ou relancer une exception mais pas les deux, et `ERROR` pour les vrais échecs.",
+      "distractors": [
+        "Journaliser chaque objet entier avec son `toString`, journaliser puis relancer chaque exception, et tout écrire au niveau `ERROR`.",
+        "Préférer `System.out.println` à SLF4J, désactiver les journaux en production et ne garder que les messages `DEBUG`.",
+        "Journaliser les mots de passe pour faciliter le support, utiliser un format libre et figer la version de la bibliothèque."
+      ]
+    }
+  ]
+}

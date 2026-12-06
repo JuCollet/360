@@ -33,8 +33,9 @@ npm run dev                   # site on :4321, /api is proxied to the API
 ## Updating the book content
 
 ```bash
-npm run import       # reads ../livre-360 (or BOOK_DIR): courses, parts, glossary
-npm run quiz:check   # checks that every course has its quiz (docs/quizzes.md)
+python3 ../livre-360/outils/export_notion.py --livre tous   # run from ../livre-360
+npm run import       # reads ../livre-360 (or BOOK_DIR): lessons, parts, glossaries of every book
+npm run quiz:check   # checks that every lesson has its quiz (docs/quizzes.md)
 ```
 
 A course or part missing from `src/data/publication.json` is added with today's date and shows a

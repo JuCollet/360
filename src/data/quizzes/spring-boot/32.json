@@ -1,0 +1,50 @@
+{
+  "number": 32,
+  "questions": [
+    {
+      "question": "Pourquoi la règle « une commande est refusée si le stock est insuffisant » doit-elle être testée sans Spring, et comment ?",
+      "correct": "C'est une règle du domaine : on crée le service avec `new` et des fakes des ports, puis on vérifie l'exception et l'absence d'effet.",
+      "distractors": [
+        "Parce que Spring ne sait pas lever d'exception métier dans un test ; on la teste en appelant l'API HTTP avec `curl` depuis un script.",
+        "Parce que les tests Spring ne peuvent pas accéder au stock ; on la teste en base de production sur une copie anonymisée des données.",
+        "Parce que la règle doit être vérifiée par le front ; on la teste avec Playwright en remplissant le formulaire avec une quantité trop grande."
+      ]
+    },
+    {
+      "question": "Qu'est-ce que le cache des contextes de test, et quelles pratiques le cassent ?",
+      "correct": "Spring réutilise un contexte de même configuration ; des `@MockitoBean`, profils ou propriétés qui varient et `@DirtiesContext` le cassent.",
+      "distractors": [
+        "Un cache des résultats de test, qui saute les tests déjà réussis tant que leur code n'a pas changé ; le cassent les tests paramétrés.",
+        "Un cache des requêtes SQL exécutées pendant les tests, rejouées à l'identique ; le cassent les tests qui insèrent des données aléatoires.",
+        "Un cache des classes compilées par Maven, partagé entre les modules ; le cassent les tests écrits en Kotlin dans un projet Java."
+      ]
+    },
+    {
+      "question": "Que charge `@WebMvcTest`, et pourquoi faut-il souvent ajouter `@Import` et des `@MockitoBean` ?",
+      "correct": "La couche web seule, sans services ni configuration de l'application : les dépendances du contrôleur sont des `@MockitoBean`, la sécurité s'importe.",
+      "distractors": [
+        "Toute l'application avec une base H2 ; `@Import` et `@MockitoBean` servent seulement à accélérer le démarrage en remplaçant les beans les plus lents.",
+        "Uniquement le contrôleur testé, sans Jackson ni validation ; `@Import` ajoute Jackson et `@MockitoBean` simule le `DispatcherServlet` de Spring.",
+        "Les services et les repositories, sans les contrôleurs ; `@Import` ajoute le contrôleur à tester et `@MockitoBean` remplace la base de données."
+      ]
+    },
+    {
+      "question": "Pourquoi préférer Testcontainers à H2 pour tester la persistance, et que fait `@ServiceConnection` ?",
+      "correct": "H2 n'imite qu'en partie PostgreSQL ; Testcontainers lance un vrai PostgreSQL, et `@ServiceConnection` configure la source de données.",
+      "distractors": [
+        "Parce que H2 ne supporte pas les transactions ; `@ServiceConnection` ouvre une connexion SSH vers la base de recette pour exécuter les tests.",
+        "Parce que Testcontainers est plus rapide que H2 en mémoire ; `@ServiceConnection` partage un seul conteneur entre tous les développeurs de l'équipe.",
+        "Parce que H2 n'est plus maintenu ; `@ServiceConnection` génère le schéma de la base à partir des entités JPA au démarrage de chaque test."
+      ]
+    },
+    {
+      "question": "Quels problèmes masque une classe de test annotée `@Transactional`, et que faire à la place pour un test d'intégration ?",
+      "correct": "Le service ne valide jamais : contraintes non vérifiées, chargement paresseux trop permissif, écouteurs `AFTER_COMMIT` muets ; on nettoie soi-même.",
+      "distractors": [
+        "Elle rend les tests trop lents en validant chaque transaction ; on la remplace par `@Rollback(false)` pour que les données restent entre les tests.",
+        "Elle empêche les tests de lire la base, la transaction étant en lecture seule ; on la remplace par `@Transactional(readOnly = false)`.",
+        "Elle exécute chaque test deux fois, une fois validé et une fois annulé ; on la remplace par `@DirtiesContext` sur chaque méthode de test."
+      ]
+    }
+  ]
+}

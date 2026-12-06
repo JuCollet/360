@@ -1,0 +1,50 @@
+{
+  "number": 33,
+  "questions": [
+    {
+      "question": "Quelle est la différence entre les sondes liveness et readiness, et pourquoi ne faut-il pas inclure la base de données dans la liveness ?",
+      "correct": "Liveness en échec : redémarrage ; readiness : retrait du trafic. Une base dans la liveness ferait redémarrer toutes les instances en boucle.",
+      "distractors": [
+        "La liveness mesure la latence et la readiness le débit ; la base est exclue de la liveness car sa latence fausserait la mesure moyenne.",
+        "La liveness s'exécute au démarrage et la readiness à l'arrêt ; la base est exclue car elle n'est pas encore disponible au démarrage du pod.",
+        "La readiness redémarre le pod et la liveness le retire du trafic ; la base est exclue car son échec retirerait toutes les instances du trafic."
+      ]
+    },
+    {
+      "question": "Pourquoi ne faut-il pas exposer tous les endpoints Actuator publiquement, et quelles mesures prendre ?",
+      "correct": "`env`, `beans` ou `loggers` révèlent ou modifient l'application ; on expose le strict utile, sur un port interne, protégé, la santé restant ouverte.",
+      "distractors": [
+        "Parce qu'ils ralentissent l'application de moitié ; on les désactive tous en production, y compris `health`, et on surveille les journaux à la place.",
+        "Parce qu'ils sont payants au-delà d'un certain nombre d'appels ; on limite leur exposition à un appel par minute et par adresse IP cliente.",
+        "Parce qu'ils remplacent les routes de l'API ; on les déplace sur un chemin différent pour éviter les collisions avec les contrôleurs REST."
+      ]
+    },
+    {
+      "question": "Qu'est-ce que la cardinalité d'une métrique, et pourquoi un tag `idCommande` est-il une erreur ?",
+      "correct": "Chaque combinaison de tags est une série ; un tag illimité en crée une par commande et sature la mémoire. Les identifiants vont aux journaux.",
+      "distractors": [
+        "Le nombre de fois qu'une métrique est lue par minute ; `idCommande` est une erreur car il oblige Prometheus à interroger l'API à chaque commande.",
+        "La précision décimale d'une métrique ; `idCommande` est une erreur car un identifiant entier ne peut pas être stocké dans une jauge flottante.",
+        "Le nombre d'instances qui publient une métrique ; `idCommande` est une erreur car il n'est connu que de l'instance qui a créé la commande."
+      ]
+    },
+    {
+      "question": "Comment une trace peut-elle relier un clic dans le front, l'API Spring et l'appel au transporteur ?",
+      "correct": "Le front ajoute un en-tête W3C `traceparent`, que Spring lit puis propage via le `RestClient` de Boot : tous partagent la trace.",
+      "distractors": [
+        "Le front envoie l'identifiant de session dans un cookie, que l'API recopie dans chaque ligne de journal et transmet au transporteur par e-mail.",
+        "L'API enregistre chaque requête dans une table de traces, que le transporteur interroge pour retrouver l'origine des appels qu'il reçoit.",
+        "Le navigateur numérote les clics et Spring les associe aux requêtes par l'horodatage, à la milliseconde près, sans en-tête particulier."
+      ]
+    },
+    {
+      "question": "Quels indicateurs composent un tableau de bord minimal pour un service Spring en production ?",
+      "correct": "Débit, erreurs et latence haute par route (RED), plus la saturation : pool Hikari, tas, pauses du GC ; et quelques indicateurs métier.",
+      "distractors": [
+        "Le nombre de lignes de code, la couverture de tests et le nombre de dépendances, mis à jour à chaque déploiement de l'application.",
+        "L'utilisation du processeur seule, qui suffit à détecter tous les problèmes, la latence et les erreurs n'en étant que des conséquences.",
+        "La latence moyenne de l'ensemble des routes et le nombre total de requêtes depuis le démarrage, sans distinction entre les routes."
+      ]
+    }
+  ]
+}

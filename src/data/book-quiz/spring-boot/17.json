@@ -1,0 +1,26 @@
+{
+  "number": 17,
+  "title": "Relations JPA et chargement",
+  "questions": [
+    {
+      "question": "Dans une relation bidirectionnelle entre `Commande` et `LigneCommande`, quel est le côté propriétaire, et quelle conséquence cela a-t-il ?",
+      "answer": "Le côté propriétaire est le `@ManyToOne` de `LigneCommande`, qui porte la clé étrangère `id_commande` ; le `@OneToMany(mappedBy = \"commande\")` n'en est que le reflet. Hibernate n'écrit en base que l'état du côté propriétaire : ajouter une ligne à la liste sans renseigner son champ `commande` n'enregistre rien. On utilise des méthodes utilitaires comme `ajouterLigne` pour maintenir les deux côtés cohérents."
+    },
+    {
+      "question": "Pourquoi faut-il déclarer explicitement `fetch = FetchType.LAZY` sur un `@ManyToOne` ?",
+      "answer": "Par défaut, JPA charge immédiatement (`EAGER`) les relations vers une seule entité. Chaque chargement entraîne alors celui des entités liées, puis de leurs propres relations, avec des requêtes ou des jointures superflues, sans possibilité de s'en défaire requête par requête. En `LAZY`, on décide pour chaque cas d'usage de ce qu'il faut charger."
+    },
+    {
+      "question": "Expliquez le problème N+1 et donnez deux façons de le corriger.",
+      "answer": "Une requête charge une liste de N entités, puis l'accès à une relation différée de chacune déclenche une requête supplémentaire, soit 1 + N requêtes. On peut le corriger par un `left join fetch` en JPQL ou un `@EntityGraph` qui charge la relation dans la même requête, par le chargement par lots (`@BatchSize` ou `default_batch_fetch_size`) qui regroupe les requêtes, ou par une projection DTO qui ne lit que les colonnes utiles."
+    },
+    {
+      "question": "Que se passe-t-il quand on pagine une requête qui fait un `join fetch` sur une collection, et comment l'éviter ?",
+      "answer": "La limite SQL porterait sur les lignes jointes et non sur les entités principales ; Hibernate charge donc tous les résultats et pagine en mémoire, en journalisant un avertissement, ce qui est désastreux sur une grande table. On l'évite en paginant d'abord les identifiants, puis en chargeant ces entités avec leur collection, ou en paginant sans jointure et en s'appuyant sur le chargement par lots."
+    },
+    {
+      "question": "Pourquoi `CascadeType.REMOVE` est-il dangereux sur certaines relations ?",
+      "answer": "La cascade propage la suppression à l'entité liée. Sur un `@ManyToOne` vers `Produit`, supprimer une ligne de commande supprimerait le produit du catalogue ; sur un `@ManyToMany`, elle supprimerait des entités partagées. Les cascades ne conviennent que d'un parent vers les enfants qu'il possède entièrement, comme une commande et ses lignes au sein d'un même agrégat."
+    }
+  ]
+}

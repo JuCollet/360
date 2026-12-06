@@ -1,0 +1,50 @@
+{
+  "number": 12,
+  "questions": [
+    {
+      "question": "Pourquoi `==` semble-t-il parfois fonctionner pour comparer deux `String` ou deux `Integer`, et pourquoi faut-il pourtant utiliser `equals` ?",
+      "correct": "`==` compare des références : littéraux et `Integer` de -128 à 127 sont partagés par hasard ; seul `equals` compare le contenu.",
+      "distractors": [
+        "`==` compare le contenu des chaînes mais pas celui des nombres ; `equals` est nécessaire uniquement pour les `Integer` supérieurs à 127.",
+        "`==` compare le contenu jusqu'à 128 caractères ; au-delà, la JVM tronque la comparaison et `equals` devient obligatoire.",
+        "`==` fonctionne toujours depuis Java 17 ; `equals` reste recommandé seulement pour rester compatible avec les anciennes versions."
+      ]
+    },
+    {
+      "question": "Pourquoi doit-on redéfinir `hashCode` quand on redéfinit `equals` ?",
+      "correct": "`HashMap` et `HashSet` rangent par code de hachage : deux objets égaux aux codes différents iraient dans deux compartiments.",
+      "distractors": [
+        "Parce que `equals` appelle `hashCode` en interne : sans redéfinition, la comparaison lève une `UnsupportedOperationException`.",
+        "Parce que le compilateur refuse une classe qui redéfinit l'une des deux méthodes sans l'autre, par une erreur de compilation.",
+        "Parce que `hashCode` sert à sérialiser l'objet en JSON, et que deux objets égaux doivent produire le même document."
+      ]
+    },
+    {
+      "question": "Pourquoi un objet utilisé comme clé d'un `HashMap` ne doit-il pas être modifié ?",
+      "correct": "Il est rangé selon son hachage à l'insertion ; si un champ du calcul change, la recherche vise un autre compartiment.",
+      "distractors": [
+        "Parce que `HashMap` copie la clé à l'insertion : la modification ne touche que l'original et la clé stockée reste l'ancienne.",
+        "Parce que toute modification d'une clé lève immédiatement une `ConcurrentModificationException` dans la map.",
+        "Parce que `HashMap` trie ses clés : une clé modifiée casse l'ordre et toutes les autres clés deviennent introuvables."
+      ]
+    },
+    {
+      "question": "Que renvoient `new BigDecimal(\"2.0\").equals(new BigDecimal(\"2.00\"))` et `compareTo` sur les mêmes valeurs, et quelle conséquence pratique cela a-t-il ?",
+      "correct": "`equals` renvoie faux car il compare aussi l'échelle, `compareTo` renvoie 0 : on compare avec `compareTo(...) == 0`.",
+      "distractors": [
+        "Les deux renvoient vrai et 0 : `BigDecimal` normalise l'échelle à la création, on peut donc utiliser `equals` sans risque.",
+        "`equals` renvoie vrai et `compareTo` renvoie 1 car il compare l'échelle : pour trier des montants, il faut utiliser `equals`.",
+        "Les deux lèvent une `ArithmeticException` car l'échelle diffère : il faut toujours appeler `setScale` avant de comparer."
+      ]
+    },
+    {
+      "question": "Comment trier une liste de commandes par date décroissante, puis par numéro, et pourquoi éviter une soustraction dans un comparateur ?",
+      "correct": "`Comparator.comparing(Commande::date).reversed().thenComparing(Commande::numero)` ; une soustraction peut déborder et donner un ordre faux.",
+      "distractors": [
+        "`list.sort()` sans argument trie automatiquement par tous les champs ; la soustraction est à éviter car elle est plus lente.",
+        "`Comparator.comparing(Commande::numero).thenComparing(Commande::date)` ; la soustraction est refusée par le compilateur.",
+        "`Collections.reverse(list)` puis un tri par numéro ; la soustraction est à éviter car elle ne fonctionne pas sur les records."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "number": 31,
+  "title": "WebFlux et le réactif",
+  "questions": [
+    {
+      "question": "Une méthode d'un service WebFlux appelle `produitRepository.save(produit)` puis renvoie `Mono.empty()`. Le produit n'est jamais enregistré. Pourquoi ?",
+      "answer": "Les `Mono` et `Flux` sont paresseux : `save` renvoie une description de l'opération, qui ne s'exécute qu'à l'abonnement. Le résultat n'étant ni renvoyé ni composé dans la chaîne, personne ne s'abonne. Il faut l'intégrer à la chaîne renvoyée, par exemple `return produitRepository.save(produit).then();`."
+    },
+    {
+      "question": "Quels opérateurs Reactor correspondent à `mergeMap`, `forkJoin` et `catchError` de RxJS, et quel piège présente `Mono.zip` ?",
+      "answer": "`mergeMap` correspond à `flatMap`, `forkJoin` à `Mono.zip` et `catchError` à `onErrorResume` ou `onErrorReturn`. `Mono.zip` se termine vide, sans erreur, si l'un des `Mono` combinés est vide : le résultat peut disparaître silencieusement."
+    },
+    {
+      "question": "Qu'est-ce que la contre-pression, et en quoi distingue-t-elle Reactor des Observables RxJS ?",
+      "answer": "C'est un mécanisme par lequel l'abonné indique combien d'éléments il peut recevoir, le producteur n'en envoyant pas davantage. Un export lu en base avance ainsi au rythme du client. Les Observables RxJS n'ont pas ce mécanisme ; Reactor l'intègre et permet de choisir explicitement le comportement face à un surplus, comme un tampon borné ou l'abandon."
+    },
+    {
+      "question": "Pourquoi ne faut-il jamais bloquer dans une application WebFlux, et comment intégrer une bibliothèque bloquante ?",
+      "answer": "Quelques threads de boucle d'événements servent toutes les connexions ; un appel bloquant fige toutes celles du thread concerné, comme un calcul synchrone dans Node. On isole le code bloquant avec `Mono.fromCallable(...).subscribeOn(Schedulers.boundedElastic())`, et l'on peut détecter les blocages avec BlockHound. On évite aussi `block()` dans les chaînes réactives."
+    },
+    {
+      "question": "Pour une application de gestion avec JPA et des API REST, pourquoi Spring MVC avec threads virtuels est-il généralement préférable à WebFlux ?",
+      "answer": "Les threads virtuels rendent le blocage peu coûteux et offrent une capacité de charge comparable, tout en gardant un code impératif, lisible et débogable. Spring MVC conserve JPA, les transactions et la sécurité fondées sur le thread, et tout l'écosystème bloquant. WebFlux imposerait R2DBC sans ORM complet, le Context de Reactor et une courbe d'apprentissage élevée, pour un bénéfice réservé au streaming et aux passerelles."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "number": 1,
+  "title": "Spring Framework, Spring Boot et l'écosystème",
+  "questions": [
+    {
+      "question": "Quelle est la différence entre Spring Framework et Spring Boot ?",
+      "answer": "Spring Framework fournit le conteneur d'inversion de contrôle et les modules (web, données, transactions, AOP, tests). Spring Boot est une couche au-dessus qui le configure automatiquement : starters, auto-configuration selon le classpath et les propriétés, serveur embarqué et fat jar exécutable. Boot n'est pas un framework concurrent, il utilise Spring Framework."
+    },
+    {
+      "question": "Pourquoi les dépendances d'un projet Spring Boot n'ont-elles généralement pas de numéro de version dans le `pom.xml` ?",
+      "answer": "Parce que le parent `spring-boot-starter-parent` importe le BOM de Spring Boot, qui fixe les versions de centaines de bibliothèques testées ensemble. Les versions sont déduites du BOM, et changer la version de Boot met à jour l'ensemble de façon cohérente."
+    },
+    {
+      "question": "Quelles annotations `@SpringBootApplication` combine-t-elle, et pourquoi la position de la classe principale compte-t-elle ?",
+      "answer": "Elle combine `@SpringBootConfiguration`, `@EnableAutoConfiguration` et `@ComponentScan`. Le scan des composants part du paquet de la classe annotée et descend dans ses sous-paquets : une classe placée en dehors de cette arborescence ne serait pas découverte. La classe principale doit donc être dans le paquet racine."
+    },
+    {
+      "question": "Qu'est-ce qui a rendu la migration de Boot 2 vers Boot 3 difficile, et comment reconnaître du code écrit pour Boot 2 ?",
+      "answer": "Boot 3 exige Java 17 et Jakarta EE, dont les paquets ont été renommés de `javax.*` en `jakarta.*`. Toutes les applications ont dû changer leurs imports et toutes les bibliothèques publier une version compatible. Un import comme `javax.persistence.Entity` ou `javax.servlet` signale du code pour Boot 2."
+    },
+    {
+      "question": "Qu'apporte DevTools, et en quoi diffère-t-il du HMR de Vite ?",
+      "answer": "DevTools redémarre automatiquement l'application quand le code compilé change, rapidement grâce à deux chargeurs de classes, l'un pour les dépendances et l'autre pour le code de l'application. Contrairement au HMR, qui remplace un module en gardant l'état, DevTools reconstruit tout le contexte : l'état en mémoire est perdu. Il n'est jamais inclus dans le jar de production."
+    }
+  ]
+}

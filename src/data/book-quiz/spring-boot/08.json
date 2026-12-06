@@ -1,0 +1,26 @@
+{
+  "number": 8,
+  "title": "Controllers REST",
+  "questions": [
+    {
+      "question": "Quelle est la différence entre `@Controller` et `@RestController` ?",
+      "answer": "`@RestController` combine `@Controller` et `@ResponseBody`. Avec `@Controller` seul, la valeur renvoyée par une méthode est interprétée comme un nom de vue à rendre en HTML ; avec `@ResponseBody`, elle est écrite directement dans le corps de la réponse par un `HttpMessageConverter`, en JSON pour une API."
+    },
+    {
+      "question": "Comment rendre facultatif un paramètre de requête `statut`, et que se passe-t-il s'il est obligatoire et absent ?",
+      "answer": "On peut écrire `@RequestParam(required = false)`, fournir une `defaultValue` (ce qui rend aussi le paramètre facultatif), ou le déclarer de type `Optional<StatutCommande>`. Par défaut un `@RequestParam` est obligatoire, et son absence produit une réponse 400."
+    },
+    {
+      "question": "Que doit renvoyer un endpoint de création, et comment le construit-on avec Spring ?",
+      "answer": "Un statut 201 Created, un en-tête `Location` pointant vers la nouvelle ressource et, en général, la ressource créée dans le corps. On renvoie `ResponseEntity.created(uri).body(creee)`, l'URI étant construite avec `ServletUriComponentsBuilder.fromCurrentRequest().path(\"/{id}\").buildAndExpand(id).toUri()`."
+    },
+    {
+      "question": "Pourquoi est-il préférable de ne pas sérialiser directement une `Page` de Spring Data dans la réponse ?",
+      "answer": "La forme JSON d'une `Page` dépend de son implémentation interne et n'est pas garantie stable, ce que Spring Data signale par un avertissement dans ses versions récentes. Convertir la page dans un record dédié, avec le contenu, le numéro, la taille et les totaux, fixe un format de réponse paginé explicite, documenté et indépendant de la bibliothèque."
+    },
+    {
+      "question": "Pourquoi le contrôleur doit-il rester mince, et quel rôle joue-t-il dans une architecture ports et adapters ?",
+      "answer": "Il ne fait que traduire HTTP en appels au service et choisir la forme de la réponse ; la logique métier, les transactions et l'accès aux données vivent ailleurs. Le service reste ainsi testable sans HTTP et réutilisable depuis d'autres points d'entrée. Dans une architecture ports et adapters, le contrôleur est un adapter entrant qui appelle un port du cœur métier."
+    }
+  ]
+}
