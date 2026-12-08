@@ -61,7 +61,10 @@ const first = book.lessons[0];
               <span class="tile-name">{p.name}</span>
               <span class="tile-footer">
                 <span class="tile-count"><span class="done-count">0</span>/{p.lessons.length} cours</span>
-                <span class="mini-gauge" aria-hidden="true"><span></span></span>
+                <span class="tile-bar">
+                  <span class="mini-gauge" aria-hidden="true"><span></span></span>
+                  <svg class="tile-check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </span>
               </span>
             </a>
           </li>
@@ -149,6 +152,7 @@ const first = book.lessons[0];
       grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
     }
     .tile {
+      --done: #3ddc84;
       display: flex; flex-direction: column; gap: 6px; height: 100%; min-height: 140px;
       padding: 14px; border-radius: 14px;
       background: var(--black); color: var(--white); text-decoration: none;
@@ -164,9 +168,12 @@ const first = book.lessons[0];
     }
     .tile-name { font: 600 1.12rem/1.2 var(--serif); hyphens: auto; overflow-wrap: anywhere; }
     .tile-footer { margin-top: auto; display: grid; gap: 6px; font-size: 0.78rem; color: #9a9a9a; }
-    .mini-gauge { height: 3px; background: #333; border-radius: 9px; overflow: hidden; }
+    .tile-bar { display: flex; align-items: center; gap: 8px; }
+    .mini-gauge { flex: 1; height: 3px; background: #333; border-radius: 9px; overflow: hidden; }
     .mini-gauge span { display: block; height: 100%; width: 0; background: var(--yellow); }
-    .tile.finished .tile-count { color: var(--yellow); }
+    .tile-check { display: none; flex: none; color: var(--done); }
+    .tile.finished .mini-gauge span { background: var(--done); }
+    .tile.finished .tile-check { display: block; }
 
     .glossary-link { margin: 24px 0 0; text-align: center; font-weight: 500; }
   </style>
