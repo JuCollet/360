@@ -1,6 +1,5 @@
 node_modules/
 dist/
-legacy-redirects.conf
 .astro/
 .DS_Store
 api/.env

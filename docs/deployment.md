@@ -38,11 +38,7 @@ lesson (3 digits in `/it/`, 2 in `/java/` and `/spring-boot/`), `…/quiz/` for 
 `/<book>/glossary/` for the glossary. The Markdown files keep their French names; they are matched to
 the lessons by number. Progress keys ("12", "java:12") do not depend on addresses.
 
-`npm run build` also runs `scripts/legacy-redirects.mjs`, which writes `legacy-redirects.conf` (not
-committed): a `map` of every former French address (`/reseau/`, `/cours/<slug>/`, `/glossaire/`,
-`/java/<slug>/`…, with and without the trailing slash) to its English address. nginx includes it
-(`nginx.conf`, `Dockerfile`) and answers with a 301 and a relative `Location`. The script fails if a
-destination is missing from `dist/`. `/360` and `/springboot` keep their own redirects.
+There are no redirects from the former French addresses (`/reseau/`, `/cours/<slug>/`, `/glossaire/`…): the site had no other reader than its author when the addresses changed.
 
 ## Updating the book content
 

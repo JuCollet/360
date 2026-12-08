@@ -6,4 +6,3 @@ api
 .claude
 docs
 scripts
-!scripts/legacy-redirects.mjs

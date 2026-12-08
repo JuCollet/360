@@ -33,8 +33,6 @@ export type Lesson = {
   number: number;
   /** URL segment, numbered prefix included: "001-osi-and-tcp-ip-models". */
   slug: string;
-  /** French slug of the Markdown file and of the former URLs (redirected). */
-  legacySlug: string;
   title: string;
   goal: string;
   publishedAt: string;
@@ -50,8 +48,6 @@ export type BookPart = {
   name: string;
   /** English URL slug of the chapter. */
   slug: string;
-  /** French slug of the former URLs (redirected). */
-  legacySlug: string;
   url: string;
   introduction?: string;
   lessons: Lesson[];
@@ -86,7 +82,6 @@ function assemble(c: BookConfig, publishedAt: string, raw: RawPart[], partLabel:
       number: partLabel(i),
       name: p.name,
       slug,
-      legacySlug: p.slug,
       url,
       introduction: p.introduction,
       lessons: p.lessons.map((l) => {
@@ -96,7 +91,6 @@ function assemble(c: BookConfig, publishedAt: string, raw: RawPart[], partLabel:
           key: key(l.number),
           number: l.number,
           slug: segment,
-          legacySlug: l.slug,
           title: l.title,
           goal: l.goal,
           publishedAt: l.publishedAt,

@@ -6,7 +6,7 @@
     "import": "node scripts/import-book.mjs",
     "quiz:check": "node scripts/check-quizzes.mjs",
     "dev": "astro dev",
-    "build": "astro build && node scripts/legacy-redirects.mjs",
+    "build": "astro build",
     "preview": "astro preview"
   },
   "dependencies": {
