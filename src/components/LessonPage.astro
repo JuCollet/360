@@ -114,6 +114,9 @@ const nextBook = !next && book.next ? bookById(book.next) : null;
 
     /* Course text */
     .prose { font-family: var(--serif); font-size: 1.1rem; line-height: 1.7; overflow-wrap: break-word; hyphens: auto; }
+    /* The text always starts at the same distance from the header, whatever its first element is. */
+    .prose { padding-top: 32px; }
+    .prose :global(> :first-child) { margin-top: 0; }
     .prose :global(p) { margin: 0 0 1.1em; }
     .prose :global(h2) { font: 700 1.4rem/1.3 var(--serif); margin: 2em 0 0.6em; hyphens: manual; }
     .prose :global(h3) { font: 700 1.15rem/1.35 var(--serif); margin: 1.8em 0 0.5em; }
