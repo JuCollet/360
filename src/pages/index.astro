@@ -22,7 +22,10 @@ import { frenchTypography } from "../lib/french-typography.mjs";
           <h2 class="book-title"><a href={book.path}>{book.title}</a></h2>
           <p class="book-description">{frenchTypography(book.description)}</p>
           <div class="book-progress" hidden>
-            <div class="mini-gauge" aria-hidden="true"><span></span></div>
+            <div class="book-bar">
+              <div class="mini-gauge" aria-hidden="true"><span></span></div>
+              <svg class="book-check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </div>
             <p class="book-status"></p>
           </div>
         </li>
@@ -84,10 +87,13 @@ import { frenchTypography } from "../lib/french-typography.mjs";
     .book-description { margin: 0; font: 0.92rem/1.5 var(--sans); color: #b5b5b5; }
     .book-progress { margin-top: auto; padding-top: 8px; display: grid; gap: 6px; }
     .book-progress[hidden] { display: none; }
-    .mini-gauge { height: 4px; background: #333; border-radius: 9px; overflow: hidden; }
+    .book-bar { display: flex; align-items: center; gap: 8px; }
+    .mini-gauge { flex: 1; height: 4px; background: #333; border-radius: 9px; overflow: hidden; }
     .mini-gauge span { display: block; height: 100%; width: 0; background: var(--yellow); }
     .book-status { margin: 0; font: 0.8rem var(--sans); color: #9a9a9a; }
-    .book.finished .book-status { color: var(--yellow); }
+    .book-check { display: none; flex: none; color: #3ddc84; }
+    .book.finished .mini-gauge span { background: #3ddc84; }
+    .book.finished .book-check { display: block; }
 
   </style>
 </Base>
